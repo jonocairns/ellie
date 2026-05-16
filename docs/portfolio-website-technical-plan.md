@@ -217,6 +217,22 @@ Recommended approach:
 - Preserve enough custom styling to create an editorial, portfolio-specific look.
 - Avoid default generic SaaS aesthetics.
 
+Slice 02 implementation note:
+
+- Theme tokens use shadcn-compatible HSL CSS variables, but the palette is custom
+  rather than stock neutral. Light mode uses warm paper surfaces with deep
+  green/ink text and a restrained burnt-orange accent. Dark mode uses deep
+  green/ink surfaces with warm foreground text and the same orange family for
+  emphasis.
+- The root font tokens remain Plus Jakarta Sans for body/UI and Newsreader for
+  editorial headings.
+- `surface`, `surface-raised`, and `surface-subtle` tokens sit alongside
+  shadcn's `background`, `card`, `primary`, and `muted` tokens so layout bands,
+  cards, and framed sections can differ without hard-coded route colors.
+- Focus rings use the accent/ring token with a background offset in both themes.
+  Motion-bearing utility classes and global reduced-motion rules must continue
+  to respect `prefers-reduced-motion`.
+
 Design should support:
 
 - Strong typography.

@@ -4,10 +4,10 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export function SiteHeader() {
   return (
-    <header className="border-border border-b bg-background/95">
+    <header className="sticky top-0 z-40 border-border/80 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container flex min-h-20 items-center justify-between gap-5">
         <Link
-          className="font-semibold text-lg tracking-normal underline-offset-4 hover:underline"
+          className="rounded-sm font-serif text-2xl leading-none tracking-normal underline-offset-4 hover:text-accent"
           href="/"
         >
           Ellie Earle
@@ -17,7 +17,7 @@ export function SiteHeader() {
             <ul className="flex items-center gap-1 text-sm">
               <li>
                 <Link
-                  className="rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                  className="rounded-full px-3 py-2 font-medium text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
                   href="/work"
                 >
                   Work
@@ -25,7 +25,7 @@ export function SiteHeader() {
               </li>
               <li>
                 <Link
-                  className="rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                  className="rounded-full px-3 py-2 font-medium text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
                   href="/about"
                 >
                   About

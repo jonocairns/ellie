@@ -1,6 +1,18 @@
 import Link from "next/link";
 
+import {
+  PageShell,
+  SectionContainer,
+  SectionIntro,
+} from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -12,26 +24,55 @@ export const metadata = pageMetadata({
 
 export default function WorkPage() {
   return (
-    <div className="container py-16 sm:py-20">
-      <section aria-labelledby="work-heading" className="max-w-3xl">
-        <p className="mb-4 text-accent text-sm font-semibold uppercase tracking-[0.14em]">
-          Work
-        </p>
-        <h1
-          className="font-serif text-4xl tracking-normal sm:text-5xl"
-          id="work-heading"
-        >
-          Case study placeholders
-        </h1>
-        <p className="mt-5 text-lg text-muted-foreground">
-          This page will become the work index for featured House of Travel and Southern
-          Cross case studies. The route is live now so navigation, sharing metadata, and
-          deployment can be verified early.
-        </p>
+    <PageShell>
+      <SectionContainer aria-labelledby="work-heading" className="py-16 sm:py-20">
+        <SectionIntro
+          description="A focused index for product design work across systems, service journeys, and complex decision-making flows."
+          eyebrow="Work"
+          headingId="work-heading"
+          level={1}
+          title="Selected case studies"
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <Card className="bg-surface-raised">
+            <CardHeader>
+              <CardTitle asChild>
+                <h2>House of Travel</h2>
+              </CardTitle>
+              <CardDescription>
+                Design systems, UX adoption, and Tripbuilder checkout flow design for
+                travel consultants.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground text-sm leading-6">
+                Practice-building work connects team education with shipped product
+                improvements and developer-friendly handoff.
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="bg-surface-raised">
+            <CardHeader>
+              <CardTitle asChild>
+                <h2>Southern Cross</h2>
+              </CardTitle>
+              <CardDescription>
+                Member-facing insurance journeys designed around clarity, confidence,
+                and timely support.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground text-sm leading-6">
+                Procedure Checker, Manage My Cover, and contextual contact pathways show
+                how design can reduce uncertainty in complex service moments.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
         <Button asChild className="mt-8" variant="outline">
           <Link href="/">Return home</Link>
         </Button>
-      </section>
-    </div>
+      </SectionContainer>
+    </PageShell>
   );
 }

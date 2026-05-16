@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const routes = [
   { path: "/", heading: "Ideas shaped by curiosity" },
-  { path: "/work", heading: "Case study placeholders" },
+  { path: "/work", heading: "Selected case studies" },
   { path: "/about", heading: "About Ellie" },
 ];
 
@@ -18,3 +18,19 @@ for (const route of routes) {
     await expect(page.getByRole("contentinfo")).toBeVisible();
   });
 }
+
+test("theme choice persists after reload", async ({ page }) => {
+  await page.goto("/");
+
+  const toggle = page.getByRole("button", { name: /theme/i });
+  await expect(toggle).toBeVisible();
+
+  await toggle.click();
+  await expect(page.locator("html")).toHaveClass(/light/);
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/light/);
+
+  await page.getByRole("button", { name: /switch to dark/i }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+});
