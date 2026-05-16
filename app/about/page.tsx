@@ -16,6 +16,8 @@ import {
 import { getAboutPage, getCaseStudies, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
+const ABOUT_RELATED_ORDER = ["house-of-travel", "southern-cross"] as const;
+
 export async function generateMetadata() {
   const about = await getAboutPage();
   return pageMetadata({
@@ -34,7 +36,10 @@ export default async function AboutPage() {
     getSiteSettings(),
     getCaseStudies(),
   ]);
-  const featuredCaseStudies = caseStudies.filter((entry) => entry.featured).slice(0, 2);
+  type CaseStudyEntry = (typeof caseStudies)[number];
+  const featuredCaseStudies = ABOUT_RELATED_ORDER.map((slug) =>
+    caseStudies.find((entry) => entry.slug === slug),
+  ).filter((entry): entry is CaseStudyEntry => entry !== undefined);
   const cvHref = settings.cvPath?.trim() || "";
 
   return (

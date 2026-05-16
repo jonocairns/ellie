@@ -2,7 +2,7 @@
 
 Status: In Progress
 Project: Portfolio website for Ellie
-Last updated: 2026-05-16
+Last updated: 2026-05-16 (slice 10 added Be Intent + Other Design Work to launch)
 
 ---
 
@@ -465,22 +465,35 @@ Laura's testimonial full text was not captured in the audit — retrieve before 
 earle.co.nz/
 ├── /work
 │   ├── /work/house-of-travel          (featured — design systems + Tripbuilder)
-│   └── /work/southern-cross           (featured — Digitising Core Insurance)
+│   ├── /work/southern-cross           (featured — Digitising Core Insurance)
+│   ├── /work/be-intent                (featured — daily wellbeing rituals)
+│   └── /work/other-design-work        (earlier work — career-origin context)
 ├── /about
 └── Contact section on homepage (or /contact)
 ```
 
+**Homepage stays narrow:** the homepage continues to surface only two
+featured cards (House of Travel and Southern Cross) per §11. Be Intent
+exists as a full case study but is reached via `/work`, not from the
+homepage.
+
 **Not launching (defer to v2):**
-- Be Intent (lower priority for target roles — content exists but needs significant narrative work)
-- Other Design Work (pre-UX and motion work; low signal for product designer hiring)
 - Separate Resume page (PDF download from homepage / About is sufficient)
 
 ### Rationale
 
-- Two featured case studies keeps launch tight and both strong.
-- SCHI now has four projects with measurable outcomes (churn, call volume, 4,000+ day-one searches) — this is launch-ready material.
+- HOT and SCHI are the launch flagships and the homepage surfaces them as
+  the two featured cards.
+- Be Intent ships as a full case study because the content held up better
+  than the original assessment suggested and the redesigned ritual /
+  habit / navigation themes are credible product design work.
+- Other Design Work ships as a supporting page (`/work/other-design-work`)
+  framed as career-origin context rather than as product design work.
+- SCHI now has four projects with measurable outcomes (churn, call volume,
+  4,000+ day-one searches) — this is launch-ready material.
 - Individual URLs per case study make them linkable and indexable.
-- About page answers the recruiter question "who is this person" without the homepage having to carry that weight.
+- About page answers the recruiter question "who is this person" without
+  the homepage having to carry that weight.
 - Contact moved from buried floating icons to a clearly surfaced section.
 
 ---
@@ -680,7 +693,7 @@ The new site should draw its visual direction primarily from Juliann Mapletoft's
 | Brand direction not locked | Medium | Colour, type, visual language still open |
 | Dark mode QA | Medium | Light and dark themes are v1 scope and need contrast, image, and interaction QA |
 | Sharing preview QA | Medium | Public routes need titles, descriptions, canonical URLs, and social preview images that work when links are shared |
-| Be Intent content (launch defer) | Low | Content exists and is richer than expected; defer to v2, not a launch blocker |
+| ~~Be Intent content (launch defer)~~ | Closed | Resolved in slice 10 — Be Intent shipped as a full launch case study and Other Design Work as a supporting page |
 
 ---
 
@@ -692,7 +705,10 @@ The following decisions are confirmed and should be treated as locked unless exp
 - Primary target roles: mid-to-senior UI/UX designer, product designer
 - Highest-priority audiences: recruiters and hiring managers
 - Tone: employer-facing with a dash of personality
-- Launch content: two featured case studies (House of Travel, Southern Cross)
+- Launch content: four case studies — House of Travel and Southern Cross
+  as the homepage-featured pair; Be Intent as a third full case study
+  reached via `/work`; Other Design Work as a supporting `/work` page
+  framed as earlier multidisciplinary work
 - Privacy model: public site, no password protection
 - Maintenance model: Ellie can update copy and add projects without code
 - Key work themes: design systems, scalable UX foundations, consistency, product/development velocity

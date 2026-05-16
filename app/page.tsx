@@ -21,6 +21,8 @@ import {
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
+const HOMEPAGE_FEATURED_ORDER = ["house-of-travel", "southern-cross"] as const;
+
 export async function generateMetadata() {
   const home = await getHomePage();
   return pageMetadata({
@@ -41,14 +43,17 @@ export default async function HomePage() {
     getFeaturedTestimonials(),
   ]);
 
-  const featuredCaseStudies = caseStudies.filter((entry) => entry.featured);
+  type CaseStudyEntry = (typeof caseStudies)[number];
+  const featuredCaseStudies = HOMEPAGE_FEATURED_ORDER.map((slug) =>
+    caseStudies.find((entry) => entry.slug === slug),
+  ).filter((entry): entry is CaseStudyEntry => entry !== undefined);
   const cvHref = settings.cvPath?.trim() || "";
   const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV PDF";
 
   return (
     <PageShell>
       <SectionContainer aria-labelledby="home-heading" className="py-16 sm:py-24">
-        <div className="max-w-3xl">
+        <div>
           {home.eyebrow ? (
             <p className="mb-5 text-accent text-sm font-semibold uppercase tracking-[0.14em]">
               {home.eyebrow}
@@ -61,9 +66,7 @@ export default async function HomePage() {
             {home.headline}
           </h1>
           {home.intro ? (
-            <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-8">
-              {home.intro}
-            </p>
+            <p className="mt-6 text-lg text-muted-foreground leading-8">{home.intro}</p>
           ) : null}
           <div className="mt-8 flex flex-wrap gap-3">
             {home.primaryCtaLabel && home.primaryCtaHref ? (

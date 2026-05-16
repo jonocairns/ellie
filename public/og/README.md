@@ -8,6 +8,8 @@ Planned files:
 - `work.png`
 - `house-of-travel.png`
 - `southern-cross.png`
+- `be-intent.png` (placeholder copy of `southern-cross.png` — replace before launch)
+- `other-design-work.png` (placeholder copy of `house-of-travel.png` — replace before launch)
 - `about.png`
 
 The metadata helpers already reference these paths as placeholders so sharing

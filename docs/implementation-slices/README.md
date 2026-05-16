@@ -31,6 +31,7 @@ These slices are based on:
 7. [Southern Cross Case Study](./07-southern-cross-case-study.md)
 8. [About, Contact, and CV](./08-about-contact-and-cv.md)
 9. [Launch Hardening](./09-launch-hardening.md)
+10. [Be Intent and Other Design Work](./10-be-intent-and-other-work.md)
 
 ## Working Rules
 
