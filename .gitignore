@@ -141,3 +141,14 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Knip
+.knip-cache/
+
+# Local source archive extracted from the previous Framer site.
+# Keep this out of public repos; copy only approved production assets into public/.
+_build/source-assets/
