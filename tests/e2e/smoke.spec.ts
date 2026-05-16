@@ -90,6 +90,38 @@ test("/work/house-of-travel renders full case study content and artifacts", asyn
   ).toBeVisible();
 });
 
+test("/work/southern-cross renders full case study content and artifacts", async ({
+  page,
+}) => {
+  await page.goto("/work/southern-cross");
+
+  await expect(
+    page.getByRole("heading", {
+      name: /procedure checker made policy answers searchable/i,
+      level: 2,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: /manage my cover reduced friction/i,
+      level: 2,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: /contextual help shortened the route to support/i,
+      level: 2,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText(/4,000\+ searches/i)).toBeVisible();
+  await expect(page.getByAltText(/procedure checker screens/i)).toBeVisible();
+  await expect(page.getByAltText(/manage my cover policy comparison/i)).toBeVisible();
+  await expect(page.getByAltText(/click to contact flow/i)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /previous case study: house of travel/i }),
+  ).toBeVisible();
+});
+
 test("mobile navigation drawer is keyboard operable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
