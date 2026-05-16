@@ -44,10 +44,6 @@ The role of this file is to describe common mistakes and confusion points that a
   silently returns an empty slug list when only `.md` files exist. Slice 03
   shipped `.md` files; slice 04 renamed them to `.mdoc` when the homepage tried
   to read featured case studies and got nothing back.
-- Slice 04 wires the homepage to the CMS. The featured-work cards on `/`
-  currently link to `/work` because the `/work/{slug}` detail routes do not
-  exist until slices 06–07 land. When those routes ship, update the `href` on
-  the homepage featured-work `<Link>` to use the case study slug.
 - Slice 04 secondary "Download CV" CTA is driven by `siteSettings.cvPath`.
   While `cvPath` is empty the CTA is hidden entirely rather than disabled — do
   not ship a broken CV link. Set `cvPath` in `content/settings/site/index.json`
@@ -58,3 +54,7 @@ The role of this file is to describe common mistakes and confusion points that a
   works in Next.js App Router; if a client wrapper ever needs the footer,
   thread the settings in as props instead of converting the footer to a client
   component.
+- The shadcn sheet component is backed by Radix Dialog, so the mobile navigation
+  drawer already handles focus trapping, Escape close, and focus restoration.
+  Keep the client island in `components/layout/site-nav.tsx`; the header itself
+  can remain a server component.

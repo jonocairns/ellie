@@ -21,13 +21,15 @@ export function ThemeToggle() {
     : "system";
   const nextTheme =
     themeCycle[(themeCycle.indexOf(currentTheme) + 1) % themeCycle.length];
+  const displayTheme = mounted ? currentTheme : "system";
+  const displayNextTheme = mounted ? nextTheme : "light";
 
   const Icon =
-    currentTheme === "light" ? Sun : currentTheme === "dark" ? Moon : Monitor;
+    displayTheme === "light" ? Sun : displayTheme === "dark" ? Moon : Monitor;
 
   return (
     <Button
-      aria-label={`Theme: ${mounted ? currentTheme : "system"}. Switch to ${nextTheme}.`}
+      aria-label={`Theme: ${displayTheme}. Switch to ${displayNextTheme}.`}
       onClick={() => setTheme(nextTheme)}
       size="icon"
       type="button"

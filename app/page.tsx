@@ -100,7 +100,7 @@ export default async function HomePage() {
               <Card className="group h-full bg-surface-raised motion-safe:transition-colors hover:border-primary/40">
                 <Link
                   className="flex h-full flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                  href="/work"
+                  href={`/work/${entry.slug}`}
                 >
                   <CardHeader>
                     {entry.company ? (

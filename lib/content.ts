@@ -47,6 +47,15 @@ export async function getCaseStudies() {
   return entries.filter(<T>(entry: T | null): entry is T => entry !== null);
 }
 
+export async function getCaseStudy(slug: string) {
+  const entry = await reader.collections.caseStudies.read(slug);
+  return entry ? { slug, ...entry } : null;
+}
+
+export async function listCaseStudySlugs() {
+  return reader.collections.caseStudies.list();
+}
+
 export async function getFeaturedTestimonials() {
   const slugs = await reader.collections.testimonials.list();
   const entries = await Promise.all(

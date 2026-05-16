@@ -2,8 +2,13 @@ import { expect, test } from "@playwright/test";
 
 const routes = [
   { path: "/", heading: "Ideas shaped by curiosity" },
-  { path: "/work", heading: "Selected case studies" },
+  { path: "/work", heading: "Selected work" },
   { path: "/about", heading: "About Ellie" },
+];
+
+const caseStudyRoutes = [
+  { path: "/work/house-of-travel", heading: "House of Travel" },
+  { path: "/work/southern-cross", heading: "Southern Cross Health Insurance" },
 ];
 
 for (const route of routes) {
@@ -48,6 +53,40 @@ test("/about renders principles from the CMS", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: /generously human/i, level: 2 }),
   ).toBeVisible();
+});
+
+for (const route of caseStudyRoutes) {
+  test(`${route.path} renders CMS case study title`, async ({ page }) => {
+    await page.goto(route.path);
+
+    await expect(page.getByRole("banner")).toBeVisible();
+    await expect(page.getByRole("main")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: route.heading, level: 1 }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /all work/i })).toBeVisible();
+  });
+}
+
+test("mobile navigation drawer is keyboard operable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const trigger = page.getByRole("button", { name: /open navigation menu/i });
+  await expect(trigger).toBeVisible();
+
+  await trigger.focus();
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  const dialog = page.getByRole("dialog", { name: /navigate/i });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /work/i })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /about/i })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
 
 test("theme choice persists after reload", async ({ page }) => {
