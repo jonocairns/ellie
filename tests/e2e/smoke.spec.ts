@@ -10,14 +10,54 @@ const siteSettings = JSON.parse(
 };
 
 const routes = [
-  { path: "/", heading: "Ideas shaped by curiosity" },
-  { path: "/work", heading: "Selected work" },
-  { path: "/about", heading: "About Ellie" },
+  {
+    path: "/",
+    heading: "Ideas shaped by curiosity",
+    title: "Ellie Earle | Product Designer",
+    description: /Portfolio of Ellie Earle/i,
+    canonical: "https://earle.co.nz",
+    ogTitle: "Ellie Earle | Product Designer",
+    ogImage: "https://earle.co.nz/og/home.png",
+  },
+  {
+    path: "/work",
+    heading: "Selected work",
+    title: "Selected work | Ellie Earle",
+    description: /Featured product design case studies/i,
+    canonical: "https://earle.co.nz/work",
+    ogTitle: "Selected work | Ellie Earle",
+    ogImage: "https://earle.co.nz/og/work.png",
+  },
+  {
+    path: "/about",
+    heading: "About Ellie",
+    title: "About | Ellie Earle",
+    description: /Meet Ellie Earle/i,
+    canonical: "https://earle.co.nz/about",
+    ogTitle: "About Ellie Earle",
+    ogImage: "https://earle.co.nz/og/about.png",
+  },
 ];
 
 const caseStudyRoutes = [
-  { path: "/work/house-of-travel", heading: "House of Travel" },
-  { path: "/work/southern-cross", heading: "Southern Cross Health Insurance" },
+  {
+    path: "/work/house-of-travel",
+    heading: "House of Travel",
+    title: "House of Travel | Ellie Earle case study",
+    description: /Designing UX practice/i,
+    canonical: "https://earle.co.nz/work/house-of-travel",
+    ogTitle: "House of Travel UX practice and design systems",
+    ogImage: "https://earle.co.nz/og/house-of-travel.png",
+  },
+  {
+    path: "/work/southern-cross",
+    heading: "Southern Cross Health Insurance",
+    title: "Southern Cross Health Insurance | Ellie Earle case study",
+    description: /Designing member-facing insurance flows/i,
+    canonical: "https://earle.co.nz/work/southern-cross",
+    ogTitle: "Southern Cross insurance UX case study",
+    ogImage: "https://earle.co.nz/og/southern-cross.png",
+  },
 ];
 
 for (const route of routes) {
@@ -30,6 +70,46 @@ for (const route of routes) {
       page.getByRole("heading", { name: new RegExp(route.heading, "i") }),
     ).toBeVisible();
     await expect(page.getByRole("contentinfo")).toBeVisible();
+  });
+}
+
+for (const route of [...routes, ...caseStudyRoutes]) {
+  test(`${route.path} exposes complete launch metadata`, async ({ page }) => {
+    await page.goto(route.path);
+
+    await expect(page).toHaveTitle(route.title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      route.description,
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      route.canonical,
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      route.ogTitle,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      route.canonical,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      route.ogImage,
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
+      "content",
+      route.ogTitle,
+    );
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      route.ogImage,
+    );
   });
 }
 
@@ -48,6 +128,67 @@ test("/ renders featured case studies and testimonials from the CMS", async ({
     }),
   ).toBeVisible();
   await expect(page.getByText(/joyful and pleasant energy/i)).toBeVisible();
+});
+
+test("sitemap and robots expose launch routes and block admin routes", async ({
+  request,
+}) => {
+  const sitemapResponse = await request.get("/sitemap.xml");
+  expect(sitemapResponse?.ok()).toBe(true);
+  const sitemapXml = await sitemapResponse.text();
+  expect(sitemapXml).toContain("https://earle.co.nz/work/house-of-travel");
+  expect(sitemapXml).toContain("https://earle.co.nz/work/southern-cross");
+
+  const robotsResponse = await request.get("/robots.txt");
+  expect(robotsResponse?.ok()).toBe(true);
+  const robotsTxt = await robotsResponse.text();
+  expect(robotsTxt).toContain("Sitemap: https://earle.co.nz/sitemap.xml");
+  expect(robotsTxt).toContain("Disallow: /keystatic");
+});
+
+test("custom 404 links users back to public routes", async ({ page }) => {
+  const response = await page.goto("/missing-page");
+  expect(response?.status()).toBe(404);
+
+  await expect(page.getByRole("heading", { name: /page has moved/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /view selected work/i })).toHaveAttribute(
+    "href",
+    "/work",
+  );
+  await expect(page.getByRole("link", { name: /about ellie/i })).toHaveAttribute(
+    "href",
+    "/about",
+  );
+});
+
+test("launch route internal links do not dead-end", async ({ page, request }) => {
+  const paths = [
+    "/",
+    "/work",
+    "/work/house-of-travel",
+    "/work/southern-cross",
+    "/about",
+  ];
+  const internalHrefs = new Set<string>();
+
+  for (const path of paths) {
+    await page.goto(path);
+    const hrefs = await page
+      .locator("a[href]")
+      .evaluateAll((links) =>
+        links
+          .map((link) => link.getAttribute("href") ?? "")
+          .filter((href) => href.startsWith("/") && !href.startsWith("//")),
+      );
+    for (const href of hrefs) {
+      internalHrefs.add(href.split("#")[0] || "/");
+    }
+  }
+
+  for (const href of internalHrefs) {
+    const response = await request.get(href);
+    expect(response.status(), `${href} should resolve`).toBeLessThan(400);
+  }
 });
 
 test("/about renders fuller about content, contact links, and available CV", async ({

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-const siteUrl = "https://earle.co.nz";
-const siteName = "Ellie Earle";
+export const SITE_URL = "https://earle.co.nz";
+export const SITE_NAME = "Ellie Earle";
 
 type PageMetadataInput = {
   title: string;
@@ -20,22 +20,28 @@ export function pageMetadata({
   ogTitle,
   ogDescription,
 }: PageMetadataInput): Metadata {
-  const url = new URL(path, siteUrl);
-  const imageUrl = new URL(image, siteUrl);
+  const url = new URL(path, SITE_URL);
+  const imageUrl = new URL(image, SITE_URL);
   const socialTitle = ogTitle?.trim() ? ogTitle : title;
   const socialDescription = ogDescription?.trim() ? ogDescription : description;
 
   return {
+    metadataBase: new URL(SITE_URL),
     title,
     description,
+    applicationName: SITE_NAME,
     alternates: {
       canonical: url,
+    },
+    icons: {
+      icon: "/icon.svg",
+      shortcut: "/icon.svg",
     },
     openGraph: {
       title: socialTitle,
       description: socialDescription,
       url,
-      siteName,
+      siteName: SITE_NAME,
       images: [
         {
           url: imageUrl,

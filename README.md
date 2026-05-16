@@ -51,6 +51,24 @@ Note: pnpm 10 reserves `pnpm ci` as an unimplemented built-in. The Nix dev shell
 wraps pnpm so the required local command delegates to `pnpm run ci`; outside the
 Nix shell, use `pnpm run ci`.
 
+## Launch Review
+
+Launch hardening notes live in `docs/launch-review.md`. Before production
+approval, run:
+
+```sh
+nix develop -c pnpm check
+nix develop -c pnpm typecheck
+nix develop -c pnpm test
+nix develop -c pnpm build
+nix develop -c pnpm test:ui
+nix develop -c pnpm knip
+```
+
+Then manually review the public launch routes in light and dark mode at mobile
+and desktop widths. Validate `/robots.txt`, `/sitemap.xml`, `/missing-page`,
+contact links, and social previews on a deployed Vercel preview.
+
 ## Project Shape
 
 - `app/` contains the Next.js App Router routes.
