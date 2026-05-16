@@ -23,6 +23,18 @@ import { pageMetadata } from "@/lib/metadata";
 
 const HOMEPAGE_FEATURED_ORDER = ["house-of-travel", "southern-cross"] as const;
 
+function HeroBackdropBlobs() {
+  return (
+    <div
+      aria-hidden="true"
+      className="-z-10 pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <div className="-top-32 -left-32 absolute h-[34rem] w-[34rem] rounded-full bg-accent/15 blur-3xl" />
+      <div className="invisible md:visible -top-32 -right-32 absolute h-[34rem] w-[34rem] rounded-full bg-accent/15 blur-3xl" />
+    </div>
+  );
+}
+
 export async function generateMetadata() {
   const home = await getHomePage();
   return pageMetadata({
@@ -52,40 +64,45 @@ export default async function HomePage() {
 
   return (
     <PageShell>
-      <SectionContainer aria-labelledby="home-heading" className="py-16 sm:py-24">
-        <div>
-          {home.eyebrow ? (
-            <p className="mb-5 text-accent text-sm font-semibold uppercase tracking-[0.14em]">
-              {home.eyebrow}
-            </p>
-          ) : null}
-          <h1
-            className="font-serif text-5xl leading-tight tracking-normal sm:text-6xl lg:text-7xl"
-            id="home-heading"
-          >
-            {home.headline}
-          </h1>
-          {home.intro ? (
-            <p className="mt-6 text-lg text-muted-foreground leading-8">{home.intro}</p>
-          ) : null}
-          <div className="mt-8 flex flex-wrap gap-3">
-            {home.primaryCtaLabel && home.primaryCtaHref ? (
-              <Button asChild size="lg">
-                <Link href={home.primaryCtaHref}>{home.primaryCtaLabel}</Link>
-              </Button>
+      <div className="relative isolate">
+        <HeroBackdropBlobs />
+        <SectionContainer aria-labelledby="home-heading" className="py-16 sm:py-24">
+          <div className="relative">
+            {home.eyebrow ? (
+              <p className="mb-5 text-accent text-sm font-semibold uppercase tracking-[0.14em]">
+                {home.eyebrow}
+              </p>
             ) : null}
-            {cvHref ? (
-              <Button asChild size="lg" variant="outline">
-                <a download href={cvHref}>
-                  {secondaryCtaLabel.includes("PDF")
-                    ? secondaryCtaLabel
-                    : `${secondaryCtaLabel} PDF`}
-                </a>
-              </Button>
+            <h1
+              className="font-serif text-5xl leading-tight tracking-normal sm:text-6xl lg:text-7xl"
+              id="home-heading"
+            >
+              {home.headline}
+            </h1>
+            {home.intro ? (
+              <p className="mt-6 text-lg text-muted-foreground leading-8">
+                {home.intro}
+              </p>
             ) : null}
+            <div className="mt-8 flex flex-wrap gap-3">
+              {home.primaryCtaLabel && home.primaryCtaHref ? (
+                <Button asChild size="lg">
+                  <Link href={home.primaryCtaHref}>{home.primaryCtaLabel}</Link>
+                </Button>
+              ) : null}
+              {cvHref ? (
+                <Button asChild size="lg" variant="outline">
+                  <a download href={cvHref}>
+                    {secondaryCtaLabel.includes("PDF")
+                      ? secondaryCtaLabel
+                      : `${secondaryCtaLabel} PDF`}
+                  </a>
+                </Button>
+              ) : null}
+            </div>
           </div>
-        </div>
-      </SectionContainer>
+        </SectionContainer>
+      </div>
 
       <SectionContainer
         aria-labelledby="featured-work-heading"
@@ -102,12 +119,25 @@ export default async function HomePage() {
         <ul className="grid gap-5 md:grid-cols-2">
           {featuredCaseStudies.map((entry) => (
             <li key={entry.slug}>
-              <Card className="group h-full bg-surface-raised motion-safe:transition-colors hover:border-primary/40">
+              <Card className="group relative h-full bg-surface-raised motion-safe:transition-colors hover:border-primary/40">
+                {entry.companyLogo ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-5 right-5 block h-12 w-12 overflow-hidden rounded-full border border-border shadow-sm"
+                  >
+                    {/* biome-ignore lint/performance/noImgElement: tiny badge, supports .ico/.png/.svg uniformly without next/image optimizer constraints */}
+                    <img
+                      alt=""
+                      className="h-full w-full object-cover"
+                      src={entry.companyLogo}
+                    />
+                  </span>
+                ) : null}
                 <Link
                   className="flex h-full flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   href={`/work/${entry.slug}`}
                 >
-                  <CardHeader>
+                  <CardHeader className={entry.companyLogo ? "pr-20" : undefined}>
                     {entry.company ? (
                       <p className="text-accent text-xs font-semibold uppercase tracking-[0.14em]">
                         {entry.company}

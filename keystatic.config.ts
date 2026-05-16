@@ -155,6 +155,17 @@ export default config({
           validation: { length: { min: 1 } },
         }),
         company: fields.text({ label: "Company" }),
+        companyLogo: fields.image({
+          label: "Company logo",
+          description:
+            "Square logo shown as a circular badge on home/work cards. Use a transparent SVG or PNG.",
+          directory: "public/assets/logos",
+          publicPath: "/assets/logos/",
+        }),
+        companyLogoAlt: fields.text({
+          label: "Company logo alt text",
+          description: "Required when a company logo is set.",
+        }),
         role: fields.text({ label: "Role" }),
         period: fields.text({
           label: "Period",
