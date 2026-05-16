@@ -5,10 +5,13 @@
       "**",
       "!node_modules",
       "!.next",
+      "!.direnv",
+      "!.claude/settings.local.json",
       "!coverage",
       "!playwright-report",
       "!test-results",
-      "!_build/source-assets"
+      "!_build/source-assets",
+      "!**/*.mdoc"
     ]
   },
   "formatter": {

@@ -34,7 +34,8 @@ export function ArtifactFrame({
           )}
           height={height}
           loading="eager"
-          sizes="(min-width: 1024px) 960px, calc(100vw - 2rem)"
+          quality={90}
+          sizes="(min-width: 1180px) 1140px, calc(100vw - 2.5rem)"
           src={src}
           width={width}
         />

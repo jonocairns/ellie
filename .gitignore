@@ -149,6 +149,9 @@ test-results/
 # Knip
 .knip-cache/
 
+# direnv (nix-direnv cache for `use flake`)
+.direnv/
+
 # Local source archive extracted from the previous Framer site.
 # Keep this out of public repos; copy only approved production assets into public/.
 _build/source-assets/

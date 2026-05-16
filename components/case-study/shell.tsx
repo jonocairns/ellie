@@ -230,7 +230,7 @@ export function ThemeSection({ body, eyebrow, proof, title }: ThemeSectionProps)
   );
 }
 
-export function BackToWorkLink() {
+function BackToWorkLink() {
   return (
     <Link
       className="inline-flex items-center gap-2 rounded-sm font-medium text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline"
