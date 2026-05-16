@@ -19,6 +19,23 @@ for (const route of routes) {
   });
 }
 
+test("/ renders featured case studies and testimonials from the CMS", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", { name: /house of travel/i, level: 3 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: /southern cross health insurance/i,
+      level: 3,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText(/joyful and pleasant energy/i)).toBeVisible();
+});
+
 test("/about renders principles from the CMS", async ({ page }) => {
   await page.goto("/about");
 

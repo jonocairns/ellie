@@ -6,73 +6,193 @@ import {
   SectionIntro,
 } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  getCaseStudies,
+  getFeaturedTestimonials,
+  getHomePage,
+  getSiteSettings,
+} from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Ellie Earle | Product Designer",
-  description:
-    "A first preview of Ellie Earle's product design portfolio, with featured work and contact pathways coming next.",
-  image: "/og/home.png",
-});
+export async function generateMetadata() {
+  const home = await getHomePage();
+  return pageMetadata({
+    title: home.seoTitle || "Ellie Earle | Product Designer",
+    description: home.seoDescription || home.intro,
+    path: "/",
+    image: home.ogImage ?? "/og/home.png",
+    ogTitle: home.ogTitle,
+    ogDescription: home.ogDescription,
+  });
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [home, settings, caseStudies, testimonials] = await Promise.all([
+    getHomePage(),
+    getSiteSettings(),
+    getCaseStudies(),
+    getFeaturedTestimonials(),
+  ]);
+
+  const featuredCaseStudies = caseStudies.filter((entry) => entry.featured);
+  const cvHref = settings.cvPath?.trim() || "";
+  const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV";
+
   return (
     <PageShell>
       <SectionContainer aria-labelledby="home-heading" className="py-16 sm:py-24">
-        <div>
-          <p className="mb-5 text-accent text-sm font-semibold uppercase tracking-[0.14em]">
-            Product designer
-          </p>
+        <div className="max-w-3xl">
+          {home.eyebrow ? (
+            <p className="mb-5 text-accent text-sm font-semibold uppercase tracking-[0.14em]">
+              {home.eyebrow}
+            </p>
+          ) : null}
           <h1
             className="font-serif text-5xl leading-tight tracking-normal sm:text-6xl lg:text-7xl"
             id="home-heading"
           >
-            Ideas shaped by curiosity & empathy lead to truly meaningful design
-            experiences.
+            {home.headline}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-8">
-            Ellie shapes complex digital journeys into clear, useful product experiences
-            through research, systems thinking, and hands-on UI craft.
-          </p>
+          {home.intro ? (
+            <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-8">
+              {home.intro}
+            </p>
+          ) : null}
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link href="/work">View work</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/about">About Ellie</Link>
-            </Button>
+            {home.primaryCtaLabel && home.primaryCtaHref ? (
+              <Button asChild size="lg">
+                <Link href={home.primaryCtaHref}>{home.primaryCtaLabel}</Link>
+              </Button>
+            ) : null}
+            {cvHref ? (
+              <Button asChild size="lg" variant="outline">
+                <a download href={cvHref}>
+                  {secondaryCtaLabel}
+                </a>
+              </Button>
+            ) : null}
           </div>
         </div>
       </SectionContainer>
 
-      <SectionContainer className="pt-0" id="selected-work">
+      <SectionContainer
+        aria-labelledby="featured-work-heading"
+        className="pt-0"
+        id="featured-work"
+      >
         <SectionIntro
-          className="mb-8"
-          description="Two featured case study paths frame Ellie's work across practice building, systems, and member-facing product journeys."
-          headingId="selected-work-heading"
-          title="Selected work paths"
+          className="mb-10"
+          description="Two recent case studies that shape how I think about product design — establishing practice and simplifying complex member journeys."
+          eyebrow="Selected work"
+          headingId="featured-work-heading"
+          title="Where I have been spending my craft."
         />
-        <div className="grid gap-5 md:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>House of Travel</CardTitle>
-              <CardDescription>
-                Establishing UX practice, shaping design systems, and simplifying travel
-                consultant workflows.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Southern Cross</CardTitle>
-              <CardDescription>
-                Helping members understand cover, complete policy changes, and find
-                support at the right moment.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-        </div>
+        <ul className="grid gap-5 md:grid-cols-2">
+          {featuredCaseStudies.map((entry) => (
+            <li key={entry.slug}>
+              <Card className="group h-full bg-surface-raised motion-safe:transition-colors hover:border-primary/40">
+                <Link
+                  className="flex h-full flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  href="/work"
+                >
+                  <CardHeader>
+                    {entry.company ? (
+                      <p className="text-accent text-xs font-semibold uppercase tracking-[0.14em]">
+                        {entry.company}
+                      </p>
+                    ) : null}
+                    <CardTitle asChild>
+                      <h3>{entry.title}</h3>
+                    </CardTitle>
+                    <CardDescription>{entry.summary}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-0 text-muted-foreground text-xs">
+                    <span className="font-medium uppercase tracking-[0.14em]">
+                      {[entry.role, entry.period].filter(Boolean).join(" · ")}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="font-medium text-foreground motion-safe:transition-transform group-hover:translate-x-0.5"
+                    >
+                      Read more →
+                    </span>
+                  </CardContent>
+                </Link>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </SectionContainer>
+
+      <SectionContainer
+        aria-labelledby="testimonials-heading"
+        className="bg-surface-subtle/40"
+      >
+        <SectionIntro
+          className="mb-10"
+          description="Snippets from people I have collaborated with across design, engineering, and product."
+          eyebrow="Feedback"
+          headingId="testimonials-heading"
+          title="What it has been like to work together."
+        />
+        <ul className="grid gap-5 md:grid-cols-2">
+          {testimonials.map((entry) => (
+            <li key={entry.slug}>
+              <figure className="flex h-full flex-col gap-4 rounded-lg border border-border bg-card p-6 shadow-sm">
+                <blockquote className="font-serif text-lg leading-7 text-card-foreground">
+                  <p>&ldquo;{entry.quote}&rdquo;</p>
+                </blockquote>
+                <figcaption className="mt-auto text-muted-foreground text-sm">
+                  <span className="font-semibold text-foreground">{entry.name}</span>
+                  {entry.role ? <span> · {entry.role}</span> : null}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </SectionContainer>
+
+      <SectionContainer aria-labelledby="contact-heading" id="contact">
+        <SectionIntro
+          className="mb-6"
+          description="The quickest ways to reach me. I read every message and reply within a few working days."
+          eyebrow="Contact"
+          headingId="contact-heading"
+          title="Talk to me about new work."
+        />
+        <address className="not-italic">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-base">
+            {settings.contactEmail ? (
+              <li>
+                <Link
+                  className="rounded-sm font-medium underline underline-offset-4 hover:text-accent"
+                  href={`mailto:${settings.contactEmail}`}
+                >
+                  {settings.contactEmail}
+                </Link>
+              </li>
+            ) : null}
+            {settings.linkedInUrl ? (
+              <li>
+                <Link
+                  className="rounded-sm font-medium underline underline-offset-4 hover:text-accent"
+                  href={settings.linkedInUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  LinkedIn
+                </Link>
+              </li>
+            ) : null}
+          </ul>
+        </address>
       </SectionContainer>
     </PageShell>
   );
