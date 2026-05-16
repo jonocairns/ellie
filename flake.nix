@@ -27,13 +27,29 @@
         );
     in
     {
-      devShells = forAllSystems (pkgs: {
+      devShells = forAllSystems (pkgs: let
+        pnpmWithProjectCi = pkgs.writeShellApplication {
+          name = "pnpm";
+          runtimeInputs = [ pkgs.pnpm ];
+          text = ''
+            if [ "''${1:-}" = "ci" ]; then
+              shift
+              exec ${pkgs.pnpm}/bin/pnpm run ci "$@"
+            fi
+
+            exec ${pkgs.pnpm}/bin/pnpm "$@"
+          '';
+        };
+      in {
         default = pkgs.mkShell {
           packages = [
             pkgs.nodejs_22
-            pkgs.pnpm
+            pnpmWithProjectCi
             pkgs.gh
           ];
+
+          PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
+          PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
 
           shellHook = ''
             echo "Ellie portfolio dev shell"

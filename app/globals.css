@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans Variable", "Arial", sans-serif;
+    --font-serif: "Newsreader Variable", "Georgia", serif;
+    --background: 38 45% 96%;
+    --foreground: 177 28% 11%;
+    --card: 40 38% 98%;
+    --card-foreground: 177 28% 11%;
+    --popover: 40 38% 98%;
+    --popover-foreground: 177 28% 11%;
+    --primary: 176 44% 18%;
+    --primary-foreground: 38 45% 96%;
+    --secondary: 29 83% 89%;
+    --secondary-foreground: 177 28% 11%;
+    --muted: 40 22% 90%;
+    --muted-foreground: 178 11% 32%;
+    --accent: 22 79% 52%;
+    --accent-foreground: 38 45% 96%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 38 45% 96%;
+    --border: 36 20% 78%;
+    --input: 36 20% 78%;
+    --ring: 22 79% 52%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 177 34% 8%;
+    --foreground: 38 37% 93%;
+    --card: 177 29% 12%;
+    --card-foreground: 38 37% 93%;
+    --popover: 177 29% 12%;
+    --popover-foreground: 38 37% 93%;
+    --primary: 32 74% 69%;
+    --primary-foreground: 177 34% 8%;
+    --secondary: 176 24% 18%;
+    --secondary-foreground: 38 37% 93%;
+    --muted: 176 21% 17%;
+    --muted-foreground: 40 16% 72%;
+    --accent: 22 83% 61%;
+    --accent-foreground: 177 34% 8%;
+    --destructive: 0 73% 61%;
+    --destructive-foreground: 177 34% 8%;
+    --border: 176 18% 25%;
+    --input: 176 18% 25%;
+    --ring: 32 74% 69%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    font-feature-settings: "kern";
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
