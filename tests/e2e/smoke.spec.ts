@@ -56,7 +56,7 @@ test("/about renders principles from the CMS", async ({ page }) => {
 });
 
 for (const route of caseStudyRoutes) {
-  test(`${route.path} renders CMS case study title`, async ({ page }) => {
+  test(`${route.path} renders CMS case study shell`, async ({ page }) => {
     await page.goto(route.path);
 
     await expect(page.getByRole("banner")).toBeVisible();
@@ -67,6 +67,28 @@ for (const route of caseStudyRoutes) {
     await expect(page.getByRole("link", { name: /all work/i })).toBeVisible();
   });
 }
+
+test("/work/house-of-travel renders full case study content and artifacts", async ({
+  page,
+}) => {
+  await page.goto("/work/house-of-travel");
+
+  await expect(
+    page.getByRole("heading", { name: /establishing ux practice/i, level: 2 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /building reusable design systems/i, level: 2 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /shipping tripbuilder checkout api/i, level: 2 }),
+  ).toBeVisible();
+  await expect(page.getByAltText(/ux decision flowchart/i)).toBeVisible();
+  await expect(page.getByAltText(/design system preview/i)).toBeVisible();
+  await expect(page.getByAltText(/tripbuilder checkout flow screens/i)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /next case study: southern cross/i }),
+  ).toBeVisible();
+});
 
 test("mobile navigation drawer is keyboard operable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
