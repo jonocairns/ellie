@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { SITE_URL } from "@/lib/metadata";
 
 const siteSettings = JSON.parse(
   readFileSync("content/settings/site/index.json", "utf8"),
@@ -15,27 +16,27 @@ const routes = [
     heading: "Ideas shaped by curiosity",
     title: "Ellie Earle | Product Designer",
     description: /Portfolio of Ellie Earle/i,
-    canonical: "https://earle.co.nz",
+    canonical: SITE_URL,
     ogTitle: "Ellie Earle | Product Designer",
-    ogImage: "https://earle.co.nz/og/home.png",
+    ogImage: `${SITE_URL}/og/home.png`,
   },
   {
     path: "/work",
     heading: "Selected work",
     title: "Selected work | Ellie Earle",
     description: /Featured product design case studies/i,
-    canonical: "https://earle.co.nz/work",
+    canonical: `${SITE_URL}/work`,
     ogTitle: "Selected work | Ellie Earle",
-    ogImage: "https://earle.co.nz/og/work.png",
+    ogImage: `${SITE_URL}/og/work.png`,
   },
   {
     path: "/about",
     heading: "About Ellie",
     title: "About | Ellie Earle",
     description: /Meet Ellie Earle/i,
-    canonical: "https://earle.co.nz/about",
+    canonical: `${SITE_URL}/about`,
     ogTitle: "About Ellie Earle",
-    ogImage: "https://earle.co.nz/og/about.png",
+    ogImage: `${SITE_URL}/og/about.png`,
   },
 ];
 
@@ -45,18 +46,18 @@ const caseStudyRoutes = [
     heading: "House of Travel",
     title: "House of Travel | Ellie Earle case study",
     description: /Designing UX practice/i,
-    canonical: "https://earle.co.nz/work/house-of-travel",
+    canonical: `${SITE_URL}/work/house-of-travel`,
     ogTitle: "House of Travel UX practice and design systems",
-    ogImage: "https://earle.co.nz/og/house-of-travel.png",
+    ogImage: `${SITE_URL}/og/house-of-travel.png`,
   },
   {
     path: "/work/southern-cross",
     heading: "Southern Cross Health Insurance",
     title: "Southern Cross Health Insurance | Ellie Earle case study",
     description: /Designing member-facing insurance flows/i,
-    canonical: "https://earle.co.nz/work/southern-cross",
+    canonical: `${SITE_URL}/work/southern-cross`,
     ogTitle: "Southern Cross insurance UX case study",
-    ogImage: "https://earle.co.nz/og/southern-cross.png",
+    ogImage: `${SITE_URL}/og/southern-cross.png`,
   },
 ];
 
@@ -136,13 +137,13 @@ test("sitemap and robots expose launch routes and block admin routes", async ({
   const sitemapResponse = await request.get("/sitemap.xml");
   expect(sitemapResponse?.ok()).toBe(true);
   const sitemapXml = await sitemapResponse.text();
-  expect(sitemapXml).toContain("https://earle.co.nz/work/house-of-travel");
-  expect(sitemapXml).toContain("https://earle.co.nz/work/southern-cross");
+  expect(sitemapXml).toContain(`${SITE_URL}/work/house-of-travel`);
+  expect(sitemapXml).toContain(`${SITE_URL}/work/southern-cross`);
 
   const robotsResponse = await request.get("/robots.txt");
   expect(robotsResponse?.ok()).toBe(true);
   const robotsTxt = await robotsResponse.text();
-  expect(robotsTxt).toContain("Sitemap: https://earle.co.nz/sitemap.xml");
+  expect(robotsTxt).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
   expect(robotsTxt).toContain("Disallow: /keystatic");
 });
 
