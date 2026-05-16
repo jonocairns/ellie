@@ -1,4 +1,13 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+const siteSettings = JSON.parse(
+  readFileSync("content/settings/site/index.json", "utf8"),
+) as {
+  contactEmail?: string;
+  linkedInUrl?: string;
+  cvPath?: string;
+};
 
 const routes = [
   { path: "/", heading: "Ideas shaped by curiosity" },
@@ -41,18 +50,44 @@ test("/ renders featured case studies and testimonials from the CMS", async ({
   await expect(page.getByText(/joyful and pleasant energy/i)).toBeVisible();
 });
 
-test("/about renders principles from the CMS", async ({ page }) => {
+test("/about renders fuller about content, contact links, and available CV", async ({
+  page,
+}) => {
   await page.goto("/about");
 
+  await expect(page.getByText(/product-led teams across SaaS/i)).toBeVisible();
+  await expect(page.getByText(/Designing the structure behind clearer/i)).toBeVisible();
+  await expect(page.getByText(/Design systems and UX foundations/i)).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: /curious by default/i, level: 2 }),
+    page.getByText(/Talk to Ellie about product design roles/i),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: /systems-minded/i, level: 2 }),
+    page.getByRole("heading", { name: /curious by default/i, level: 3 }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: /generously human/i, level: 2 }),
+    page.getByRole("heading", { name: /systems-minded/i, level: 3 }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /generously human/i, level: 3 }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("link", { name: new RegExp(siteSettings.contactEmail ?? "") })
+      .first(),
+  ).toHaveAttribute("href", `mailto:${siteSettings.contactEmail}`);
+  await expect(
+    page.getByRole("link", { name: /linkedin profile/i }).first(),
+  ).toHaveAttribute("href", siteSettings.linkedInUrl ?? "");
+
+  const cvPath = siteSettings.cvPath?.trim();
+  if (cvPath) {
+    await expect(page.getByRole("link", { name: /download cv pdf/i })).toHaveAttribute(
+      "href",
+      cvPath,
+    );
+  } else {
+    await expect(page.getByRole("link", { name: /download cv/i })).toHaveCount(0);
+  }
 });
 
 for (const route of caseStudyRoutes) {

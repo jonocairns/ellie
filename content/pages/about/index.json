@@ -1,7 +1,7 @@
 {
   "eyebrow": "About",
   "title": "About Ellie",
-  "intro": "Ellie Earle is a product designer working across UX strategy, design systems, and interface craft. Over five years she has helped teams adopt human-centred practice from scratch, built design systems used in shipped product, and designed member-facing journeys for complex regulated services.",
+  "intro": "Ellie Earle is a product designer working across UX strategy, design systems, and interface craft. She helps product-led teams make complex services feel clear, useful, and human.",
   "principles": [
     {
       "heading": "Curious by default",
@@ -16,11 +16,11 @@
       "body": "Keeps collaboration practical and inclusive. Surfaces tradeoffs honestly so stakeholders can decide together."
     }
   ],
-  "ctaLabel": "Explore work",
+  "ctaLabel": "View selected work",
   "ctaHref": "/work",
   "seoTitle": "About | Ellie Earle",
-  "seoDescription": "Product designer Ellie Earle on her approach to research, design systems, and shipping for complex services.",
-  "ogTitle": "",
-  "ogDescription": "",
+  "seoDescription": "Meet Ellie Earle, a product designer focused on UX strategy, design systems, and clear member-facing journeys for complex services.",
+  "ogTitle": "About Ellie Earle",
+  "ogDescription": "Product designer for product-led teams that need clear journeys, useful systems, and thoughtful interface craft.",
   "ogImage": null
 }

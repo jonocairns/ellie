@@ -43,7 +43,7 @@ export default async function HomePage() {
 
   const featuredCaseStudies = caseStudies.filter((entry) => entry.featured);
   const cvHref = settings.cvPath?.trim() || "";
-  const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV";
+  const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV PDF";
 
   return (
     <PageShell>
@@ -74,7 +74,9 @@ export default async function HomePage() {
             {cvHref ? (
               <Button asChild size="lg" variant="outline">
                 <a download href={cvHref}>
-                  {secondaryCtaLabel}
+                  {secondaryCtaLabel.includes("PDF")
+                    ? secondaryCtaLabel
+                    : `${secondaryCtaLabel} PDF`}
                 </a>
               </Button>
             ) : null}
@@ -175,7 +177,7 @@ export default async function HomePage() {
                   className="rounded-sm font-medium underline underline-offset-4 hover:text-accent"
                   href={`mailto:${settings.contactEmail}`}
                 >
-                  {settings.contactEmail}
+                  Email: {settings.contactEmail}
                 </Link>
               </li>
             ) : null}
@@ -187,7 +189,7 @@ export default async function HomePage() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  LinkedIn
+                  LinkedIn profile
                 </Link>
               </li>
             ) : null}

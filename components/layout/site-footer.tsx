@@ -44,7 +44,7 @@ export async function SiteFooter() {
                     className="rounded-sm font-medium underline-offset-4 hover:text-accent hover:underline"
                     href={`mailto:${settings.contactEmail}`}
                   >
-                    {settings.contactEmail}
+                    Email: {settings.contactEmail}
                   </Link>
                 </li>
               ) : null}
@@ -56,7 +56,7 @@ export async function SiteFooter() {
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    LinkedIn
+                    LinkedIn profile
                   </Link>
                 </li>
               ) : null}
