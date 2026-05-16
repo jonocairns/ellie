@@ -19,6 +19,20 @@ for (const route of routes) {
   });
 }
 
+test("/about renders principles from the CMS", async ({ page }) => {
+  await page.goto("/about");
+
+  await expect(
+    page.getByRole("heading", { name: /curious by default/i, level: 2 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /systems-minded/i, level: 2 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /generously human/i, level: 2 }),
+  ).toBeVisible();
+});
+
 test("theme choice persists after reload", async ({ page }) => {
   await page.goto("/");
 

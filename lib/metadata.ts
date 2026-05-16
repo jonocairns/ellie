@@ -7,7 +7,9 @@ type PageMetadataInput = {
   title: string;
   description: string;
   path?: `/${string}`;
-  image?: `/${string}`;
+  image?: string;
+  ogTitle?: string;
+  ogDescription?: string;
 };
 
 export function pageMetadata({
@@ -15,9 +17,13 @@ export function pageMetadata({
   description,
   path = "/",
   image = "/og/home.png",
+  ogTitle,
+  ogDescription,
 }: PageMetadataInput): Metadata {
   const url = new URL(path, siteUrl);
   const imageUrl = new URL(image, siteUrl);
+  const socialTitle = ogTitle?.trim() ? ogTitle : title;
+  const socialDescription = ogDescription?.trim() ? ogDescription : description;
 
   return {
     title,
@@ -26,8 +32,8 @@ export function pageMetadata({
       canonical: url,
     },
     openGraph: {
-      title,
-      description,
+      title: socialTitle,
+      description: socialDescription,
       url,
       siteName,
       images: [
@@ -35,7 +41,7 @@ export function pageMetadata({
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${title} social preview`,
+          alt: `${socialTitle} social preview`,
         },
       ],
       locale: "en_NZ",
@@ -43,8 +49,8 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
+      title: socialTitle,
+      description: socialDescription,
       images: [imageUrl],
     },
   };

@@ -21,3 +21,20 @@ The role of this file is to describe common mistakes and confusion points that a
 - pnpm 10 reserves `pnpm ci` as an unimplemented built-in command instead of
   running the package script named `ci`. The Nix dev shell wraps pnpm so
   `pnpm ci` delegates to `pnpm run ci`, preserving the slice acceptance command.
+- Keystatic singleton `path` is interpreted as a file prefix unless it ends with
+  a trailing slash. `path: 'content/pages/about'` resolves to
+  `content/pages/about.json`; `path: 'content/pages/about/'` resolves to
+  `content/pages/about/index.json`. Slice 03 uses the trailing-slash form so
+  each singleton owns its directory and can colocate assets later.
+- The Next.js admin subpath is `@keystatic/next/ui/app` (App Router) — the
+  shorter `@keystatic/next/ui` import does not exist. The route handler lives
+  at `@keystatic/next/route-handler` and is mounted under
+  `app/api/keystatic/[...params]`.
+- `fields.slug({ name: {...} })` stores the human-readable value at the schema
+  key (e.g. `title: "House of Travel"` in frontmatter). The slug itself is the
+  filename only. To avoid duplicate keys, point `slugField` at the slug field
+  directly rather than adding a parallel `title`/`name` field.
+- The `/keystatic` admin currently renders inside the site shell (header and
+  footer wrap the admin chrome). This is acceptable for local-only editing; if
+  it becomes noisy, move the site routes into a `(site)/` route group with its
+  own layout so `/keystatic` can opt out.

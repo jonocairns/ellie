@@ -284,15 +284,18 @@ Recommended content areas:
 ```txt
 content/
 ├── pages/
-│   ├── home.mdx
-│   └── about.mdx
+│   ├── home/
+│   │   └── index.json
+│   └── about/
+│       └── index.json
 ├── case-studies/
-│   ├── house-of-travel.mdx
-│   └── southern-cross.mdx
+│   ├── house-of-travel.md
+│   └── southern-cross.md
 ├── testimonials/
 │   └── *.json
 └── settings/
-    └── site.json
+    └── site/
+        └── index.json
 ```
 
 Recommended editable fields:
@@ -305,7 +308,25 @@ Recommended editable fields:
 - Contact details.
 - Social links.
 - CV file path.
-- SEO title and description.
+- SEO title and description, plus per-route Open Graph title, description, and
+  image overrides.
+
+Slice 03 implementation notes:
+
+- Singletons use structured JSON (`format: { data: 'json' }`). Singleton paths
+  end with a trailing slash so Keystatic writes `{path}/index.json` rather than
+  a flat `{path}.json` file. Without the trailing slash Keystatic treats `path`
+  as the file prefix.
+- Case studies are stored as `.md` files with YAML frontmatter and a Markdoc
+  body field (`format: { contentField: 'body' }`). Body rendering is not wired
+  up in this slice — case study templates land in slices 06 and 07.
+- Testimonials are JSON files, one per person, with a `featured` flag used by
+  the homepage strip in slice 04.
+- The `pageMetadata` helper in `lib/metadata.ts` accepts `ogTitle` and
+  `ogDescription` overrides so per-page CMS fields flow through to Open Graph
+  and Twitter card metadata.
+- `/about` is the first CMS-backed route. The home and work routes still ship
+  hard-coded copy for slice 02; slice 04 wires `/` to the homepage singleton.
 
 Not CMS-editable in v1:
 

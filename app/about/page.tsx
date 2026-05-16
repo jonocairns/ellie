@@ -7,63 +7,53 @@ import {
 } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getAboutPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "About | Ellie Earle",
-  description: "Placeholder about page for Ellie Earle's product design portfolio.",
-  image: "/og/about.png",
-  path: "/about",
-});
+export async function generateMetadata() {
+  const about = await getAboutPage();
+  return pageMetadata({
+    title: about.seoTitle || `${about.title} | Ellie Earle`,
+    description: about.seoDescription || about.intro,
+    path: "/about",
+    image: about.ogImage ?? "/og/about.png",
+    ogTitle: about.ogTitle,
+    ogDescription: about.ogDescription,
+  });
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const about = await getAboutPage();
+
   return (
     <PageShell>
       <SectionContainer aria-labelledby="about-heading" className="py-16 sm:py-20">
         <SectionIntro
-          description="Ellie is a product designer who brings curiosity, care, and structure to digital products that need to serve real people clearly."
-          eyebrow="About"
+          description={about.intro}
+          eyebrow={about.eyebrow || undefined}
           headingId="about-heading"
           level={1}
-          title="About Ellie"
+          title={about.title}
         />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          <Card>
-            <CardHeader>
-              <CardTitle asChild className="text-2xl">
-                <h2>Curious</h2>
-              </CardTitle>
-              <CardDescription>
-                Starts with questions and keeps digging until the user need is clear.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle asChild className="text-2xl">
-                <h2>Systems-minded</h2>
-              </CardTitle>
-              <CardDescription>
-                Shapes patterns, files, and components so teams can move with less
-                friction.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle asChild className="text-2xl">
-                <h2>Human</h2>
-              </CardTitle>
-              <CardDescription>
-                Keeps collaboration generous, practical, and grounded in inclusive
-                outcomes.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-        </div>
-        <Button asChild className="mt-8" variant="outline">
-          <Link href="/work">Explore work</Link>
-        </Button>
+        {about.principles.length > 0 ? (
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {about.principles.map((principle) => (
+              <Card key={principle.heading}>
+                <CardHeader>
+                  <CardTitle asChild className="text-2xl">
+                    <h2>{principle.heading}</h2>
+                  </CardTitle>
+                  <CardDescription>{principle.body}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        ) : null}
+        {about.ctaLabel && about.ctaHref ? (
+          <Button asChild className="mt-8" variant="outline">
+            <Link href={about.ctaHref}>{about.ctaLabel}</Link>
+          </Button>
+        ) : null}
       </SectionContainer>
     </PageShell>
   );
