@@ -5,50 +5,48 @@ import {
   SectionContainer,
   SectionIntro,
 } from "@/components/layout/page-shell";
-import { getCaseStudies } from "@/lib/content";
+import { getCaseStudies, getWorkPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
-
-const PAGE_TITLE = "Selected work";
-const PAGE_DESCRIPTION =
-  "Recent case studies on building UX practice, design systems, and member-facing flows for complex products — with earlier multidisciplinary work below.";
-
-const FEATURED_ORDER = ["house-of-travel", "southern-cross", "be-intent"] as const;
-
-const EARLIER_ORDER = ["other-design-work"] as const;
 
 type CaseStudyEntry = Awaited<ReturnType<typeof getCaseStudies>>[number];
 
-function orderEntries(
-  entries: CaseStudyEntry[],
-  order: ReadonlyArray<string>,
-): CaseStudyEntry[] {
-  const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
-  return order
-    .map((slug) => bySlug.get(slug))
-    .filter((entry): entry is CaseStudyEntry => Boolean(entry));
+function bySortOrder(left: CaseStudyEntry, right: CaseStudyEntry) {
+  return (
+    (left.sortOrder ?? 100) - (right.sortOrder ?? 100) ||
+    left.title.localeCompare(right.title)
+  );
 }
 
-export const metadata = pageMetadata({
-  title: "Selected work | Ellie Earle",
-  description:
-    "Featured product design case studies from House of Travel, Southern Cross, and Be Intent — plus earlier multidisciplinary design work.",
-  path: "/work",
-});
+export async function generateMetadata() {
+  const work = await getWorkPage();
+  return pageMetadata({
+    title: work.seoTitle || `${work.title} | Ellie Earle`,
+    description: work.seoDescription || work.description,
+    path: "/work",
+    image: work.ogImage || undefined,
+    ogTitle: work.ogTitle,
+    ogDescription: work.ogDescription,
+  });
+}
 
 export default async function WorkPage() {
-  const caseStudies = await getCaseStudies();
-  const featured = orderEntries(caseStudies, FEATURED_ORDER);
-  const earlier = orderEntries(caseStudies, EARLIER_ORDER);
+  const [work, caseStudies] = await Promise.all([getWorkPage(), getCaseStudies()]);
+  const featured = caseStudies
+    .filter((entry) => entry.workGroup === "featured")
+    .sort(bySortOrder);
+  const earlier = caseStudies
+    .filter((entry) => entry.workGroup === "earlier")
+    .sort(bySortOrder);
 
   return (
     <PageShell>
       <SectionContainer aria-labelledby="work-heading" className="py-16 sm:py-20">
         <SectionIntro
-          description={PAGE_DESCRIPTION}
-          eyebrow="Work"
+          description={work.description}
+          eyebrow={work.eyebrow}
           headingId="work-heading"
           level={1}
-          title={PAGE_TITLE}
+          title={work.title}
         />
 
         <ol className="mt-14 flex flex-col gap-14 sm:gap-20">
@@ -63,18 +61,16 @@ export default async function WorkPage() {
             className="mt-24 border-border/70 border-t pt-12 sm:mt-32 sm:pt-16"
           >
             <p className="text-accent text-sm font-semibold uppercase tracking-[0.14em]">
-              Earlier work
+              {work.earlierEyebrow}
             </p>
             <h2
               className="mt-3 font-serif text-2xl leading-tight tracking-normal sm:text-3xl"
               id="earlier-work-heading"
             >
-              Before product design
+              {work.earlierTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-muted-foreground leading-7">
-              Motion, brand, educational, and print work from the years before the move
-              into product design — included as career-origin context rather than as
-              product design case studies.
+              {work.earlierDescription}
             </p>
 
             <ul className="mt-10 flex flex-col gap-10">

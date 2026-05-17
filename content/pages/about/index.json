@@ -2,6 +2,8 @@
   "eyebrow": "About",
   "title": "About Ellie",
   "intro": "Ellie Earle is a product designer working across UX strategy, design systems, and interface craft. She helps product-led teams make complex services feel clear, useful, and human.",
+  "portraitImage": "/assets/ellie.jpg",
+  "portraitImageAlt": "Illustrated portrait of Ellie Earle",
   "principles": [
     {
       "heading": "Curious by default",
@@ -16,6 +18,50 @@
       "body": "Keeps collaboration practical and inclusive. Surfaces tradeoffs honestly so stakeholders can decide together."
     }
   ],
+  "goodFitHeading": "Good fit for",
+  "goodFitItems": [
+    "Product-led teams across SaaS, health, fintech, and enterprise.",
+    "Work that needs UX foundations, design systems, and clear IA.",
+    "Teams that value collaborative delivery with product and engineering."
+  ],
+  "bioEyebrow": "Bio",
+  "bioTitle": "Designing the structure behind clearer product experiences.",
+  "bioBody": [
+    "Ellie works where product complexity needs to become understandable: service journeys, internal systems, member portals, and design practices that need to scale beyond one designer.",
+    "Her recent work spans establishing UX practice at House of Travel, building reusable design systems, and simplifying insurance journeys for Southern Cross members. The common thread is practical clarity: sharper user journeys, reusable patterns, and decisions teams can keep building on.",
+    "Before product design, Ellie worked across brand, motion, and visual communication. That background still shows up in her interface craft, but her focus now is product-led work with measurable customer and team impact."
+  ],
+  "workingStyleEyebrow": "Working style",
+  "workingStyleTitle": "Curious, structured, and easy to build with.",
+  "workingStyleDescription": "A few principles that shape how Ellie approaches research, systems, and delivery.",
+  "proofEyebrow": "Proof and context",
+  "proofTitle": "Experience that supports complex teams and journeys.",
+  "proofDescription": "The case studies go deeper, but this is the pattern behind the work: useful systems, confident product decisions, and care for the people using the service.",
+  "proofCards": [
+    {
+      "heading": "Design systems and UX foundations",
+      "body": "Pattern libraries, design files, and handoff structures that help teams move faster without losing consistency."
+    },
+    {
+      "heading": "Complex service journeys",
+      "body": "Insurance and travel flows where users need clear next steps, plain language, and confidence in the decision they are making."
+    },
+    {
+      "heading": "Regulated member experiences",
+      "body": "Interfaces shaped around legal, operational, and technical constraints without making the user carry that complexity."
+    },
+    {
+      "heading": "Collaborative delivery",
+      "body": "Working closely with product, engineering, and stakeholders to surface tradeoffs early and keep momentum practical."
+    }
+  ],
+  "contactEyebrow": "Contact",
+  "contactTitle": "Talk to Ellie about product design roles or project work.",
+  "contactDescription": "For roles, collaborations, or a deeper look at the work, email is the most direct path. LinkedIn is open for recruiter and hiring-manager context too.",
+  "relatedWorkEyebrow": "Related work",
+  "relatedWorkTitle": "Read the work next.",
+  "relatedWorkDescription": "These launch case studies show the product complexity and delivery contexts behind the About page.",
+  "relatedCaseStudies": ["house-of-travel", "southern-cross"],
   "ctaLabel": "View selected work",
   "ctaHref": "/work",
   "seoTitle": "About | Ellie Earle",

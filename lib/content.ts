@@ -36,6 +36,16 @@ export async function getHomePage() {
   return home;
 }
 
+export async function getWorkPage() {
+  const work = await reader.singletons.work.read();
+  if (!work) {
+    throw new Error(
+      "Missing work page content at content/pages/work/index.json. Run /keystatic to create it.",
+    );
+  }
+  return work;
+}
+
 export async function getCaseStudies() {
   const slugs = await reader.collections.caseStudies.list();
   const entries = await Promise.all(

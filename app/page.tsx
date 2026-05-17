@@ -22,8 +22,6 @@ import {
 import { pageMetadata } from "@/lib/metadata";
 import { safeInternalHref, safeLinkedInHref, safeMailtoHref } from "@/lib/safe-url";
 
-const HOMEPAGE_FEATURED_ORDER = ["house-of-travel", "southern-cross"] as const;
-
 function HeroBackdropBlobs() {
   return (
     <div
@@ -57,9 +55,9 @@ export default async function HomePage() {
   ]);
 
   type CaseStudyEntry = (typeof caseStudies)[number];
-  const featuredCaseStudies = HOMEPAGE_FEATURED_ORDER.map((slug) =>
-    caseStudies.find((entry) => entry.slug === slug),
-  ).filter((entry): entry is CaseStudyEntry => entry !== undefined);
+  const featuredCaseStudies = home.featuredCaseStudies
+    .map((slug) => caseStudies.find((entry) => entry.slug === slug))
+    .filter((entry): entry is CaseStudyEntry => entry !== undefined);
   const primaryCtaHref = safeInternalHref(home.primaryCtaHref);
   const cvHref = safeInternalHref(settings.cvPath);
   const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV PDF";
@@ -116,10 +114,10 @@ export default async function HomePage() {
       >
         <SectionIntro
           className="mb-10"
-          description="Two recent case studies that shape how I think about product design — establishing practice and simplifying complex member journeys."
-          eyebrow="Selected work"
+          description={home.selectedWorkDescription}
+          eyebrow={home.selectedWorkEyebrow}
           headingId="featured-work-heading"
-          title="Where I have been spending my craft."
+          title={home.selectedWorkTitle}
         />
         <ul className="grid gap-5 md:grid-cols-2">
           {featuredCaseStudies.map((entry) => (
@@ -177,10 +175,10 @@ export default async function HomePage() {
       >
         <SectionIntro
           className="mb-10"
-          description="Snippets from people I have collaborated with across design, engineering, and product."
-          eyebrow="Feedback"
+          description={home.testimonialsDescription}
+          eyebrow={home.testimonialsEyebrow}
           headingId="testimonials-heading"
-          title="What it has been like to work together."
+          title={home.testimonialsTitle}
         />
         <ul className="grid gap-5 md:grid-cols-2">
           {testimonials.map((entry) => (
@@ -202,10 +200,10 @@ export default async function HomePage() {
       <SectionContainer aria-labelledby="contact-heading" id="contact">
         <SectionIntro
           className="mb-6"
-          description="The quickest ways to reach me. I read every message and reply within a few working days."
-          eyebrow="Contact"
+          description={home.contactDescription}
+          eyebrow={home.contactEyebrow}
           headingId="contact-heading"
-          title="Talk to me about new work."
+          title={home.contactTitle}
         />
         <address className="not-italic">
           <ul className="flex flex-wrap gap-x-6 gap-y-3 text-base">

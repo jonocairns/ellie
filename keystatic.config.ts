@@ -29,6 +29,122 @@ const seoFields = {
   ogImage: ogImageField,
 };
 
+const contentBlocks = fields.blocks(
+  {
+    section: {
+      label: "Text section",
+      itemLabel: (item) => item.fields.title.value,
+      schema: fields.object({
+        eyebrow: fields.text({ label: "Eyebrow" }),
+        title: fields.text({
+          label: "Title",
+          validation: { length: { min: 1 } },
+        }),
+        body: fields.array(fields.text({ label: "Paragraph", multiline: true }), {
+          label: "Body paragraphs",
+          validation: { length: { min: 1 } },
+        }),
+      }),
+    },
+    theme: {
+      label: "Theme section",
+      itemLabel: (item) => item.fields.title.value,
+      schema: fields.object({
+        eyebrow: fields.text({ label: "Eyebrow" }),
+        title: fields.text({
+          label: "Title",
+          validation: { length: { min: 1 } },
+        }),
+        body: fields.array(fields.text({ label: "Paragraph", multiline: true }), {
+          label: "Body paragraphs",
+          validation: { length: { min: 1 } },
+        }),
+        proof: fields.array(fields.text({ label: "Proof point", multiline: true }), {
+          label: "Proof points",
+        }),
+      }),
+    },
+    proofStrip: {
+      label: "Proof strip",
+      itemLabel: (item) => item.fields.title.value,
+      schema: fields.object({
+        title: fields.text({
+          label: "Title",
+          validation: { length: { min: 1 } },
+        }),
+        items: fields.array(
+          fields.object({
+            label: fields.text({
+              label: "Label",
+              validation: { length: { min: 1 } },
+            }),
+            copy: fields.text({
+              label: "Copy",
+              multiline: true,
+              validation: { length: { min: 1 } },
+            }),
+          }),
+          {
+            label: "Items",
+            itemLabel: (item) => item.fields.label.value,
+            validation: { length: { min: 1 } },
+          },
+        ),
+      }),
+    },
+    artifact: {
+      label: "Artifact image",
+      itemLabel: (item) => item.fields.title.value,
+      schema: fields.object({
+        title: fields.text({
+          label: "Title",
+          validation: { length: { min: 1 } },
+        }),
+        image: fields.image({
+          label: "Image",
+          directory: "public/assets",
+          publicPath: "/assets/",
+        }),
+        imageAlt: fields.text({
+          label: "Image alt text",
+          description: "Required when an image is set.",
+          multiline: true,
+        }),
+        caption: fields.text({
+          label: "Caption",
+          multiline: true,
+        }),
+        width: fields.integer({
+          label: "Image width",
+          description:
+            "Pixel width used to preserve the image aspect ratio in layouts.",
+          validation: { min: 1 },
+        }),
+        height: fields.integer({
+          label: "Image height",
+          description:
+            "Pixel height used to preserve the image aspect ratio in layouts.",
+          validation: { min: 1 },
+        }),
+        size: fields.select({
+          label: "Display size",
+          defaultValue: "medium",
+          options: [
+            { label: "Medium", value: "medium" },
+            { label: "Large", value: "large" },
+            { label: "Full", value: "full" },
+          ],
+        }),
+      }),
+    },
+  },
+  {
+    label: "Content blocks",
+    description:
+      "Ordered case study sections. Add text, proof, and artifact image blocks here to control the page narrative and image placement.",
+  },
+);
+
 export default config({
   storage: { kind: "local" },
   ui: {
@@ -90,6 +206,53 @@ export default config({
         primaryCtaHref: fields.text({ label: "Primary CTA href" }),
         secondaryCtaLabel: fields.text({ label: "Secondary CTA label" }),
         secondaryCtaHref: fields.text({ label: "Secondary CTA href" }),
+        featuredCaseStudies: fields.multiRelationship({
+          label: "Featured case studies",
+          collection: "caseStudies",
+          description: "Ordered list shown in the homepage selected work section.",
+        }),
+        selectedWorkEyebrow: fields.text({ label: "Selected work eyebrow" }),
+        selectedWorkTitle: fields.text({ label: "Selected work title" }),
+        selectedWorkDescription: fields.text({
+          label: "Selected work description",
+          multiline: true,
+        }),
+        testimonialsEyebrow: fields.text({ label: "Testimonials eyebrow" }),
+        testimonialsTitle: fields.text({ label: "Testimonials title" }),
+        testimonialsDescription: fields.text({
+          label: "Testimonials description",
+          multiline: true,
+        }),
+        contactEyebrow: fields.text({ label: "Contact eyebrow" }),
+        contactTitle: fields.text({ label: "Contact title" }),
+        contactDescription: fields.text({
+          label: "Contact description",
+          multiline: true,
+        }),
+        ...seoFields,
+      },
+    }),
+    work: singleton({
+      label: "Work page",
+      path: "content/pages/work/",
+      format: { data: "json" },
+      schema: {
+        eyebrow: fields.text({ label: "Eyebrow" }),
+        title: fields.text({
+          label: "Page title",
+          validation: { length: { min: 1 } },
+        }),
+        description: fields.text({
+          label: "Intro description",
+          multiline: true,
+          validation: { length: { min: 1 } },
+        }),
+        earlierEyebrow: fields.text({ label: "Earlier work eyebrow" }),
+        earlierTitle: fields.text({ label: "Earlier work title" }),
+        earlierDescription: fields.text({
+          label: "Earlier work description",
+          multiline: true,
+        }),
         ...seoFields,
       },
     }),
@@ -108,6 +271,15 @@ export default config({
           multiline: true,
           validation: { length: { min: 1 } },
         }),
+        portraitImage: fields.image({
+          label: "Portrait image",
+          directory: "public/assets",
+          publicPath: "/assets/",
+        }),
+        portraitImageAlt: fields.text({
+          label: "Portrait image alt text",
+          description: "Required when a portrait image is set.",
+        }),
         principles: fields.array(
           fields.object({
             heading: fields.text({
@@ -125,6 +297,60 @@ export default config({
             itemLabel: (item) => item.fields.heading.value,
           },
         ),
+        goodFitHeading: fields.text({ label: "Good fit heading" }),
+        goodFitItems: fields.array(fields.text({ label: "Item", multiline: true }), {
+          label: "Good fit items",
+        }),
+        bioEyebrow: fields.text({ label: "Bio eyebrow" }),
+        bioTitle: fields.text({ label: "Bio title" }),
+        bioBody: fields.array(fields.text({ label: "Paragraph", multiline: true }), {
+          label: "Bio paragraphs",
+        }),
+        workingStyleEyebrow: fields.text({ label: "Working style eyebrow" }),
+        workingStyleTitle: fields.text({ label: "Working style title" }),
+        workingStyleDescription: fields.text({
+          label: "Working style description",
+          multiline: true,
+        }),
+        proofEyebrow: fields.text({ label: "Proof eyebrow" }),
+        proofTitle: fields.text({ label: "Proof title" }),
+        proofDescription: fields.text({
+          label: "Proof description",
+          multiline: true,
+        }),
+        proofCards: fields.array(
+          fields.object({
+            heading: fields.text({
+              label: "Heading",
+              validation: { length: { min: 1 } },
+            }),
+            body: fields.text({
+              label: "Body",
+              multiline: true,
+              validation: { length: { min: 1 } },
+            }),
+          }),
+          {
+            label: "Proof cards",
+            itemLabel: (item) => item.fields.heading.value,
+          },
+        ),
+        contactEyebrow: fields.text({ label: "Contact eyebrow" }),
+        contactTitle: fields.text({ label: "Contact title" }),
+        contactDescription: fields.text({
+          label: "Contact description",
+          multiline: true,
+        }),
+        relatedWorkEyebrow: fields.text({ label: "Related work eyebrow" }),
+        relatedWorkTitle: fields.text({ label: "Related work title" }),
+        relatedWorkDescription: fields.text({
+          label: "Related work description",
+          multiline: true,
+        }),
+        relatedCaseStudies: fields.multiRelationship({
+          label: "Related case studies",
+          collection: "caseStudies",
+        }),
         ctaLabel: fields.text({ label: "CTA label" }),
         ctaHref: fields.text({ label: "CTA href" }),
         ...seoFields,
@@ -137,7 +363,7 @@ export default config({
       path: "content/case-studies/*",
       slugField: "title",
       format: { contentField: "body" },
-      entryLayout: "content",
+      entryLayout: "form",
       schema: {
         title: fields.slug({
           name: {
@@ -171,6 +397,21 @@ export default config({
           label: "Period",
           description: "e.g. 2022–2024.",
         }),
+        workGroup: fields.select({
+          label: "Work index group",
+          defaultValue: "featured",
+          options: [
+            { label: "Featured", value: "featured" },
+            { label: "Earlier", value: "earlier" },
+          ],
+        }),
+        sortOrder: fields.integer({
+          label: "Sort order",
+          description:
+            "Lower numbers appear first in work index and case study navigation.",
+          defaultValue: 100,
+          validation: { min: 0 },
+        }),
         featured: fields.checkbox({
           label: "Featured at launch",
           defaultValue: true,
@@ -185,9 +426,8 @@ export default config({
           label: "Cover image alt text",
           description: "Required when a cover image is set.",
         }),
-        body: fields.markdoc({
-          label: "Body",
-        }),
+        contentBlocks,
+        body: fields.emptyContent({ extension: "mdoc" }),
         ...seoFields,
       },
     }),

@@ -8,9 +8,162 @@ companyLogo: /assets/logos/house-of-travel.png
 companyLogoAlt: House of Travel logo
 role: Sole UX Designer
 period: 2025–2026
+workGroup: featured
+sortOrder: 10
 featured: true
 coverImage: null
 coverImageAlt: ""
+contentBlocks:
+  - discriminant: section
+    value:
+      eyebrow: Context
+      title: From project support to design foundation.
+      body:
+        - >-
+          Ellie joined House of Travel as the sole UX designer in an established
+          business without a formal design practice. The work quickly expanded
+          from individual project support into building the habits, tools, and
+          shared understanding that let teams use UX earlier and more
+          consistently.
+        - >-
+          The case study brings three connected threads together: introducing UX
+          into delivery workflows, creating reusable design systems, and shipping
+          the Tripbuilder checkout experience for consultants managing complex
+          travel bookings.
+  - discriminant: proofStrip
+    value:
+      title: What this work changed
+      items:
+        - label: Practice
+          copy: Teams had clearer guidance for when and how to involve UX.
+        - label: Systems
+          copy: Three design systems improved consistency and handoff quality.
+        - label: Product
+          copy: Tripbuilder checkout shipped after positive consultant testing.
+  - discriminant: theme
+    value:
+      eyebrow: Theme 1
+      title: Establishing UX practice
+      body:
+        - >-
+          House of Travel did not have an embedded UX practice when Ellie
+          joined. The first challenge was not only designing screens, but
+          helping teams understand where design fit in their existing delivery
+          rhythm.
+        - >-
+          She created the UX decision flowchart, ran Figma and FigJam onboarding
+          workshops, clarified the difference between UX, UI, BA, and Product
+          responsibilities, and established a Figma structure that made design
+          work easier to find, share, and maintain.
+      proof:
+        - A clearer intake model for teams deciding when to involve design.
+        - Shared tooling and file conventions for squads working across five value streams.
+        - >-
+          A practical design presence embedded into everyday delivery rather
+          than bolted on at the end.
+  - discriminant: artifact
+    value:
+      title: UX decision flowchart
+      image: /assets/house-of-travel/ux-decision-flowchart.png
+      imageAlt: >-
+        UX decision flowchart showing when engineering and product teams should
+        involve UX based on the type of system, data, and interface change.
+      caption: >-
+        A decision aid that gave squads a shared language for when UX was
+        required, when light advice was enough, and when a contractor should be
+        involved.
+      width: 4712
+      height: 4938
+      size: large
+  - discriminant: theme
+    value:
+      eyebrow: Theme 2
+      title: Building reusable design systems
+      body:
+        - >-
+          The strongest craft signal came through three product design systems:
+          HOT Internal Tools, Content Orchestration, and nimble Corporate
+          Travel. Each system needed to support different product contexts while
+          keeping the underlying foundations consistent.
+        - >-
+          The systems followed an atom-to-molecule-to-template model, used
+          semantic colour variables, and leaned on auto-layout patterns that
+          mirrored how developers would structure containers in code. That made
+          the files more useful as handoff material, not just visual
+          documentation.
+      proof:
+        - >-
+          Reusable components for internal tools, configuration workflows, and
+          corporate travel products.
+        - >-
+          Typography, colour, spacing, and interaction states documented as
+          practical Figma foundations.
+        - >-
+          Template structures that helped developers inspect intent and
+          translate layouts faster.
+  - discriminant: artifact
+    value:
+      title: Design system foundations
+      image: /assets/house-of-travel/design-system-preview.png
+      imageAlt: >-
+        House of Travel design system preview showing typography scale, neutral
+        colours, primary teal palette, and secondary orange palette.
+      caption: >-
+        The systems translated UI foundations into practical Figma assets, with
+        typography, colour tokens, auto-layout, and developer-friendly structure
+        aligned across products.
+      width: 1630
+      height: 1140
+      size: large
+  - discriminant: theme
+    value:
+      eyebrow: Theme 3
+      title: Shipping Tripbuilder Checkout API
+      body:
+        - >-
+          Tripbuilder gave travel consultants a way to manage multi-stop
+          itinerary bookings, but the checkout experience still relied on manual
+          entry for information the business already had in its mid-office
+          booking system.
+        - >-
+          Ellie designed a four-step checkout flow: get started, participants,
+          activities, and confirm and process. The flow could auto-populate
+          customer details from existing profiles, support new profile creation
+          where needed, and keep the experience scalable for a larger
+          booking-management tool.
+      proof:
+        - Clickable wireframes moved through feedback into high-fidelity prototypes.
+        - Test users responded positively, with most completing the flow first time without getting lost.
+        - The feature shipped and is live for consultants using Tripbuilder.
+  - discriminant: artifact
+    value:
+      title: Tripbuilder checkout flow
+      image: /assets/house-of-travel/tripbuilder-checkout-flow.png
+      imageAlt: >-
+        Tripbuilder checkout flow screens for step one getting started and step
+        two participants, including folder options, profile search, and client
+        results.
+      caption: >-
+        The checkout flow moved consultants through folder setup, participant
+        selection, activities, and confirmation without forcing repeated manual
+        data entry.
+      width: 1576
+      height: 456
+      size: large
+  - discriminant: section
+    value:
+      eyebrow: Outcome
+      title: A design function with visible product impact.
+      body:
+        - >-
+          The work gave House of Travel a clearer UX foundation: shared decision
+          points, stronger Figma practices, and reusable systems that supported
+          internal tools and customer-facing product work.
+        - >-
+          It also produced shipped product value. Tripbuilder checkout moved
+          from wireframes into high-fidelity prototypes, tested positively with
+          consultants, and launched as a live flow that reduced repeated manual
+          entry in a complex booking context.
 seoTitle: House of Travel | Ellie Earle case study
 seoDescription: >-
   Designing UX practice, three design systems, and a shipped multi-stop
@@ -21,30 +174,3 @@ ogDescription: >-
   shipping Tripbuilder checkout at House of Travel.
 ogImage: /og/house-of-travel.png
 ---
-
-## Context
-
-House of Travel had no embedded design practice when I joined. I was brought
-in for project-based work across five value streams, and the role quickly
-evolved into something broader: establishing how, when, and why teams should
-engage UX in the first place.
-
-## Establishing the practice
-
-I created a UX decision flowchart that helped engineering and product teams
-know when to involve design, ran Figma and FigJam workshops to onboard squads,
-and defined the file structure that the whole team would inherit.
-
-## Three design systems
-
-I built three design systems — HOT Internal Tools, Content Orchestration, and
-nimble Corporate Travel — using an atom → molecule → template inheritance
-model. Auto-layout matched how developers structured div containers, and
-semantic tokens made the systems portable across products.
-
-## Tripbuilder checkout
-
-I designed the four-step checkout flow for travel consultants managing
-multi-stop itineraries. Profiles auto-populated from the mid-office booking
-system, and the prototype tested overwhelmingly positively with consultants.
-The feature shipped and is now live.
