@@ -1,5 +1,8 @@
 # Ellie Portfolio
 
+[![CI](https://github.com/jonocairns/ellie/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jonocairns/ellie/actions/workflows/ci.yml)
+[![Vercel](https://therealsujitk-vercel-badge.vercel.app/?app=ellie)](https://vercel.com/jonosma/ellie)
+
 Portfolio website rebuild for Ellie.
 
 ![Landing page](docs/screenshots/landing.png)
