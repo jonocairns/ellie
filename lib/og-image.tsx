@@ -3,24 +3,6 @@ import { ImageResponse } from "next/og";
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";
 
-const FONT_CACHE = new Map<number, Promise<ArrayBuffer>>();
-
-async function fetchNewsreader(weight: 500 | 700): Promise<ArrayBuffer> {
-  const cached = FONT_CACHE.get(weight);
-  if (cached) return cached;
-  const promise = (async () => {
-    const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Newsreader:wght@${weight}&display=swap`,
-      { headers: { "User-Agent": "Mozilla/5.0" } },
-    ).then((res) => res.text());
-    const url = css.match(/url\((https:\/\/[^)]+)\)/)?.[1];
-    if (!url) throw new Error(`Could not parse Newsreader@${weight} URL`);
-    return fetch(url).then((res) => res.arrayBuffer());
-  })();
-  FONT_CACHE.set(weight, promise);
-  return promise;
-}
-
 function truncateAtWord(value: string, max: number): string {
   if (value.length <= max) return value;
   const slice = value.slice(0, max);
@@ -52,11 +34,6 @@ export async function renderOgImage({
   description,
   accent = "Ellie Earle — Product Designer",
 }: OgImageOptions): Promise<ImageResponse> {
-  const [bold, medium] = await Promise.all([
-    fetchNewsreader(700),
-    fetchNewsreader(500),
-  ]);
-
   const headingSize =
     title.length > 90
       ? 44
@@ -187,10 +164,6 @@ export async function renderOgImage({
     </div>,
     {
       ...OG_SIZE,
-      fonts: [
-        { name: "Newsreader", data: bold, weight: 700, style: "normal" },
-        { name: "Newsreader", data: medium, weight: 500, style: "normal" },
-      ],
     },
   );
 }

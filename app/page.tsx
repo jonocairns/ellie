@@ -20,6 +20,7 @@ import {
   getSiteSettings,
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
+import { safeInternalHref, safeLinkedInHref, safeMailtoHref } from "@/lib/safe-url";
 
 const HOMEPAGE_FEATURED_ORDER = ["house-of-travel", "southern-cross"] as const;
 
@@ -59,8 +60,12 @@ export default async function HomePage() {
   const featuredCaseStudies = HOMEPAGE_FEATURED_ORDER.map((slug) =>
     caseStudies.find((entry) => entry.slug === slug),
   ).filter((entry): entry is CaseStudyEntry => entry !== undefined);
-  const cvHref = settings.cvPath?.trim() || "";
+  const primaryCtaHref = safeInternalHref(home.primaryCtaHref);
+  const cvHref = safeInternalHref(settings.cvPath);
   const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV PDF";
+  const contactEmail = settings.contactEmail?.trim();
+  const contactEmailHref = safeMailtoHref(settings.contactEmail);
+  const linkedInHref = safeLinkedInHref(settings.linkedInUrl);
 
   return (
     <PageShell>
@@ -85,9 +90,9 @@ export default async function HomePage() {
               </p>
             ) : null}
             <div className="mt-8 flex flex-wrap gap-3">
-              {home.primaryCtaLabel && home.primaryCtaHref ? (
+              {home.primaryCtaLabel && primaryCtaHref ? (
                 <Button asChild size="lg">
-                  <Link href={home.primaryCtaHref}>{home.primaryCtaLabel}</Link>
+                  <Link href={primaryCtaHref}>{home.primaryCtaLabel}</Link>
                 </Button>
               ) : null}
               {cvHref ? (
@@ -204,21 +209,21 @@ export default async function HomePage() {
         />
         <address className="not-italic">
           <ul className="flex flex-wrap gap-x-6 gap-y-3 text-base">
-            {settings.contactEmail ? (
+            {contactEmail && contactEmailHref ? (
               <li>
                 <Link
                   className="rounded-sm font-medium underline underline-offset-4 hover:text-accent"
-                  href={`mailto:${settings.contactEmail}`}
+                  href={contactEmailHref}
                 >
-                  Email: {settings.contactEmail}
+                  Email: {contactEmail}
                 </Link>
               </li>
             ) : null}
-            {settings.linkedInUrl ? (
+            {linkedInHref ? (
               <li>
                 <Link
                   className="rounded-sm font-medium underline underline-offset-4 hover:text-accent"
-                  href={settings.linkedInUrl}
+                  href={linkedInHref}
                   rel="noopener noreferrer"
                   target="_blank"
                 >

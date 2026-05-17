@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { getSiteSettings } from "@/lib/content";
+import { safeLinkedInHref, safeMailtoHref } from "@/lib/safe-url";
 
 const FOOTER_NAV = [
   { label: "Home", href: "/" },
@@ -10,6 +11,9 @@ const FOOTER_NAV = [
 
 export async function SiteFooter() {
   const settings = await getSiteSettings();
+  const contactEmail = settings.contactEmail?.trim();
+  const contactEmailHref = safeMailtoHref(settings.contactEmail);
+  const linkedInHref = safeLinkedInHref(settings.linkedInUrl);
 
   return (
     <footer className="border-border/80 border-t bg-surface-subtle/40">
@@ -38,21 +42,21 @@ export async function SiteFooter() {
           </nav>
           <address className="not-italic">
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {settings.contactEmail ? (
+              {contactEmail && contactEmailHref ? (
                 <li>
                   <Link
                     className="rounded-sm font-medium underline-offset-4 hover:text-accent hover:underline"
-                    href={`mailto:${settings.contactEmail}`}
+                    href={contactEmailHref}
                   >
-                    Email: {settings.contactEmail}
+                    Email: {contactEmail}
                   </Link>
                 </li>
               ) : null}
-              {settings.linkedInUrl ? (
+              {linkedInHref ? (
                 <li>
                   <Link
                     className="rounded-sm font-medium underline-offset-4 hover:text-accent hover:underline"
-                    href={settings.linkedInUrl}
+                    href={linkedInHref}
                     rel="noopener noreferrer"
                     target="_blank"
                   >

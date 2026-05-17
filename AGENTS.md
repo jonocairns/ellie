@@ -58,3 +58,6 @@ The role of this file is to describe common mistakes and confusion points that a
   drawer already handles focus trapping, Escape close, and focus restoration.
   Keep the client island in `components/layout/site-nav.tsx`; the header itself
   can remain a server component.
+- `next build` may rewrite `next-env.d.ts` from `.next/dev/types/routes.d.ts`
+  to `.next/types/routes.d.ts`. Treat this as generated churn unless the task is
+  intentionally updating Next route type generation.

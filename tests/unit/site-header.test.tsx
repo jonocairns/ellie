@@ -23,6 +23,8 @@ describe("SiteHeader", () => {
       "href",
       "/about",
     );
-    expect(screen.getByRole("button", { name: /theme: system/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /switch to dark mode/i }),
+    ).toBeInTheDocument();
   });
 });

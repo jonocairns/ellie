@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { getAboutPage, getCaseStudies, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
+import { safeInternalHref, safeLinkedInHref, safeMailtoHref } from "@/lib/safe-url";
 
 const ABOUT_RELATED_ORDER = ["house-of-travel", "southern-cross"] as const;
 
@@ -40,7 +41,11 @@ export default async function AboutPage() {
   const featuredCaseStudies = ABOUT_RELATED_ORDER.map((slug) =>
     caseStudies.find((entry) => entry.slug === slug),
   ).filter((entry): entry is CaseStudyEntry => entry !== undefined);
-  const cvHref = settings.cvPath?.trim() || "";
+  const cvHref = safeInternalHref(settings.cvPath);
+  const aboutCtaHref = safeInternalHref(about.ctaHref);
+  const contactEmail = settings.contactEmail?.trim();
+  const contactEmailHref = safeMailtoHref(settings.contactEmail);
+  const linkedInHref = safeLinkedInHref(settings.linkedInUrl);
 
   return (
     <PageShell>
@@ -193,21 +198,21 @@ export default async function AboutPage() {
             </p>
             <address className="not-italic">
               <ul className="flex flex-wrap gap-x-6 gap-y-3 text-base">
-                {settings.contactEmail ? (
+                {contactEmail && contactEmailHref ? (
                   <li>
                     <Link
                       className="rounded-sm font-semibold underline underline-offset-4 hover:text-secondary"
-                      href={`mailto:${settings.contactEmail}`}
+                      href={contactEmailHref}
                     >
-                      Email: {settings.contactEmail}
+                      Email: {contactEmail}
                     </Link>
                   </li>
                 ) : null}
-                {settings.linkedInUrl ? (
+                {linkedInHref ? (
                   <li>
                     <Link
                       className="rounded-sm font-semibold underline underline-offset-4 hover:text-secondary"
-                      href={settings.linkedInUrl}
+                      href={linkedInHref}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
@@ -225,9 +230,9 @@ export default async function AboutPage() {
                   </a>
                 </Button>
               ) : null}
-              {about.ctaLabel && about.ctaHref ? (
+              {about.ctaLabel && aboutCtaHref ? (
                 <Button asChild variant="outline">
-                  <Link href={about.ctaHref}>{about.ctaLabel}</Link>
+                  <Link href={aboutCtaHref}>{about.ctaLabel}</Link>
                 </Button>
               ) : null}
             </div>
