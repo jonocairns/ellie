@@ -49,10 +49,19 @@ export async function renderOgImage({
     fetchNewsreader(500),
   ]);
 
-  const headingSize = title.length > 80 ? 64 : title.length > 50 ? 76 : 88;
+  const headingSize =
+    title.length > 90
+      ? 52
+      : title.length > 70
+        ? 60
+        : title.length > 50
+          ? 72
+          : title.length > 30
+            ? 84
+            : 92;
   const trimmedDescription =
-    description && description.length > 160
-      ? `${description.slice(0, 157).trimEnd()}…`
+    description && description.length > 140
+      ? `${description.slice(0, 137).trimEnd()}…`
       : description;
 
   return new ImageResponse(

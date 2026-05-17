@@ -9,7 +9,7 @@ export default async function OpenGraphImage() {
   const home = await getHomePage();
   return renderOgImage({
     eyebrow: home.eyebrow || "Product Designer",
-    title: home.ogTitle?.trim() || home.headline,
-    description: home.ogDescription?.trim() || home.intro,
+    title: home.ogTitle?.trim() || home.seoTitle || home.headline,
+    description: home.ogDescription?.trim() || home.seoDescription || home.intro,
   });
 }
