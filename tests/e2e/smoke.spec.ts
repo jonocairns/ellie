@@ -263,9 +263,15 @@ test("/work/house-of-travel renders full case study content and artifacts", asyn
   await expect(
     page.getByRole("heading", { name: /shipping tripbuilder checkout api/i, level: 2 }),
   ).toBeVisible();
-  await expect(page.getByAltText(/ux decision flowchart/i)).toBeVisible();
-  await expect(page.getByAltText(/design system preview/i)).toBeVisible();
-  await expect(page.getByAltText(/tripbuilder checkout flow screens/i)).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /ux decision flowchart/i, level: 4 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /design system foundations/i, level: 4 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /tripbuilder checkout flow/i, level: 4 }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /next case study: southern cross/i }),
   ).toBeVisible();
@@ -295,9 +301,15 @@ test("/work/southern-cross renders full case study content and artifacts", async
     }),
   ).toBeVisible();
   await expect(page.getByText(/4,000\+ searches/i)).toBeVisible();
-  await expect(page.getByAltText(/procedure checker screens/i)).toBeVisible();
-  await expect(page.getByAltText(/manage my cover policy comparison/i)).toBeVisible();
-  await expect(page.getByAltText(/click to contact flow/i)).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /procedure checker annotated/i, level: 4 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /manage my cover policy comparison/i, level: 4 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /click to contact callback/i, level: 4 }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /previous case study: house of travel/i }),
   ).toBeVisible();
