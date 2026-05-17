@@ -21,6 +21,14 @@ async function fetchNewsreader(weight: 500 | 700): Promise<ArrayBuffer> {
   return promise;
 }
 
+function truncateAtWord(value: string, max: number): string {
+  if (value.length <= max) return value;
+  const slice = value.slice(0, max);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace > max * 0.6 ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[\s,;:.—-]+$/, "")}…`;
+}
+
 type OgImageOptions = {
   eyebrow?: string;
   title: string;
@@ -59,10 +67,7 @@ export async function renderOgImage({
           : title.length > 30
             ? 72
             : 84;
-  const trimmedDescription =
-    description && description.length > 110
-      ? `${description.slice(0, 107).trimEnd()}…`
-      : description;
+  const trimmedDescription = description ? truncateAtWord(description, 200) : undefined;
 
   return new ImageResponse(
     <div
