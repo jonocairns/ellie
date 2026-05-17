@@ -51,17 +51,17 @@ export async function renderOgImage({
 
   const headingSize =
     title.length > 90
-      ? 52
+      ? 44
       : title.length > 70
-        ? 60
+        ? 52
         : title.length > 50
-          ? 72
+          ? 60
           : title.length > 30
-            ? 84
-            : 92;
+            ? 72
+            : 84;
   const trimmedDescription =
-    description && description.length > 140
-      ? `${description.slice(0, 137).trimEnd()}…`
+    description && description.length > 110
+      ? `${description.slice(0, 107).trimEnd()}…`
       : description;
 
   return new ImageResponse(
@@ -71,7 +71,7 @@ export async function renderOgImage({
         height: "100%",
         display: "flex",
         background: PALETTE.bg,
-        padding: 56,
+        padding: 40,
         fontFamily: "Newsreader",
       }}
     >
@@ -85,7 +85,7 @@ export async function renderOgImage({
           background: PALETTE.card,
           borderRadius: 28,
           border: `1px solid ${PALETTE.border}`,
-          padding: "72px 80px",
+          padding: "52px 64px",
           overflow: "hidden",
         }}
       >
@@ -116,8 +116,8 @@ export async function renderOgImage({
             <div
               style={{
                 color: PALETTE.accent,
-                fontSize: 26,
-                letterSpacing: 6,
+                fontSize: 22,
+                letterSpacing: 5,
                 textTransform: "uppercase",
                 fontWeight: 700,
               }}
@@ -127,8 +127,8 @@ export async function renderOgImage({
           ) : null}
           <div
             style={{
-              marginTop: eyebrow ? 36 : 0,
-              maxWidth: 880,
+              marginTop: eyebrow ? 24 : 0,
+              maxWidth: 920,
               color: PALETTE.foreground,
               fontSize: headingSize,
               lineHeight: 1.05,
@@ -142,10 +142,10 @@ export async function renderOgImage({
           {trimmedDescription ? (
             <div
               style={{
-                marginTop: 32,
-                maxWidth: 820,
+                marginTop: 22,
+                maxWidth: 860,
                 color: PALETTE.foreground,
-                fontSize: 30,
+                fontSize: 24,
                 lineHeight: 1.35,
                 fontWeight: 500,
                 opacity: 0.82,
@@ -156,10 +156,10 @@ export async function renderOgImage({
             </div>
           ) : null}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div
             style={{
-              width: 240,
+              width: 200,
               height: 4,
               background: PALETTE.accent,
               borderRadius: 2,
@@ -169,7 +169,7 @@ export async function renderOgImage({
             style={{
               color: PALETTE.foreground,
               opacity: 0.78,
-              fontSize: 24,
+              fontSize: 20,
               fontWeight: 500,
               letterSpacing: 0.5,
               display: "flex",
