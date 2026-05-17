@@ -38,10 +38,10 @@ function HeroBackdropBlobs() {
 export async function generateMetadata() {
   const home = await getHomePage();
   return pageMetadata({
-    title: home.seoTitle || "Ellie Earle | Product Designer",
+    title: home.seoTitle || "Ellie Earle | Product Designer crafting thoughtful UX",
     description: home.seoDescription || home.intro,
     path: "/",
-    image: home.ogImage ?? "/og/home.png",
+    image: home.ogImage || undefined,
     ogTitle: home.ogTitle,
     ogDescription: home.ogDescription,
   });

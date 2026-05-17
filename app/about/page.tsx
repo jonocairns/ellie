@@ -24,7 +24,7 @@ export async function generateMetadata() {
     title: about.seoTitle || `${about.title} | Ellie Earle`,
     description: about.seoDescription || about.intro,
     path: "/about",
-    image: about.ogImage ?? "/og/about.png",
+    image: about.ogImage || undefined,
     ogTitle: about.ogTitle,
     ogDescription: about.ogDescription,
   });

@@ -331,7 +331,7 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
     title: entry.seoTitle || `${entry.title} | Ellie Earle case study`,
     description: entry.seoDescription || entry.summary,
     path: `/work/${slug}` as `/${string}`,
-    image: entry.ogImage ?? `/og/${slug}.png`,
+    image: entry.ogImage || undefined,
     ogTitle: entry.ogTitle,
     ogDescription: entry.ogDescription,
   });

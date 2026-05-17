@@ -32,7 +32,6 @@ export const metadata = pageMetadata({
   title: "Selected work | Ellie Earle",
   description:
     "Featured product design case studies from House of Travel, Southern Cross, and Be Intent — plus earlier multidisciplinary design work.",
-  image: "/og/work.png",
   path: "/work",
 });
 

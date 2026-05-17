@@ -29,14 +29,14 @@ export function pageMetadata({
   title,
   description,
   path = "/",
-  image = "/og/home.png",
+  image,
   ogTitle,
   ogDescription,
 }: PageMetadataInput): Metadata {
   const url = new URL(path, SITE_URL);
-  const imageUrl = new URL(image, SITE_URL);
   const socialTitle = ogTitle?.trim() ? ogTitle : title;
   const socialDescription = ogDescription?.trim() ? ogDescription : description;
+  const imageUrl = image ? new URL(image, SITE_URL) : null;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -55,14 +55,18 @@ export function pageMetadata({
       description: socialDescription,
       url,
       siteName: SITE_NAME,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: `${socialTitle} social preview`,
-        },
-      ],
+      ...(imageUrl
+        ? {
+            images: [
+              {
+                url: imageUrl,
+                width: 1200,
+                height: 630,
+                alt: `${socialTitle} social preview`,
+              },
+            ],
+          }
+        : {}),
       locale: "en_NZ",
       type: "website",
     },
@@ -70,7 +74,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description: socialDescription,
-      images: [imageUrl],
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
 }

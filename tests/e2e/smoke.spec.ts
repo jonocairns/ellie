@@ -2,6 +2,10 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { SITE_URL } from "@/lib/metadata";
 
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const ogImageRegex = (path: string) =>
+  new RegExp(`^${escapeRegex(`${SITE_URL}${path}`)}`);
+
 const siteSettings = JSON.parse(
   readFileSync("content/settings/site/index.json", "utf8"),
 ) as {
@@ -14,11 +18,11 @@ const routes = [
   {
     path: "/",
     heading: "Ideas shaped by curiosity",
-    title: "Ellie Earle | Product Designer",
+    title: "Ellie Earle | Product Designer crafting thoughtful UX",
     description: /Portfolio of Ellie Earle/i,
     canonical: SITE_URL,
-    ogTitle: "Ellie Earle | Product Designer",
-    ogImage: `${SITE_URL}/og/home.png`,
+    ogTitle: "Ellie Earle | Product Designer crafting thoughtful UX",
+    ogImagePath: "/opengraph-image",
   },
   {
     path: "/work",
@@ -27,7 +31,7 @@ const routes = [
     description: /Featured product design case studies/i,
     canonical: `${SITE_URL}/work`,
     ogTitle: "Selected work | Ellie Earle",
-    ogImage: `${SITE_URL}/og/work.png`,
+    ogImagePath: "/work/opengraph-image",
   },
   {
     path: "/about",
@@ -36,7 +40,7 @@ const routes = [
     description: /Meet Ellie Earle/i,
     canonical: `${SITE_URL}/about`,
     ogTitle: "About Ellie Earle",
-    ogImage: `${SITE_URL}/og/about.png`,
+    ogImagePath: "/about/opengraph-image",
   },
 ];
 
@@ -48,7 +52,7 @@ const caseStudyRoutes = [
     description: /Designing UX practice/i,
     canonical: `${SITE_URL}/work/house-of-travel`,
     ogTitle: "House of Travel UX practice and design systems",
-    ogImage: `${SITE_URL}/og/house-of-travel.png`,
+    ogImagePath: "/work/house-of-travel/opengraph-image",
   },
   {
     path: "/work/southern-cross",
@@ -57,7 +61,7 @@ const caseStudyRoutes = [
     description: /Designing member-facing insurance flows/i,
     canonical: `${SITE_URL}/work/southern-cross`,
     ogTitle: "Southern Cross insurance UX case study",
-    ogImage: `${SITE_URL}/og/southern-cross.png`,
+    ogImagePath: "/work/southern-cross/opengraph-image",
   },
 ];
 
@@ -97,7 +101,7 @@ for (const route of [...routes, ...caseStudyRoutes]) {
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      route.ogImage,
+      ogImageRegex(route.ogImagePath),
     );
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       "content",
@@ -109,7 +113,7 @@ for (const route of [...routes, ...caseStudyRoutes]) {
     );
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       "content",
-      route.ogImage,
+      ogImageRegex(route.ogImagePath),
     );
   });
 }
