@@ -15,7 +15,7 @@ export function safeInternalHref(value: string | null | undefined) {
   return href;
 }
 
-export function safeEmailAddress(value: string | null | undefined) {
+function safeEmailAddress(value: string | null | undefined) {
   const email = value?.trim();
   if (!email || hasControlCharacters(email) || !EMAIL_ADDRESS.test(email)) {
     return null;

@@ -6,7 +6,7 @@
       "!node_modules",
       "!.next",
       "!.direnv",
-      "!.claude/settings.local.json",
+      "!.claude",
       "!coverage",
       "!playwright-report",
       "!test-results",
