@@ -86,7 +86,7 @@ export async function renderOgImage({
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          gap: 36,
           background: PALETTE.card,
           borderRadius: 28,
           border: `1px solid ${PALETTE.border}`,
