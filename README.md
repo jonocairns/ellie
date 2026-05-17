@@ -2,6 +2,8 @@
 
 Portfolio website rebuild for Ellie.
 
+![Landing page](docs/screenshots/landing.png)
+
 ## Development Environment
 
 Use the Nix flake for the base toolchain:
