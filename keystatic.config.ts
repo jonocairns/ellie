@@ -149,7 +149,7 @@ export default config({
   storage: { kind: "local" },
   ui: {
     brand: {
-      name: "Ellie Earle portfolio",
+      name: "Ellie Earle",
     },
   },
   singletons: {
