@@ -1,23 +1,8 @@
 import type { NextConfig } from "next";
 
+// CSP lives in middleware.ts so it can vary by path (the Keystatic admin
+// needs a looser policy than the public site).
 const securityHeaders = [
-  {
-    key: "Content-Security-Policy",
-    value: [
-      "default-src 'self'",
-      "base-uri 'self'",
-      "form-action 'self'",
-      "frame-ancestors 'none'",
-      "object-src 'none'",
-      "img-src 'self' data: blob:",
-      "font-src 'self' data:",
-      "style-src 'self' 'unsafe-inline'",
-      "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
-      "connect-src 'self' https://*.vercel-insights.com https://*.vercel-analytics.com",
-      "worker-src 'self' blob:",
-      "upgrade-insecure-requests",
-    ].join("; "),
-  },
   {
     key: "Strict-Transport-Security",
     value: "max-age=31536000; includeSubDomains",
