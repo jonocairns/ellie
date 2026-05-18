@@ -31,7 +31,7 @@ const KEYSTATIC_CSP = [
   "upgrade-insecure-requests",
 ].join("; ");
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const response = NextResponse.next();
 
   if (process.env.NODE_ENV !== "production") {
