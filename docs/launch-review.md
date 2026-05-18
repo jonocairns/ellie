@@ -25,7 +25,7 @@ Biome, TypeScript, Vitest, and production build.
 - Production domain target is `https://earle.co.nz`.
 - Public launch routes are `/`, `/work`, `/work/house-of-travel`,
   `/work/southern-cross`, and `/about`.
-- `/edit` is the Keystatic admin UI (GitHub-auth gated) and is blocked in `robots.txt`.
+- `/keystatic` is the admin UI (GitHub-auth gated) and is blocked in `robots.txt`.
 - Sitemap is generated at `/sitemap.xml`.
 - Robots policy is generated at `/robots.txt`.
 - Custom 404 is available for unknown routes such as `/missing-page`.

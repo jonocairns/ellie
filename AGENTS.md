@@ -34,9 +34,10 @@ The role of this file is to describe common mistakes and confusion points that a
   key (e.g. `title: "House of Travel"` in frontmatter). The slug itself is the
   filename only. To avoid duplicate keys, point `slugField` at the slug field
   directly rather than adding a parallel `title`/`name` field.
-- The CMS admin is mounted at `/edit` (UI) and `/api/keystatic/*` (route
-  handler). The API path is hardcoded by Keystatic's client bundle and cannot
-  be renamed; the UI folder can.
+- The CMS admin is mounted at `/keystatic` (UI) and `/api/keystatic/*` (route
+  handler). Both paths are hardcoded by Keystatic's client bundle — the client
+  builds internal links like `/keystatic/branch/.../collection/...` and routes
+  off `window.location.pathname`, so renaming the UI folder breaks navigation.
 - Keystatic case study files must use the `.mdoc` extension, not `.md`. The
   collection schema sets `body: fields.markdoc(...)` with
   `format: { contentField: 'body' }`, so the reader scans for `.mdoc` files and

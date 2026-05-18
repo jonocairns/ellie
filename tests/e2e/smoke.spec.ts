@@ -148,7 +148,7 @@ test("sitemap and robots expose launch routes and block admin routes", async ({
   expect(robotsResponse?.ok()).toBe(true);
   const robotsTxt = await robotsResponse.text();
   expect(robotsTxt).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
-  expect(robotsTxt).toContain("Disallow: /edit");
+  expect(robotsTxt).toContain("Disallow: /keystatic");
 });
 
 test("custom 404 links users back to public routes", async ({ page }) => {

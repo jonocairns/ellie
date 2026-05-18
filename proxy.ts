@@ -40,7 +40,7 @@ export function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const isKeystatic =
-    pathname.startsWith("/edit") || pathname.startsWith("/api/keystatic");
+    pathname.startsWith("/keystatic") || pathname.startsWith("/api/keystatic");
 
   response.headers.set(
     "Content-Security-Policy",

@@ -10,7 +10,7 @@ export async function getSiteSettings() {
   const settings = await reader.singletons.siteSettings.read();
   if (!settings) {
     throw new Error(
-      "Missing site settings at content/settings/site/index.json. Run /edit to create them.",
+      "Missing site settings at content/settings/site/index.json. Run /keystatic to create them.",
     );
   }
   return settings;
@@ -20,7 +20,7 @@ export async function getAboutPage() {
   const about = await reader.singletons.about.read();
   if (!about) {
     throw new Error(
-      "Missing about page content at content/pages/about/index.json. Run /edit to create it.",
+      "Missing about page content at content/pages/about/index.json. Run /keystatic to create it.",
     );
   }
   return about;
@@ -30,7 +30,7 @@ export async function getHomePage() {
   const home = await reader.singletons.home.read();
   if (!home) {
     throw new Error(
-      "Missing home page content at content/pages/home/index.json. Run /edit to create it.",
+      "Missing home page content at content/pages/home/index.json. Run /keystatic to create it.",
     );
   }
   return home;
@@ -40,7 +40,7 @@ export async function getWorkPage() {
   const work = await reader.singletons.work.read();
   if (!work) {
     throw new Error(
-      "Missing work page content at content/pages/work/index.json. Run /edit to create it.",
+      "Missing work page content at content/pages/work/index.json. Run /keystatic to create it.",
     );
   }
   return work;
