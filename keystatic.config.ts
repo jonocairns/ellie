@@ -146,7 +146,10 @@ const contentBlocks = fields.blocks(
 );
 
 export default config({
-  storage: { kind: "local" },
+  storage: {
+    kind: "github",
+    repo: "jonocairns/ellie",
+  },
   ui: {
     brand: {
       name: "Ellie Earle",
