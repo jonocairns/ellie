@@ -40,7 +40,7 @@ export function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const isKeystatic =
-    pathname.startsWith("/keystatic") || pathname.startsWith("/api/keystatic");
+    pathname.startsWith("/edit") || pathname.startsWith("/api/keystatic");
 
   response.headers.set(
     "Content-Security-Policy",
