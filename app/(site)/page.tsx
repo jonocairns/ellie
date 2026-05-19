@@ -60,7 +60,7 @@ export default async function HomePage() {
     .filter((entry): entry is CaseStudyEntry => entry !== undefined);
   const primaryCtaHref = safeInternalHref(home.primaryCtaHref);
   const cvHref = safeInternalHref(settings.cvPath);
-  const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV PDF";
+  const secondaryCtaLabel = home.secondaryCtaLabel?.trim() || "Download CV";
   const contactEmail = settings.contactEmail?.trim();
   const contactEmailHref = safeMailtoHref(settings.contactEmail);
   const linkedInHref = safeLinkedInHref(settings.linkedInUrl);
@@ -96,9 +96,7 @@ export default async function HomePage() {
               {cvHref ? (
                 <Button asChild size="lg" variant="outline">
                   <a download href={cvHref}>
-                    {secondaryCtaLabel.includes("PDF")
-                      ? secondaryCtaLabel
-                      : `${secondaryCtaLabel} PDF`}
+                    {secondaryCtaLabel}
                   </a>
                 </Button>
               ) : null}
