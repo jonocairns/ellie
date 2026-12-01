@@ -1,3 +1,5 @@
+> **Superseded by [docs/PRD.md](../PRD.md) (27 Nov 2026).** This describes Jono's May 2026 plan. Do not follow it; see `docs/PRD.md` and `docs/HANDOVER.md`.
+
 # Slice 02: Theme And Design System Shell
 
 ## Goal
