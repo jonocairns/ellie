@@ -25,14 +25,25 @@ follow them**: `docs/portfolio-website-prd.md`, `docs/design.md`,
 Everything lives inside Ubuntu (WSL) on Ellie's PC, not on Windows. Don't
 install or use Node on the Windows side.
 
-**Opening the project**
+**Opening the project (main route: Claude desktop app)**
 
-1. Open the **Ubuntu** app from the Windows Start menu. A terminal window opens
-   in your Linux home folder.
-2. Go to the project folder: `cd ~/ellie`
-3. Start Claude Code: `claude`
+Ellie works in the Claude desktop app, not the terminal (decided 2 Dec 2026).
 
-**Running the site yourself** (in an Ubuntu window, in `~/ellie`)
+1. Open the **Claude** app and go to the **Code** tab.
+2. Start a new session in the **ellie** project folder: `/home/ellie/ellie`
+   (inside Ubuntu; the app handles that). Make sure it's the project folder,
+   not the home folder.
+3. Type the opening prompt. Templates are in Ellie's "Working Session Guide"
+   Google Doc (Drive: `03 Portfolio and CV work/01 Current website project/Resource docs for Ellie/`).
+
+Backup route, if the app plays up: open the **Ubuntu** app from the Windows
+Start menu, type `cd ~/ellie`, then `claude`.
+
+Agents: when Ellie wants to see the site locally, start it yourself
+(`nix develop -c pnpm dev`) and give her http://localhost:3000. Don't ask her
+to type terminal commands.
+
+**Running the site by hand** (optional, in an Ubuntu window, in `~/ellie`)
 
 - `nix develop` enters the project's toolchain (Node, pnpm, test browsers).
   The prompt changes slightly; type `exit` to leave it. First run downloads
