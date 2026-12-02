@@ -15,6 +15,18 @@
  *
  * This file must not import anything: it is read by Node scripts, Tailwind
  * and Next.js alike.
+ *
+ * Naming rules (agreed 3 Dec 2026), so the system can grow without renames:
+ * 1. Primitives (the paint tins) are a colour family plus a lightness step
+ *    from 50 (lightest) to 950 (darkest): `sage-500`, `orange-700`. A new
+ *    shade slots into the scale. Reuse an existing tin rather than adding a
+ *    duplicate hex.
+ * 2. Roles are named by their job, never by how they look: `background`,
+ *    `accent`, `action`. Text or icons on a role colour use the same name
+ *    plus `-foreground`. Only roles are offered to components.
+ * 3. From M3, components get their own tokens that point at roles
+ *    (e.g. button background -> `action`), so one component can change
+ *    without affecting everything else that uses the role.
  */
 
 /* ------------------------------------------------------------------ */
@@ -40,6 +52,7 @@ export const primitives = {
   "orange-400": "#EE8649",
   "orange-500": "#DA5E1B",
   "orange-700": "#AC4A15",
+  "sage-500": "#647C73",
   "slate-600": "#465857",
   "green-600": "#183E3D",
   "green-700": "#344B4A",
@@ -83,6 +96,14 @@ export const colorRoles = {
   /** Darker orange for small text and orange buttons (decided 3 Dec 2026). */
   "accent-strong": { light: "orange-700", dark: "orange-400" },
   "accent-strong-foreground": { light: "cream-200", dark: "green-950" },
+  /**
+   * Icon-only action buttons, e.g. the play buttons on /styleguide
+   * (Ellie, 3 Dec 2026). The icon passes 3:1 in both modes, but white
+   * *text* on the light-mode orange would not pass 4.5:1, so use this for
+   * icon buttons only; buttons with words use `accent-strong`.
+   */
+  action: { light: "orange-500", dark: "sage-500" },
+  "action-foreground": { light: "cream-50", dark: "cream-50" },
   destructive: { light: "red-600", dark: "red-400" },
   "destructive-foreground": { light: "cream-200", dark: "green-950" },
   /** Decorative lines and card edges (not for form fields). */
@@ -127,6 +148,8 @@ export const contrastPairs: ReadonlyArray<{
   { text: "accent", on: "surface", minimum: "large-text" },
   { text: "accent-foreground", on: "accent", minimum: "text" },
   { text: "ring", on: "background", minimum: "ui" },
+  { text: "action-foreground", on: "action", minimum: "ui" },
+  { text: "action", on: "background", minimum: "ui" },
 ];
 
 /* ------------------------------------------------------------------ */

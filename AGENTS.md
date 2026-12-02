@@ -49,6 +49,11 @@ build process than she does. So:
   result. She wants to understand the concepts, not every line.
 - Don't drop file paths, command output or code into the explanation unless
   it helps her decide something; put them in a short "for Jono" note instead.
+- **Show, don't tell (Ellie's general rule, 3 Dec 2026).** In anything you
+  design or build for her, prefer showing over telling wherever it can be
+  done elegantly: an icon instead of a word on a button (a play icon, not
+  "Replay"), a drawing instead of a paragraph, a live example instead of
+  a description. Keep an accessible name (aria-label) on icon-only controls.
 - **Units: always px** (decided 3 Dec 2026). Talk about sizes in pixels,
   the unit Figma and the web both use; never pt (a print unit: 14pt is about
   18.7px). If Ellie says pt, she means px. The code stores rem (px ÷ 16)

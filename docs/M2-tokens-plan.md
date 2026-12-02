@@ -328,3 +328,22 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
 - The spacing section of `/styleguide` shows wireframe pages on a phone,
   tablet and desktop, drawn to scale from these tokens, with the columns
   tinted.
+
+## 14. Action button colour and show-don't-tell (3 Dec 2026)
+
+- **Ellie's general rule: show, don't tell** where it can be done
+  elegantly (recorded in AGENTS.md). First example: the style guide's
+  "Replay" text buttons are now solid play-icon buttons.
+- **New colour role `action`** (plus `action-foreground` for the icon):
+  light `orange-500` `#DA5E1B` (existing tin), dark `sage-500` `#647C73`
+  (new tin). Icon on button: 3.7 light, 4.4 dark (needs 3); button on page:
+  3.5 light, 3.9 dark. White *text* on the light orange would fail (needs
+  4.5), so `action` is for icon-only buttons; buttons with words use
+  `accent-strong`.
+- **For M3:** the play button (no border, pill that hugs the icon, `action`
+  colour, soft shadow that lifts on hover) is temporary and lives in
+  `components/styleguide/motion-demo.tsx`. Fold it into the button
+  component as the icon-only "action" variant, with a component token
+  pointing at `action`, and replace the temporary one.
+- **Naming rules** for tokens (primitive family + step, roles by job,
+  component tokens from M3) are written at the top of `tokens/tokens.ts`.

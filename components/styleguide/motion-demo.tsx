@@ -1,5 +1,6 @@
 "use client";
 
+import { Play } from "lucide-react";
 import { useState } from "react";
 
 import { Reveal, type RevealPattern } from "@/components/motion/reveal";
@@ -57,14 +58,25 @@ function DropdownDemo() {
   );
 }
 
-function ReplayButton({ onClick }: { onClick: () => void }) {
+/**
+ * Play button that replays a demo. Temporary: built for /styleguide only.
+ * TODO(M3): fold into the button component as the icon-only "action"
+ * variant (no border, hugs the icon, `action` colour), then use that here.
+ */
+function ReplayButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
-      className="type-small rounded-round border border-border bg-surface px-4 py-2 font-semibold text-foreground hover:bg-secondary hover:text-secondary-foreground"
+      aria-label={`Replay ${label}`}
+      className="inline-flex shrink-0 items-center justify-center rounded-round bg-action px-6 py-2 text-action-foreground shadow-low transition-shadow duration-fast hover:shadow-medium"
       onClick={onClick}
       type="button"
     >
-      Replay
+      <Play
+        aria-hidden="true"
+        className="h-5 w-5"
+        fill="currentColor"
+        strokeLinejoin="round"
+      />
     </button>
   );
 }
@@ -93,7 +105,7 @@ export function MotionDemo() {
           <div className="grid gap-3 overflow-hidden" key={pattern}>
             <div className="flex items-center justify-between gap-4">
               <p className="type-body font-semibold">{pattern}</p>
-              <ReplayButton onClick={() => replay(pattern)} />
+              <ReplayButton label={pattern} onClick={() => replay(pattern)} />
             </div>
             <Reveal key={replays[pattern] ?? 0} pattern={pattern}>
               <DemoCard detail={description} label={pattern} />
@@ -107,7 +119,7 @@ export function MotionDemo() {
           <p className="type-body font-semibold">
             Stagger: flip-up cards appearing in sequence
           </p>
-          <ReplayButton onClick={() => replay("stagger")} />
+          <ReplayButton label="stagger" onClick={() => replay("stagger")} />
         </div>
         <div className="grid gap-4 tablet:grid-cols-4">
           {["01", "02", "03", "04"].map((label, index) => (
