@@ -35,6 +35,7 @@ Colours and fonts are the exception: they come from this repo (the greens, earth
 ## 3. Working with Ellie
 
 - Ellie is a product designer, not an engineer. Explain what you're doing and why in plain words, one step at a time. Don't assume she knows git, terminal or framework terms; when one is unavoidable, explain it in a short clause.
+- (Added 3 Dec 2026, at Ellie's request.) Earlier sessions still pitched things too technically. Pitch explanations at a smart layperson: she learns fast and wants to understand the important concepts, so use analogies (tokens are a paint chart; a branch is a draft copy; a pull request is asking for a review before the draft replaces the original), say briefly how something works, and keep file paths, commands and code out of the explanation unless she needs them to decide something. See "How to talk to Ellie" in AGENTS.md.
 - Show, don't tell: after a visible change, give her the preview link or a screenshot, and say what to look at.
 - Ask before anything hard to undo. Keep changes small.
 - Be honest about problems and trade-offs. Warm, no flattery.

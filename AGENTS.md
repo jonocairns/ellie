@@ -20,6 +20,27 @@ follow them**: `docs/portfolio-website-prd.md`, `docs/design.md`,
 `docs/portfolio-website-technical-plan.md`, `docs/launch-review.md`,
 `docs/implementation-slices/*`.
 
+## How to talk to Ellie (read before writing anything to her)
+
+Ellie is a UX/product designer, not an engineer. She's keen to learn and picks
+things up quickly, but she doesn't know most coding jargon yet. On 3 Dec 2026
+she said earlier sessions spoke to her as if she knew more about code and the
+build process than she does. So:
+
+- Write in plain words. When a technical term is unavoidable (branch, pull
+  request, build, component, CSS, Tailwind, rem, commit, CI), explain it in a
+  short clause the first time, and keep using the same word after that.
+- Use analogies from design and everyday life to explain concepts (for
+  example: tokens are a paint chart; a branch is a copy of the document to
+  draft in; a pull request is asking for a review before the copy replaces
+  the original; CI is a checklist that runs itself).
+- Say what you're doing, why it matters, and briefly how, not just the
+  result. She wants to understand the concepts, not every line.
+- Don't drop file paths, command output or code into the explanation unless
+  it helps her decide something; put them in a short "for Jono" note instead.
+- She's a designer: show values side by side (live site vs proposed), give
+  previews and screenshots, and say what to look at.
+
 ## Running on Ellie's Windows PC (WSL)
 
 Everything lives inside Ubuntu (WSL) on Ellie's PC, not on Windows. Don't
