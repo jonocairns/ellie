@@ -225,3 +225,26 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   sharp". pnpm 10 blocks dependency build scripts by default. Builds and
   `pnpm run ci` pass without it, so it was left alone; revisit only if image
   optimisation fails.
+- (2 Dec 2026) Since Next.js 16.4, `next dev` appends a "nextjs-agent-rules"
+  block to the end of this file. Keep it committed; deleting it just makes
+  `next dev` add it again.
+- (2 Dec 2026) Biome is pinned to `~2.4.x` in `package.json`. Biome 2.6 adds
+  Markdown formatting and new lint rules (for example `noSvgWithoutTitle`)
+  that fail `pnpm run ci` on existing docs and `app/icon.svg`. Upgrading Biome
+  is its own task: run `biome migrate`, decide on the new rules, and fix or
+  exclude the flagged files.
+- (2 Dec 2026) Known remaining `pnpm audit` warnings after the dependency
+  refresh: `vite` (via Vitest 4, test-only; needs Vitest 5),
+  `minimatch` (via Keystatic; needs a Keystatic release) and
+  `postcss-selector-parser` (via `@tailwindcss/typography`, build-time only).
+  Recheck in M6.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
