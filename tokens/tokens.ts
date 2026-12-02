@@ -135,7 +135,7 @@ export const breakpoints = {
   desktop: 1200,
 } as const;
 
-export type Breakpoint = "phone" | keyof typeof breakpoints;
+type Breakpoint = "phone" | keyof typeof breakpoints;
 
 /** Maximum widths, in px. Same as the live site. */
 export const widths = {

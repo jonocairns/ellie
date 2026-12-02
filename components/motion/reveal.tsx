@@ -12,15 +12,13 @@ type RevealProps = {
   /** slide-in only: come in from the end (right) or the start (left). */
   from?: "start" | "end";
   className?: string;
-  /** Change this value to play the animation again (used by /styleguide). */
-  replayKey?: number;
 };
 
 /**
  * Plays one of the named entrance patterns when the element scrolls into
  * view. Timings, curves and distances all come from the motion tokens; the
  * CSS lives in app/globals.css. Reduced motion turns every pattern into a
- * quick fade.
+ * quick fade. To play it again, re-mount it with a new React `key`.
  */
 export function Reveal({
   pattern,
@@ -28,21 +26,17 @@ export function Reveal({
   index = 0,
   from = "end",
   className,
-  replayKey = 0,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: replayKey restarts the animation on purpose.
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    setVisible(false);
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          // Wait a frame so a replay starts from the hidden state.
-          requestAnimationFrame(() => setVisible(true));
+          setVisible(true);
           observer.disconnect();
         }
       },
@@ -50,7 +44,7 @@ export function Reveal({
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [replayKey]);
+  }, []);
 
   return (
     <div

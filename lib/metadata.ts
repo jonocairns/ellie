@@ -23,6 +23,8 @@ type PageMetadataInput = {
   image?: string;
   ogTitle?: string;
   ogDescription?: string;
+  /** Hide the page from search engines (e.g. /styleguide). */
+  noIndex?: boolean;
 };
 
 export function pageMetadata({
@@ -32,6 +34,7 @@ export function pageMetadata({
   image,
   ogTitle,
   ogDescription,
+  noIndex = false,
 }: PageMetadataInput): Metadata {
   const url = new URL(path, SITE_URL);
   const socialTitle = ogTitle?.trim() ? ogTitle : title;
@@ -41,6 +44,7 @@ export function pageMetadata({
   return {
     metadataBase: new URL(SITE_URL),
     title,
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
     description,
     applicationName: SITE_NAME,
     alternates: {

@@ -11,7 +11,8 @@
       "!playwright-report",
       "!test-results",
       "!_build/source-assets",
-      "!**/*.mdoc"
+      "!**/*.mdoc",
+      "!app/tokens.css"
     ]
   },
   "formatter": {

@@ -28,6 +28,9 @@ const fromKeys = (keys: readonly string[], toValue: (key: string) => string) =>
 const config = {
   darkMode: ["class"],
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
+  // Always generate every type style, including ones only named in code
+  // (e.g. `type-${step}` on /styleguide), which Tailwind can't spot.
+  safelist: Object.keys(typeScale).map((step) => `type-${step}`),
   theme: {
     screens: fromKeys(Object.keys(breakpoints), (key) => {
       return `${breakpoints[key as keyof typeof breakpoints]}px`;

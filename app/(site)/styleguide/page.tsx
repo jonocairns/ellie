@@ -1,0 +1,331 @@
+import type { CSSProperties, ReactNode } from "react";
+
+import { MotionDemo } from "@/components/styleguide/motion-demo";
+import { pageMetadata } from "@/lib/metadata";
+import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
+import {
+  breakpoints,
+  type ColorRole,
+  colorRoles,
+  contrastPairs,
+  fontFamilies,
+  gutter,
+  motion,
+  radius,
+  shadows,
+  spacing,
+  typeScale,
+  widths,
+} from "@/tokens/tokens";
+
+/**
+ * Hidden style guide: every design token, in light and dark mode. Not in
+ * the nav or sitemap, and hidden from search engines.
+ */
+export const metadata = pageMetadata({
+  title: "Style guide | Ellie Earle",
+  description: "Design tokens for earle.co.nz.",
+  path: "/styleguide",
+  noIndex: true,
+});
+
+const modes = ["light", "dark"] as const;
+const roles = Object.keys(colorRoles) as ColorRole[];
+
+function Section({
+  id,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  title: string;
+  intro: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="grid gap-6 border-border border-t py-12">
+      <div className="grid max-w-content gap-2">
+        <h2 className="type-heading-2" id={id}>
+          {title}
+        </h2>
+        <p className="type-body text-muted-foreground">{intro}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function fontName(key: keyof typeof fontFamilies) {
+  return fontFamilies[key].split(",")[0].replaceAll('"', "").replace(" Variable", "");
+}
+
+export default function StyleguidePage() {
+  const spring = springCurve(motion.spring);
+
+  return (
+    <div className="container py-12">
+      <header className="grid max-w-content gap-4 pb-6">
+        <p className="type-small font-semibold uppercase tracking-wide text-accent-strong">
+          Style guide
+        </p>
+        <h1 className="type-display">Design tokens</h1>
+        <p className="type-body-large text-muted-foreground">
+          Every colour, text style, space, corner, shadow and animation the site is
+          allowed to use. Each value is defined once in tokens/tokens.ts; change it
+          there and it changes everywhere, including here.
+        </p>
+      </header>
+
+      <Section
+        id="colour"
+        intro="Role colours, named by their job. Each role points at a different paint tin in light and dark mode."
+        title="Colour"
+      >
+        <div className="grid gap-6 desktop:grid-cols-2">
+          {modes.map((mode) => (
+            <div
+              className={`${mode} rounded-large border border-border bg-background p-6 text-foreground`}
+              key={mode}
+            >
+              <p className="type-heading-3 pb-4">
+                {mode === "light" ? "Light mode" : "Dark mode"}
+              </p>
+              <ul className="grid gap-3 tablet:grid-cols-2">
+                {roles.map((role) => (
+                  <li className="flex items-center gap-3" key={role}>
+                    <span
+                      aria-hidden="true"
+                      className="h-10 w-10 shrink-0 rounded-small border border-border"
+                      style={{ background: `var(--color-${role})` }}
+                    />
+                    <span className="grid">
+                      <span className="type-small font-semibold">{role}</span>
+                      <span className="type-x-small text-muted-foreground">
+                        {roleHex(role, mode)}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="contrast"
+        intro={`Contrast ratio of every text and background pairing used on the site. WCAG AA asks for ${contrastMinimums.text} for normal text and ${contrastMinimums["large-text"]} for large text and interface parts. The build fails if any pairing drops below its minimum.`}
+        title="Contrast"
+      >
+        <div className="overflow-x-auto">
+          <table className="type-small w-full text-left">
+            <thead>
+              <tr className="border-border border-b">
+                <th className="py-2 pr-4" scope="col">
+                  Text
+                </th>
+                <th className="py-2 pr-4" scope="col">
+                  On
+                </th>
+                <th className="py-2 pr-4" scope="col">
+                  Needs
+                </th>
+                <th className="py-2 pr-4" scope="col">
+                  Light
+                </th>
+                <th className="py-2 pr-4" scope="col">
+                  Dark
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {contrastPairs.map((pair) => (
+                <tr className="border-border border-b" key={`${pair.text}-${pair.on}`}>
+                  <td className="py-2 pr-4">{pair.text}</td>
+                  <td className="py-2 pr-4">{pair.on}</td>
+                  <td className="py-2 pr-4">
+                    {contrastMinimums[pair.minimum]} ({pair.minimum})
+                  </td>
+                  {modes.map((mode) => {
+                    const ratio = contrastRatio(
+                      roleHex(pair.text, mode),
+                      roleHex(pair.on, mode),
+                    );
+                    const passes = ratio >= contrastMinimums[pair.minimum];
+                    return (
+                      <td className="py-2 pr-4" key={mode}>
+                        <span
+                          className={`${mode} inline-flex items-center gap-2 rounded-small px-2 py-1`}
+                          style={{
+                            background: `var(--color-${pair.on})`,
+                            color: `var(--color-${pair.text})`,
+                          }}
+                        >
+                          <span className="font-semibold">Aa</span>
+                          <span>{ratio.toFixed(2)}</span>
+                        </span>{" "}
+                        <span className={passes ? "" : "font-bold text-destructive"}>
+                          {passes ? "Pass" : "FAIL"}
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section
+        id="type"
+        intro={`Text styles, like Figma text styles. Use them as type-<name> classes. ${fontName("title")} is the accent font for main headings; ${fontName("body")} is for everything else. Resize the window to see sizes change at each breakpoint.`}
+        title="Type"
+      >
+        <div className="grid gap-8">
+          {Object.entries(typeScale).map(([step, spec]) => (
+            <div className="grid gap-2 border-border border-b pb-6" key={step}>
+              <p className={`type-${step}`}>
+                Making disconnected systems feel connected
+              </p>
+              <p className="type-small text-muted-foreground">
+                <span className="font-semibold text-foreground">type-{step}</span> ·{" "}
+                {fontName(spec.font)} {spec.weight} · phone {spec.size.phone}px · tablet{" "}
+                {spec.size.tablet}px · desktop {spec.size.desktop}px · line height{" "}
+                {spec.lineHeight} · letter spacing {spec.tracking}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="spacing"
+        intro={`One spacing scale on a ${spacing["1"]}px grid, for every gap, margin and padding. Use the number in class names, e.g. gap-6 is ${spacing["6"]}px.`}
+        title="Spacing"
+      >
+        <ul className="grid gap-3">
+          {Object.entries(spacing).map(([key, px]) => (
+            <li className="flex items-center gap-4" key={key}>
+              <span className="type-small w-16 shrink-0 font-semibold">{key}</span>
+              <span className="type-small w-16 shrink-0 text-muted-foreground">
+                {px}px
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-4 rounded-small bg-accent"
+                style={{ width: `var(--space-${key})` }}
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        id="radius"
+        intro="Corner radius: small, medium, large, and round for circles and pills."
+        title="Corners"
+      >
+        <div className="flex flex-wrap gap-6">
+          {Object.entries(radius).map(([key, px]) => (
+            <div className="grid justify-items-center gap-2" key={key}>
+              <span
+                aria-hidden="true"
+                className="h-24 w-24 border border-border bg-secondary"
+                style={{ borderRadius: `var(--radius-${key})` }}
+              />
+              <span className="type-small font-semibold">{key}</span>
+              <span className="type-x-small text-muted-foreground">
+                {key === "round" ? "circle / pill" : `${px}px`}
+              </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="shadow"
+        intro="Three heights above the page. Dark mode uses stronger shadows so they still show."
+        title="Shadows"
+      >
+        <div className="grid gap-6 desktop:grid-cols-2">
+          {modes.map((mode) => (
+            <div
+              className={`${mode} grid gap-6 rounded-large bg-background p-8 tablet:grid-cols-3`}
+              key={mode}
+            >
+              {Object.keys(shadows).map((key) => (
+                <div
+                  className="grid h-24 place-items-center rounded-medium bg-surface text-foreground"
+                  key={key}
+                  style={{ boxShadow: `var(--shadow-${key})` } as CSSProperties}
+                >
+                  <span className="type-small font-semibold">{key}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="layout"
+        intro="Phone is the base layout; tablet and desktop layouts start at these widths. Same as the live site."
+        title="Breakpoints and widths"
+      >
+        <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
+          <dt className="font-semibold">Phone</dt>
+          <dd>
+            up to {breakpoints.tablet - 1}px · side margin {gutter.phone}px
+          </dd>
+          <dt className="font-semibold">Tablet</dt>
+          <dd>
+            {breakpoints.tablet}px and up · side margin {gutter.tablet}px
+          </dd>
+          <dt className="font-semibold">Desktop</dt>
+          <dd>
+            {breakpoints.desktop}px and up · side margin {gutter.desktop}px
+          </dd>
+          <dt className="font-semibold">Content column</dt>
+          <dd>up to {widths.content}px wide</dd>
+          <dt className="font-semibold">Whole page</dt>
+          <dd>up to {widths.page}px wide</dd>
+        </dl>
+      </Section>
+
+      <Section
+        id="motion"
+        intro="Four entrance patterns built from a few shared settings. Change a setting in tokens/tokens.ts and every animation using it follows. With reduced motion switched on in your device settings, each pattern becomes a quick fade."
+        title="Motion"
+      >
+        <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
+          <dt className="font-semibold">Durations</dt>
+          <dd>
+            fast {motion.duration.fast}ms · base {motion.duration.base}ms · slow{" "}
+            {motion.duration.slow}ms
+          </dd>
+          <dt className="font-semibold">Easing</dt>
+          <dd>
+            out ({motion.easing.out.join(", ")}) · in-out (
+            {motion.easing["in-out"].join(", ")})
+          </dd>
+          <dt className="font-semibold">Spring</dt>
+          <dd>
+            settles in about {motion.spring.duration * 1000}ms, bounce{" "}
+            {motion.spring.bounce} (runs {spring.durationMs}
+            ms in total)
+          </dd>
+          <dt className="font-semibold">Stagger</dt>
+          <dd>{motion.stagger}ms between items</dd>
+          <dt className="font-semibold">Distances</dt>
+          <dd>
+            drop {motion.distance.drop}px · slide {motion.distance.slide}px · flip{" "}
+            {motion.flip.angle}° (perspective {motion.flip.perspective}px)
+          </dd>
+        </dl>
+        <MotionDemo />
+      </Section>
+    </div>
+  );
+}

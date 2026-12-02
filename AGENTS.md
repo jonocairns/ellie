@@ -276,6 +276,22 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   Recheck in M6.
 
 <!-- BEGIN:nextjs-agent-rules -->
+- (3 Dec 2026, M2) Design tokens live in `tokens/tokens.ts` (the only place
+  to change a design value). Run `pnpm tokens` afterwards to regenerate
+  `app/tokens.css`; a unit test fails if you forget. Tailwind's theme is
+  *replaced* with token names, so built-in classes like `text-sm`,
+  `bg-red-500` or `sm:` silently do nothing. Text uses `type-<step>`
+  classes; breakpoints are `tablet:` and `desktop:`.
+- (3 Dec 2026, M2) Tailwind only generates classes it sees written in full.
+  A class built in code (e.g. `type-${step}`) is invisible to it; the type
+  styles are safelisted in `tailwind.config.ts` for this reason.
+- (3 Dec 2026, M2) The token scripts run `.ts` files directly with Node 22's
+  built-in TypeScript support, so imports between them use `.ts` extensions
+  (`allowImportingTsExtensions` in tsconfig). `app/tokens.css` is excluded
+  from Biome so formatting doesn't make it differ from the generator.
+- (3 Dec 2026, M2) `pnpm tokens:check` skips Jono's placeholder pages listed
+  in `scripts/check-tokens.ts`. Remove each file from that list as it's
+  rebuilt; the list must be empty by the end of M4.
 
 ## This is NOT the Next.js you know
 

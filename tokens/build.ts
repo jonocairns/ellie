@@ -23,7 +23,7 @@ import {
 type Mode = "light" | "dark";
 
 /** px to rem, trimmed (16px = 1rem). */
-export function rem(px: number): string {
+function rem(px: number): string {
   if (px === 0) return "0";
   return `${Number((px / 16).toFixed(4))}rem`;
 }
