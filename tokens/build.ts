@@ -13,6 +13,7 @@ import {
   layoutGrid,
   letterSpacing,
   motion,
+  opacity,
   primitives,
   radius,
   shadows,
@@ -163,6 +164,7 @@ export function buildTokensCss(): string {
       `radius-${k}`,
       k === "round" ? `${v}px` : rem(v),
     ]),
+    ...Object.entries(opacity).map(([k, v]): [string, number] => [`opacity-${k}`, v]),
     ...Object.entries(stateLayers).map(([k, v]): [string, string] => [
       `state-layer-${k}`,
       `rgb(${v.color.join(" ")} / ${v.opacity})`,

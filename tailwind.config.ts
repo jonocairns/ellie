@@ -9,6 +9,7 @@ import {
   iconSize,
   letterSpacing,
   motion,
+  opacity,
   radius,
   shadows,
   spacing,
@@ -95,7 +96,9 @@ const config = {
       padding: "var(--layout-gutter)",
       screens: { desktop: `${widths.page}px` },
     },
-    extend: {},
+    extend: {
+      opacity: fromKeys(Object.keys(opacity), (key) => `var(--opacity-${key})`),
+    },
   },
   plugins: [
     require("@tailwindcss/typography"),
@@ -120,6 +123,7 @@ const config = {
           transitionTimingFunction: "var(--motion-easing-in-out)",
         },
         ".state-layer:hover::after": { opacity: "1" },
+        ".state-layer:disabled::after": { opacity: "0" },
       });
     }),
     // The layout grid: `layout-grid` splits its width into the token's

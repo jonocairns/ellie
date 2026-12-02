@@ -54,6 +54,13 @@ build process than she does. So:
   done elegantly: an icon instead of a word on a button (a play icon, not
   "Replay"), a drawing instead of a paragraph, a live example instead of
   a description. Keep an accessible name (aria-label) on icon-only controls.
+- **No clutter: say it once (Ellie's rule, 3 Dec 2026).** Ellie strongly
+  dislikes unnecessary content; she's working on making her design and
+  thinking more straightforward. In designs: never repeat what's already
+  visible (e.g. a title above a tile that already names itself), put
+  controls inside the thing they act on, cut descriptions that restate the
+  obvious. In messages to her: lead with the answer, keep it short, and
+  drop anything she doesn't need to act on or understand.
 - **Units: always px** (decided 3 Dec 2026). Talk about sizes in pixels,
   the unit Figma and the web both use; never pt (a print unit: 14pt is about
   18.7px). If Ellie says pt, she means px. The code stores rem (px ÷ 16)

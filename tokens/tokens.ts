@@ -313,6 +313,12 @@ export const stateLayers = {
   hover: { color: [0, 0, 0], opacity: 0.06 },
 } as const;
 
+/** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
+export const opacity = {
+  /** Controls that can't be used right now (e.g. play while playing). */
+  disabled: 0.16,
+} as const;
+
 /**
  * Icon sizes in px (height and width). Change one here and every icon of
  * that size follows. Used as `size-icon-<name>` classes.

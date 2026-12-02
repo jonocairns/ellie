@@ -12,6 +12,8 @@ type RevealProps = {
   /** slide-in only: come in from the end (right) or the start (left). */
   from?: "start" | "end";
   className?: string;
+  /** Called once the entrance animation has finished. */
+  onFinish?: () => void;
 };
 
 /**
@@ -26,6 +28,7 @@ export function Reveal({
   index = 0,
   from = "end",
   className,
+  onFinish,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -52,6 +55,11 @@ export function Reveal({
       data-reveal={pattern}
       data-reveal-from={pattern === "slide-in" ? from : undefined}
       data-visible={visible ? "" : undefined}
+      onTransitionEnd={(event) => {
+        if (event.target === event.currentTarget && event.propertyName === "opacity") {
+          onFinish?.();
+        }
+      }}
       ref={ref}
       style={{ "--reveal-index": index } as CSSProperties}
     >
