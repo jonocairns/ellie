@@ -305,3 +305,26 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
   - Follow-up (same day): the dropdown fade felt slightly over-corrected,
     so it now starts a third of the way through (`fadeStart: 0.35`, was
     0.5). The drawer can overlap the nav text very slightly as it appears.
+
+## 13. Layout grid and "DesignCeption" (3 Dec 2026)
+
+- **DesignCeption:** Ellie's name for the idea of eventually making the
+  style guide a public part of the site's showcase (the site showing how
+  it's designed). For now `/styleguide` stays hidden; making it public is a
+  later decision. Build it to a showcase standard with that in mind.
+- **New layout grid tokens** (`layoutGrid` in `tokens/tokens.ts`). Values
+  proposed by Claude; Ellie will tune them once pages are rebuilt (M4).
+
+  | | Phone | Tablet | Desktop |
+  | --- | --- | --- | --- |
+  | Columns | 4 | 8 | 12 |
+  | Gap between columns | 16px | 24px | 24px |
+  | Gutter (space at the screen edge) | 20px | 32px | 64px |
+
+  Content still stops at 996px wide; on wide screens the extra space goes
+  into the gutters. Components use the `layout-grid` class and `col-span-*`.
+  Names are our own (gutter = edge space, gap = between columns), not taken
+  from the reference picture Ellie shared, which was for the visual style.
+- The spacing section of `/styleguide` shows wireframe pages on a phone,
+  tablet and desktop, drawn to scale from these tokens, with the columns
+  tinted.

@@ -64,6 +64,11 @@ const config = {
       full: "100%",
       ...fromKeys(Object.keys(widths), (key) => `var(--width-${key})`),
     },
+    minWidth: {
+      "0": "0",
+      full: "100%",
+      ...fromKeys(Object.keys(widths), (key) => `var(--width-${key})`),
+    },
     transitionDuration: {
       ...fromKeys(
         Object.keys(motion.duration),
@@ -78,7 +83,7 @@ const config = {
     transitionDelay: {},
     container: {
       center: true,
-      padding: "var(--gutter)",
+      padding: "var(--layout-gutter)",
       screens: { desktop: `${widths.page}px` },
     },
     extend: {},
@@ -86,6 +91,17 @@ const config = {
   plugins: [
     require("@tailwindcss/typography"),
     require("tailwindcss-animate"),
+    // The layout grid: `layout-grid` splits its width into the token's
+    // columns (4 / 8 / 12) with the token's gap. Children use col-span-*.
+    plugin(({ addComponents }) => {
+      addComponents({
+        ".layout-grid": {
+          display: "grid",
+          gridTemplateColumns: "repeat(var(--layout-columns), minmax(0, 1fr))",
+          columnGap: "var(--layout-gap)",
+        },
+      });
+    }),
     // Type styles, like Figma text styles: `type-display`, `type-body`, ...
     plugin(({ addComponents }) => {
       addComponents(

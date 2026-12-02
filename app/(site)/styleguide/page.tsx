@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { LayoutGridDemo } from "@/components/styleguide/layout-grid-demo";
 import { MotionDemo } from "@/components/styleguide/motion-demo";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
@@ -9,7 +10,7 @@ import {
   colorRoles,
   contrastPairs,
   fontFamilies,
-  gutter,
+  layoutGrid,
   motion,
   radius,
   shadows,
@@ -221,6 +222,17 @@ export default function StyleguidePage() {
             </li>
           ))}
         </ul>
+        <div className="grid max-w-content gap-2 pt-6">
+          <h3 className="type-heading-3">Layout grid</h3>
+          <p className="type-body text-muted-foreground">
+            Pages sit on a column grid: {layoutGrid.columns.phone} columns on phones,{" "}
+            {layoutGrid.columns.tablet} on tablets and {layoutGrid.columns.desktop} on
+            desktops. Content snaps to whole columns, which keeps layouts lined up at
+            every size. Use the layout-grid class, and col-span-* on what&apos;s inside
+            it.
+          </p>
+        </div>
+        <LayoutGridDemo />
       </Section>
 
       <Section
@@ -278,15 +290,18 @@ export default function StyleguidePage() {
         <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
           <dt className="font-semibold">Phone</dt>
           <dd>
-            up to {breakpoints.tablet - 1}px · side margin {gutter.phone}px
+            up to {breakpoints.tablet - 1}px · gutter {layoutGrid.gutter.phone}px ·{" "}
+            {layoutGrid.columns.phone} columns
           </dd>
           <dt className="font-semibold">Tablet</dt>
           <dd>
-            {breakpoints.tablet}px and up · side margin {gutter.tablet}px
+            {breakpoints.tablet}px and up · gutter {layoutGrid.gutter.tablet}px ·{" "}
+            {layoutGrid.columns.tablet} columns
           </dd>
           <dt className="font-semibold">Desktop</dt>
           <dd>
-            {breakpoints.desktop}px and up · side margin {gutter.desktop}px
+            {breakpoints.desktop}px and up · gutter {layoutGrid.gutter.desktop}px ·{" "}
+            {layoutGrid.columns.desktop} columns
           </dd>
           <dt className="font-semibold">Content column</dt>
           <dd>up to {widths.content}px wide</dd>

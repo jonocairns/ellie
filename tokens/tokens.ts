@@ -147,8 +147,19 @@ export const widths = {
   page: 1600,
 } as const;
 
-/** Space between the page content and the screen edge, in px. */
-export const gutter = { phone: 20, tablet: 32, desktop: 64 } as const;
+/**
+ * The layout grid, in px:
+ * - `gutter`: space between the content and the screen edge.
+ * - `columns`: how many columns the content area is split into.
+ * - `gap`: space between columns.
+ * Content never gets wider than `widths.content`; on wide screens the
+ * extra space goes into the gutters.
+ */
+export const layoutGrid = {
+  gutter: { phone: 20, tablet: 32, desktop: 64 },
+  columns: { phone: 4, tablet: 8, desktop: 12 },
+  gap: { phone: 16, tablet: 24, desktop: 24 },
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Type                                                               */

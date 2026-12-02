@@ -9,7 +9,7 @@ import {
   colorRoles,
   fontFamilies,
   fontWeights,
-  gutter,
+  layoutGrid,
   letterSpacing,
   motion,
   primitives,
@@ -163,7 +163,9 @@ export function buildTokensCss(): string {
     ]),
     ["width-content", rem(widths.content)],
     ["width-page", rem(widths.page)],
-    ["gutter", rem(gutter.phone)],
+    ["layout-gutter", rem(layoutGrid.gutter.phone)],
+    ["layout-columns", layoutGrid.columns.phone],
+    ["layout-gap", rem(layoutGrid.gap.phone)],
     ...Object.entries(motion.duration).map(([k, v]): [string, string] => [
       `motion-duration-${k}`,
       `${v}ms`,
@@ -193,7 +195,12 @@ export function buildTokensCss(): string {
 
   const atBreakpoint = (name: "tablet" | "desktop") =>
     `@media (min-width: ${breakpoints[name]}px) {\n  :root {\n${declarations(
-      [...typeSizes(name), ["gutter", rem(gutter[name])]],
+      [
+        ...typeSizes(name),
+        ["layout-gutter", rem(layoutGrid.gutter[name])],
+        ["layout-columns", String(layoutGrid.columns[name])],
+        ["layout-gap", rem(layoutGrid.gap[name])],
+      ],
       "    ",
     )}\n  }\n}`;
 
