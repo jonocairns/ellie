@@ -2,6 +2,147 @@
 
 The role of this file is to describe common mistakes and confusion points that agents might encounter on this project. If you ever encounter something in the project that surprises you, please alert the developer working with you and indicate that this is the case in the AGENTS.md file to help prevent future agents from having the same issue.
 
+## Start here
+
+This project is a rebuild of Ellie Earle's portfolio (earle.co.nz, currently in
+Framer). Before touching anything, read:
+
+1. `docs/HANDOVER.md`: what's going on, how to work with Ellie, milestones M1
+   and M2 in detail.
+2. `docs/PRD.md`: the plan, the decisions and the milestones.
+
+Both are copies. The master versions live in Ellie's Google Drive (see
+`docs/HANDOVER.md` section 1a); if they seem out of date, ask Ellie.
+
+The current pages and content are Jono's May 2026 build: keep the technical
+setup, replace the design and content. These docs are **superseded, do not
+follow them**: `docs/portfolio-website-prd.md`, `docs/design.md`,
+`docs/portfolio-website-technical-plan.md`, `docs/launch-review.md`,
+`docs/implementation-slices/*`.
+
+## Running on Ellie's Windows PC (WSL)
+
+Everything lives inside Ubuntu (WSL) on Ellie's PC, not on Windows. Don't
+install or use Node on the Windows side.
+
+**Opening the project**
+
+1. Open the **Ubuntu** app from the Windows Start menu. A terminal window opens
+   in your Linux home folder.
+2. Go to the project folder: `cd ~/ellie`
+3. Start Claude Code: `claude`
+
+**Running the site yourself** (in an Ubuntu window, in `~/ellie`)
+
+- `nix develop` enters the project's toolchain (Node, pnpm, test browsers).
+  The prompt changes slightly; type `exit` to leave it. First run downloads
+  things and takes a few minutes; after that it's quick.
+- `pnpm install` fetches the project's building blocks. Run it after pulling
+  new changes.
+- `pnpm dev` starts the site. Open http://localhost:3000 in your Windows
+  browser. Press `Ctrl+C` in the Ubuntu window to stop it.
+- `pnpm run ci` runs all the checks (style, types, tests, unused code, build).
+  Run before every pull request.
+- One-off command without entering the shell: `nix develop -c pnpm dev`.
+
+**Where things are**
+
+- Project: `~/ellie` in Ubuntu (from Windows File Explorer:
+  `\\wsl$\Ubuntu\home\ellie\ellie`).
+- Supporting files (Google Drive): `/mnt/c/Users/eliza/My Drive/Documents/Employment & Career/03 Portfolio and CV work/`
+- GitHub: `jonocairns/ellie` (Jono's repo; Ellie is a collaborator). Ubuntu is
+  signed in to GitHub as `ellieearle` via the GitHub CLI (`gh auth status`).
+- Vercel: https://vercel.com/jonosma/ellie (Jono's account). Decided 2 Dec
+  2026: Ellie doesn't have access to the Vercel project and doesn't need it.
+  She can open preview links without signing in, and build status shows as
+  the "Vercel" check on each pull request (`gh pr checks <number>`). If a
+  Vercel build fails and the cause isn't clear from the code, ask Jono.
+
+**What's installed** (set up 2 Dec 2026): Ubuntu 26.04, git, GitHub CLI,
+Claude Code (`~/.local/bin/claude`), and Nix (multi-user install) with flakes
+switched on in `~/.config/nix/nix.conf`. Node and pnpm come only from
+`nix develop`.
+
+## Rules of the house (PRD section 4)
+
+1. **Robust before fancy.** A clean, tested, conventional codebase first;
+   flourishes are layered on top and never load-bearing.
+2. **One source of truth for every design decision.** Every colour, type step,
+   spacing step, radius, shadow, breakpoint, motion duration, easing and
+   stagger is a named token defined once. Components use tokens only. If a
+   value isn't a token, it doesn't ship; a check fails the build if a raw value
+   (hex colour, px font size, arbitrary Tailwind value, hard-coded duration)
+   sneaks into a component.
+3. **Same thing, same behaviour.** Variants are named and documented, never
+   one-off tweaks.
+4. **Content separate from layout.** Case studies, blog posts, testimonials and
+   work cards are structured content files; templates render them.
+5. **Easy to change your mind.** Categories, sections and navigation come from
+   config and content.
+6. **Accessible and motion-respectful by default.** WCAG 2.2 AA in light and
+   dark mode, keyboard support, alt text required by the content schema, a
+   reduced-motion version of every animation.
+7. **Honest content.** Describe only what Ellie has actually done; never
+   overstate scope or seniority.
+
+## Where decisions come from
+
+When things disagree, this order wins:
+
+1. Ellie's instructions in the chat.
+2. `docs/PRD.md`.
+3. The live Framer site (https://earle.co.nz): structure and navigation,
+   content, layouts at each breakpoint, components, interactions, animations.
+4. This repo's existing code: technical setup only.
+
+Exceptions: colours and fonts come from this repo (`app/globals.css` palette,
+light and dark; Plus Jakarta Sans and Newsreader). Scales for type, spacing,
+radius, shadow and motion are set fresh (PRD section 6).
+
+## Stop and ask Ellie first
+
+Ellie will loop in Jono. Don't change, or try to "fix", any of these without
+asking:
+
+- Vercel project settings, environment variables, domains or DNS.
+- Secrets, keys or tokens of any kind. Never print, paste or commit them. If a
+  command needs one and it's missing, stop and say so.
+- Keystatic's GitHub storage and sign-in setup (`keystatic.config.ts`, the
+  GitHub app, `app/api/keystatic`).
+- The Nix setup (`flake.nix`, `flake.lock`, `.envrc`) and the CI workflow
+  (`.github/workflows/ci.yml`), apart from checks the PRD asks for, added
+  through a pull request.
+- Anything that rewrites history or deletes work: force-push, deleting
+  branches, resetting `main`.
+
+## Git rules
+
+- Never commit straight to `main`. Work on a branch named per milestone (e.g.
+  `rebuild/m2-tokens`), commit in small steps with clear messages, and open a
+  pull request to `main`. Jono reviews before merging.
+- Run `pnpm run ci` before every pull request; fix failures rather than
+  skipping checks.
+- Share each pull request's Vercel preview link with Ellie and wait for her OK
+  on anything visual.
+- When something surprises you, add a line under "Surprise Notes" below.
+
+## Milestones (PRD section 9)
+
+| # | Milestone | Done when |
+| --- | --- | --- |
+| M0 | PRD signed off | Ellie has reviewed the PRD and settled every [DECIDE]. |
+| M1 | Project set up | Claude Code set up on Ellie's PC; rules of the house in AGENTS.md; old planning docs marked superseded; a preview deploy works. |
+| M2 | Design tokens | All tokens defined and shown on `/styleguide`; token check running. |
+| M3 | Component library | Nav with dropdown, footer and back-to-top, buttons, cards, testimonial, case study section, image group, video; each in the style guide in all states and breakpoints. |
+| M4 | Page templates and content models | Home, work index, case study, other work, blog index and blog post templates render from sample content. |
+| M5 | Content migrated | All content moved, cleaned up, with alt text; images and video self-hosted. |
+| M6 | Quality pass | Accessibility, performance, SEO and cross-device checks pass; Ellie has reviewed every page on phone, tablet and desktop, light and dark. |
+| M7 | Launch | earle.co.nz points at the new site; old URLs redirect. |
+| M8 | Framer retired | Framer cancelled after a week of the new site running cleanly. |
+
+No page work starts before the tokens (M2) exist. End every session with a
+three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
+
 ## Project Guidance
 
 - The Next.js app lives at the repository root. Do not scaffold a nested app
@@ -13,8 +154,9 @@ The role of this file is to describe common mistakes and confusion points that a
   `pnpm`.
 - Keep public route metadata centralized through `lib/metadata.ts` unless a
   route has a clear reason to diverge.
-- Playwright and Knip are available as local scripts, but are not blocking CI in
-  the first foundation slice.
+- Knip runs as part of `pnpm run ci` (and so in CI). Playwright (`pnpm test:ui`)
+  is local only for now; the PRD asks for axe accessibility checks via
+  Playwright in CI later.
 
 ## Surprise Notes
 
@@ -61,3 +203,14 @@ The role of this file is to describe common mistakes and confusion points that a
 - `next build` may rewrite `next-env.d.ts` from `.next/dev/types/routes.d.ts`
   to `.next/types/routes.d.ts`. Treat this as generated churn unless the task is
   intentionally updating Next route type generation.
+- (2 Dec 2026, WSL setup) Nix flakes are switched on per user in
+  `~/.config/nix/nix.conf`, not in `/etc/nix/nix.conf`. If `nix develop` says
+  "experimental feature 'flakes' is disabled", that file is missing.
+- (2 Dec 2026, WSL setup) A shell that was already open when Nix was installed
+  can't find `nix`; open a new Ubuntu window. An agent shell that inherited
+  `__ETC_PROFILE_NIX_SOURCED=1` can add `/nix/var/nix/profiles/default/bin` to
+  `PATH` instead.
+- (2 Dec 2026, WSL setup) `pnpm install` warns "Ignored build scripts:
+  sharp". pnpm 10 blocks dependency build scripts by default. Builds and
+  `pnpm run ci` pass without it, so it was left alone; revisit only if image
+  optimisation fails.
