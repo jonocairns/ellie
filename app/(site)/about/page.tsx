@@ -204,7 +204,7 @@ export default async function AboutPage() {
               {cvHref ? (
                 <Button asChild variant="accent">
                   <a download href={cvHref}>
-                    Download CV PDF
+                    Download CV
                   </a>
                 </Button>
               ) : null}
