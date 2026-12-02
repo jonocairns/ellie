@@ -1,0 +1,202 @@
+/**
+ * Turns tokens/tokens.ts into CSS custom properties (app/tokens.css), and
+ * provides the maths the style guide and tests share: contrast ratios and
+ * the spring curve. Run `pnpm tokens` after changing tokens.ts; a unit test
+ * fails if app/tokens.css is out of date.
+ */
+import {
+  breakpoints,
+  colorRoles,
+  fontFamilies,
+  fontWeights,
+  gutter,
+  letterSpacing,
+  motion,
+  primitives,
+  radius,
+  shadows,
+  spacing,
+  typeScale,
+  widths,
+} from "./tokens.ts";
+
+type Mode = "light" | "dark";
+
+/** px to rem, trimmed (16px = 1rem). */
+export function rem(px: number): string {
+  if (px === 0) return "0";
+  return `${Number((px / 16).toFixed(4))}rem`;
+}
+
+/** The hex value a role resolves to in a mode. */
+export function roleHex(role: keyof typeof colorRoles, mode: Mode): string {
+  return primitives[colorRoles[role][mode]];
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  const value = Number.parseInt(hex.replace("#", ""), 16);
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+}
+
+function relativeLuminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map((channel) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio between two hex colours (1 to 21). */
+export function contrastRatio(a: string, b: string): number {
+  const [light, dark] = [relativeLuminance(a), relativeLuminance(b)].sort(
+    (x, y) => y - x,
+  );
+  return (light + 0.05) / (dark + 0.05);
+}
+
+export const contrastMinimums = { text: 4.5, "large-text": 3, ui: 3 } as const;
+
+/**
+ * A spring as a CSS `linear()` curve. Uses the same duration-and-bounce
+ * model as the Motion library: stiffness = (2π / duration)², damping ratio
+ * = 1 − bounce. Returns the curve and how long it runs until it has
+ * visibly settled (within 0.1% of the end).
+ */
+export function springCurve({
+  duration,
+  bounce,
+}: {
+  duration: number;
+  bounce: number;
+}): {
+  easing: string;
+  durationMs: number;
+} {
+  const omega = (2 * Math.PI) / duration;
+  const zeta = Math.min(Math.max(1 - bounce, 0.05), 1);
+  const tolerance = 0.001;
+  let position: (t: number) => number;
+  let settle: number;
+  if (zeta < 1) {
+    const omegaD = omega * Math.sqrt(1 - zeta * zeta);
+    const ratio = (zeta * omega) / omegaD;
+    position = (t) =>
+      1 -
+      Math.exp(-zeta * omega * t) *
+        (Math.cos(omegaD * t) + ratio * Math.sin(omegaD * t));
+    settle = Math.log(Math.sqrt(1 + ratio * ratio) / tolerance) / (zeta * omega);
+  } else {
+    position = (t) => 1 - Math.exp(-omega * t) * (1 + omega * t);
+    settle = 0;
+    while (1 - position(settle) > tolerance) settle += 0.005;
+  }
+  const samples = 40;
+  const points: string[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const value = i === samples ? 1 : position((settle * i) / samples);
+    points.push(String(Number(value.toFixed(4))));
+  }
+  return {
+    easing: `linear(${points.join(", ")})`,
+    durationMs: Math.round(settle * 1000),
+  };
+}
+
+function declarations(
+  entries: Array<[string, string | number]>,
+  indent = "  ",
+): string {
+  return entries.map(([name, value]) => `${indent}--${name}: ${value};`).join("\n");
+}
+
+function modeBlock(mode: Mode): string {
+  const entries: Array<[string, string]> = [];
+  for (const role of Object.keys(colorRoles) as Array<keyof typeof colorRoles>) {
+    entries.push([`color-${role}`, roleHex(role, mode)]);
+  }
+  for (const [name, value] of Object.entries(shadows)) {
+    entries.push([`shadow-${name}`, value[mode]]);
+  }
+  return declarations(entries);
+}
+
+function typeSizes(
+  breakpoint: "phone" | "tablet" | "desktop",
+): Array<[string, string]> {
+  return Object.entries(typeScale).map(([step, spec]) => [
+    `type-${step}-size`,
+    rem(spec.size[breakpoint]),
+  ]);
+}
+
+export function buildTokensCss(): string {
+  const spring = springCurve(motion.spring);
+  const base: Array<[string, string | number]> = [
+    ["font-title", fontFamilies.title],
+    ["font-body", fontFamilies.body],
+    ...Object.entries(fontWeights).map(([k, v]): [string, number] => [
+      `font-weight-${k}`,
+      v,
+    ]),
+    ...Object.entries(letterSpacing).map(([k, v]): [string, string] => [
+      `tracking-${k}`,
+      v,
+    ]),
+    ...typeSizes("phone"),
+    ...Object.entries(typeScale).flatMap(
+      ([step, spec]): Array<[string, string | number]> => [
+        [`type-${step}-line-height`, spec.lineHeight],
+        [`type-${step}-font`, `var(--font-${spec.font})`],
+        [`type-${step}-weight`, `var(--font-weight-${spec.weight})`],
+        [`type-${step}-tracking`, `var(--tracking-${spec.tracking})`],
+      ],
+    ),
+    ...Object.entries(spacing).map(([k, v]): [string, string] => [
+      `space-${k}`,
+      rem(v),
+    ]),
+    ...Object.entries(radius).map(([k, v]): [string, string] => [
+      `radius-${k}`,
+      k === "round" ? `${v}px` : rem(v),
+    ]),
+    ["width-content", rem(widths.content)],
+    ["width-page", rem(widths.page)],
+    ["gutter", rem(gutter.phone)],
+    ...Object.entries(motion.duration).map(([k, v]): [string, string] => [
+      `motion-duration-${k}`,
+      `${v}ms`,
+    ]),
+    ...Object.entries(motion.easing).map(([k, v]): [string, string] => [
+      `motion-easing-${k}`,
+      `cubic-bezier(${v.join(", ")})`,
+    ]),
+    ["motion-easing-spring", spring.easing],
+    ["motion-duration-spring", `${spring.durationMs}ms`],
+    ["motion-stagger", `${motion.stagger}ms`],
+    ["motion-distance-drop", rem(motion.distance.drop)],
+    ["motion-distance-slide", rem(motion.distance.slide)],
+    ["motion-flip-angle", `${motion.flip.angle}deg`],
+    ["motion-flip-perspective", rem(motion.flip.perspective)],
+  ];
+
+  const atBreakpoint = (name: "tablet" | "desktop") =>
+    `@media (min-width: ${breakpoints[name]}px) {\n  :root {\n${declarations(
+      [...typeSizes(name), ["gutter", rem(gutter[name])]],
+      "    ",
+    )}\n  }\n}`;
+
+  return [
+    "/* Generated from tokens/tokens.ts by `pnpm tokens`. Do not edit by hand. */",
+    "",
+    `:root,\n.light {\n${modeBlock("light")}\n}`,
+    "",
+    `.dark {\n${modeBlock("dark")}\n}`,
+    "",
+    `:root {\n${declarations(base)}\n}`,
+    "",
+    atBreakpoint("tablet"),
+    "",
+    atBreakpoint("desktop"),
+    "",
+  ].join("\n");
+}

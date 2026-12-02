@@ -1,0 +1,337 @@
+/**
+ * Design tokens: the single source of truth for every design value.
+ *
+ * Plain-language summary: this file is the site's paint chart and type
+ * spec. Components never use raw values; they use the names defined here.
+ * `pnpm tokens` turns this file into `app/tokens.css` (what the browser
+ * reads), and `tailwind.config.ts` reads it to offer only these names.
+ *
+ * Units: sizes are written in px here because that's how we talk about them
+ * (decided 3 Dec 2026). The generator converts them to rem (px ÷ 16) so
+ * text grows with the visitor's browser text-size setting.
+ *
+ * Decisions and the comparison with the live Framer site:
+ * docs/M2-tokens-plan.md.
+ *
+ * This file must not import anything: it is read by Node scripts, Tailwind
+ * and Next.js alike.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Colour                                                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Primitives: the paint tins, named by what they are. Taken from Jono's
+ * palette (app/globals.css before M2). Components never use these
+ * directly; they use the roles below.
+ */
+export const primitives = {
+  "cream-50": "#FEFDFB",
+  "cream-100": "#FCFBF8",
+  "cream-200": "#FAF6F0",
+  "cream-300": "#F4EFE7",
+  "cream-400": "#F0EAE0",
+  "cream-500": "#EAE5DC",
+  "sand-500": "#D2C9BC",
+  "sand-600": "#C3BBAC",
+  "peach-200": "#F9E2C7",
+  "gold-400": "#EAB475",
+  "orange-400": "#EE8649",
+  "orange-500": "#DA5E1B",
+  "orange-700": "#AC4A15",
+  "slate-600": "#465857",
+  "green-600": "#183E3D",
+  "green-700": "#344B4A",
+  "green-750": "#223433",
+  "green-800": "#1A2D2C",
+  "green-850": "#142424",
+  "green-900": "#122121",
+  "green-950": "#0D1C1B",
+  "red-400": "#E45353",
+  "red-600": "#CA2121",
+} as const;
+
+export type Primitive = keyof typeof primitives;
+
+/**
+ * Roles: the jobs colours do, named by purpose. Each role points at a
+ * primitive in light mode and in dark mode. "foreground" means the text
+ * colour used on top of the matching background.
+ */
+export const colorRoles = {
+  background: { light: "cream-200", dark: "green-950" },
+  foreground: { light: "green-900", dark: "cream-300" },
+  surface: { light: "cream-100", dark: "green-850" },
+  "surface-raised": { light: "cream-50", dark: "green-800" },
+  "surface-subtle": { light: "cream-400", dark: "green-750" },
+  card: { light: "cream-100", dark: "green-850" },
+  "card-foreground": { light: "green-900", dark: "cream-300" },
+  popover: { light: "cream-100", dark: "green-850" },
+  "popover-foreground": { light: "green-900", dark: "cream-300" },
+  primary: { light: "green-600", dark: "gold-400" },
+  "primary-foreground": { light: "cream-200", dark: "green-950" },
+  secondary: { light: "peach-200", dark: "green-750" },
+  "secondary-foreground": { light: "green-900", dark: "cream-300" },
+  muted: { light: "cream-500", dark: "green-750" },
+  "muted-foreground": { light: "slate-600", dark: "sand-600" },
+  /** Bright orange: large text, icons and decoration only in light mode. */
+  accent: { light: "orange-500", dark: "orange-400" },
+  "accent-foreground": { light: "green-950", dark: "green-950" },
+  /** Darker orange for small text and orange buttons (decided 3 Dec 2026). */
+  "accent-strong": { light: "orange-700", dark: "orange-400" },
+  "accent-strong-foreground": { light: "cream-200", dark: "green-950" },
+  destructive: { light: "red-600", dark: "red-400" },
+  "destructive-foreground": { light: "cream-200", dark: "green-950" },
+  /** Decorative lines and card edges (not for form fields). */
+  border: { light: "sand-500", dark: "green-700" },
+  input: { light: "sand-500", dark: "green-700" },
+  /** Keyboard focus outline. */
+  ring: { light: "orange-500", dark: "gold-400" },
+} as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
+
+export type ColorRole = keyof typeof colorRoles;
+
+/**
+ * Text and background pairings that appear on the site, with the WCAG AA
+ * minimum each must meet: "text" 4.5, "large-text" 3 (24px+, or 18.66px+
+ * bold), "ui" 3 (icons, focus outlines, button edges). A unit test fails
+ * the build if any pairing drops below its minimum in either mode, and the
+ * style guide shows every ratio.
+ */
+export const contrastPairs: ReadonlyArray<{
+  text: ColorRole;
+  on: ColorRole;
+  minimum: "text" | "large-text" | "ui";
+}> = [
+  { text: "foreground", on: "background", minimum: "text" },
+  { text: "foreground", on: "surface", minimum: "text" },
+  { text: "foreground", on: "surface-subtle", minimum: "text" },
+  { text: "card-foreground", on: "card", minimum: "text" },
+  { text: "muted-foreground", on: "background", minimum: "text" },
+  { text: "muted-foreground", on: "surface", minimum: "text" },
+  { text: "muted-foreground", on: "surface-subtle", minimum: "text" },
+  { text: "primary", on: "background", minimum: "text" },
+  { text: "primary-foreground", on: "primary", minimum: "text" },
+  { text: "secondary-foreground", on: "secondary", minimum: "text" },
+  { text: "accent-strong", on: "background", minimum: "text" },
+  { text: "accent-strong", on: "surface", minimum: "text" },
+  { text: "accent-strong", on: "surface-subtle", minimum: "text" },
+  { text: "accent-strong-foreground", on: "accent-strong", minimum: "text" },
+  { text: "destructive", on: "background", minimum: "text" },
+  { text: "accent", on: "background", minimum: "large-text" },
+  { text: "accent", on: "surface", minimum: "large-text" },
+  { text: "accent-foreground", on: "accent", minimum: "text" },
+  { text: "ring", on: "background", minimum: "ui" },
+];
+
+/* ------------------------------------------------------------------ */
+/* Breakpoints and layout                                             */
+/* ------------------------------------------------------------------ */
+
+/** Phone is the base (up to 990px); these are where larger layouts start. */
+export const breakpoints = {
+  tablet: 991,
+  desktop: 1200,
+} as const;
+
+export type Breakpoint = "phone" | keyof typeof breakpoints;
+
+/** Maximum widths, in px. Same as the live site. */
+export const widths = {
+  content: 996,
+  page: 1600,
+} as const;
+
+/** Space between the page content and the screen edge, in px. */
+export const gutter = { phone: 20, tablet: 32, desktop: 64 } as const;
+
+/* ------------------------------------------------------------------ */
+/* Type                                                               */
+/* ------------------------------------------------------------------ */
+
+export const fontFamilies = {
+  /** Accent font for main headings only (decided 3 Dec 2026). */
+  title: '"Newsreader Variable", Georgia, serif',
+  /** Everything else: body, nav, labels, buttons, smaller headings. */
+  body: '"Plus Jakarta Sans Variable", Arial, sans-serif',
+} as const;
+
+export const fontWeights = {
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+} as const;
+
+/** Letter spacing. `wide` is for uppercase labels like "CASE STUDY 03". */
+export const letterSpacing = {
+  tight: "-0.02em",
+  normal: "0em",
+  wide: "0.04em",
+} as const;
+
+type TypeStep = {
+  /** Font size in px at each breakpoint. */
+  size: Record<Breakpoint, number>;
+  /** Line height as a multiple of the font size. */
+  lineHeight: number;
+  font: keyof typeof fontFamilies;
+  weight: keyof typeof fontWeights;
+  tracking: keyof typeof letterSpacing;
+};
+
+/** The type scale: like Figma text styles. Used as `type-<name>` classes. */
+export const typeScale = {
+  display: {
+    size: { phone: 30, tablet: 36, desktop: 42 },
+    lineHeight: 1.3,
+    font: "title",
+    weight: "medium",
+    tracking: "tight",
+  },
+  "heading-1": {
+    size: { phone: 28, tablet: 32, desktop: 40 },
+    lineHeight: 1.25,
+    font: "title",
+    weight: "medium",
+    tracking: "tight",
+  },
+  "heading-2": {
+    size: { phone: 24, tablet: 26, desktop: 30 },
+    lineHeight: 1.3,
+    font: "body",
+    weight: "semibold",
+    tracking: "tight",
+  },
+  "heading-3": {
+    size: { phone: 20, tablet: 22, desktop: 24 },
+    lineHeight: 1.35,
+    font: "body",
+    weight: "semibold",
+    tracking: "normal",
+  },
+  "body-large": {
+    size: { phone: 18, tablet: 20, desktop: 20 },
+    lineHeight: 1.5,
+    font: "body",
+    weight: "regular",
+    tracking: "normal",
+  },
+  body: {
+    size: { phone: 16, tablet: 18, desktop: 18 },
+    lineHeight: 1.5,
+    font: "body",
+    weight: "regular",
+    tracking: "normal",
+  },
+  small: {
+    size: { phone: 14, tablet: 14, desktop: 14 },
+    lineHeight: 1.5,
+    font: "body",
+    weight: "regular",
+    tracking: "normal",
+  },
+  /** Occasional use only; not for essential reading (decided 3 Dec 2026). */
+  "x-small": {
+    size: { phone: 12, tablet: 12, desktop: 12 },
+    lineHeight: 1.5,
+    font: "body",
+    weight: "regular",
+    tracking: "normal",
+  },
+} as const satisfies Record<string, TypeStep>;
+
+/* ------------------------------------------------------------------ */
+/* Spacing, radius, shadow                                            */
+/* ------------------------------------------------------------------ */
+
+/** Spacing scale on a 4px grid. Key = Tailwind name, value = px. */
+export const spacing = {
+  "0": 0,
+  "1": 4,
+  "2": 8,
+  "3": 12,
+  "4": 16,
+  "5": 20,
+  "6": 24,
+  "8": 32,
+  "10": 40,
+  "12": 48,
+  "16": 64,
+  "20": 80,
+  "24": 96,
+} as const;
+
+/** Corner radius in px. `round` makes circles and pill shapes. */
+export const radius = {
+  none: 0,
+  small: 10,
+  medium: 20,
+  large: 30,
+  round: 9999,
+} as const;
+
+/**
+ * Shadows: three heights above the page. Light mode is tinted with the
+ * dark green (18 33 33) so it sits naturally on cream; dark mode uses
+ * stronger black so it still shows on a dark page.
+ */
+export const shadows = {
+  low: {
+    light: "0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.3)",
+  },
+  medium: {
+    light:
+      "0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 4px 8px -2px rgb(0 0 0 / 0.35), 0 12px 24px -6px rgb(0 0 0 / 0.45)",
+  },
+  high: {
+    light:
+      "0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1), 0 24px 48px -12px rgb(18 33 33 / 0.18)",
+    dark: "0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.55)",
+  },
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * All motion settings. Change a value here and every animation that uses
+ * it changes. The style guide has replay buttons to compare.
+ */
+export const motion = {
+  /** Durations in milliseconds. */
+  duration: {
+    fast: 200,
+    base: 400,
+    slow: 600,
+  },
+  /** Speed curves, as CSS cubic-bezier values. */
+  easing: {
+    /** Starts quickly, settles gently. Entrances. */
+    out: [0, 0, 0.24, 1],
+    /** Gentle at both ends. Hover colour changes. */
+    "in-out": [0.45, 0, 0.55, 1],
+  },
+  /**
+   * Spring: settles with a slight bounce, like the live site's
+   * "bounce 0.2" spring. `duration` is how long it takes to look settled
+   * (seconds); `bounce` is 0 (none) to 1 (very bouncy). The generator turns
+   * this into a CSS curve and a total running time.
+   */
+  spring: { duration: 0.4, bounce: 0.2 },
+  /** Delay between items in a group, in milliseconds. */
+  stagger: 100,
+  /** How far things move when they appear. */
+  distance: {
+    /** slide-down starts this far above its final position (px). */
+    drop: 120,
+    /** slide-in starts this far to the side (px). */
+    slide: 240,
+  },
+  /** flip-up: starting tilt in degrees and the 3D perspective in px. */
+  flip: { angle: 40, perspective: 1200 },
+} as const;

@@ -1,69 +1,107 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
+
+import {
+  breakpoints,
+  colorRoles,
+  fontFamilies,
+  fontWeights,
+  letterSpacing,
+  motion,
+  radius,
+  shadows,
+  spacing,
+  typeScale,
+  widths,
+} from "./tokens/tokens.ts";
+
+/**
+ * Tailwind offers only the design tokens (tokens/tokens.ts). Theme keys are
+ * replaced, not extended, so Tailwind's built-in colours, sizes and spacing
+ * don't exist and can't be used by accident. Values point at the CSS
+ * custom properties in app/tokens.css, so light/dark mode and breakpoints
+ * switch automatically.
+ */
+const fromKeys = (keys: readonly string[], toValue: (key: string) => string) =>
+  Object.fromEntries(keys.map((key) => [key, toValue(key)]));
 
 const config = {
   darkMode: ["class"],
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
+    screens: fromKeys(Object.keys(breakpoints), (key) => {
+      return `${breakpoints[key as keyof typeof breakpoints]}px`;
+    }),
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      inherit: "inherit",
+      ...fromKeys(Object.keys(colorRoles), (role) => `var(--color-${role})`),
+    },
+    spacing: fromKeys(Object.keys(spacing), (key) => `var(--space-${key})`),
+    borderRadius: fromKeys(Object.keys(radius), (key) => `var(--radius-${key})`),
+    boxShadow: {
+      none: "none",
+      ...fromKeys(Object.keys(shadows), (key) => `var(--shadow-${key})`),
+    },
+    // Text sizes come only from the type styles (`type-*` classes below).
+    fontSize: {},
+    lineHeight: {},
+    fontFamily: fromKeys(Object.keys(fontFamilies), (key) => `var(--font-${key})`),
+    fontWeight: fromKeys(
+      Object.keys(fontWeights),
+      (key) => `var(--font-weight-${key})`,
+    ),
+    letterSpacing: fromKeys(
+      Object.keys(letterSpacing),
+      (key) => `var(--tracking-${key})`,
+    ),
+    maxWidth: {
+      none: "none",
+      full: "100%",
+      ...fromKeys(Object.keys(widths), (key) => `var(--width-${key})`),
+    },
+    transitionDuration: {
+      ...fromKeys(
+        Object.keys(motion.duration),
+        (key) => `var(--motion-duration-${key})`,
+      ),
+      DEFAULT: "var(--motion-duration-fast)",
+    },
+    transitionTimingFunction: {
+      ...fromKeys(Object.keys(motion.easing), (key) => `var(--motion-easing-${key})`),
+      spring: "var(--motion-easing-spring)",
+      DEFAULT: "var(--motion-easing-in-out)",
+    },
+    transitionDelay: {},
     container: {
       center: true,
-      padding: "1.25rem",
-      screens: {
-        "2xl": "1180px",
-      },
+      padding: "var(--gutter)",
+      screens: { desktop: `${widths.page}px` },
     },
-    extend: {
-      colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        surface: {
-          DEFAULT: "hsl(var(--surface))",
-          raised: "hsl(var(--surface-raised))",
-          subtle: "hsl(var(--surface-subtle))",
-        },
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      fontFamily: {
-        sans: ["var(--font-sans)", "Arial", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-      },
-    },
+    extend: {},
   },
-  plugins: [require("@tailwindcss/typography"), require("tailwindcss-animate")],
+  plugins: [
+    require("@tailwindcss/typography"),
+    require("tailwindcss-animate"),
+    // Type styles, like Figma text styles: `type-display`, `type-body`, ...
+    plugin(({ addComponents }) => {
+      addComponents(
+        Object.fromEntries(
+          Object.keys(typeScale).map((step) => [
+            `.type-${step}`,
+            {
+              fontFamily: `var(--type-${step}-font)`,
+              fontSize: `var(--type-${step}-size)`,
+              lineHeight: `var(--type-${step}-line-height)`,
+              fontWeight: `var(--type-${step}-weight)`,
+              letterSpacing: `var(--type-${step}-tracking)`,
+            },
+          ]),
+        ),
+      );
+    }),
+  ],
 } satisfies Config;
 
 export default config;

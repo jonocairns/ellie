@@ -1,0 +1,225 @@
+/* Generated from tokens/tokens.ts by `pnpm tokens`. Do not edit by hand. */
+
+:root,
+.light {
+  --color-background: #faf6f0;
+  --color-foreground: #122121;
+  --color-surface: #fcfbf8;
+  --color-surface-raised: #fefdfb;
+  --color-surface-subtle: #f0eae0;
+  --color-card: #fcfbf8;
+  --color-card-foreground: #122121;
+  --color-popover: #fcfbf8;
+  --color-popover-foreground: #122121;
+  --color-primary: #183e3d;
+  --color-primary-foreground: #faf6f0;
+  --color-secondary: #f9e2c7;
+  --color-secondary-foreground: #122121;
+  --color-muted: #eae5dc;
+  --color-muted-foreground: #465857;
+  --color-accent: #da5e1b;
+  --color-accent-foreground: #0d1c1b;
+  --color-accent-strong: #ac4a15;
+  --color-accent-strong-foreground: #faf6f0;
+  --color-destructive: #ca2121;
+  --color-destructive-foreground: #faf6f0;
+  --color-border: #d2c9bc;
+  --color-input: #d2c9bc;
+  --color-ring: #da5e1b;
+  --shadow-low: 0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06);
+  --shadow-medium:
+    0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08),
+    0 12px 24px -6px rgb(18 33 33 / 0.12);
+  --shadow-high:
+    0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1),
+    0 24px 48px -12px rgb(18 33 33 / 0.18);
+}
+
+.dark {
+  --color-background: #0d1c1b;
+  --color-foreground: #f4efe7;
+  --color-surface: #142424;
+  --color-surface-raised: #1a2d2c;
+  --color-surface-subtle: #223433;
+  --color-card: #142424;
+  --color-card-foreground: #f4efe7;
+  --color-popover: #142424;
+  --color-popover-foreground: #f4efe7;
+  --color-primary: #eab475;
+  --color-primary-foreground: #0d1c1b;
+  --color-secondary: #223433;
+  --color-secondary-foreground: #f4efe7;
+  --color-muted: #223433;
+  --color-muted-foreground: #c3bbac;
+  --color-accent: #ee8649;
+  --color-accent-foreground: #0d1c1b;
+  --color-accent-strong: #ee8649;
+  --color-accent-strong-foreground: #0d1c1b;
+  --color-destructive: #e45353;
+  --color-destructive-foreground: #0d1c1b;
+  --color-border: #344b4a;
+  --color-input: #344b4a;
+  --color-ring: #eab475;
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.3);
+  --shadow-medium:
+    0 1px 2px rgb(0 0 0 / 0.3), 0 4px 8px -2px rgb(0 0 0 / 0.35),
+    0 12px 24px -6px rgb(0 0 0 / 0.45);
+  --shadow-high:
+    0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.4),
+    0 24px 48px -12px rgb(0 0 0 / 0.55);
+}
+
+:root {
+  --font-title: "Newsreader Variable", Georgia, serif;
+  --font-body: "Plus Jakarta Sans Variable", Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --type-display-size: 1.875rem;
+  --type-heading-1-size: 1.75rem;
+  --type-heading-2-size: 1.5rem;
+  --type-heading-3-size: 1.25rem;
+  --type-body-large-size: 1.125rem;
+  --type-body-size: 1rem;
+  --type-small-size: 0.875rem;
+  --type-x-small-size: 0.75rem;
+  --type-display-line-height: 1.3;
+  --type-display-font: var(--font-title);
+  --type-display-weight: var(--font-weight-medium);
+  --type-display-tracking: var(--tracking-tight);
+  --type-heading-1-line-height: 1.25;
+  --type-heading-1-font: var(--font-title);
+  --type-heading-1-weight: var(--font-weight-medium);
+  --type-heading-1-tracking: var(--tracking-tight);
+  --type-heading-2-line-height: 1.3;
+  --type-heading-2-font: var(--font-body);
+  --type-heading-2-weight: var(--font-weight-semibold);
+  --type-heading-2-tracking: var(--tracking-tight);
+  --type-heading-3-line-height: 1.35;
+  --type-heading-3-font: var(--font-body);
+  --type-heading-3-weight: var(--font-weight-semibold);
+  --type-heading-3-tracking: var(--tracking-normal);
+  --type-body-large-line-height: 1.5;
+  --type-body-large-font: var(--font-body);
+  --type-body-large-weight: var(--font-weight-regular);
+  --type-body-large-tracking: var(--tracking-normal);
+  --type-body-line-height: 1.5;
+  --type-body-font: var(--font-body);
+  --type-body-weight: var(--font-weight-regular);
+  --type-body-tracking: var(--tracking-normal);
+  --type-small-line-height: 1.5;
+  --type-small-font: var(--font-body);
+  --type-small-weight: var(--font-weight-regular);
+  --type-small-tracking: var(--tracking-normal);
+  --type-x-small-line-height: 1.5;
+  --type-x-small-font: var(--font-body);
+  --type-x-small-weight: var(--font-weight-regular);
+  --type-x-small-tracking: var(--tracking-normal);
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --radius-none: 0;
+  --radius-small: 0.625rem;
+  --radius-medium: 1.25rem;
+  --radius-large: 1.875rem;
+  --radius-round: 9999px;
+  --width-content: 62.25rem;
+  --width-page: 100rem;
+  --gutter: 1.25rem;
+  --motion-duration-fast: 200ms;
+  --motion-duration-base: 400ms;
+  --motion-duration-slow: 600ms;
+  --motion-easing-out: cubic-bezier(0, 0, 0.24, 1);
+  --motion-easing-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --motion-easing-spring: linear(
+    0,
+    0.0237,
+    0.0838,
+    0.1661,
+    0.2603,
+    0.3583,
+    0.4546,
+    0.5455,
+    0.6285,
+    0.7024,
+    0.7667,
+    0.8215,
+    0.8673,
+    0.9048,
+    0.935,
+    0.9587,
+    0.9769,
+    0.9905,
+    1.0003,
+    1.0071,
+    1.0114,
+    1.0139,
+    1.015,
+    1.0151,
+    1.0145,
+    1.0134,
+    1.0121,
+    1.0106,
+    1.0091,
+    1.0077,
+    1.0064,
+    1.0052,
+    1.0041,
+    1.0032,
+    1.0024,
+    1.0018,
+    1.0012,
+    1.0008,
+    1.0005,
+    1.0003,
+    1
+  );
+  --motion-duration-spring: 590ms;
+  --motion-stagger: 100ms;
+  --motion-distance-drop: 7.5rem;
+  --motion-distance-slide: 15rem;
+  --motion-flip-angle: 40deg;
+  --motion-flip-perspective: 75rem;
+}
+
+@media (min-width: 991px) {
+  :root {
+    --type-display-size: 2.25rem;
+    --type-heading-1-size: 2rem;
+    --type-heading-2-size: 1.625rem;
+    --type-heading-3-size: 1.375rem;
+    --type-body-large-size: 1.25rem;
+    --type-body-size: 1.125rem;
+    --type-small-size: 0.875rem;
+    --type-x-small-size: 0.75rem;
+    --gutter: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --type-display-size: 2.625rem;
+    --type-heading-1-size: 2.5rem;
+    --type-heading-2-size: 1.875rem;
+    --type-heading-3-size: 1.5rem;
+    --type-body-large-size: 1.25rem;
+    --type-body-size: 1.125rem;
+    --type-small-size: 0.875rem;
+    --type-x-small-size: 0.75rem;
+    --gutter: 4rem;
+  }
+}
