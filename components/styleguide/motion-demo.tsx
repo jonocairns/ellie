@@ -67,7 +67,7 @@ function ReplayButton({ label, onClick }: { label: string; onClick: () => void }
   return (
     <button
       aria-label={`Replay ${label}`}
-      className="inline-flex shrink-0 items-center justify-center rounded-round bg-action px-4 py-2 text-action-foreground shadow-none transition-shadow duration-fast hover:shadow-low"
+      className="inline-flex shrink-0 items-center justify-center rounded-round bg-action px-4 py-2 text-action-foreground shadow-none transition-shadow duration-fast hover:bg-state-hover hover:shadow-low"
       onClick={onClick}
       type="button"
     >

@@ -133,6 +133,7 @@
   --radius-medium: 1.25rem;
   --radius-large: 1.875rem;
   --radius-round: 9999px;
+  --state-layer-hover: rgb(0 0 0 / 0.05);
   --icon-size-small: 0.875rem;
   --width-content: 62.25rem;
   --width-page: 100rem;

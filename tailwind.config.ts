@@ -12,6 +12,7 @@ import {
   radius,
   shadows,
   spacing,
+  stateLayers,
   typeScale,
   widths,
 } from "./tokens/tokens.ts";
@@ -50,6 +51,17 @@ const config = {
         Object.keys(iconSize).map((key) => [`icon-${key}`, `var(--icon-size-${key})`]),
       ),
       full: "100%",
+    },
+    // State layer overlays, e.g. `hover:bg-state-hover`. A gradient of one
+    // colour lays the overlay on top of the component's background colour.
+    backgroundImage: {
+      none: "none",
+      ...Object.fromEntries(
+        Object.keys(stateLayers).map((key) => [
+          `state-${key}`,
+          `linear-gradient(var(--state-layer-${key}), var(--state-layer-${key}))`,
+        ]),
+      ),
     },
     borderRadius: fromKeys(Object.keys(radius), (key) => `var(--radius-${key})`),
     boxShadow: {

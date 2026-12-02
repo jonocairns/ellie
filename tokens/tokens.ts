@@ -302,6 +302,18 @@ export const spacing = {
 } as const;
 
 /**
+ * State layers: a see-through overlay laid over a component's own colour
+ * to show interaction, instead of a separate colour for every hover state
+ * (the same idea as Material Design's state layers). One overlay works on
+ * any background colour, in light and dark mode. Used as the
+ * `hover:bg-state-hover` class. Opacity is 0 to 1.
+ */
+export const stateLayers = {
+  /** Slightly darker on hover (Ellie, 3 Dec 2026). */
+  hover: { color: [0, 0, 0], opacity: 0.05 },
+} as const;
+
+/**
  * Icon sizes in px (height and width). Change one here and every icon of
  * that size follows. Used as `size-icon-<name>` classes.
  */

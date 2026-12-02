@@ -17,6 +17,7 @@ import {
   radius,
   shadows,
   spacing,
+  stateLayers,
   typeScale,
   widths,
 } from "./tokens.ts";
@@ -161,6 +162,10 @@ export function buildTokensCss(): string {
     ...Object.entries(radius).map(([k, v]): [string, string] => [
       `radius-${k}`,
       k === "round" ? `${v}px` : rem(v),
+    ]),
+    ...Object.entries(stateLayers).map(([k, v]): [string, string] => [
+      `state-layer-${k}`,
+      `rgb(${v.color.join(" ")} / ${v.opacity})`,
     ]),
     ...Object.entries(iconSize).map(([k, v]): [string, string] => [
       `icon-size-${k}`,

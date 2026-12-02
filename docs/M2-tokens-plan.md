@@ -354,3 +354,8 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
   now about 46 × 30px). Ellie's Figma example was for the look, not the
   sizes.
 - Follow-up: dropdown fade start moved again to 0.3 (Ellie, 3 Dec 2026).
+- Follow-up: the play button darkens slightly on hover using a new
+  **state layer** token (`stateLayers.hover`: black at 5% laid over the
+  button's own colour, class `hover:bg-state-hover`), rather than a new
+  hover colour. One overlay works on any colour, in both modes; M3 buttons
+  should use the same approach.
