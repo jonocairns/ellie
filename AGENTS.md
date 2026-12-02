@@ -52,7 +52,11 @@ install or use Node on the Windows side.
 - Supporting files (Google Drive): `/mnt/c/Users/eliza/My Drive/Documents/Employment & Career/03 Portfolio and CV work/`
 - GitHub: `jonocairns/ellie` (Jono's repo; Ellie is a collaborator). Ubuntu is
   signed in to GitHub as `ellieearle` via the GitHub CLI (`gh auth status`).
-- Vercel: https://vercel.com/jonosma/ellie (Jono's account).
+- Vercel: https://vercel.com/jonosma/ellie (Jono's account). Decided 2 Dec
+  2026: Ellie doesn't have access to the Vercel project and doesn't need it.
+  She can open preview links without signing in, and build status shows as
+  the "Vercel" check on each pull request (`gh pr checks <number>`). If a
+  Vercel build fails and the cause isn't clear from the code, ask Jono.
 
 **What's installed** (set up 2 Dec 2026): Ubuntu 26.04, git, GitHub CLI,
 Claude Code (`~/.local/bin/claude`), and Nix (multi-user install) with flakes
