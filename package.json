@@ -7,6 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "tokens": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-tokens.ts",
+    "tokens:check": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-tokens.ts",
     "lint": "biome lint .",
     "format": "biome format . --write",
     "format:check": "biome format .",
@@ -17,7 +19,7 @@
     "test:ui": "playwright test",
     "knip": "knip",
     "links": "find . -name '*.md' -not -path './node_modules/*' -not -path './.next/*' -not -path './_build/*' -print0 | xargs -0 -n1 markdown-link-check -q",
-    "ci": "pnpm check && pnpm typecheck && pnpm knip && pnpm test && pnpm build"
+    "ci": "pnpm check && pnpm typecheck && pnpm tokens:check && pnpm knip && pnpm test && pnpm build"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { SITE_NAME, SITE_URL } from "@/lib/metadata";
+import { roleHex } from "@/tokens/build";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -11,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f8f4ec",
-    theme_color: "#173f3d",
+    background_color: roleHex("background", "light"),
+    theme_color: roleHex("primary", "light"),
     icons: [
       {
         src: `${SITE_URL}/icon.svg`,

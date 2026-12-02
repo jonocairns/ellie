@@ -20,6 +20,47 @@ follow them**: `docs/portfolio-website-prd.md`, `docs/design.md`,
 `docs/portfolio-website-technical-plan.md`, `docs/launch-review.md`,
 `docs/implementation-slices/*`.
 
+## How to talk to Ellie (read before writing anything to her)
+
+Ellie is a UX/product designer, not an engineer. She's keen to learn and picks
+things up quickly, but she doesn't know most coding jargon yet. On 3 Dec 2026
+she said earlier sessions spoke to her as if she knew more about code and the
+build process than she does. So:
+
+- Write in plain words. Even short phrases count as jargon: "synced main"
+  was one she flagged.
+- **Mark every jargon term (added 3 Dec 2026, Ellie's rule).** She's happy to
+  learn the real terms gradually, but needs to know what they mean first.
+  Every time you use a technical term or expression in a message to her,
+  bold it and add a numbered footnote marker, e.g. **branch**[^1], and
+  explain each numbered term in one or two plain sentences under a
+  "Terms used" list at the end of the message. Do this in every message,
+  even for terms explained in earlier messages.
+- **Keep her glossary up to date.** Her glossary is the Google Doc
+  "Ellie's coding glossary" in Drive, in `03 Portfolio and CV work/01 Current
+  website project/Resource docs for Ellie/`. When you footnote a term that
+  isn't in it yet, add it (plain definition plus an everyday analogy) using
+  the Google Docs tools, and tell her you did.
+- Use analogies from design and everyday life to explain concepts (for
+  example: tokens are a paint chart; a branch is a copy of the document to
+  draft in; a pull request is asking for a review before the copy replaces
+  the original; CI is a checklist that runs itself).
+- Say what you're doing, why it matters, and briefly how, not just the
+  result. She wants to understand the concepts, not every line.
+- Don't drop file paths, command output or code into the explanation unless
+  it helps her decide something; put them in a short technical note in the pull request instead.
+- **Show, don't tell (Ellie's general rule, 3 Dec 2026).** In anything you
+  design or build for her, prefer showing over telling wherever it can be
+  done elegantly: an icon instead of a word on a button (a play icon, not
+  "Replay"), a drawing instead of a paragraph, a live example instead of
+  a description. Keep an accessible name (aria-label) on icon-only controls.
+- **Units: always px** (decided 3 Dec 2026). Talk about sizes in pixels,
+  the unit Figma and the web both use; never pt (a print unit: 14pt is about
+  18.7px). If Ellie says pt, she means px. The code stores rem (px ÷ 16)
+  for accessibility, but docs and conversations use px.
+- She's a designer: show values side by side (live site vs proposed), give
+  previews and screenshots, and say what to look at.
+
 ## Running on Ellie's Windows PC (WSL)
 
 Everything lives inside Ubuntu (WSL) on Ellie's PC, not on Windows. Don't
@@ -67,7 +108,8 @@ to type terminal commands.
   2026: Ellie doesn't have access to the Vercel project and doesn't need it.
   She can open preview links without signing in, and build status shows as
   the "Vercel" check on each pull request (`gh pr checks <number>`). If a
-  Vercel build fails and the cause isn't clear from the code, ask Jono.
+  Vercel build fails and the cause isn't clear from the code, tell Ellie;
+  only Jono can see the Vercel logs, so she may need to ask him.
 
 **What's installed** (set up 2 Dec 2026): Ubuntu 26.04, git, GitHub CLI,
 Claude Code (`~/.local/bin/claude`), and Nix (multi-user install) with flakes
@@ -112,8 +154,8 @@ radius, shadow and motion are set fresh (PRD section 6).
 
 ## Stop and ask Ellie first
 
-Ellie will loop in Jono. Don't change, or try to "fix", any of these without
-asking:
+Ellie decides whether to involve Jono. Don't change, or try to "fix", any
+of these without asking:
 
 - Vercel project settings, environment variables, domains or DNS.
 - Secrets, keys or tokens of any kind. Never print, paste or commit them. If a
@@ -130,7 +172,11 @@ asking:
 
 - Never commit straight to `main`. Work on a branch named per milestone (e.g.
   `rebuild/m2-tokens`), commit in small steps with clear messages, and open a
-  pull request to `main`. Jono reviews before merging.
+  pull request to `main`. **Ellie reviews and merges** (decided 3 Dec
+  2026): she checks the preview, and when she's happy she merges it
+  herself. Give her the pull request link and say clearly whether all checks
+  have passed. Jono is only involved if something breaks badly and Ellie
+  can't fix it with Claude.
 - Run `pnpm run ci` before every pull request; fix failures rather than
   skipping checks.
 - Share each pull request's Vercel preview link with Ellie and wait for her OK
@@ -240,6 +286,22 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   Recheck in M6.
 
 <!-- BEGIN:nextjs-agent-rules -->
+- (3 Dec 2026, M2) Design tokens live in `tokens/tokens.ts` (the only place
+  to change a design value). Run `pnpm tokens` afterwards to regenerate
+  `app/tokens.css`; a unit test fails if you forget. Tailwind's theme is
+  *replaced* with token names, so built-in classes like `text-sm`,
+  `bg-red-500` or `sm:` silently do nothing. Text uses `type-<step>`
+  classes; breakpoints are `tablet:` and `desktop:`.
+- (3 Dec 2026, M2) Tailwind only generates classes it sees written in full.
+  A class built in code (e.g. `type-${step}`) is invisible to it; the type
+  styles are safelisted in `tailwind.config.ts` for this reason.
+- (3 Dec 2026, M2) The token scripts run `.ts` files directly with Node 22's
+  built-in TypeScript support, so imports between them use `.ts` extensions
+  (`allowImportingTsExtensions` in tsconfig). `app/tokens.css` is excluded
+  from Biome so formatting doesn't make it differ from the generator.
+- (3 Dec 2026, M2) `pnpm tokens:check` skips Jono's placeholder pages listed
+  in `scripts/check-tokens.ts`. Remove each file from that list as it's
+  rebuilt; the list must be empty by the end of M4.
 
 ## This is NOT the Next.js you know
 

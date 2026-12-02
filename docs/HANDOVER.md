@@ -35,13 +35,15 @@ Colours and fonts are the exception: they come from this repo (the greens, earth
 ## 3. Working with Ellie
 
 - Ellie is a product designer, not an engineer. Explain what you're doing and why in plain words, one step at a time. Don't assume she knows git, terminal or framework terms; when one is unavoidable, explain it in a short clause.
+- (Added 3 Dec 2026, at Ellie's request.) Earlier sessions still pitched things too technically. Pitch explanations at a smart layperson: she learns fast and wants to understand the important concepts, so use analogies (tokens are a paint chart; a branch is a draft copy; a pull request is asking for a review before the draft replaces the original), say briefly how something works, and keep file paths, commands and code out of the explanation unless she needs them to decide something. See "How to talk to Ellie" in AGENTS.md.
+- (Added 3 Dec 2026, Ellie's rule.) When you do use a jargon term, even a short phrase like "synced main", **bold it with a numbered footnote** and explain each term in plain words in a "Terms used" list at the end of the message. Add any new term to her Google Doc "Ellie's coding glossary" in `01 Current website project/Resource docs for Ellie/`.
 - Show, don't tell: after a visible change, give her the preview link or a screenshot, and say what to look at.
 - Ask before anything hard to undo. Keep changes small.
 - Be honest about problems and trade-offs. Warm, no flattery.
 - She is aiming to avoid "messy handover" problems: keep decisions written down (PRD, AGENTS.md), not just in chat.
 - End every session with a three-line summary she can paste into her daily job-search chat: **Done / Next / Blockers**, naming the milestone (M1 to M8).
 
-## 4. Stop and ask (these need Ellie, who will loop in Jono)
+## 4. Stop and ask (these need Ellie, who decides whether to involve Jono)
 
 Don't change, and don't try to "fix", any of these without asking first:
 
@@ -53,7 +55,7 @@ Don't change, and don't try to "fix", any of these without asking first:
 
 ## 5. Git rules
 
-- Never commit straight to `main`. Work on a branch (e.g. `rebuild/m1-setup`, `rebuild/m2-tokens`), commit in small steps with clear messages, and open a pull request to `main`. Jono reviews before merging.
+- Never commit straight to `main`. Work on a branch (e.g. `rebuild/m1-setup`, `rebuild/m2-tokens`), commit in small steps with clear messages, and open a pull request to `main`. Ellie reviews and merges it herself (decided 3 Dec 2026); Jono is only involved if something breaks badly and Ellie can't fix it with Claude.
 - Run `pnpm run ci` (all checks) before every pull request, and fix failures rather than skipping checks.
 - Each pull request gets a Vercel preview link: share it with Ellie and wait for her OK on anything visual.
 - Keep the repo's AGENTS.md habit: when something surprises you, add a line under "Surprise Notes".
