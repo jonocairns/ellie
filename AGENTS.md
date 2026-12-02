@@ -27,9 +27,20 @@ things up quickly, but she doesn't know most coding jargon yet. On 3 Dec 2026
 she said earlier sessions spoke to her as if she knew more about code and the
 build process than she does. So:
 
-- Write in plain words. When a technical term is unavoidable (branch, pull
-  request, build, component, CSS, Tailwind, rem, commit, CI), explain it in a
-  short clause the first time, and keep using the same word after that.
+- Write in plain words. Even short phrases count as jargon: "synced main"
+  was one she flagged.
+- **Mark every jargon term (added 3 Dec 2026, Ellie's rule).** She's happy to
+  learn the real terms gradually, but needs to know what they mean first.
+  Every time you use a technical term or expression in a message to her,
+  bold it and add a numbered footnote marker, e.g. **branch**[^1], and
+  explain each numbered term in one or two plain sentences under a
+  "Terms used" list at the end of the message. Do this in every message,
+  even for terms explained in earlier messages.
+- **Keep her glossary up to date.** Her glossary is the Google Doc
+  "Ellie's coding glossary" in Drive, in `03 Portfolio and CV work/01 Current
+  website project/Resource docs for Ellie/`. When you footnote a term that
+  isn't in it yet, add it (plain definition plus an everyday analogy) using
+  the Google Docs tools, and tell her you did.
 - Use analogies from design and everyday life to explain concepts (for
   example: tokens are a paint chart; a branch is a copy of the document to
   draft in; a pull request is asking for a review before the copy replaces
