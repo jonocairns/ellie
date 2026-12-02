@@ -6,6 +6,7 @@ import {
   colorRoles,
   fontFamilies,
   fontWeights,
+  iconSize,
   letterSpacing,
   motion,
   radius,
@@ -42,6 +43,14 @@ const config = {
       ...fromKeys(Object.keys(colorRoles), (role) => `var(--color-${role})`),
     },
     spacing: fromKeys(Object.keys(spacing), (key) => `var(--space-${key})`),
+    // `size-*` sets width and height together: spacing steps plus icon sizes.
+    size: {
+      ...fromKeys(Object.keys(spacing), (key) => `var(--space-${key})`),
+      ...Object.fromEntries(
+        Object.keys(iconSize).map((key) => [`icon-${key}`, `var(--icon-size-${key})`]),
+      ),
+      full: "100%",
+    },
     borderRadius: fromKeys(Object.keys(radius), (key) => `var(--radius-${key})`),
     boxShadow: {
       none: "none",

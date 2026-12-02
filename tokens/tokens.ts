@@ -301,6 +301,14 @@ export const spacing = {
   "24": 96,
 } as const;
 
+/**
+ * Icon sizes in px (height and width). Change one here and every icon of
+ * that size follows. Used as `size-icon-<name>` classes.
+ */
+export const iconSize = {
+  small: 14,
+} as const;
+
 /** Corner radius in px. `round` makes circles and pill shapes. */
 export const radius = {
   none: 0,

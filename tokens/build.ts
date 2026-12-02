@@ -9,6 +9,7 @@ import {
   colorRoles,
   fontFamilies,
   fontWeights,
+  iconSize,
   layoutGrid,
   letterSpacing,
   motion,
@@ -160,6 +161,10 @@ export function buildTokensCss(): string {
     ...Object.entries(radius).map(([k, v]): [string, string] => [
       `radius-${k}`,
       k === "round" ? `${v}px` : rem(v),
+    ]),
+    ...Object.entries(iconSize).map(([k, v]): [string, string] => [
+      `icon-size-${k}`,
+      rem(v),
     ]),
     ["width-content", rem(widths.content)],
     ["width-page", rem(widths.page)],

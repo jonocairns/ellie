@@ -1,8 +1,8 @@
 "use client";
 
-import { Play } from "lucide-react";
 import { useState } from "react";
 
+import { PlayIcon } from "@/components/icons/play-icon";
 import { Reveal, type RevealPattern } from "@/components/motion/reveal";
 
 const patterns: Array<{ pattern: RevealPattern; description: string }> = [
@@ -67,16 +67,11 @@ function ReplayButton({ label, onClick }: { label: string; onClick: () => void }
   return (
     <button
       aria-label={`Replay ${label}`}
-      className="inline-flex shrink-0 items-center justify-center rounded-round bg-action px-6 py-2 text-action-foreground shadow-low transition-shadow duration-fast hover:shadow-medium"
+      className="inline-flex shrink-0 items-center justify-center rounded-round bg-action px-4 py-2 text-action-foreground shadow-low transition-shadow duration-fast hover:shadow-medium"
       onClick={onClick}
       type="button"
     >
-      <Play
-        aria-hidden="true"
-        className="h-5 w-5"
-        fill="currentColor"
-        strokeLinejoin="round"
-      />
+      <PlayIcon className="size-icon-small" />
     </button>
   );
 }

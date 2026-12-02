@@ -347,3 +347,9 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
   pointing at `action`, and replace the temporary one.
 - **Naming rules** for tokens (primitive family + step, roles by job,
   component tokens from M3) are written at the top of `tokens/tokens.ts`.
+- Follow-up (same day): the play button was too big. New `iconSize` token
+  (`small`: 14px, used as `size-icon-small`), our own play icon
+  (`components/icons/play-icon.tsx`) with only just-visible rounded
+  corners and a triangle about 13px tall, and tighter side padding (button
+  now about 46 × 30px). Ellie's Figma example was for the look, not the
+  sizes.
