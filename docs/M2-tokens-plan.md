@@ -302,3 +302,6 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
     drawer slides 48px down from behind the nav while invisible, and only
     starts fading in halfway through (`fadeStart: 0.5`), so it never shows
     over the nav text. Used by the nav component in M3.
+  - Follow-up (same day): the dropdown fade felt slightly over-corrected,
+    so it now starts a third of the way through (`fadeStart: 0.35`, was
+    0.5). The drawer can overlap the nav text very slightly as it appears.

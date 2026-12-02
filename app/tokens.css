@@ -153,7 +153,7 @@
   --motion-dropdown-duration: 400ms;
   --motion-dropdown-easing: var(--motion-easing-out);
   --motion-dropdown-distance: 3rem;
-  --motion-dropdown-fade-start: 0.5;
+  --motion-dropdown-fade-start: 0.35;
 }
 
 @media (min-width: 991px) {

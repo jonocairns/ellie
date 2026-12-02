@@ -347,9 +347,9 @@ export const motion = {
     /**
      * Menu drawers (e.g. the WORK dropdown). The drawer slides down from
      * behind the nav while invisible; the fade only starts once it's
-     * `fadeStart` of the way through (0.5 = halfway), so it never shows
+     * `fadeStart` of the way through (0.5 = halfway), so it barely shows
      * over the nav text.
      */
-    dropdown: { duration: 400, easing: "out", distance: 48, fadeStart: 0.5 },
+    dropdown: { duration: 400, easing: "out", distance: 48, fadeStart: 0.35 },
   },
 } as const;
