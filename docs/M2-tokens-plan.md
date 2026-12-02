@@ -278,3 +278,27 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
    versions.
 5. `/styleguide` page (hidden) with contrast ratios.
 6. Run all checks, open the pull request, share the preview link with Ellie.
+
+## 12. Ellie's review of the style guide (3 Dec 2026)
+
+- **Type, spacing, contrast, corners, breakpoints:** approved for now. Ellie
+  will fine-tune them once they're in use on the rebuilt pages (M4).
+- **Shadows:** dark-mode shadows were too heavy. Their opacity is now
+  roughly halved, and raised tiles use `surface-raised`, which is lighter in
+  dark mode (`#213634`), so they lift off the page by colour as well.
+- **Glass tiles (for M3):** Ellie loves the header's frosted-glass blur and
+  wants the same effect on tiles in light and dark mode. That belongs to the
+  tile component in M3: a translucent surface plus a background blur, both
+  added as tokens then. Check the contrast of text on the glass over
+  whatever sits behind it.
+- **Motion:** each animation now has its own settings in `motion.patterns`.
+  - fade-in: 400ms → 550ms.
+  - flip-up: longer (spring settling in about 0.6s rather than 0.4s, about
+    0.9s in total), and it now turns around its middle like a sign flipping
+    upright, not from the bottom edge like a pop-up book.
+  - Stagger: 100ms → 150ms between items, so sequences feel slower overall.
+  - slide-down and slide-in: unchanged (Ellie likes them).
+  - New `dropdown` pattern for menu drawers such as the WORK menu: the
+    drawer slides 48px down from behind the nav while invisible, and only
+    starts fading in halfway through (`fadeStart: 0.5`), so it never shows
+    over the nav text. Used by the nav component in M3.

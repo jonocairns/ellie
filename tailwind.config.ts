@@ -73,7 +73,6 @@ const config = {
     },
     transitionTimingFunction: {
       ...fromKeys(Object.keys(motion.easing), (key) => `var(--motion-easing-${key})`),
-      spring: "var(--motion-easing-spring)",
       DEFAULT: "var(--motion-easing-in-out)",
     },
     transitionDelay: {},

@@ -47,9 +47,9 @@
 
   /* Safety net: switch off any animation that isn't one of our patterns. */
   @media (prefers-reduced-motion: reduce) {
-    *:not([data-reveal]),
-    *:not([data-reveal])::before,
-    *:not([data-reveal])::after {
+    *:not([data-reveal], [data-dropdown]),
+    *:not([data-reveal], [data-dropdown])::before,
+    *:not([data-reveal], [data-dropdown])::after {
       animation-duration: 0s !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
@@ -62,13 +62,16 @@
  * Entrance patterns (fade-in, flip-up, slide-down, slide-in). Used through
  * the <Reveal> component, which sets data-reveal and adds data-visible when
  * the element scrolls into view. --reveal-index staggers items in a group.
+ * Each pattern reads its own settings from the motion tokens.
  * Without JavaScript, app/layout.tsx shows everything straight away.
+ *
+ * The dropdown pattern is for menu drawers: data-dropdown on the drawer,
+ * data-open when it's open. It slides down while invisible and only starts
+ * fading in part-way through (--motion-dropdown-fade-start).
  */
 @layer components {
   [data-reveal] {
     transition-property: opacity, transform;
-    transition-duration: var(--motion-duration-base);
-    transition-timing-function: var(--motion-easing-out);
     transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
   }
 
@@ -76,36 +79,75 @@
     opacity: 0;
   }
 
+  [data-reveal="fade-in"] {
+    transition-duration: var(--motion-fade-in-duration);
+    transition-timing-function: var(--motion-fade-in-easing);
+  }
+
+  /* Turns around its horizontal middle, like a sign flipping upright. */
   [data-reveal="flip-up"] {
-    transform-origin: 50% 100%;
-    transition-duration: var(--motion-duration-spring);
-    transition-timing-function: var(--motion-easing-spring);
+    transform-origin: 50% 50%;
+    transition-duration: var(--motion-flip-up-duration);
+    transition-timing-function: var(--motion-flip-up-easing);
   }
 
   [data-reveal="flip-up"]:not([data-visible]) {
-    transform: perspective(var(--motion-flip-perspective))
-      rotateX(var(--motion-flip-angle));
+    transform: perspective(var(--motion-flip-up-perspective))
+      rotateX(var(--motion-flip-up-angle));
+  }
+
+  [data-reveal="slide-down"] {
+    transition-duration: var(--motion-slide-down-duration);
+    transition-timing-function: var(--motion-slide-down-easing);
   }
 
   [data-reveal="slide-down"]:not([data-visible]) {
-    transform: translateY(calc(var(--motion-distance-drop) * -1));
+    transform: translateY(calc(var(--motion-slide-down-distance) * -1));
   }
 
   [data-reveal="slide-in"] {
-    transition-duration: var(--motion-duration-slow);
+    transition-duration: var(--motion-slide-in-duration);
+    transition-timing-function: var(--motion-slide-in-easing);
   }
 
   [data-reveal="slide-in"]:not([data-visible]) {
-    transform: translateX(var(--motion-distance-slide));
+    transform: translateX(var(--motion-slide-in-distance));
   }
 
   [data-reveal="slide-in"][data-reveal-from="start"]:not([data-visible]) {
-    transform: translateX(calc(var(--motion-distance-slide) * -1));
+    transform: translateX(calc(var(--motion-slide-in-distance) * -1));
+  }
+
+  /* Closing: fades out quickly while sliding back up. */
+  [data-dropdown] {
+    transition-property: transform, opacity;
+    transition-duration:
+      var(--motion-dropdown-duration),
+      calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
+    transition-timing-function: var(--motion-dropdown-easing);
+    transition-delay: 0s, 0s;
+  }
+
+  [data-dropdown]:not([data-open]) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(var(--motion-dropdown-distance) * -1));
+  }
+
+  /* Opening: slides at once; the fade waits until fade-start. */
+  [data-dropdown][data-open] {
+    transition-duration:
+      var(--motion-dropdown-duration),
+      calc(var(--motion-dropdown-duration) * (1 - var(--motion-dropdown-fade-start)));
+    transition-delay:
+      0s, calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
   }
 
   /* Reduced motion: every pattern becomes a quick fade, no movement. */
   @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
+    [data-reveal],
+    [data-dropdown],
+    [data-dropdown][data-open] {
       transform: none !important;
       transition-property: opacity;
       transition-duration: var(--motion-duration-fast);

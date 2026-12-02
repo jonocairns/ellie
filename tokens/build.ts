@@ -130,7 +130,9 @@ function typeSizes(
 }
 
 export function buildTokensCss(): string {
-  const spring = springCurve(motion.spring);
+  const { patterns } = motion;
+  const flip = springCurve(patterns["flip-up"].spring);
+  const easing = (name: keyof typeof motion.easing) => `var(--motion-easing-${name})`;
   const base: Array<[string, string | number]> = [
     ["font-title", fontFamilies.title],
     ["font-body", fontFamilies.body],
@@ -170,13 +172,23 @@ export function buildTokensCss(): string {
       `motion-easing-${k}`,
       `cubic-bezier(${v.join(", ")})`,
     ]),
-    ["motion-easing-spring", spring.easing],
-    ["motion-duration-spring", `${spring.durationMs}ms`],
     ["motion-stagger", `${motion.stagger}ms`],
-    ["motion-distance-drop", rem(motion.distance.drop)],
-    ["motion-distance-slide", rem(motion.distance.slide)],
-    ["motion-flip-angle", `${motion.flip.angle}deg`],
-    ["motion-flip-perspective", rem(motion.flip.perspective)],
+    ["motion-fade-in-duration", `${patterns["fade-in"].duration}ms`],
+    ["motion-fade-in-easing", easing(patterns["fade-in"].easing)],
+    ["motion-flip-up-duration", `${flip.durationMs}ms`],
+    ["motion-flip-up-easing", flip.easing],
+    ["motion-flip-up-angle", `${patterns["flip-up"].angle}deg`],
+    ["motion-flip-up-perspective", rem(patterns["flip-up"].perspective)],
+    ["motion-slide-down-duration", `${patterns["slide-down"].duration}ms`],
+    ["motion-slide-down-easing", easing(patterns["slide-down"].easing)],
+    ["motion-slide-down-distance", rem(patterns["slide-down"].distance)],
+    ["motion-slide-in-duration", `${patterns["slide-in"].duration}ms`],
+    ["motion-slide-in-easing", easing(patterns["slide-in"].easing)],
+    ["motion-slide-in-distance", rem(patterns["slide-in"].distance)],
+    ["motion-dropdown-duration", `${patterns.dropdown.duration}ms`],
+    ["motion-dropdown-easing", easing(patterns.dropdown.easing)],
+    ["motion-dropdown-distance", rem(patterns.dropdown.distance)],
+    ["motion-dropdown-fade-start", patterns.dropdown.fadeStart],
   ];
 
   const atBreakpoint = (name: "tablet" | "desktop") =>

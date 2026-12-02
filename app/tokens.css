@@ -35,7 +35,7 @@
   --color-background: #0D1C1B;
   --color-foreground: #F4EFE7;
   --color-surface: #142424;
-  --color-surface-raised: #1A2D2C;
+  --color-surface-raised: #213634;
   --color-surface-subtle: #223433;
   --color-card: #142424;
   --color-card-foreground: #F4EFE7;
@@ -56,9 +56,9 @@
   --color-border: #344B4A;
   --color-input: #344B4A;
   --color-ring: #EAB475;
-  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.3);
-  --shadow-medium: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 8px -2px rgb(0 0 0 / 0.35), 0 12px 24px -6px rgb(0 0 0 / 0.45);
-  --shadow-high: 0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.55);
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14);
+  --shadow-medium: 0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22);
+  --shadow-high: 0 2px 4px rgb(0 0 0 / 0.16), 0 8px 16px -4px rgb(0 0 0 / 0.2), 0 24px 48px -12px rgb(0 0 0 / 0.28);
 }
 
 :root {
@@ -137,13 +137,23 @@
   --motion-duration-slow: 600ms;
   --motion-easing-out: cubic-bezier(0, 0, 0.24, 1);
   --motion-easing-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --motion-easing-spring: linear(0, 0.0237, 0.0838, 0.1661, 0.2603, 0.3583, 0.4546, 0.5455, 0.6285, 0.7024, 0.7667, 0.8215, 0.8673, 0.9048, 0.935, 0.9587, 0.9769, 0.9905, 1.0003, 1.0071, 1.0114, 1.0139, 1.015, 1.0151, 1.0145, 1.0134, 1.0121, 1.0106, 1.0091, 1.0077, 1.0064, 1.0052, 1.0041, 1.0032, 1.0024, 1.0018, 1.0012, 1.0008, 1.0005, 1.0003, 1);
-  --motion-duration-spring: 590ms;
-  --motion-stagger: 100ms;
-  --motion-distance-drop: 7.5rem;
-  --motion-distance-slide: 15rem;
-  --motion-flip-angle: 40deg;
-  --motion-flip-perspective: 75rem;
+  --motion-stagger: 150ms;
+  --motion-fade-in-duration: 550ms;
+  --motion-fade-in-easing: var(--motion-easing-out);
+  --motion-flip-up-duration: 886ms;
+  --motion-flip-up-easing: linear(0, 0.0237, 0.0838, 0.1661, 0.2603, 0.3583, 0.4546, 0.5455, 0.6285, 0.7024, 0.7667, 0.8215, 0.8673, 0.9048, 0.935, 0.9587, 0.9769, 0.9905, 1.0003, 1.0071, 1.0114, 1.0139, 1.015, 1.0151, 1.0145, 1.0134, 1.0121, 1.0106, 1.0091, 1.0077, 1.0064, 1.0052, 1.0041, 1.0032, 1.0024, 1.0018, 1.0012, 1.0008, 1.0005, 1.0003, 1);
+  --motion-flip-up-angle: 40deg;
+  --motion-flip-up-perspective: 75rem;
+  --motion-slide-down-duration: 400ms;
+  --motion-slide-down-easing: var(--motion-easing-out);
+  --motion-slide-down-distance: 7.5rem;
+  --motion-slide-in-duration: 600ms;
+  --motion-slide-in-easing: var(--motion-easing-out);
+  --motion-slide-in-distance: 15rem;
+  --motion-dropdown-duration: 400ms;
+  --motion-dropdown-easing: var(--motion-easing-out);
+  --motion-dropdown-distance: 3rem;
+  --motion-dropdown-fade-start: 0.5;
 }
 
 @media (min-width: 991px) {

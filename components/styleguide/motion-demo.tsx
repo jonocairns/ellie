@@ -5,17 +5,57 @@ import { useState } from "react";
 import { Reveal, type RevealPattern } from "@/components/motion/reveal";
 
 const patterns: Array<{ pattern: RevealPattern; description: string }> = [
-  { pattern: "fade-in", description: "Fades in. Base duration, ease-out." },
-  { pattern: "flip-up", description: "Tilts back, then flips up into place. Spring." },
+  { pattern: "fade-in", description: "Fades in." },
   {
-    pattern: "slide-down",
-    description: "Drops in from above. Base duration, ease-out.",
+    pattern: "flip-up",
+    description: "Flips upright around its middle, with a gentle spring.",
   },
-  {
-    pattern: "slide-in",
-    description: "Slides in from the side. Slow duration, ease-out.",
-  },
+  { pattern: "slide-down", description: "Drops in from above." },
+  { pattern: "slide-in", description: "Slides in from the side." },
 ];
+
+const menuItems = [
+  "House of Travel",
+  "Southern Cross",
+  "Be Intent",
+  "Other Design Work",
+];
+
+/** A mock WORK menu showing the dropdown pattern. Not the real nav (M3). */
+function DropdownDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="grid gap-3">
+      <p className="type-body font-semibold">
+        dropdown: the drawer slides down from behind the nav, and only fades in once
+        it&apos;s past the text
+      </p>
+      <div className="rounded-large bg-surface-subtle p-6">
+        <div className="grid justify-items-start">
+          <button
+            aria-expanded={open}
+            className="type-body relative z-10 rounded-round bg-surface-subtle px-4 py-2 font-semibold uppercase tracking-wide text-foreground"
+            onClick={() => setOpen((current) => !current)}
+            type="button"
+          >
+            Work {open ? "▴" : "▾"}
+          </button>
+          <ul
+            className="mt-2 grid gap-1 rounded-medium bg-surface-raised p-3 shadow-high"
+            data-dropdown=""
+            data-open={open ? "" : undefined}
+          >
+            {menuItems.map((item) => (
+              <li className="type-body rounded-small px-3 py-2" key={item}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function ReplayButton({ onClick }: { onClick: () => void }) {
   return (
@@ -81,6 +121,7 @@ export function MotionDemo() {
           ))}
         </div>
       </div>
+      <DropdownDemo />
     </div>
   );
 }

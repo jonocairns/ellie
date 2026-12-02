@@ -44,6 +44,7 @@ export const primitives = {
   "green-600": "#183E3D",
   "green-700": "#344B4A",
   "green-750": "#223433",
+  "green-780": "#213634",
   "green-800": "#1A2D2C",
   "green-850": "#142424",
   "green-900": "#122121",
@@ -63,7 +64,8 @@ export const colorRoles = {
   background: { light: "cream-200", dark: "green-950" },
   foreground: { light: "green-900", dark: "cream-300" },
   surface: { light: "cream-100", dark: "green-850" },
-  "surface-raised": { light: "cream-50", dark: "green-800" },
+  /** Tiles and cards that lift off the page (lighter in dark mode). */
+  "surface-raised": { light: "cream-50", dark: "green-780" },
   "surface-subtle": { light: "cream-400", dark: "green-750" },
   card: { light: "cream-100", dark: "green-850" },
   "card-foreground": { light: "green-900", dark: "cream-300" },
@@ -107,6 +109,8 @@ export const contrastPairs: ReadonlyArray<{
   { text: "foreground", on: "background", minimum: "text" },
   { text: "foreground", on: "surface", minimum: "text" },
   { text: "foreground", on: "surface-subtle", minimum: "text" },
+  { text: "foreground", on: "surface-raised", minimum: "text" },
+  { text: "muted-foreground", on: "surface-raised", minimum: "text" },
   { text: "card-foreground", on: "card", minimum: "text" },
   { text: "muted-foreground", on: "background", minimum: "text" },
   { text: "muted-foreground", on: "surface", minimum: "text" },
@@ -280,17 +284,17 @@ export const radius = {
 export const shadows = {
   low: {
     light: "0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.3)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14)",
   },
   medium: {
     light:
       "0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 4px 8px -2px rgb(0 0 0 / 0.35), 0 12px 24px -6px rgb(0 0 0 / 0.45)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22)",
   },
   high: {
     light:
       "0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1), 0 24px 48px -12px rgb(18 33 33 / 0.18)",
-    dark: "0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.55)",
+    dark: "0 2px 4px rgb(0 0 0 / 0.16), 0 8px 16px -4px rgb(0 0 0 / 0.2), 0 24px 48px -12px rgb(0 0 0 / 0.28)",
   },
 } as const;
 
@@ -301,9 +305,10 @@ export const shadows = {
 /**
  * All motion settings. Change a value here and every animation that uses
  * it changes. The style guide has replay buttons to compare.
+ * Durations are in milliseconds, distances in px.
  */
 export const motion = {
-  /** Durations in milliseconds. */
+  /** General durations: hovers, colour changes, small transitions. */
   duration: {
     fast: 200,
     base: 400,
@@ -316,22 +321,35 @@ export const motion = {
     /** Gentle at both ends. Hover colour changes. */
     "in-out": [0.45, 0, 0.55, 1],
   },
+  /** Delay between items in a group (e.g. cards appearing in sequence). */
+  stagger: 150,
   /**
-   * Spring: settles with a slight bounce, like the live site's
-   * "bounce 0.2" spring. `duration` is how long it takes to look settled
-   * (seconds); `bounce` is 0 (none) to 1 (very bouncy). The generator turns
-   * this into a CSS curve and a total running time.
+   * The named animations. Each has its own settings so it can be tuned on
+   * its own (Ellie's review, 3 Dec 2026).
    */
-  spring: { duration: 0.4, bounce: 0.2 },
-  /** Delay between items in a group, in milliseconds. */
-  stagger: 100,
-  /** How far things move when they appear. */
-  distance: {
-    /** slide-down starts this far above its final position (px). */
-    drop: 120,
-    /** slide-in starts this far to the side (px). */
-    slide: 240,
+  patterns: {
+    /** Fades in. */
+    "fade-in": { duration: 550, easing: "out" },
+    /**
+     * Flips up into place around its middle (like a sign turning), with a
+     * gentle spring. `spring.duration` is roughly how long it takes to look
+     * settled, in seconds; `bounce` is 0 (none) to 1 (very bouncy).
+     */
+    "flip-up": {
+      spring: { duration: 0.6, bounce: 0.2 },
+      angle: 40,
+      perspective: 1200,
+    },
+    /** Drops in from above. */
+    "slide-down": { duration: 400, easing: "out", distance: 120 },
+    /** Slides in from the side. */
+    "slide-in": { duration: 600, easing: "out", distance: 240 },
+    /**
+     * Menu drawers (e.g. the WORK dropdown). The drawer slides down from
+     * behind the nav while invisible; the fade only starts once it's
+     * `fadeStart` of the way through (0.5 = halfway), so it never shows
+     * over the nav text.
+     */
+    dropdown: { duration: 400, easing: "out", distance: 48, fadeStart: 0.5 },
   },
-  /** flip-up: starting tilt in degrees and the 3D perspective in px. */
-  flip: { angle: 40, perspective: 1200 },
 } as const;

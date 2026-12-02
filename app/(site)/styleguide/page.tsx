@@ -61,7 +61,8 @@ function fontName(key: keyof typeof fontFamilies) {
 }
 
 export default function StyleguidePage() {
-  const spring = springCurve(motion.spring);
+  const { patterns } = motion;
+  const flip = springCurve(patterns["flip-up"].spring);
 
   return (
     <div className="container py-12">
@@ -246,7 +247,7 @@ export default function StyleguidePage() {
 
       <Section
         id="shadow"
-        intro="Three heights above the page. Dark mode uses stronger shadows so they still show."
+        intro="Three heights above the page. The tiles use surface-raised, which is lighter in dark mode, so they lift off the page by colour as well as shadow."
         title="Shadows"
       >
         <div className="grid gap-6 desktop:grid-cols-2">
@@ -257,7 +258,7 @@ export default function StyleguidePage() {
             >
               {Object.keys(shadows).map((key) => (
                 <div
-                  className="grid h-24 place-items-center rounded-medium bg-surface text-foreground"
+                  className="grid h-24 place-items-center rounded-medium bg-surface-raised text-foreground"
                   key={key}
                   style={{ boxShadow: `var(--shadow-${key})` } as CSSProperties}
                 >
@@ -296,11 +297,11 @@ export default function StyleguidePage() {
 
       <Section
         id="motion"
-        intro="Four entrance patterns built from a few shared settings. Change a setting in tokens/tokens.ts and every animation using it follows. With reduced motion switched on in your device settings, each pattern becomes a quick fade."
+        intro="Four entrance patterns and a menu dropdown, each with its own settings. Change a setting in tokens/tokens.ts and every animation using it follows. With reduced motion switched on in your device settings, each pattern becomes a quick fade."
         title="Motion"
       >
         <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
-          <dt className="font-semibold">Durations</dt>
+          <dt className="font-semibold">General durations (hovers)</dt>
           <dd>
             fast {motion.duration.fast}ms · base {motion.duration.base}ms · slow{" "}
             {motion.duration.slow}ms
@@ -310,18 +311,33 @@ export default function StyleguidePage() {
             out ({motion.easing.out.join(", ")}) · in-out (
             {motion.easing["in-out"].join(", ")})
           </dd>
-          <dt className="font-semibold">Spring</dt>
-          <dd>
-            settles in about {motion.spring.duration * 1000}ms, bounce{" "}
-            {motion.spring.bounce} (runs {spring.durationMs}
-            ms in total)
-          </dd>
           <dt className="font-semibold">Stagger</dt>
           <dd>{motion.stagger}ms between items</dd>
-          <dt className="font-semibold">Distances</dt>
+          <dt className="font-semibold">fade-in</dt>
           <dd>
-            drop {motion.distance.drop}px · slide {motion.distance.slide}px · flip{" "}
-            {motion.flip.angle}° (perspective {motion.flip.perspective}px)
+            {patterns["fade-in"].duration}ms, ease-{patterns["fade-in"].easing}
+          </dd>
+          <dt className="font-semibold">flip-up</dt>
+          <dd>
+            spring settling in about {patterns["flip-up"].spring.duration * 1000}ms,
+            bounce {patterns["flip-up"].spring.bounce} (runs {flip.durationMs}ms in
+            total) · tilt {patterns["flip-up"].angle}° around its middle
+          </dd>
+          <dt className="font-semibold">slide-down</dt>
+          <dd>
+            {patterns["slide-down"].duration}ms, ease-{patterns["slide-down"].easing},
+            from {patterns["slide-down"].distance}px above
+          </dd>
+          <dt className="font-semibold">slide-in</dt>
+          <dd>
+            {patterns["slide-in"].duration}ms, ease-{patterns["slide-in"].easing}, from{" "}
+            {patterns["slide-in"].distance}px to the side
+          </dd>
+          <dt className="font-semibold">dropdown</dt>
+          <dd>
+            {patterns.dropdown.duration}ms, ease-{patterns.dropdown.easing}, drops{" "}
+            {patterns.dropdown.distance}px; fade starts{" "}
+            {patterns.dropdown.fadeStart * 100}% of the way through
           </dd>
         </dl>
         <MotionDemo />
