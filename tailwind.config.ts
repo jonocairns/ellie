@@ -12,7 +12,6 @@ import {
   radius,
   shadows,
   spacing,
-  stateLayers,
   typeScale,
   widths,
 } from "./tokens/tokens.ts";
@@ -51,17 +50,6 @@ const config = {
         Object.keys(iconSize).map((key) => [`icon-${key}`, `var(--icon-size-${key})`]),
       ),
       full: "100%",
-    },
-    // State layer overlays, e.g. `hover:bg-state-hover`. A gradient of one
-    // colour lays the overlay on top of the component's background colour.
-    backgroundImage: {
-      none: "none",
-      ...Object.fromEntries(
-        Object.keys(stateLayers).map((key) => [
-          `state-${key}`,
-          `linear-gradient(var(--state-layer-${key}), var(--state-layer-${key}))`,
-        ]),
-      ),
     },
     borderRadius: fromKeys(Object.keys(radius), (key) => `var(--radius-${key})`),
     boxShadow: {
@@ -112,6 +100,28 @@ const config = {
   plugins: [
     require("@tailwindcss/typography"),
     require("tailwindcss-animate"),
+    // State layer: `state-layer` adds a see-through overlay (the hover
+    // state layer token) that fades in on hover, over the component's own
+    // colour but under its content.
+    plugin(({ addComponents }) => {
+      addComponents({
+        ".state-layer": { position: "relative", isolation: "isolate" },
+        ".state-layer::after": {
+          content: '""',
+          position: "absolute",
+          inset: "0",
+          zIndex: "-1",
+          borderRadius: "inherit",
+          background: "var(--state-layer-hover)",
+          opacity: "0",
+          pointerEvents: "none",
+          transitionProperty: "opacity",
+          transitionDuration: "var(--motion-duration-fast)",
+          transitionTimingFunction: "var(--motion-easing-in-out)",
+        },
+        ".state-layer:hover::after": { opacity: "1" },
+      });
+    }),
     // The layout grid: `layout-grid` splits its width into the token's
     // columns (4 / 8 / 12) with the token's gap. Children use col-span-*.
     plugin(({ addComponents }) => {

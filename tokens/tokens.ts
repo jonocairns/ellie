@@ -305,12 +305,12 @@ export const spacing = {
  * State layers: a see-through overlay laid over a component's own colour
  * to show interaction, instead of a separate colour for every hover state
  * (the same idea as Material Design's state layers). One overlay works on
- * any background colour, in light and dark mode. Used as the
- * `hover:bg-state-hover` class. Opacity is 0 to 1.
+ * any background colour, in light and dark mode. Add the `state-layer`
+ * class to a component; the overlay fades in on hover. Opacity is 0 to 1.
  */
 export const stateLayers = {
-  /** Slightly darker on hover (Ellie, 3 Dec 2026). */
-  hover: { color: [0, 0, 0], opacity: 0.05 },
+  /** Slightly darker on hover (Ellie, 3 Dec 2026: 6%). */
+  hover: { color: [0, 0, 0], opacity: 0.06 },
 } as const;
 
 /**
@@ -344,6 +344,15 @@ export const shadows = {
     light:
       "0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12)",
     dark: "0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22)",
+  },
+  /**
+   * Component token: buttons on hover (Ellie, 3 Dec 2026). Sits closer to
+   * the button than `low` and is a little darker and crisper, so the
+   * button pops slightly. Used as `hover:shadow-button-hover`.
+   */
+  "button-hover": {
+    light: "0 1px 2px rgb(18 33 33 / 0.14), 0 2px 4px -1px rgb(18 33 33 / 0.12)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24)",
   },
   high: {
     light:

@@ -30,6 +30,7 @@
   --color-ring: #DA5E1B;
   --shadow-low: 0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06);
   --shadow-medium: 0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12);
+  --shadow-button-hover: 0 1px 2px rgb(18 33 33 / 0.14), 0 2px 4px -1px rgb(18 33 33 / 0.12);
   --shadow-high: 0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1), 0 24px 48px -12px rgb(18 33 33 / 0.18);
 }
 
@@ -62,6 +63,7 @@
   --color-ring: #EAB475;
   --shadow-low: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14);
   --shadow-medium: 0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22);
+  --shadow-button-hover: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24);
   --shadow-high: 0 2px 4px rgb(0 0 0 / 0.16), 0 8px 16px -4px rgb(0 0 0 / 0.2), 0 24px 48px -12px rgb(0 0 0 / 0.28);
 }
 
@@ -133,7 +135,7 @@
   --radius-medium: 1.25rem;
   --radius-large: 1.875rem;
   --radius-round: 9999px;
-  --state-layer-hover: rgb(0 0 0 / 0.05);
+  --state-layer-hover: rgb(0 0 0 / 0.06);
   --icon-size-small: 0.875rem;
   --width-content: 62.25rem;
   --width-page: 100rem;

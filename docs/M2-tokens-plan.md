@@ -355,7 +355,13 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
   sizes.
 - Follow-up: dropdown fade start moved again to 0.3 (Ellie, 3 Dec 2026).
 - Follow-up: the play button darkens slightly on hover using a new
-  **state layer** token (`stateLayers.hover`: black at 5% laid over the
-  button's own colour, class `hover:bg-state-hover`), rather than a new
-  hover colour. One overlay works on any colour, in both modes; M3 buttons
-  should use the same approach.
+  **state layer** token (`stateLayers.hover`: black at 6% laid over the
+  button's own colour), rather than a new hover colour. One overlay works
+  on any colour, in both modes. Add the `state-layer` class; the overlay
+  fades in (`fast`, `in-out`) instead of snapping. M3 buttons should use
+  the same approach. Checked against WCAG 2.2 AA: hover changes have no
+  contrast requirement; the focus ring is what must be clearly visible.
+- Follow-up: buttons get their own hover shadow, `button-hover` (a
+  component token): closer to the button than `low`, a little darker and
+  crisper, fading in with the overlay. The play button has no shadow at
+  rest.
