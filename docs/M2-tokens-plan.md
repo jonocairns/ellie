@@ -341,7 +341,7 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
   4.5), so `action` is for icon-only buttons; buttons with words use
   `accent-strong`.
 - **For M3:** the play button (no border, pill that hugs the icon, `action`
-  colour, soft shadow that lifts on hover) is temporary and lives in
+  colour, the lowest shadow (`shadow-low`) appearing on hover) is temporary and lives in
   `components/styleguide/motion-demo.tsx`. Fold it into the button
   component as the icon-only "action" variant, with a component token
   pointing at `action`, and replace the temporary one.
