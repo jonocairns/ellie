@@ -48,7 +48,7 @@ build process than she does. So:
 - Say what you're doing, why it matters, and briefly how, not just the
   result. She wants to understand the concepts, not every line.
 - Don't drop file paths, command output or code into the explanation unless
-  it helps her decide something; put them in a short "for Jono" note instead.
+  it helps her decide something; put them in a short technical note in the pull request instead.
 - **Show, don't tell (Ellie's general rule, 3 Dec 2026).** In anything you
   design or build for her, prefer showing over telling wherever it can be
   done elegantly: an icon instead of a word on a button (a play icon, not
@@ -108,7 +108,8 @@ to type terminal commands.
   2026: Ellie doesn't have access to the Vercel project and doesn't need it.
   She can open preview links without signing in, and build status shows as
   the "Vercel" check on each pull request (`gh pr checks <number>`). If a
-  Vercel build fails and the cause isn't clear from the code, ask Jono.
+  Vercel build fails and the cause isn't clear from the code, tell Ellie;
+  only Jono can see the Vercel logs, so she may need to ask him.
 
 **What's installed** (set up 2 Dec 2026): Ubuntu 26.04, git, GitHub CLI,
 Claude Code (`~/.local/bin/claude`), and Nix (multi-user install) with flakes
@@ -153,8 +154,8 @@ radius, shadow and motion are set fresh (PRD section 6).
 
 ## Stop and ask Ellie first
 
-Ellie will loop in Jono. Don't change, or try to "fix", any of these without
-asking:
+Ellie decides whether to involve Jono. Don't change, or try to "fix", any
+of these without asking:
 
 - Vercel project settings, environment variables, domains or DNS.
 - Secrets, keys or tokens of any kind. Never print, paste or commit them. If a
@@ -171,7 +172,11 @@ asking:
 
 - Never commit straight to `main`. Work on a branch named per milestone (e.g.
   `rebuild/m2-tokens`), commit in small steps with clear messages, and open a
-  pull request to `main`. Jono reviews before merging.
+  pull request to `main`. **Ellie reviews and merges** (decided 3 Dec
+  2026): she checks the preview, and when she's happy she merges it
+  herself. Give her the pull request link and say clearly whether all checks
+  have passed. Jono is only involved if something breaks badly and Ellie
+  can't fix it with Claude.
 - Run `pnpm run ci` before every pull request; fix failures rather than
   skipping checks.
 - Share each pull request's Vercel preview link with Ellie and wait for her OK

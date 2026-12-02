@@ -43,7 +43,7 @@ Colours and fonts are the exception: they come from this repo (the greens, earth
 - She is aiming to avoid "messy handover" problems: keep decisions written down (PRD, AGENTS.md), not just in chat.
 - End every session with a three-line summary she can paste into her daily job-search chat: **Done / Next / Blockers**, naming the milestone (M1 to M8).
 
-## 4. Stop and ask (these need Ellie, who will loop in Jono)
+## 4. Stop and ask (these need Ellie, who decides whether to involve Jono)
 
 Don't change, and don't try to "fix", any of these without asking first:
 
@@ -55,7 +55,7 @@ Don't change, and don't try to "fix", any of these without asking first:
 
 ## 5. Git rules
 
-- Never commit straight to `main`. Work on a branch (e.g. `rebuild/m1-setup`, `rebuild/m2-tokens`), commit in small steps with clear messages, and open a pull request to `main`. Jono reviews before merging.
+- Never commit straight to `main`. Work on a branch (e.g. `rebuild/m1-setup`, `rebuild/m2-tokens`), commit in small steps with clear messages, and open a pull request to `main`. Ellie reviews and merges it herself (decided 3 Dec 2026); Jono is only involved if something breaks badly and Ellie can't fix it with Claude.
 - Run `pnpm run ci` (all checks) before every pull request, and fix failures rather than skipping checks.
 - Each pull request gets a Vercel preview link: share it with Ellie and wait for her OK on anything visual.
 - Keep the repo's AGENTS.md habit: when something surprises you, add a line under "Surprise Notes".
