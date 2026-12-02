@@ -1,7 +1,7 @@
 # M2 plan: design tokens
 
-*Draft for Ellie to review, 3 Dec 2026. Nothing here is built yet. Decisions
-waiting on Ellie are marked **[DECIDE]** and collected in section 10.*
+*Written 3 Dec 2026. Ellie made all six decisions the same day: see
+section 10. Where a decision changed the proposal, section 10 wins.*
 
 ## What a token is, in one paragraph
 
@@ -241,26 +241,31 @@ curve gets close enough that you'd be hard pressed to tell.
 flip angle, 120px drop, 240px side slide). If you'd like it calmer, the
 usual modern choice is shorter moves (around 24 to 48px).
 
-## 10. Decisions for Ellie
+## 10. Decisions (Ellie, 3 Dec 2026)
 
-1. **Fonts:** Newsreader for titles and Plus Jakarta Sans for body
-   (recommended), or the other way round? (Section 4)
-2. **Orange text in light mode:** add the darker `accent-strong` `#AC4A15`
-   for small orange text and orange buttons? (Recommended; section 3)
-3. **Smallest text:** raise the 12px footer text to 14px? (Recommended;
-   section 5)
-4. **Animations:** plain CSS (recommended) or the Motion library? (Section 9)
-5. **Animation distances:** keep the live site's big movements (recommended,
-   matches "keep the micro-interactions"), or calm them down?
-6. **The current placeholder pages during M2.** When Tailwind's built-in
-   sizes and colours are removed, Jono's May pages (which get rebuilt in M4
-   anyway) will look a bit off on preview links. Recommended: let them look
-   rough rather than spend time patching pages that are being replaced, and
-   list them as temporary exceptions to the token check until M4. Ok?
-
-Also worth a quick yes from Jono (not urgent, can go in the pull request):
-staying on Tailwind version 3 for now. Version 4 handles tokens more neatly,
-but upgrading is its own task and a risk this milestone doesn't need.
+1. **Fonts:** Newsreader is an accent font for **main headings only**
+   (`display` and `heading-1`). Smaller headings and subheadings
+   (`heading-2`, `heading-3`) and all body text use Plus Jakarta Sans. Each
+   type step names its own font, so any exception Ellie defines later is a
+   one-line change.
+2. **Orange:** add the darker `accent-strong` `#AC4A15` for small orange text
+   and orange buttons.
+3. **Smallest text:** keep 12px as its own type step (`x-small`, for
+   occasional use), and move the footer text to `small` (14px). So the scale
+   has 8 steps, not 7.
+   **Units:** we always talk in **px** (pixels), the standard unit in both
+   web design (Figma) and development. Never pt, which is a print unit
+   (14pt is about 18.7px). The code stores sizes in rem behind the scenes
+   (px ÷ 16), but conversations, designs and docs use px.
+4. **Animations:** plain CSS, no library for now. Every motion value is a
+   token in one place, and the style guide has replay buttons so Ellie can
+   tweak and compare. A library such as Motion can be added later and read
+   the same tokens, if a specific interaction needs it.
+5. **Distances:** keep the live site's big, characterful movements, made
+   consistent (one flip angle, one drop distance, one side-slide distance).
+6. **Placeholder pages:** Jono's May pages may look rough on previews until
+   they're rebuilt in M4. They're listed as temporary exceptions to the token
+   check, and the list must be empty by the end of M4.
 
 ## 11. Build order (after the decisions)
 
