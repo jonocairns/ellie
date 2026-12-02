@@ -353,3 +353,4 @@ Each step is a small commit on the branch `rebuild/m2-tokens`:
   corners and a triangle about 13px tall, and tighter side padding (button
   now about 46 × 30px). Ellie's Figma example was for the look, not the
   sizes.
+- Follow-up: dropdown fade start moved again to 0.3 (Ellie, 3 Dec 2026).

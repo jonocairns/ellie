@@ -392,6 +392,6 @@ export const motion = {
      * `fadeStart` of the way through (0.5 = halfway), so it barely shows
      * over the nav text.
      */
-    dropdown: { duration: 400, easing: "out", distance: 48, fadeStart: 0.35 },
+    dropdown: { duration: 400, easing: "out", distance: 48, fadeStart: 0.3 },
   },
 } as const;
