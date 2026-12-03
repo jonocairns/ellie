@@ -1,0 +1,84 @@
+# M3 plan: component library
+
+*Started 3 Dec 2026 at the end of the M2 session. Read this, then
+`docs/M2-tokens-plan.md` sections 10 to 14 (Ellie's token decisions and
+review notes), before building anything.*
+
+## Where things stand
+
+- **M2 is done and merged** (pull request #7): every design value is a token
+  in `tokens/tokens.ts`, shown on the hidden `/styleguide`, with the token
+  check and contrast tests running in `pnpm run ci`.
+- **M3 has started** on branch `rebuild/m3-components`, draft pull request
+  #8: https://github.com/jonocairns/ellie/pull/8. So far: the style guide's
+  motion tiles were decluttered and the working rules updated. No
+  components have been built yet.
+- Preview: https://ellie-git-rebuild-m3-components-jonosma.vercel.app/styleguide
+
+## What M3 delivers (PRD section 9)
+
+Nav with the WORK dropdown, footer and back-to-top, buttons, cards,
+testimonial, case study section, image group, video. Each one shown on
+`/styleguide` in all its states (normal, hover, keyboard focus, disabled
+where relevant), in light and dark mode, at phone, tablet and desktop
+sizes. Look and behaviour come from the live Framer site (earle.co.nz),
+built only from tokens.
+
+**Start with the nav and its WORK dropdown** (agreed with Ellie).
+
+## How Ellie reviews (agreed 3 Dec 2026)
+
+1. Build one component, or a small group, at a time.
+2. Show it on `/styleguide`. Paste the preview link (and the pull request
+   link) and say what to look at. For quick back-and-forth, run the site
+   locally (`nix develop -c pnpm dev`) and give her http://localhost:3000.
+3. Ellie gives feedback in the chat: screenshots, quick Figma mock-ups or
+   words. Tweak until she's happy, then move on.
+4. When every component is done, mark the pull request ready. **Ellie
+   merges it and writes the merge summary herself. Claude never merges.**
+
+## Carried over from M2: must be done in M3
+
+- **Buttons.** Fold the temporary play button
+  (`components/styleguide/motion-demo.tsx`, `ReplayButton`) into the button
+  component as an icon-only "action" variant: no border, pill that hugs the
+  icon, `action` colour, `size-icon-small` icon, `PlayIcon` from
+  `components/icons/play-icon.tsx`. Then use it on the style guide.
+- **Hover for all buttons:** the `state-layer` class (black overlay at 6%
+  that fades in) plus the `button-hover` shadow, no shadow at rest. Don't
+  add separate hover colours.
+- **Disabled controls** use `opacity-disabled` (16%).
+- **Buttons with words** use `accent-strong` (darker orange), not `action`:
+  white text on the light-mode `action` orange fails contrast.
+- **Tiles / cards:** a self-naming tile whose controls sit inside it (see
+  the motion demo's `Tile`), plus Ellie's **glass effect**: she loves the
+  header's frosted blur and wants it on tiles in light and dark mode. Add a
+  translucent surface and a blur amount as tokens, and check text contrast
+  on the glass.
+- **Nav dropdown** uses the `dropdown` motion pattern (`data-dropdown` /
+  `data-open`; slides from behind the nav text, fade starts at 0.3).
+- **Focus states:** design a clearly visible keyboard focus state for every
+  component and show it on `/styleguide`. This is where accessibility should
+  be prominent (WCAG 2.2 AA requires a visible focus indicator; hover
+  changes have no contrast requirement).
+- **Component tokens:** when a component needs its own value, add a
+  component token that points at a role (naming rules at the top of
+  `tokens/tokens.ts`).
+- **Placeholder pages:** remove each file from the temporary exceptions list
+  in `scripts/check-tokens.ts` as it's rebuilt (list must be empty by the
+  end of M4).
+- Jono's old components (`components/ui/button.tsx`, `card.tsx`,
+  `sheet.tsx`, `components/layout/*`) use Tailwind classes that no longer
+  exist. Rebuild them from tokens rather than patching.
+
+## Still open (ask Ellie when relevant)
+
+- **Layout grid column tint in dark mode:** the orange tint on the style
+  guide's grid drawings reads a bit brown on dark green. Not yet discussed.
+- **Layout grid values** (4/8/12 columns, gaps 16/24/24px) are Claude's
+  proposal; Ellie will tune them in M4 with real pages.
+- **Type, spacing and breakpoints** are approved for now; Ellie will
+  fine-tune them once pages are rebuilt (M4).
+- **"DesignCeption":** Ellie's idea to eventually make `/styleguide` a
+  public part of the showcase. It stays hidden for now; build it to a
+  showcase standard.
