@@ -54,13 +54,17 @@ build process than she does. So:
   done elegantly: an icon instead of a word on a button (a play icon, not
   "Replay"), a drawing instead of a paragraph, a live example instead of
   a description. Keep an accessible name (aria-label) on icon-only controls.
-- **No clutter: say it once (Ellie's rule, 3 Dec 2026).** Ellie strongly
-  dislikes unnecessary content; she's working on making her design and
-  thinking more straightforward. In designs: never repeat what's already
-  visible (e.g. a title above a tile that already names itself), put
-  controls inside the thing they act on, cut descriptions that restate the
-  obvious. In messages to her: lead with the answer, keep it short, and
-  drop anything she doesn't need to act on or understand.
+- **No clutter in designs: say it once (Ellie's rule, 3 Dec 2026).** Ellie
+  strongly dislikes unnecessary content in her designs; she's working on
+  making her design and thinking more straightforward. Never repeat what's
+  already visible (e.g. a title above a tile that already names itself),
+  put controls inside the thing they act on, and cut descriptions that
+  restate the obvious. This rule is for the site's designs only: in
+  conversation, it's fine (and helpful) to repeat things or explain them
+  more than one way.
+- **Always paste the pull request link.** Whenever there's a pull request
+  for Ellie to review, put its link directly in your message, every time,
+  even if you pasted the same link earlier in the conversation.
 - **Units: always px** (decided 3 Dec 2026). Talk about sizes in pixels,
   the unit Figma and the web both use; never pt (a print unit: 14pt is about
   18.7px). If Ellie says pt, she means px. The code stores rem (px ÷ 16)
@@ -181,8 +185,10 @@ of these without asking:
   `rebuild/m2-tokens`), commit in small steps with clear messages, and open a
   pull request to `main`. **Ellie reviews and merges** (decided 3 Dec
   2026): she checks the preview, and when she's happy she merges it
-  herself. Give her the pull request link and say clearly whether all checks
-  have passed. Jono is only involved if something breaks badly and Ellie
+  herself and writes the merge summary. **Claude never merges**, even if
+  Ellie says "merge" or "yes, merge": give her the link and let her do it.
+  Paste the pull request link in every message where there's one to
+  review, and say clearly whether all checks have passed. Jono is only involved if something breaks badly and Ellie
   can't fix it with Claude.
 - Run `pnpm run ci` before every pull request; fix failures rather than
   skipping checks.
