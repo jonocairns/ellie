@@ -44,7 +44,9 @@ build process than she does. So:
   "Ellie's coding glossary" in Drive, in `03 Portfolio and CV work/01 Current
   website project/Resource docs for Ellie/`. When you footnote a term that
   isn't in it yet, add it (plain definition plus an everyday analogy) using
-  the Google Docs tools, and tell her you did.
+  the Google Docs tools, and tell her you did. A copy lives in
+  `docs/glossary.md` (added 3 Dec 2026); add the term there too so the
+  two match.
 - Use analogies from design and everyday life to explain concepts (for
   example: tokens are a paint chart; a branch is a copy of the document to
   draft in; a pull request is asking for a review before the copy replaces
