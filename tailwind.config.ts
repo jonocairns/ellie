@@ -156,6 +156,9 @@ const config = {
               lineHeight: `var(--type-${step}-line-height)`,
               fontWeight: `var(--type-${step}-weight)`,
               letterSpacing: `var(--type-${step}-tracking)`,
+              ...("uppercase" in typeScale[step as keyof typeof typeScale]
+                ? { textTransform: "uppercase" }
+                : {}),
             },
           ]),
         ),

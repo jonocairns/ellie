@@ -30,9 +30,7 @@
   --color-input: #D2C9BC;
   --color-ring: #DA5E1B;
   --color-nav-indicator: var(--color-accent);
-  --color-nav-menu: var(--color-accent-strong);
-  --color-nav-menu-foreground: var(--color-accent-strong-foreground);
-  --color-nav-menu-indicator: var(--color-accent-strong-foreground);
+  --color-eyebrow: var(--color-accent-strong);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
   --shadow-low: 0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06);
@@ -70,9 +68,7 @@
   --color-input: #344B4A;
   --color-ring: #EAB475;
   --color-nav-indicator: var(--color-accent);
-  --color-nav-menu: var(--color-accent-strong);
-  --color-nav-menu-foreground: var(--color-accent-strong-foreground);
-  --color-nav-menu-indicator: var(--color-accent-strong-foreground);
+  --color-eyebrow: var(--color-accent-strong);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
   --shadow-low: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14);
@@ -99,6 +95,7 @@
   --type-body-size: 1rem;
   --type-small-size: 0.875rem;
   --type-x-small-size: 0.75rem;
+  --type-eyebrow-size: 0.875rem;
   --type-display-line-height: 1.3;
   --type-display-font: var(--font-title);
   --type-display-weight: var(--font-weight-medium);
@@ -131,6 +128,10 @@
   --type-x-small-font: var(--font-body);
   --type-x-small-weight: var(--font-weight-regular);
   --type-x-small-tracking: var(--tracking-normal);
+  --type-eyebrow-line-height: 1.4;
+  --type-eyebrow-font: var(--font-body);
+  --type-eyebrow-weight: var(--font-weight-semibold);
+  --type-eyebrow-tracking: var(--tracking-wide);
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -150,6 +151,7 @@
   --radius-large: 1.875rem;
   --radius-round: 9999px;
   --opacity-disabled: 0.16;
+  --opacity-indicator-hover: 0.5;
   --state-layer-hover: rgb(0 0 0 / 0.06);
   --glass-mix: 80%;
   --glass-blur: 1rem;
@@ -195,6 +197,7 @@
     --type-body-size: 1.125rem;
     --type-small-size: 0.875rem;
     --type-x-small-size: 0.75rem;
+    --type-eyebrow-size: 0.875rem;
     --layout-gutter: 2rem;
     --layout-columns: 8;
     --layout-gap: 1.5rem;
@@ -211,6 +214,7 @@
     --type-body-size: 1.125rem;
     --type-small-size: 0.875rem;
     --type-x-small-size: 0.75rem;
+    --type-eyebrow-size: 1rem;
     --layout-gutter: 4rem;
     --layout-columns: 12;
     --layout-gap: 1.5rem;

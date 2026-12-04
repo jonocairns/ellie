@@ -123,16 +123,13 @@ export type ColorRole = keyof typeof colorRoles;
 /**
  * Component colour tokens (naming rule 3): each points at a role, so one
  * component can change colour without touching everything else that uses
- * the role. Used like roles, e.g. `bg-nav-menu`.
+ * the role. Used like roles, e.g. `bg-nav-indicator`.
  */
 export const componentColors = {
-  /** The bar beside the current nav tab. */
+  /** The vertical line beside nav tabs and drawer items. */
   "nav-indicator": "accent",
-  /** The WORK dropdown: orange like the live site's. */
-  "nav-menu": "accent-strong",
-  "nav-menu-foreground": "accent-strong-foreground",
-  /** Bar beside the current page in the WORK menu (Ellie, 4 Dec 2026). */
-  "nav-menu-indicator": "accent-strong-foreground",
+  /** The eyebrow text style ("CASE STUDY 02"). */
+  eyebrow: "accent-strong",
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
@@ -250,6 +247,8 @@ type TypeStep = {
   font: keyof typeof fontFamilies;
   weight: keyof typeof fontWeights;
   tracking: keyof typeof letterSpacing;
+  /** Set for styles that are always in capitals (the eyebrow). */
+  uppercase?: boolean;
 };
 
 /** The type scale: like Figma text styles. Used as `type-<name>` classes. */
@@ -311,6 +310,21 @@ export const typeScale = {
     weight: "regular",
     tracking: "normal",
   },
+  /**
+   * Eyebrow: a small capitals label above a title that names what kind of
+   * thing it is, like "CASE STUDY 02" on the live site (Ellie, 4 Dec
+   * 2026). Use sparingly and deliberately: at most one per page section,
+   * only when it adds information the title doesn't. Scattered everywhere
+   * it reads as template filler. Pair with the `text-eyebrow` colour.
+   */
+  eyebrow: {
+    size: { phone: 14, tablet: 14, desktop: 16 },
+    lineHeight: 1.4,
+    font: "body",
+    weight: "semibold",
+    tracking: "wide",
+    uppercase: true,
+  },
 } as const satisfies Record<string, TypeStep>;
 
 /* ------------------------------------------------------------------ */
@@ -350,6 +364,13 @@ export const stateLayers = {
 export const opacity = {
   /** Controls that can't be used right now (e.g. play while playing). */
   disabled: 0.16,
+  /**
+   * The nav's vertical line on hover, at half height. Ellie, 4 Dec 2026:
+   * first 80%, then "a further 30% fainter" so it shows the action has a
+   * consequence without distracting. It fades to full as it grows to full
+   * height on click.
+   */
+  "indicator-hover": 0.5,
 } as const;
 
 /**
