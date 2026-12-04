@@ -1,21 +1,35 @@
 import Link from "next/link";
 
+import { Logo } from "@/components/brand/logo";
 import { SiteNav } from "@/components/layout/site-nav";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
-export function SiteHeader() {
+/**
+ * The bar at the top of every page: navigation on the left, the light/dark
+ * switch and the logo (a link home) on the right, like the live site. It
+ * stays at the top while you scroll, in frosted glass (`glass` tokens).
+ * Props are for /styleguide previews only (see SiteNav).
+ */
+export function SiteHeader({
+  currentPath,
+  defaultOpen,
+}: {
+  currentPath?: string;
+  defaultOpen?: "work" | "menu";
+}) {
   return (
-    <header className="sticky top-0 z-40 border-border/80 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="container flex min-h-20 items-center justify-between gap-5">
-        <Link
-          className="rounded-sm font-serif text-2xl leading-none tracking-normal underline-offset-4 hover:text-accent"
-          href="/"
-        >
-          Ellie Earle
-        </Link>
-        <div className="flex items-center gap-2">
-          <SiteNav />
+    <header className="glass sticky top-0 z-40 border-border border-b">
+      <div className="container flex h-20 items-center justify-between gap-6">
+        <SiteNav currentPath={currentPath} defaultOpen={defaultOpen} />
+        <div className="flex items-center gap-4">
           <ThemeToggle />
+          <Link
+            aria-label="Ellie Earle, home"
+            className="rounded-small text-logo"
+            href="/"
+          >
+            <Logo className="h-4 desktop:h-6" />
+          </Link>
         </div>
       </div>
     </header>

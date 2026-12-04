@@ -4,8 +4,9 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { NavIconButton } from "@/components/nav/nav-icon-button";
 
+/** Light/dark switch in the nav bar. Shows the mode you're in now. */
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -19,14 +20,11 @@ export function ThemeToggle() {
   const targetTheme = isDark ? "light" : "dark";
 
   return (
-    <Button
+    <NavIconButton
       aria-label={`Switch to ${targetTheme} mode`}
       onClick={() => setTheme(targetTheme)}
-      size="icon"
-      type="button"
-      variant="outline"
     >
-      <Icon aria-hidden="true" className="h-4 w-4" />
-    </Button>
+      <Icon aria-hidden="true" className="size-icon-medium" />
+    </NavIconButton>
   );
 }
