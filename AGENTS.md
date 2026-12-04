@@ -304,7 +304,6 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   `postcss-selector-parser` (via `@tailwindcss/typography`, build-time only).
   Recheck in M6.
 
-<!-- BEGIN:nextjs-agent-rules -->
 - (3 Dec 2026, M2) Design tokens live in `tokens/tokens.ts` (the only place
   to change a design value). Run `pnpm tokens` afterwards to regenerate
   `app/tokens.css`; a unit test fails if you forget. Tailwind's theme is
@@ -321,6 +320,20 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 - (3 Dec 2026, M2) `pnpm tokens:check` skips Jono's placeholder pages listed
   in `scripts/check-tokens.ts`. Remove each file from that list as it's
   rebuilt; the list must be empty by the end of M4.
+- (4 Dec 2026, M3) `next dev` rewrites everything between the
+  `BEGIN:nextjs-agent-rules` and `END:nextjs-agent-rules` markers at the
+  end of this file. The M2 notes above had ended up inside that block and
+  were silently deleted; never write anything inside it.
+- (4 Dec 2026, M3) Component previews on `/styleguide` load real pages in
+  scaled-down frames (`components/styleguide/device-preview.tsx`) so they
+  switch layout exactly as on a phone, tablet or desktop. The nav's frame
+  page is `app/(frames)/styleguide/frames/nav`, outside the `(site)` group
+  so it has no site header of its own; `?path=` and `?open=` set its state.
+- (4 Dec 2026, M3) Closed menus use `inert` as well as the `dropdown`
+  motion pattern: invisible links would otherwise still take keyboard
+  focus.
+
+<!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 

@@ -82,3 +82,32 @@ built only from tokens.
 - **"DesignCeption":** Ellie's idea to eventually make `/styleguide` a
   public part of the showcase. It stays hidden for now; build it to a
   showcase standard.
+
+## Progress log
+
+### 4 Dec 2026: navigation (first component set)
+
+Built from the live site's nav (screenshots taken at 1440, 1000 and 390px)
+in our tokens, and shown on `/styleguide` under "Navigation".
+
+- **Bar:** frosted glass (new `glass` tokens: page colour at 85% plus a
+  16px blur), stays at the top. Tabs on the left, light/dark switch and
+  logo on the right, like the live site.
+- **Tabs:** HOME, WORK, BLOG in capitals, 20px semibold. Muted at rest;
+  on hover the text darkens and the orange bar grows halfway; the current
+  section has the full bar (`nav-indicator` component token, 3px wide).
+- **WORK dropdown (desktop, 1200px and up):** opens on hover like the live
+  site, and on click, Enter or Space; closes on Escape, a click outside or
+  focus moving away. Orange drawer (`nav-menu` component token → 
+  `accent-strong`) that slides out from behind the bar with the `dropdown`
+  motion pattern. The current case study sits on the new `selected` state
+  layer (black at 16%) and is bold.
+- **Phone and tablet (below 1200px):** menu button that turns into an
+  orange cross, and a drawer listing HOME, WORK with its case studies, and
+  BLOG, as on the live site.
+- **Logo:** the live site's "Ellie Earle" SVG, coloured with the `logo`
+  component token (→ `accent`).
+- **Contrast:** tested for text on the glass over the worst-case
+  background, and for menu text on the selected layer, in both modes.
+- **Questions for Ellie:** see the pull request (WORK menu label wording,
+  how visitors reach the new work index page, spacing between tabs).

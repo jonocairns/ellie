@@ -78,7 +78,7 @@
 
 ## Design system words
 
-**Design token**: a named design value (colour, size, spacing, timing) defined once and used by name everywhere. Like a paint chart: order "Thorndon Cream", never "a creamy colour, roughly".
+**Design token**: a named design value (colour, size, spacing, timing) defined once and used by name everywhere. Like a paint chart: order "Thorndon Cream", never "a creamy colour, roughly". In Atomic Design terms, tokens sit one level *below* atoms (some people call them "subatomic particles"): an atom is the smallest component, like a button or a nav tab, and tokens are the values it's made from, like its colour, corner radius and text style.
 
 **Primitive token vs role token**: primitives are the paint tins named by what they are (green-900). Roles are named by their job (background, text-muted) and point to a different tin in light and dark mode.
 
