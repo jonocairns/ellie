@@ -14,7 +14,7 @@ review notes), before building anything.*
   new logo and favicon, Newsreader on heading-2 and heading-3, and the
   eyebrow text style. See the progress log below.
 - **M3 part 2** continues on branch `rebuild/m3-components-2`, draft pull
-  request #9 (link in the pull request list on GitHub). Next up: the
+  request #9: https://github.com/jonocairns/ellie/pull/9. Next up: the
   footer and back-to-top, then buttons (see "Carried over from M2").
 - Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/styleguide
 
