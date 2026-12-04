@@ -9,11 +9,14 @@ review notes), before building anything.*
 - **M2 is done and merged** (pull request #7): every design value is a token
   in `tokens/tokens.ts`, shown on the hidden `/styleguide`, with the token
   check and contrast tests running in `pnpm run ci`.
-- **M3 has started** on branch `rebuild/m3-components`, draft pull request
-  #8: https://github.com/jonocairns/ellie/pull/8. So far: the style guide's
-  motion tiles were decluttered and the working rules updated. No
-  components have been built yet.
-- Preview: https://ellie-git-rebuild-m3-components-jonosma.vercel.app/styleguide
+- **M3 part 1 is done and merged** (pull request #8, merged 4 Dec 2026):
+  the navigation (tabs, WORK dropdown, phone and tablet menus), Ellie's
+  new logo and favicon, Newsreader on heading-2 and heading-3, and the
+  eyebrow text style. See the progress log below.
+- **M3 part 2** continues on branch `rebuild/m3-components-2`, draft pull
+  request #9 (link in the pull request list on GitHub). Next up: the
+  footer and back-to-top, then buttons (see "Carried over from M2").
+- Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/styleguide
 
 ## What M3 delivers (PRD section 9)
 
@@ -179,6 +182,14 @@ in our tokens, and shown on `/styleguide` under "Navigation".
     passes AA over anything behind; a token test checks it.
   - WORK stays a heading in these menus, like the live site; All work
     is the first item under it.
-- **Next:** this pull request is merged with the nav done; the remaining
-  M3 components (footer and back-to-top, buttons, cards, testimonial,
-  case study section, image group, video) continue on a new branch.
+- **Merged** by Ellie on 4 Dec 2026 (pull request #8).
+
+### Next session (start of M3 part 2)
+
+Remaining M3 components, in this order unless Ellie says otherwise:
+footer and back-to-top, buttons (with the carried-over items above),
+cards and tiles (glass), testimonial, case study section, image group,
+video. Same method as the nav: look at the live site at 1440, 1000 and
+390px, build one set at a time, show it on `/styleguide`, and record a
+clip or screenshot for Ellie to approve before any change that affects
+the whole site.

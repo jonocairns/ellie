@@ -11,9 +11,10 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (3 Dec 2026): M2 done and merged; M3 (components) in
-progress.** Also read `docs/M3-components-plan.md` (where M3 stands, how
-Ellie reviews, and what carries over from M2).
+**Current status (4 Dec 2026): M2 done; M3 part 1 (navigation) merged;
+M3 part 2 (remaining components) next, on `rebuild/m3-components-2`.**
+Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
+reviews, what carries over from M2, and the progress log).
 
 Both are copies. The master versions live in Ellie's Google Drive (see
 `docs/HANDOVER.md` section 1a); if they seem out of date, ask Ellie.
