@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { LayoutGridDemo } from "@/components/styleguide/layout-grid-demo";
 import { MotionDemo } from "@/components/styleguide/motion-demo";
+import { NavDemo } from "@/components/styleguide/nav-demo";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
 import {
@@ -356,6 +357,14 @@ export default function StyleguidePage() {
           </dd>
         </dl>
         <MotionDemo />
+      </Section>
+
+      <Section
+        id="nav"
+        intro="The bar at the top of every page. Below: every state in light and dark mode, then the real nav at three device widths, pretending you're on the Southern Cross case study. The previews are live: hover, click and tab through them."
+        title="Navigation"
+      >
+        <NavDemo />
       </Section>
     </div>
   );
