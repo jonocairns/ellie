@@ -69,9 +69,7 @@ export default function StyleguidePage() {
   return (
     <div className="container py-12">
       <header className="grid max-w-content gap-4 pb-6">
-        <p className="type-small font-semibold uppercase tracking-wide text-accent-strong">
-          Style guide
-        </p>
+        <p className="type-eyebrow text-eyebrow">Style guide</p>
         <h1 className="type-display">Design tokens</h1>
         <p className="type-body-large text-muted-foreground">
           Every colour, text style, space, corner, shadow and animation the site is

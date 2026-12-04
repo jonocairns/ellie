@@ -336,6 +336,14 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 - (4 Dec 2026, M3) A Tailwind plugin rule with both `backdropFilter` and
   `WebkitBackdropFilter` lost the standard property in the production
   build, so Chrome showed no blur. `.glass` lives in `app/globals.css`.
+- (4 Dec 2026, M3) A blurred (backdrop-filter) element only blurs what's
+  inside its nearest blurred ancestor. The nav bar therefore uses
+  `glass-container` (blur on a layer behind its content) so the drawers
+  inside it, which use `glass`, still blur the page.
+- (4 Dec 2026) Ellie prefers to approve global or behavioural changes
+  from a screenshot or a short recorded clip before they're applied
+  (saves rework). Record locally with Playwright's `recordVideo`, convert
+  with `nix shell nixpkgs#ffmpeg`, and send the file.
 - (4 Dec 2026) Ellie's reference files and assets (logos, images) arrive
   as chat attachments. Keep the originals in `assets/` (e.g.
   `assets/brand/`) so later sessions can use them.

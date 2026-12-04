@@ -27,9 +27,7 @@ export default async function NavFramePage({
       {/* Sample from the live Southern Cross page, so you can see the type
           in place and scroll it under the glass bar. */}
       <div className="container grid max-w-content gap-4 py-8">
-        <p className="type-small font-semibold uppercase tracking-wide text-accent-strong">
-          Case study 02
-        </p>
+        <p className="type-eyebrow text-eyebrow">Case study 02</p>
         <h1 className="type-heading-1">Southern Cross Health Insurance</h1>
         <p className="type-body-large text-muted-foreground">
           I worked across four teams in the customer enablement space, My Southern
@@ -63,8 +61,12 @@ export default async function NavFramePage({
             if there was cover available for it in their surgical procedures benefit.
           </p>
         </section>
+        {/* Strong colours, to check text on the glass stays readable. */}
         <div className="h-24 rounded-medium bg-primary" />
         <div className="h-24 rounded-medium bg-accent" />
+        <div className="h-24 rounded-medium bg-foreground" />
+        <p className="type-heading-1">Procedure Checker</p>
+        <div className="h-96" />
       </div>
     </div>
   );

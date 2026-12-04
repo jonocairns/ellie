@@ -135,3 +135,34 @@ in our tokens, and shown on `/styleguide` under "Navigation".
   Ellie to compare with semibold in situ (frame page sample).
 - **Open:** whether to keep the work index page (`/work`). Ellie leans to
   removing it; the Framer site dropped visitors into the latest case study.
+
+### 4 Dec 2026: Ellie's second nav review (approved)
+
+- **Headings:** Newsreader **medium** for `heading-2` and `heading-3`
+  confirmed (semibold looked odd).
+- **Eyebrow text style** (`type-eyebrow` + `text-eyebrow`): the small
+  capitals label like "CASE STUDY 02". Rule: at most one per section, only
+  when it adds something the title doesn't (overused, it reads as
+  template filler). Jono's May pages still use hand-set versions; replace
+  them deliberately in M4.
+- **Nav answers:** "Other Design Work" everywhere. "All work" is the first
+  item in the WORK drawer; clicking WORK while the drawer is open also
+  goes there. The "← All work" back link on case studies is removed (it
+  doubled up).
+- **One line rule everywhere** (tabs, WORK drawer, phone menu): no
+  background shading. Hover: line at half height and 50% strength
+  (`opacity-indicator-hover`). Current page: full height, full strength.
+- **Choosing a page in a drawer:** the line grows to full first (200ms),
+  then the page changes and the drawer fades out over the new page
+  (`useSelectThenNavigate`). Ellie approved the quick close fade: snappy,
+  but the selection visibly lands.
+- **Drawers are frosted glass** like the bar, with the bar's outline
+  continuing around them (orange drawer and its tokens removed). Ellie
+  reviewed recorded clips in light and dark before this was applied.
+- **Working method (Ellie, 4 Dec 2026):** for global or behavioural
+  changes, show a screenshot or a recorded clip first and apply after her
+  OK. Clips are recorded locally with Playwright and converted with
+  ffmpeg (`nix shell nixpkgs#ffmpeg`).
+- **Next:** this pull request is merged with the nav done; the remaining
+  M3 components (footer and back-to-top, buttons, cards, testimonial,
+  case study section, image group, video) continue on a new branch.
