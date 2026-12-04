@@ -104,6 +104,11 @@ export const colorRoles = {
    */
   action: { light: "orange-500", dark: "sage-500" },
   "action-foreground": { light: "cream-50", dark: "cream-50" },
+  /**
+   * The first word of the logo and the favicon (Ellie's logo files, 4 Dec
+   * 2026: dark green in light mode, white in dark mode).
+   */
+  brand: { light: "green-600", dark: "cream-50" },
   destructive: { light: "red-600", dark: "red-400" },
   "destructive-foreground": { light: "cream-200", dark: "green-950" },
   /** Decorative lines and card edges (not for form fields). */
@@ -126,8 +131,11 @@ export const componentColors = {
   /** The WORK dropdown: orange like the live site's. */
   "nav-menu": "accent-strong",
   "nav-menu-foreground": "accent-strong-foreground",
-  /** The "Ellie Earle" logo. */
-  logo: "accent",
+  /** Bar beside the current page in the WORK menu (Ellie, 4 Dec 2026). */
+  "nav-menu-indicator": "accent-strong-foreground",
+  /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
+  logo: "brand",
+  "logo-accent": "accent",
 } as const satisfies Record<string, ColorRole>;
 
 /** Component sizes in px. Used as `w-<name>` classes. */
@@ -169,6 +177,7 @@ export const contrastPairs: ReadonlyArray<{
   { text: "accent", on: "surface", minimum: "large-text" },
   { text: "accent-foreground", on: "accent", minimum: "text" },
   { text: "ring", on: "background", minimum: "ui" },
+  { text: "brand", on: "background", minimum: "ui" },
   { text: "action-foreground", on: "action", minimum: "ui" },
   { text: "action", on: "background", minimum: "ui" },
 ];
@@ -210,7 +219,10 @@ export const layoutGrid = {
 /* ------------------------------------------------------------------ */
 
 export const fontFamilies = {
-  /** Accent font for main headings only (decided 3 Dec 2026). */
+  /**
+   * Accent font for headings: display, heading-1, and (trial, Ellie 4 Dec
+   * 2026) heading-2 and heading-3, to break up the sameness of the page.
+   */
   title: '"Newsreader Variable", Georgia, serif',
   /** Everything else: body, nav, labels, buttons, smaller headings. */
   body: '"Plus Jakarta Sans Variable", Arial, sans-serif',
@@ -259,15 +271,15 @@ export const typeScale = {
   "heading-2": {
     size: { phone: 24, tablet: 26, desktop: 30 },
     lineHeight: 1.3,
-    font: "body",
-    weight: "semibold",
+    font: "title",
+    weight: "medium",
     tracking: "tight",
   },
   "heading-3": {
     size: { phone: 20, tablet: 22, desktop: 24 },
     lineHeight: 1.35,
-    font: "body",
-    weight: "semibold",
+    font: "title",
+    weight: "medium",
     tracking: "normal",
   },
   "body-large": {
@@ -332,13 +344,6 @@ export const spacing = {
 export const stateLayers = {
   /** Slightly darker on hover (Ellie, 3 Dec 2026: 6%). */
   hover: { color: [0, 0, 0], opacity: 0.06 },
-  /**
-   * The item for the page you're on, e.g. "Southern Cross" in the WORK
-   * menu (M3, 4 Dec 2026). A stronger version of the hover layer, so
-   * "here" reads as a firmer "hover". Applied automatically to
-   * `state-layer` items marked as the current page.
-   */
-  selected: { color: [0, 0, 0], opacity: 0.16 },
 } as const;
 
 /** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
@@ -366,7 +371,7 @@ export const iconSize = {
  * mode) or lightest (dark mode) colour on the site showing through.
  */
 export const glass = {
-  opacity: 0.85,
+  opacity: 0.8,
   blur: 16,
 } as const;
 

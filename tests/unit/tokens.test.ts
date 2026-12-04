@@ -11,7 +11,7 @@ import {
   springCurve,
 } from "@/tokens/build";
 import { findViolations } from "@/tokens/check";
-import { componentColors, contrastPairs, glass, stateLayers } from "@/tokens/tokens";
+import { contrastPairs, glass } from "@/tokens/tokens";
 
 describe("design tokens", () => {
   it("app/tokens.css is up to date with tokens/tokens.ts (run `pnpm tokens`)", () => {
@@ -46,17 +46,15 @@ describe("design tokens", () => {
         );
       });
     }
-
-    it(`${mode}: WORK menu text on the "selected" state layer meets AA`, () => {
-      const menu = roleHex(componentColors["nav-menu"], mode);
-      const black = "#000000";
-      const selected = blend(black, menu, stateLayers.selected.opacity);
-      const text = roleHex(componentColors["nav-menu-foreground"], mode);
-      expect(contrastRatio(text, selected)).toBeGreaterThanOrEqual(
-        contrastMinimums.text,
-      );
-    });
   }
+
+  it("the favicon (app/icon.svg) uses the brand and accent token colours", () => {
+    const icon = readFileSync(path.resolve(__dirname, "../../app/icon.svg"), "utf8");
+    for (const mode of ["light", "dark"] as const) {
+      expect(icon).toContain(roleHex("brand", mode));
+      expect(icon).toContain(roleHex("accent", mode));
+    }
+  });
 
   it("calculates known contrast ratios", () => {
     expect(contrastRatio("#000000", "#FFFFFF")).toBeCloseTo(21, 5);

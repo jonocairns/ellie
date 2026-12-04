@@ -130,29 +130,7 @@ const config = {
         '.state-layer:hover::after, .state-layer[data-demo="hover"]::after': {
           opacity: "1",
         },
-        // The current page's item: the stronger "selected" layer.
-        '.state-layer[aria-current="page"]::after': {
-          background: "var(--state-layer-selected)",
-          opacity: "1",
-        },
         ".state-layer:disabled::after": { opacity: "0" },
-      });
-    }),
-    // Frosted glass: a see-through page colour with the content behind it
-    // blurred (glass tokens). Solid where the browser can't blur.
-    plugin(({ addComponents }) => {
-      addComponents({
-        ".glass": {
-          backgroundColor: "var(--color-background)",
-        },
-        "@supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0))": {
-          ".glass": {
-            backgroundColor:
-              "color-mix(in srgb, var(--color-background) var(--glass-mix), transparent)",
-            backdropFilter: "blur(var(--glass-blur))",
-            WebkitBackdropFilter: "blur(var(--glass-blur))",
-          },
-        },
       });
     }),
     // The layout grid: `layout-grid` splits its width into the token's

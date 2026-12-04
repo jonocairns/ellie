@@ -10,7 +10,7 @@ import { isCurrentPage, isInSection, type NavGroup } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { motion } from "@/tokens/tokens";
 
-/** One link in the WORK menu. Current page: bold, on the "selected" layer. */
+/** One link in the WORK menu. Current page: bold, with a bar beside it. */
 function WorkMenuLink({
   href,
   label,
@@ -26,7 +26,7 @@ function WorkMenuLink({
     <Link
       aria-current={page ? "page" : undefined}
       className={cn(
-        "state-layer flex whitespace-nowrap rounded-small px-4 py-3",
+        "group state-layer flex items-center gap-2 whitespace-nowrap rounded-small py-3 pr-4 pl-3",
         "type-body font-medium aria-[current=page]:font-semibold",
         // Focus ring in the menu's text colour, so it shows on orange.
         "focus-visible:ring-nav-menu-foreground focus-visible:ring-offset-nav-menu",
@@ -35,6 +35,7 @@ function WorkMenuLink({
       data-demo={demo}
       href={href}
     >
+      <TabIndicator tone="menu" />
       {label}
     </Link>
   );

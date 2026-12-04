@@ -93,12 +93,13 @@ export function MobileMenu({
                               isCurrentPage(path, child.href) ? "page" : undefined
                             }
                             className={cn(
-                              "state-layer flex rounded-small px-3 py-3",
+                              "group state-layer flex items-center gap-2 rounded-small py-3 pr-3 pl-2",
                               "type-body font-medium text-muted-foreground hover:text-foreground",
-                              "aria-[current=page]:font-semibold aria-[current=page]:text-accent-strong",
+                              "aria-[current=page]:font-semibold aria-[current=page]:text-foreground",
                             )}
                             href={child.href}
                           >
+                            <TabIndicator interactive={false} />
                             {child.label}
                           </Link>
                         </li>

@@ -23,6 +23,7 @@
   --color-accent-strong-foreground: #FAF6F0;
   --color-action: #DA5E1B;
   --color-action-foreground: #FEFDFB;
+  --color-brand: #183E3D;
   --color-destructive: #CA2121;
   --color-destructive-foreground: #FAF6F0;
   --color-border: #D2C9BC;
@@ -31,7 +32,9 @@
   --color-nav-indicator: var(--color-accent);
   --color-nav-menu: var(--color-accent-strong);
   --color-nav-menu-foreground: var(--color-accent-strong-foreground);
-  --color-logo: var(--color-accent);
+  --color-nav-menu-indicator: var(--color-accent-strong-foreground);
+  --color-logo: var(--color-brand);
+  --color-logo-accent: var(--color-accent);
   --shadow-low: 0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06);
   --shadow-medium: 0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12);
   --shadow-button-hover: 0 1px 2px rgb(18 33 33 / 0.14), 0 2px 4px -1px rgb(18 33 33 / 0.12);
@@ -60,6 +63,7 @@
   --color-accent-strong-foreground: #0D1C1B;
   --color-action: #647C73;
   --color-action-foreground: #FEFDFB;
+  --color-brand: #FEFDFB;
   --color-destructive: #E45353;
   --color-destructive-foreground: #0D1C1B;
   --color-border: #344B4A;
@@ -68,7 +72,9 @@
   --color-nav-indicator: var(--color-accent);
   --color-nav-menu: var(--color-accent-strong);
   --color-nav-menu-foreground: var(--color-accent-strong-foreground);
-  --color-logo: var(--color-accent);
+  --color-nav-menu-indicator: var(--color-accent-strong-foreground);
+  --color-logo: var(--color-brand);
+  --color-logo-accent: var(--color-accent);
   --shadow-low: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14);
   --shadow-medium: 0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22);
   --shadow-button-hover: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24);
@@ -102,12 +108,12 @@
   --type-heading-1-weight: var(--font-weight-medium);
   --type-heading-1-tracking: var(--tracking-tight);
   --type-heading-2-line-height: 1.3;
-  --type-heading-2-font: var(--font-body);
-  --type-heading-2-weight: var(--font-weight-semibold);
+  --type-heading-2-font: var(--font-title);
+  --type-heading-2-weight: var(--font-weight-medium);
   --type-heading-2-tracking: var(--tracking-tight);
   --type-heading-3-line-height: 1.35;
-  --type-heading-3-font: var(--font-body);
-  --type-heading-3-weight: var(--font-weight-semibold);
+  --type-heading-3-font: var(--font-title);
+  --type-heading-3-weight: var(--font-weight-medium);
   --type-heading-3-tracking: var(--tracking-normal);
   --type-body-large-line-height: 1.5;
   --type-body-large-font: var(--font-body);
@@ -145,8 +151,7 @@
   --radius-round: 9999px;
   --opacity-disabled: 0.16;
   --state-layer-hover: rgb(0 0 0 / 0.06);
-  --state-layer-selected: rgb(0 0 0 / 0.16);
-  --glass-mix: 85%;
+  --glass-mix: 80%;
   --glass-blur: 1rem;
   --size-nav-indicator: 0.1875rem;
   --icon-size-small: 0.875rem;

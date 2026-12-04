@@ -1,20 +1,26 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-const PUBLIC_CSP = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  "object-src 'none'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
-  "connect-src 'self' https://*.vercel-insights.com https://*.vercel-analytics.com",
-  "worker-src 'self' blob:",
-  "upgrade-insecure-requests",
-].join("; ");
+// The style guide's device previews show /styleguide/frames/* inside the
+// site's own pages, so only those may be framed, and only by this site.
+const publicCsp = (frameAncestors: string) =>
+  [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    `frame-ancestors ${frameAncestors}`,
+    "object-src 'none'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "style-src 'self' 'unsafe-inline'",
+    "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+    "connect-src 'self' https://*.vercel-insights.com https://*.vercel-analytics.com",
+    "worker-src 'self' blob:",
+    "upgrade-insecure-requests",
+  ].join("; ");
+
+const PUBLIC_CSP = publicCsp("'none'");
+const FRAME_PREVIEW_CSP = publicCsp("'self'");
 
 const KEYSTATIC_CSP = [
   "default-src 'self'",
@@ -42,9 +48,11 @@ export function proxy(request: NextRequest) {
   const isKeystatic =
     pathname.startsWith("/keystatic") || pathname.startsWith("/api/keystatic");
 
+  const isFramePreview = pathname.startsWith("/styleguide/frames/");
+
   response.headers.set(
     "Content-Security-Policy",
-    isKeystatic ? KEYSTATIC_CSP : PUBLIC_CSP,
+    isKeystatic ? KEYSTATIC_CSP : isFramePreview ? FRAME_PREVIEW_CSP : PUBLIC_CSP,
   );
   return response;
 }

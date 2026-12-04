@@ -72,6 +72,28 @@
  * fading in part-way through (--motion-dropdown-fade-start).
  */
 @layer components {
+  /*
+   * Frosted glass (glass tokens): a see-through page colour with the
+   * content behind it blurred. Solid where the browser can't blur.
+   * Written here, not in tailwind.config.ts: the Tailwind plugin version
+   * lost the standard backdrop-filter line in the production build.
+   */
+  .glass {
+    background-color: var(--color-background);
+  }
+
+  @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
+    .glass {
+      background-color: color-mix(
+        in srgb,
+        var(--color-background) var(--glass-mix),
+        transparent
+      );
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      backdrop-filter: blur(var(--glass-blur));
+    }
+  }
+
   /* The phone menu drawer never runs past the bottom of the screen. */
   .nav-panel-height {
     max-height: calc(100dvh - var(--space-20));
