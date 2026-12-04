@@ -139,6 +139,8 @@ export const componentColors = {
 export const componentSizes = {
   /** Width of the bar beside the current nav tab (same as the live site). */
   "nav-indicator": 3,
+  /** Width of the tablet menu drawer that slides in from the left (Ellie, 4 Dec 2026). */
+  "nav-drawer": 320,
 } as const;
 
 /**
@@ -393,6 +395,11 @@ export const iconSize = {
  */
 export const glass = {
   opacity: 0.8,
+  /**
+   * Denser tint for the phone and tablet menu drawers, which cover the
+   * page: orange (accent-strong) text needs it to stay AA (4.5:1).
+   */
+  denseOpacity: 0.94,
   blur: 16,
 } as const;
 

@@ -46,6 +46,18 @@ describe("design tokens", () => {
         );
       });
     }
+    for (const text of ["foreground", "muted-foreground", "accent-strong"] as const) {
+      it(`${mode}: ${text} on dense glass (menu drawers) stays AA`, () => {
+        const glassColour = blend(
+          roleHex("background", mode),
+          roleHex("foreground", mode),
+          glass.denseOpacity,
+        );
+        expect(contrastRatio(roleHex(text, mode), glassColour)).toBeGreaterThanOrEqual(
+          contrastMinimums.text,
+        );
+      });
+    }
   }
 
   it("the favicon (app/icon.svg) uses the brand and accent token colours", () => {

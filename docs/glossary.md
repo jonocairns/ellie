@@ -121,3 +121,7 @@
 **Icon size token**: a named icon size (small is 14px), so every icon of that size changes together.
 
 **Optical centring**: nudging something off its true centre so it looks centred, e.g. a play triangle sits slightly right because its visual weight is on its flat side.
+
+## Added on 4 Dec 2026 (M3 nav)
+
+**Hydration error**: the browser compares the page the server sent with the page it builds itself, and they don't match. Like printing a proof from an older version of a file while the designer has already saved a newer one. On your own computer it usually means the browser has an old copy; a refresh clears it.

@@ -188,6 +188,7 @@ export function buildTokensCss(): string {
       `rgb(${v.color.join(" ")} / ${v.opacity})`,
     ]),
     ["glass-mix", `${glass.opacity * 100}%`],
+    ["glass-mix-dense", `${glass.denseOpacity * 100}%`],
     ["glass-blur", rem(glass.blur)],
     ...Object.entries(componentSizes).map(([k, v]): [string, string] => [
       `size-${k}`,

@@ -154,8 +154,10 @@
   --opacity-indicator-hover: 0.5;
   --state-layer-hover: rgb(0 0 0 / 0.06);
   --glass-mix: 80%;
+  --glass-mix-dense: 94%;
   --glass-blur: 1rem;
   --size-nav-indicator: 0.1875rem;
+  --size-nav-drawer: 20rem;
   --icon-size-small: 0.875rem;
   --icon-size-medium: 1.25rem;
   --width-content: 62.25rem;

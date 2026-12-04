@@ -2,19 +2,68 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  type MouseEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 
 import { NavIconButton } from "@/components/nav/nav-icon-button";
-import { NavTab, TabIndicator, tabHeadingClass } from "@/components/nav/nav-tab";
+import { tabHeadingClass } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
 import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
 import { isCurrentPage, isGroup, isInSection, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 /**
+ * A link in the phone and tablet drawer. No vertical line here (that's
+ * desktop only): the current page is orange, and a tapped link fades to
+ * orange before the page changes (Ellie, 4 Dec 2026).
+ */
+function DrawerLink({
+  href,
+  children,
+  page,
+  selecting,
+  onSelect,
+  heading = false,
+}: {
+  href: string;
+  children: ReactNode;
+  page: boolean;
+  selecting: boolean;
+  onSelect: (href: string, event: MouseEvent) => void;
+  /** HOME and BLOG: styled like the WORK heading. */
+  heading?: boolean;
+}) {
+  return (
+    <Link
+      aria-current={page ? "page" : undefined}
+      className={cn(
+        heading
+          ? tabHeadingClass
+          : "flex rounded-small py-3 type-body font-medium text-muted-foreground",
+        "transition-colors duration-fast ease-in-out hover:text-foreground",
+        "aria-[current=page]:text-accent-strong data-[selecting]:text-accent-strong",
+      )}
+      data-selecting={selecting ? "" : undefined}
+      href={href}
+      onClick={(event) => onSelect(href, event)}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/**
  * Phone and tablet menu (below the desktop breakpoint), like the live
- * site: a menu button that turns into an orange cross, and a drawer that
- * drops from behind the bar listing every page, with WORK's case studies
+ * site: a menu button that turns into an orange cross, and a drawer
+ * (dropping from the bar on phones, sliding from the left on tablets)
+ * listing every page, with WORK's case studies
  * shown underneath it. Closes on Escape, a tap outside, or choosing a page.
  */
 export function MobileMenu({
@@ -61,12 +110,17 @@ export function MobileMenu({
         )}
       </NavIconButton>
 
-      {/* Full width under the bar; clips the top edge so the drawer slides
-          out from behind it, with room below for its shadow. */}
-      <div className="pointer-events-none absolute inset-x-0 top-full overflow-clip pb-12">
+      {/* Under the bar, down to the bottom of the screen; clips the top
+          edge so the phone drawer slides out from behind the bar. */}
+      <div className="nav-panel-height pointer-events-none absolute inset-x-0 top-full overflow-clip">
         <div
-          className="glass nav-panel-height rounded-b-large border-border border-b shadow-high data-[open]:pointer-events-auto"
-          data-dropdown=""
+          className={cn(
+            // Phone: covers the whole screen below the bar, square edges.
+            // Tablet: a side drawer from the left (Ellie, 4 Dec 2026).
+            "glass glass-dense h-full overflow-y-auto data-[open]:pointer-events-auto",
+            "tablet:w-nav-drawer tablet:shadow-high",
+          )}
+          data-dropdown="side"
           data-open={open ? "" : undefined}
           id={panelId}
           inert={!open}
@@ -79,47 +133,39 @@ export function MobileMenu({
               >
                 {isGroup(item) ? (
                   <>
-                    {/* Like the live site, WORK is a heading here, not a link. */}
+                    {/* Like the live site, WORK is a heading here, not a link;
+                        All work is the first item under it. */}
                     <span
                       className={tabHeadingClass}
                       data-current={isInSection(path, item.href) ? "" : undefined}
                     >
-                      <TabIndicator interactive={false} />
                       {item.label}
                     </span>
                     <ul className="grid gap-1 pt-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
-                          <Link
-                            aria-current={
-                              isCurrentPage(path, child.href) ? "page" : undefined
-                            }
-                            className={cn(
-                              "group flex items-center gap-2 rounded-small py-3 pr-3 pl-2",
-                              "type-body font-medium text-muted-foreground hover:text-foreground",
-                              "aria-[current=page]:font-semibold aria-[current=page]:text-foreground",
-                            )}
-                            data-selecting={selecting === child.href ? "" : undefined}
+                          <DrawerLink
                             href={child.href}
-                            onClick={(event) => select(child.href, event)}
+                            onSelect={select}
+                            page={isCurrentPage(path, child.href)}
+                            selecting={selecting === child.href}
                           >
-                            <TabIndicator size="item" />
                             {child.label}
-                          </Link>
+                          </DrawerLink>
                         </li>
                       ))}
                     </ul>
                   </>
                 ) : (
-                  <NavTab
-                    current={isInSection(path, item.href)}
+                  <DrawerLink
+                    heading
                     href={item.href}
                     onSelect={select}
                     page={isCurrentPage(path, item.href)}
                     selecting={selecting === item.href}
                   >
                     {item.label}
-                  </NavTab>
+                  </DrawerLink>
                 )}
               </li>
             ))}

@@ -156,13 +156,29 @@ in our tokens, and shown on `/styleguide` under "Navigation".
   then the page changes and the drawer fades out over the new page
   (`useSelectThenNavigate`). Ellie approved the quick close fade: snappy,
   but the selection visibly lands.
-- **Drawers are frosted glass** like the bar, with the bar's outline
-  continuing around them (orange drawer and its tokens removed). Ellie
-  reviewed recorded clips in light and dark before this was applied.
+- **Drawers are frosted glass** like the bar (orange drawer and its
+  tokens removed). Ellie reviewed recorded clips in light and dark before
+  this was applied. An outline around the desktop drawer was tried and
+  dropped: the shadow alone separates it.
 - **Working method (Ellie, 4 Dec 2026):** for global or behavioural
   changes, show a screenshot or a recorded clip first and apply after her
   OK. Clips are recorded locally with Playwright and converted with
   ffmpeg (`nix shell nixpkgs#ffmpeg`).
+- **Phone and tablet menus (third round, approved from clips):**
+  - The line rule is desktop only. In the phone and tablet menus there
+    are no lines: the current page is orange, and a tapped item fades to
+    orange (200ms) before the page changes.
+  - Orange is `accent-strong`: the lighter orange in dark mode (Ellie's
+    request), the stronger one in light mode, because the lighter one
+    fails AA for text there (Ellie agreed).
+  - Phone: the menu covers the screen below the bar to the bottom edge,
+    square, no outline or shadow.
+  - Tablet: the menu slides in from the left (`data-dropdown="side"`),
+    full height, 320px wide (`nav-drawer` size token), same timing.
+  - These menus use denser glass (`glass-dense`, 94%) so orange text
+    passes AA over anything behind; a token test checks it.
+  - WORK stays a heading in these menus, like the live site; All work
+    is the first item under it.
 - **Next:** this pull request is merged with the nav done; the remaining
   M3 components (footer and back-to-top, buttons, cards, testimonial,
   case study section, image group, video) continue on a new branch.

@@ -77,10 +77,9 @@ export function WorkMenuPanel({
   return (
     <ul
       className={cn(
-        // Frosted glass like the bar, with the bar's outline continuing
-        // around it, so the drawer reads as part of the bar (Ellie, 4 Dec
-        // 2026). It covers the bar's bottom line where they meet.
-        "glass grid gap-1 rounded-b-medium border-border border-x border-b p-2 shadow-high",
+        // Frosted glass like the bar; the shadow alone separates it from
+        // the page, no outline (Ellie, 4 Dec 2026).
+        "glass grid gap-1 rounded-b-medium p-2 shadow-high",
         "data-[open]:pointer-events-auto",
       )}
       data-dropdown=""

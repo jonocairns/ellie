@@ -115,9 +115,20 @@
     }
   }
 
-  /* The phone menu drawer never runs past the bottom of the screen. */
+  /* Denser glass for the phone and tablet menu drawers (glass tokens). */
+  @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
+    .glass-dense {
+      background-color: color-mix(
+        in srgb,
+        var(--color-background) var(--glass-mix-dense),
+        transparent
+      );
+    }
+  }
+
+  /* The phone and tablet menu drawers reach the bottom of the screen. */
   .nav-panel-height {
-    max-height: calc(100dvh - var(--space-20));
+    height: calc(100dvh - var(--space-20));
     overflow-y: auto;
   }
 
@@ -192,6 +203,22 @@
       calc(var(--motion-dropdown-duration) * (1 - var(--motion-dropdown-fade-start)));
     transition-delay:
       0s, calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
+  }
+
+  /*
+   * Tablet menu: the same drawer slides in from the left instead of
+   * dropping down (Ellie, 4 Dec 2026). Same duration and easing; it's
+   * visible as it slides, and closes with the same quick fade.
+   */
+  @screen tablet {
+    [data-dropdown="side"]:not([data-open]) {
+      transform: translateX(-100%);
+    }
+
+    [data-dropdown="side"][data-open] {
+      transition-delay: 0s, 0s;
+      transition-duration: var(--motion-dropdown-duration), var(--motion-duration-fast);
+    }
   }
 
   /* Reduced motion: every pattern becomes a quick fade, no movement. */
