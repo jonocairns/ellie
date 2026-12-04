@@ -104,6 +104,11 @@ export const colorRoles = {
    */
   action: { light: "orange-500", dark: "sage-500" },
   "action-foreground": { light: "cream-50", dark: "cream-50" },
+  /**
+   * The first word of the logo and the favicon (Ellie's logo files, 4 Dec
+   * 2026: dark green in light mode, white in dark mode).
+   */
+  brand: { light: "green-600", dark: "cream-50" },
   destructive: { light: "red-600", dark: "red-400" },
   "destructive-foreground": { light: "cream-200", dark: "green-950" },
   /** Decorative lines and card edges (not for form fields). */
@@ -114,6 +119,29 @@ export const colorRoles = {
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
 
 export type ColorRole = keyof typeof colorRoles;
+
+/**
+ * Component colour tokens (naming rule 3): each points at a role, so one
+ * component can change colour without touching everything else that uses
+ * the role. Used like roles, e.g. `bg-nav-indicator`.
+ */
+export const componentColors = {
+  /** The vertical line beside nav tabs and drawer items. */
+  "nav-indicator": "accent",
+  /** The eyebrow text style ("CASE STUDY 02"). */
+  eyebrow: "accent-strong",
+  /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
+  logo: "brand",
+  "logo-accent": "accent",
+} as const satisfies Record<string, ColorRole>;
+
+/** Component sizes in px. Used as `w-<name>` classes. */
+export const componentSizes = {
+  /** Width of the bar beside the current nav tab (same as the live site). */
+  "nav-indicator": 3,
+  /** Width of the tablet menu drawer that slides in from the left (Ellie, 4 Dec 2026). */
+  "nav-drawer": 320,
+} as const;
 
 /**
  * Text and background pairings that appear on the site, with the WCAG AA
@@ -148,6 +176,7 @@ export const contrastPairs: ReadonlyArray<{
   { text: "accent", on: "surface", minimum: "large-text" },
   { text: "accent-foreground", on: "accent", minimum: "text" },
   { text: "ring", on: "background", minimum: "ui" },
+  { text: "brand", on: "background", minimum: "ui" },
   { text: "action-foreground", on: "action", minimum: "ui" },
   { text: "action", on: "background", minimum: "ui" },
 ];
@@ -189,7 +218,10 @@ export const layoutGrid = {
 /* ------------------------------------------------------------------ */
 
 export const fontFamilies = {
-  /** Accent font for main headings only (decided 3 Dec 2026). */
+  /**
+   * Accent font for headings: display, heading-1, and (trial, Ellie 4 Dec
+   * 2026) heading-2 and heading-3, to break up the sameness of the page.
+   */
   title: '"Newsreader Variable", Georgia, serif',
   /** Everything else: body, nav, labels, buttons, smaller headings. */
   body: '"Plus Jakarta Sans Variable", Arial, sans-serif',
@@ -217,6 +249,8 @@ type TypeStep = {
   font: keyof typeof fontFamilies;
   weight: keyof typeof fontWeights;
   tracking: keyof typeof letterSpacing;
+  /** Set for styles that are always in capitals (the eyebrow). */
+  uppercase?: boolean;
 };
 
 /** The type scale: like Figma text styles. Used as `type-<name>` classes. */
@@ -238,15 +272,15 @@ export const typeScale = {
   "heading-2": {
     size: { phone: 24, tablet: 26, desktop: 30 },
     lineHeight: 1.3,
-    font: "body",
-    weight: "semibold",
+    font: "title",
+    weight: "medium",
     tracking: "tight",
   },
   "heading-3": {
     size: { phone: 20, tablet: 22, desktop: 24 },
     lineHeight: 1.35,
-    font: "body",
-    weight: "semibold",
+    font: "title",
+    weight: "medium",
     tracking: "normal",
   },
   "body-large": {
@@ -277,6 +311,21 @@ export const typeScale = {
     font: "body",
     weight: "regular",
     tracking: "normal",
+  },
+  /**
+   * Eyebrow: a small capitals label above a title that names what kind of
+   * thing it is, like "CASE STUDY 02" on the live site (Ellie, 4 Dec
+   * 2026). Use sparingly and deliberately: at most one per page section,
+   * only when it adds information the title doesn't. Scattered everywhere
+   * it reads as template filler. Pair with the `text-eyebrow` colour.
+   */
+  eyebrow: {
+    size: { phone: 14, tablet: 14, desktop: 16 },
+    lineHeight: 1.4,
+    font: "body",
+    weight: "semibold",
+    tracking: "wide",
+    uppercase: true,
   },
 } as const satisfies Record<string, TypeStep>;
 
@@ -313,12 +362,45 @@ export const stateLayers = {
   hover: { color: [0, 0, 0], opacity: 0.06 },
 } as const;
 
+/** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
+export const opacity = {
+  /** Controls that can't be used right now (e.g. play while playing). */
+  disabled: 0.16,
+  /**
+   * The nav's vertical line on hover, at half height. Ellie, 4 Dec 2026:
+   * first 80%, then "a further 30% fainter" so it shows the action has a
+   * consequence without distracting. It fades to full as it grows to full
+   * height on click.
+   */
+  "indicator-hover": 0.5,
+} as const;
+
 /**
  * Icon sizes in px (height and width). Change one here and every icon of
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
   small: 14,
+  /** Nav icons: menu, close, light/dark switch, the WORK chevron. */
+  medium: 20,
+} as const;
+
+/**
+ * Frosted glass (Ellie, 3 Dec 2026: she loves the header's blur). A
+ * see-through version of the page colour with the content behind it
+ * blurred. `opacity` is how solid the tint is (0 to 1); `blur` is in px.
+ * Used as the `glass` class (the nav bar now, tiles later in M3).
+ * Text contrast is tested against the worst case: the darkest (light
+ * mode) or lightest (dark mode) colour on the site showing through.
+ */
+export const glass = {
+  opacity: 0.8,
+  /**
+   * Denser tint for the phone and tablet menu drawers, which cover the
+   * page: orange (accent-strong) text needs it to stay AA (4.5:1).
+   */
+  denseOpacity: 0.94,
+  blur: 16,
 } as const;
 
 /** Corner radius in px. `round` makes circles and pill shapes. */

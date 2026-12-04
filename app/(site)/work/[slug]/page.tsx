@@ -217,15 +217,6 @@ function CaseStudyStub({ entry, slug }: { entry: CaseStudyEntry; slug: string })
   return (
     <PageShell>
       <SectionContainer aria-labelledby={headingId} className="py-12 sm:py-16 lg:py-20">
-        <p className="mb-10">
-          <Link
-            className="inline-flex items-center gap-2 rounded-sm font-medium text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline"
-            href="/work"
-          >
-            <span aria-hidden="true">←</span> All work
-          </Link>
-        </p>
-
         <article className="grid gap-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-20">
           <header>
             {entry.company ? (

@@ -55,7 +55,7 @@ Don't change, and don't try to "fix", any of these without asking first:
 
 ## 5. Git rules
 
-- Never commit straight to `main`. Work on a branch (e.g. `rebuild/m1-setup`, `rebuild/m2-tokens`), commit in small steps with clear messages, and open a pull request to `main`. Ellie reviews and merges it herself (decided 3 Dec 2026); Jono is only involved if something breaks badly and Ellie can't fix it with Claude.
+- Never commit straight to `main`. Work on a branch (e.g. `rebuild/m1-setup`, `rebuild/m2-tokens`), commit in small steps with clear messages, and open a pull request to `main`. Ellie reviews and merges it herself and writes the merge summary (decided 3 Dec 2026); Claude never merges, and pastes the pull request link in every message where there's one to review; Jono is only involved if something breaks badly and Ellie can't fix it with Claude.
 - Run `pnpm run ci` (all checks) before every pull request, and fix failures rather than skipping checks.
 - Each pull request gets a Vercel preview link: share it with Ellie and wait for her OK on anything visual.
 - Keep the repo's AGENTS.md habit: when something surprises you, add a line under "Surprise Notes".

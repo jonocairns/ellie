@@ -41,7 +41,9 @@
     @apply bg-accent-strong text-accent-strong-foreground;
   }
 
-  :focus-visible {
+  /* data-demo="focus" freezes the focus look for /styleguide. */
+  :focus-visible,
+  [data-demo="focus"] {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
@@ -70,6 +72,66 @@
  * fading in part-way through (--motion-dropdown-fade-start).
  */
 @layer components {
+  /*
+   * Frosted glass (glass tokens): a see-through page colour with the
+   * content behind it blurred. Solid where the browser can't blur.
+   * Written here, not in tailwind.config.ts: the Tailwind plugin version
+   * lost the standard backdrop-filter line in the production build.
+   *
+   * Two versions, because browsers only let a glass element blur what's
+   * inside its nearest glass ancestor:
+   * - `glass`: the element itself is the glass (drawers, tiles).
+   * - `glass-container`: the glass is a layer behind the element's
+   *   content, so glass things inside it (the WORK drawer inside the nav
+   *   bar) still blur the page.
+   */
+  .glass,
+  .glass-container::before {
+    background-color: var(--color-background);
+  }
+
+  .glass-container {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .glass-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
+    .glass,
+    .glass-container::before {
+      background-color: color-mix(
+        in srgb,
+        var(--color-background) var(--glass-mix),
+        transparent
+      );
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      backdrop-filter: blur(var(--glass-blur));
+    }
+  }
+
+  /* Denser glass for the phone and tablet menu drawers (glass tokens). */
+  @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
+    .glass-dense {
+      background-color: color-mix(
+        in srgb,
+        var(--color-background) var(--glass-mix-dense),
+        transparent
+      );
+    }
+  }
+
+  /* The phone and tablet menu drawers reach the bottom of the screen. */
+  .nav-panel-height {
+    height: calc(100dvh - var(--space-20));
+    overflow-y: auto;
+  }
+
   [data-reveal] {
     transition-property: opacity, transform;
     transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
@@ -141,6 +203,22 @@
       calc(var(--motion-dropdown-duration) * (1 - var(--motion-dropdown-fade-start)));
     transition-delay:
       0s, calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
+  }
+
+  /*
+   * Tablet menu: the same drawer slides in from the left instead of
+   * dropping down (Ellie, 4 Dec 2026). Same duration and easing; it's
+   * visible as it slides, and closes with the same quick fade.
+   */
+  @screen tablet {
+    [data-dropdown="side"]:not([data-open]) {
+      transform: translateX(-100%);
+    }
+
+    [data-dropdown="side"][data-open] {
+      transition-delay: 0s, 0s;
+      transition-duration: var(--motion-dropdown-duration), var(--motion-duration-fast);
+    }
   }
 
   /* Reduced motion: every pattern becomes a quick fade, no movement. */

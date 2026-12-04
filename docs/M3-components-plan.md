@@ -1,0 +1,184 @@
+# M3 plan: component library
+
+*Started 3 Dec 2026 at the end of the M2 session. Read this, then
+`docs/M2-tokens-plan.md` sections 10 to 14 (Ellie's token decisions and
+review notes), before building anything.*
+
+## Where things stand
+
+- **M2 is done and merged** (pull request #7): every design value is a token
+  in `tokens/tokens.ts`, shown on the hidden `/styleguide`, with the token
+  check and contrast tests running in `pnpm run ci`.
+- **M3 has started** on branch `rebuild/m3-components`, draft pull request
+  #8: https://github.com/jonocairns/ellie/pull/8. So far: the style guide's
+  motion tiles were decluttered and the working rules updated. No
+  components have been built yet.
+- Preview: https://ellie-git-rebuild-m3-components-jonosma.vercel.app/styleguide
+
+## What M3 delivers (PRD section 9)
+
+Nav with the WORK dropdown, footer and back-to-top, buttons, cards,
+testimonial, case study section, image group, video. Each one shown on
+`/styleguide` in all its states (normal, hover, keyboard focus, disabled
+where relevant), in light and dark mode, at phone, tablet and desktop
+sizes. Look and behaviour come from the live Framer site (earle.co.nz),
+built only from tokens.
+
+**Start with the nav and its WORK dropdown** (agreed with Ellie).
+
+## How Ellie reviews (agreed 3 Dec 2026)
+
+1. Build one component, or a small group, at a time.
+2. Show it on `/styleguide`. Paste the preview link (and the pull request
+   link) and say what to look at. For quick back-and-forth, run the site
+   locally (`nix develop -c pnpm dev`) and give her http://localhost:3000.
+3. Ellie gives feedback in the chat: screenshots, quick Figma mock-ups or
+   words. Tweak until she's happy, then move on.
+4. When every component is done, mark the pull request ready. **Ellie
+   merges it and writes the merge summary herself. Claude never merges.**
+
+## Carried over from M2: must be done in M3
+
+- **Buttons.** Fold the temporary play button
+  (`components/styleguide/motion-demo.tsx`, `ReplayButton`) into the button
+  component as an icon-only "action" variant: no border, pill that hugs the
+  icon, `action` colour, `size-icon-small` icon, `PlayIcon` from
+  `components/icons/play-icon.tsx`. Then use it on the style guide.
+- **Hover for all buttons:** the `state-layer` class (black overlay at 6%
+  that fades in) plus the `button-hover` shadow, no shadow at rest. Don't
+  add separate hover colours.
+- **Disabled controls** use `opacity-disabled` (16%).
+- **Buttons with words** use `accent-strong` (darker orange), not `action`:
+  white text on the light-mode `action` orange fails contrast.
+- **Tiles / cards:** a self-naming tile whose controls sit inside it (see
+  the motion demo's `Tile`), plus Ellie's **glass effect**: she loves the
+  header's frosted blur and wants it on tiles in light and dark mode. Add a
+  translucent surface and a blur amount as tokens, and check text contrast
+  on the glass.
+- **Nav dropdown** uses the `dropdown` motion pattern (`data-dropdown` /
+  `data-open`; slides from behind the nav text, fade starts at 0.3).
+- **Focus states:** design a clearly visible keyboard focus state for every
+  component and show it on `/styleguide`. This is where accessibility should
+  be prominent (WCAG 2.2 AA requires a visible focus indicator; hover
+  changes have no contrast requirement).
+- **Component tokens:** when a component needs its own value, add a
+  component token that points at a role (naming rules at the top of
+  `tokens/tokens.ts`).
+- **Placeholder pages:** remove each file from the temporary exceptions list
+  in `scripts/check-tokens.ts` as it's rebuilt (list must be empty by the
+  end of M4).
+- Jono's old components (`components/ui/button.tsx`, `card.tsx`,
+  `sheet.tsx`, `components/layout/*`) use Tailwind classes that no longer
+  exist. Rebuild them from tokens rather than patching.
+
+## Still open (ask Ellie when relevant)
+
+- **Layout grid column tint in dark mode:** the orange tint on the style
+  guide's grid drawings reads a bit brown on dark green. Not yet discussed.
+- **Layout grid values** (4/8/12 columns, gaps 16/24/24px) are Claude's
+  proposal; Ellie will tune them in M4 with real pages.
+- **Type, spacing and breakpoints** are approved for now; Ellie will
+  fine-tune them once pages are rebuilt (M4).
+- **"DesignCeption":** Ellie's idea to eventually make `/styleguide` a
+  public part of the showcase. It stays hidden for now; build it to a
+  showcase standard.
+
+## Progress log
+
+### 4 Dec 2026: navigation (first component set)
+
+Built from the live site's nav (screenshots taken at 1440, 1000 and 390px)
+in our tokens, and shown on `/styleguide` under "Navigation".
+
+- **Bar:** frosted glass (new `glass` tokens: page colour at 85% plus a
+  16px blur), stays at the top. Tabs on the left, light/dark switch and
+  logo on the right, like the live site.
+- **Tabs:** HOME, WORK, BLOG in capitals, 20px semibold. Muted at rest;
+  on hover the text darkens and the orange bar grows halfway; the current
+  section has the full bar (`nav-indicator` component token, 3px wide).
+- **WORK dropdown (desktop, 1200px and up):** opens on hover like the live
+  site, and on click, Enter or Space; closes on Escape, a click outside or
+  focus moving away. Orange drawer (`nav-menu` component token → 
+  `accent-strong`) that slides out from behind the bar with the `dropdown`
+  motion pattern. The current case study sits on the new `selected` state
+  layer (black at 16%) and is bold.
+- **Phone and tablet (below 1200px):** menu button that turns into an
+  orange cross, and a drawer listing HOME, WORK with its case studies, and
+  BLOG, as on the live site.
+- **Logo:** the live site's "Ellie Earle" SVG, coloured with the `logo`
+  component token (→ `accent`).
+- **Contrast:** tested for text on the glass over the worst-case
+  background, and for menu text on the selected layer, in both modes.
+- **Questions for Ellie:** see the pull request (WORK menu label wording,
+  how visitors reach the new work index page, spacing between tabs).
+
+### 4 Dec 2026: Ellie's first nav review
+
+- **WORK menu current page:** no darker pill (felt cluttered). A bar beside
+  the label instead, like the main tabs, in the menu's text colour (cream
+  in light mode, dark green in dark mode; `nav-menu-indicator`). Hover
+  keeps its background. The `selected` state layer was removed. The phone
+  menu uses the same bar (orange) for its current case study.
+- **Previews were blank on Vercel:** the site's security rule
+  (`frame-ancestors 'none'` in `proxy.ts`) blocked all framing. Now only
+  `/styleguide/frames/*` may be framed, and only by the site itself.
+- **Glass blur missing in production:** the build dropped the standard
+  `backdrop-filter` line from the Tailwind plugin version of `.glass`. It
+  now lives in `app/globals.css`. Tint lowered from 85% to 80% so the blur
+  shows; contrast still passes the worst-case test.
+- **New logo and favicon** from Ellie's files (`assets/brand/`): two-colour
+  wordmark ("ellie" in the new `brand` role, "earle" in `accent`), a
+  favicon that switches with the browser's light/dark setting
+  (`app/icon.svg`), and a home-screen icon (`app/apple-icon.tsx`). Colours
+  mapped to our palette, not the Framer hexes in the files.
+- **Trial:** `heading-2` and `heading-3` now use Newsreader, medium weight.
+  Ellie to compare with semibold in situ (frame page sample).
+- **Open:** whether to keep the work index page (`/work`). Ellie leans to
+  removing it; the Framer site dropped visitors into the latest case study.
+
+### 4 Dec 2026: Ellie's second nav review (approved)
+
+- **Headings:** Newsreader **medium** for `heading-2` and `heading-3`
+  confirmed (semibold looked odd).
+- **Eyebrow text style** (`type-eyebrow` + `text-eyebrow`): the small
+  capitals label like "CASE STUDY 02". Rule: at most one per section, only
+  when it adds something the title doesn't (overused, it reads as
+  template filler). Jono's May pages still use hand-set versions; replace
+  them deliberately in M4.
+- **Nav answers:** "Other Design Work" everywhere. "All work" is the first
+  item in the WORK drawer; clicking WORK while the drawer is open also
+  goes there. The "← All work" back link on case studies is removed (it
+  doubled up).
+- **One line rule everywhere** (tabs, WORK drawer, phone menu): no
+  background shading. Hover: line at half height and 50% strength
+  (`opacity-indicator-hover`). Current page: full height, full strength.
+- **Choosing a page in a drawer:** the line grows to full first (200ms),
+  then the page changes and the drawer fades out over the new page
+  (`useSelectThenNavigate`). Ellie approved the quick close fade: snappy,
+  but the selection visibly lands.
+- **Drawers are frosted glass** like the bar (orange drawer and its
+  tokens removed). Ellie reviewed recorded clips in light and dark before
+  this was applied. An outline around the desktop drawer was tried and
+  dropped: the shadow alone separates it.
+- **Working method (Ellie, 4 Dec 2026):** for global or behavioural
+  changes, show a screenshot or a recorded clip first and apply after her
+  OK. Clips are recorded locally with Playwright and converted with
+  ffmpeg (`nix shell nixpkgs#ffmpeg`).
+- **Phone and tablet menus (third round, approved from clips):**
+  - The line rule is desktop only. In the phone and tablet menus there
+    are no lines: the current page is orange, and a tapped item fades to
+    orange (200ms) before the page changes.
+  - Orange is `accent-strong`: the lighter orange in dark mode (Ellie's
+    request), the stronger one in light mode, because the lighter one
+    fails AA for text there (Ellie agreed).
+  - Phone: the menu covers the screen below the bar to the bottom edge,
+    square, no outline or shadow.
+  - Tablet: the menu slides in from the left (`data-dropdown="side"`),
+    full height, 320px wide (`nav-drawer` size token), same timing.
+  - These menus use denser glass (`glass-dense`, 94%) so orange text
+    passes AA over anything behind; a token test checks it.
+  - WORK stays a heading in these menus, like the live site; All work
+    is the first item under it.
+- **Next:** this pull request is merged with the nav done; the remaining
+  M3 components (footer and back-to-top, buttons, cards, testimonial,
+  case study section, image group, video) continue on a new branch.

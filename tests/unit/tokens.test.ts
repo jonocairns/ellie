@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  blend,
   buildTokensCss,
   contrastMinimums,
   contrastRatio,
@@ -10,7 +11,7 @@ import {
   springCurve,
 } from "@/tokens/build";
 import { findViolations } from "@/tokens/check";
-import { contrastPairs } from "@/tokens/tokens";
+import { contrastPairs, glass } from "@/tokens/tokens";
 
 describe("design tokens", () => {
   it("app/tokens.css is up to date with tokens/tokens.ts (run `pnpm tokens`)", () => {
@@ -29,6 +30,43 @@ describe("design tokens", () => {
       });
     }
   }
+
+  // Glass: worst case is the opposite end of the palette showing through
+  // (dark text behind the light-mode bar, light text behind the dark one).
+  for (const mode of ["light", "dark"] as const) {
+    for (const text of ["foreground", "muted-foreground"] as const) {
+      it(`${mode}: ${text} on glass stays AA over the worst-case background`, () => {
+        const glassColour = blend(
+          roleHex("background", mode),
+          roleHex("foreground", mode),
+          glass.opacity,
+        );
+        expect(contrastRatio(roleHex(text, mode), glassColour)).toBeGreaterThanOrEqual(
+          contrastMinimums.text,
+        );
+      });
+    }
+    for (const text of ["foreground", "muted-foreground", "accent-strong"] as const) {
+      it(`${mode}: ${text} on dense glass (menu drawers) stays AA`, () => {
+        const glassColour = blend(
+          roleHex("background", mode),
+          roleHex("foreground", mode),
+          glass.denseOpacity,
+        );
+        expect(contrastRatio(roleHex(text, mode), glassColour)).toBeGreaterThanOrEqual(
+          contrastMinimums.text,
+        );
+      });
+    }
+  }
+
+  it("the favicon (app/icon.svg) uses the brand and accent token colours", () => {
+    const icon = readFileSync(path.resolve(__dirname, "../../app/icon.svg"), "utf8");
+    for (const mode of ["light", "dark"] as const) {
+      expect(icon).toContain(roleHex("brand", mode));
+      expect(icon).toContain(roleHex("accent", mode));
+    }
+  });
 
   it("calculates known contrast ratios", () => {
     expect(contrastRatio("#000000", "#FFFFFF")).toBeCloseTo(21, 5);

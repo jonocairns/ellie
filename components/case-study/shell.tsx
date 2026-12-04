@@ -40,10 +40,6 @@ export function CaseStudyShell({
   return (
     <PageShell>
       <SectionContainer aria-labelledby={headingId} className="py-12 sm:py-16 lg:py-20">
-        <p className="mb-10">
-          <BackToWorkLink />
-        </p>
-
         <article>
           <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
             <div>
@@ -227,16 +223,5 @@ export function ThemeSection({ body, eyebrow, proof, title }: ThemeSectionProps)
         ) : null}
       </div>
     </section>
-  );
-}
-
-function BackToWorkLink() {
-  return (
-    <Link
-      className="inline-flex items-center gap-2 rounded-sm font-medium text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline"
-      href="/work"
-    >
-      <span aria-hidden="true">←</span> All work
-    </Link>
   );
 }

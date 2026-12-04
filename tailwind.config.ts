@@ -4,11 +4,14 @@ import plugin from "tailwindcss/plugin";
 import {
   breakpoints,
   colorRoles,
+  componentColors,
+  componentSizes,
   fontFamilies,
   fontWeights,
   iconSize,
   letterSpacing,
   motion,
+  opacity,
   radius,
   shadows,
   spacing,
@@ -41,6 +44,7 @@ const config = {
       current: "currentColor",
       inherit: "inherit",
       ...fromKeys(Object.keys(colorRoles), (role) => `var(--color-${role})`),
+      ...fromKeys(Object.keys(componentColors), (name) => `var(--color-${name})`),
     },
     spacing: fromKeys(Object.keys(spacing), (key) => `var(--space-${key})`),
     // `size-*` sets width and height together: spacing steps plus icon sizes.
@@ -95,7 +99,10 @@ const config = {
       padding: "var(--layout-gutter)",
       screens: { desktop: `${widths.page}px` },
     },
-    extend: {},
+    extend: {
+      width: fromKeys(Object.keys(componentSizes), (key) => `var(--size-${key})`),
+      opacity: fromKeys(Object.keys(opacity), (key) => `var(--opacity-${key})`),
+    },
   },
   plugins: [
     require("@tailwindcss/typography"),
@@ -119,7 +126,11 @@ const config = {
           transitionDuration: "var(--motion-duration-fast)",
           transitionTimingFunction: "var(--motion-easing-in-out)",
         },
-        ".state-layer:hover::after": { opacity: "1" },
+        // data-demo="hover" freezes the hover look for /styleguide.
+        '.state-layer:hover::after, .state-layer[data-demo="hover"]::after': {
+          opacity: "1",
+        },
+        ".state-layer:disabled::after": { opacity: "0" },
       });
     }),
     // The layout grid: `layout-grid` splits its width into the token's
@@ -145,6 +156,9 @@ const config = {
               lineHeight: `var(--type-${step}-line-height)`,
               fontWeight: `var(--type-${step}-weight)`,
               letterSpacing: `var(--type-${step}-tracking)`,
+              ...("uppercase" in typeScale[step as keyof typeof typeScale]
+                ? { textTransform: "uppercase" }
+                : {}),
             },
           ]),
         ),

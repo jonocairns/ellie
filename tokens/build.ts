@@ -7,12 +7,16 @@
 import {
   breakpoints,
   colorRoles,
+  componentColors,
+  componentSizes,
   fontFamilies,
   fontWeights,
+  glass,
   iconSize,
   layoutGrid,
   letterSpacing,
   motion,
+  opacity,
   primitives,
   radius,
   shadows,
@@ -54,6 +58,18 @@ export function contrastRatio(a: string, b: string): number {
     (x, y) => y - x,
   );
   return (light + 0.05) / (dark + 0.05);
+}
+
+/**
+ * The colour you see when `top` is laid over `bottom` at `alpha` (0 to 1),
+ * e.g. the glass tint over the page behind it, or a state layer over a
+ * button. Returns hex.
+ */
+export function blend(top: string, bottom: string, alpha: number): string {
+  const a = hexToRgb(top);
+  const b = hexToRgb(bottom);
+  const mixed = a.map((channel, i) => Math.round(channel * alpha + b[i] * (1 - alpha)));
+  return `#${mixed.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
 }
 
 export const contrastMinimums = { text: 4.5, "large-text": 3, ui: 3 } as const;
@@ -116,6 +132,9 @@ function modeBlock(mode: Mode): string {
   for (const role of Object.keys(colorRoles) as Array<keyof typeof colorRoles>) {
     entries.push([`color-${role}`, roleHex(role, mode)]);
   }
+  for (const [name, role] of Object.entries(componentColors)) {
+    entries.push([`color-${name}`, `var(--color-${role})`]);
+  }
   for (const [name, value] of Object.entries(shadows)) {
     entries.push([`shadow-${name}`, value[mode]]);
   }
@@ -163,9 +182,17 @@ export function buildTokensCss(): string {
       `radius-${k}`,
       k === "round" ? `${v}px` : rem(v),
     ]),
+    ...Object.entries(opacity).map(([k, v]): [string, number] => [`opacity-${k}`, v]),
     ...Object.entries(stateLayers).map(([k, v]): [string, string] => [
       `state-layer-${k}`,
       `rgb(${v.color.join(" ")} / ${v.opacity})`,
+    ]),
+    ["glass-mix", `${glass.opacity * 100}%`],
+    ["glass-mix-dense", `${glass.denseOpacity * 100}%`],
+    ["glass-blur", rem(glass.blur)],
+    ...Object.entries(componentSizes).map(([k, v]): [string, string] => [
+      `size-${k}`,
+      rem(v),
     ]),
     ...Object.entries(iconSize).map(([k, v]): [string, string] => [
       `icon-size-${k}`,

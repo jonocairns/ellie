@@ -11,6 +11,10 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
+**Current status (3 Dec 2026): M2 done and merged; M3 (components) in
+progress.** Also read `docs/M3-components-plan.md` (where M3 stands, how
+Ellie reviews, and what carries over from M2).
+
 Both are copies. The master versions live in Ellie's Google Drive (see
 `docs/HANDOVER.md` section 1a); if they seem out of date, ask Ellie.
 
@@ -40,7 +44,9 @@ build process than she does. So:
   "Ellie's coding glossary" in Drive, in `03 Portfolio and CV work/01 Current
   website project/Resource docs for Ellie/`. When you footnote a term that
   isn't in it yet, add it (plain definition plus an everyday analogy) using
-  the Google Docs tools, and tell her you did.
+  the Google Docs tools, and tell her you did. A copy lives in
+  `docs/glossary.md` (added 3 Dec 2026); add the term there too so the
+  two match.
 - Use analogies from design and everyday life to explain concepts (for
   example: tokens are a paint chart; a branch is a copy of the document to
   draft in; a pull request is asking for a review before the copy replaces
@@ -54,6 +60,17 @@ build process than she does. So:
   done elegantly: an icon instead of a word on a button (a play icon, not
   "Replay"), a drawing instead of a paragraph, a live example instead of
   a description. Keep an accessible name (aria-label) on icon-only controls.
+- **No clutter in designs: say it once (Ellie's rule, 3 Dec 2026).** Ellie
+  strongly dislikes unnecessary content in her designs; she's working on
+  making her design and thinking more straightforward. Never repeat what's
+  already visible (e.g. a title above a tile that already names itself),
+  put controls inside the thing they act on, and cut descriptions that
+  restate the obvious. This rule is for the site's designs only: in
+  conversation, it's fine (and helpful) to repeat things or explain them
+  more than one way.
+- **Always paste the pull request link.** Whenever there's a pull request
+  for Ellie to review, put its link directly in your message, every time,
+  even if you pasted the same link earlier in the conversation.
 - **Units: always px** (decided 3 Dec 2026). Talk about sizes in pixels,
   the unit Figma and the web both use; never pt (a print unit: 14pt is about
   18.7px). If Ellie says pt, she means px. The code stores rem (px ÷ 16)
@@ -174,8 +191,10 @@ of these without asking:
   `rebuild/m2-tokens`), commit in small steps with clear messages, and open a
   pull request to `main`. **Ellie reviews and merges** (decided 3 Dec
   2026): she checks the preview, and when she's happy she merges it
-  herself. Give her the pull request link and say clearly whether all checks
-  have passed. Jono is only involved if something breaks badly and Ellie
+  herself and writes the merge summary. **Claude never merges**, even if
+  Ellie says "merge" or "yes, merge": give her the link and let her do it.
+  Paste the pull request link in every message where there's one to
+  review, and say clearly whether all checks have passed. Jono is only involved if something breaks badly and Ellie
   can't fix it with Claude.
 - Run `pnpm run ci` before every pull request; fix failures rather than
   skipping checks.
@@ -285,7 +304,6 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   `postcss-selector-parser` (via `@tailwindcss/typography`, build-time only).
   Recheck in M6.
 
-<!-- BEGIN:nextjs-agent-rules -->
 - (3 Dec 2026, M2) Design tokens live in `tokens/tokens.ts` (the only place
   to change a design value). Run `pnpm tokens` afterwards to regenerate
   `app/tokens.css`; a unit test fails if you forget. Tailwind's theme is
@@ -302,6 +320,38 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 - (3 Dec 2026, M2) `pnpm tokens:check` skips Jono's placeholder pages listed
   in `scripts/check-tokens.ts`. Remove each file from that list as it's
   rebuilt; the list must be empty by the end of M4.
+- (4 Dec 2026, M3) `next dev` rewrites everything between the
+  `BEGIN:nextjs-agent-rules` and `END:nextjs-agent-rules` markers at the
+  end of this file. The M2 notes above had ended up inside that block and
+  were silently deleted; never write anything inside it.
+- (4 Dec 2026, M3) Component previews on `/styleguide` load real pages in
+  scaled-down frames (`components/styleguide/device-preview.tsx`) so they
+  switch layout exactly as on a phone, tablet or desktop. The nav's frame
+  page is `app/(frames)/styleguide/frames/nav`, outside the `(site)` group
+  so it has no site header of its own; `?path=` and `?open=` set its state.
+- (4 Dec 2026, M3) In production, `proxy.ts` sends a security header that
+  forbids showing pages in frames. Only `/styleguide/frames/*` is allowed
+  (same site only). Locally the header isn't sent, so a frame that works on
+  localhost can still be blank on Vercel.
+- (4 Dec 2026, M3) A Tailwind plugin rule with both `backdropFilter` and
+  `WebkitBackdropFilter` lost the standard property in the production
+  build, so Chrome showed no blur. `.glass` lives in `app/globals.css`.
+- (4 Dec 2026, M3) A blurred (backdrop-filter) element only blurs what's
+  inside its nearest blurred ancestor. The nav bar therefore uses
+  `glass-container` (blur on a layer behind its content) so the drawers
+  inside it, which use `glass`, still blur the page.
+- (4 Dec 2026) Ellie prefers to approve global or behavioural changes
+  from a screenshot or a short recorded clip before they're applied
+  (saves rework). Record locally with Playwright's `recordVideo`, convert
+  with `nix shell nixpkgs#ffmpeg`, and send the file.
+- (4 Dec 2026) Ellie's reference files and assets (logos, images) arrive
+  as chat attachments. Keep the originals in `assets/` (e.g.
+  `assets/brand/`) so later sessions can use them.
+- (4 Dec 2026, M3) Closed menus use `inert` as well as the `dropdown`
+  motion pattern: invisible links would otherwise still take keyboard
+  focus.
+
+<!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 
