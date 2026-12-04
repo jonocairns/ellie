@@ -41,7 +41,9 @@
     @apply bg-accent-strong text-accent-strong-foreground;
   }
 
-  :focus-visible {
+  /* data-demo="focus" freezes the focus look for /styleguide. */
+  :focus-visible,
+  [data-demo="focus"] {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
@@ -70,6 +72,12 @@
  * fading in part-way through (--motion-dropdown-fade-start).
  */
 @layer components {
+  /* The phone menu drawer never runs past the bottom of the screen. */
+  .nav-panel-height {
+    max-height: calc(100dvh - var(--space-20));
+    overflow-y: auto;
+  }
+
   [data-reveal] {
     transition-property: opacity, transform;
     transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));

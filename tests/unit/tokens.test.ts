@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  blend,
   buildTokensCss,
   contrastMinimums,
   contrastRatio,
@@ -10,7 +11,7 @@ import {
   springCurve,
 } from "@/tokens/build";
 import { findViolations } from "@/tokens/check";
-import { contrastPairs } from "@/tokens/tokens";
+import { componentColors, contrastPairs, glass, stateLayers } from "@/tokens/tokens";
 
 describe("design tokens", () => {
   it("app/tokens.css is up to date with tokens/tokens.ts (run `pnpm tokens`)", () => {
@@ -28,6 +29,33 @@ describe("design tokens", () => {
         expect(ratio).toBeGreaterThanOrEqual(contrastMinimums[pair.minimum]);
       });
     }
+  }
+
+  // Glass: worst case is the opposite end of the palette showing through
+  // (dark text behind the light-mode bar, light text behind the dark one).
+  for (const mode of ["light", "dark"] as const) {
+    for (const text of ["foreground", "muted-foreground"] as const) {
+      it(`${mode}: ${text} on glass stays AA over the worst-case background`, () => {
+        const glassColour = blend(
+          roleHex("background", mode),
+          roleHex("foreground", mode),
+          glass.opacity,
+        );
+        expect(contrastRatio(roleHex(text, mode), glassColour)).toBeGreaterThanOrEqual(
+          contrastMinimums.text,
+        );
+      });
+    }
+
+    it(`${mode}: WORK menu text on the "selected" state layer meets AA`, () => {
+      const menu = roleHex(componentColors["nav-menu"], mode);
+      const black = "#000000";
+      const selected = blend(black, menu, stateLayers.selected.opacity);
+      const text = roleHex(componentColors["nav-menu-foreground"], mode);
+      expect(contrastRatio(text, selected)).toBeGreaterThanOrEqual(
+        contrastMinimums.text,
+      );
+    });
   }
 
   it("calculates known contrast ratios", () => {

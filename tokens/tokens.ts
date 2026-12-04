@@ -116,6 +116,27 @@ export const colorRoles = {
 export type ColorRole = keyof typeof colorRoles;
 
 /**
+ * Component colour tokens (naming rule 3): each points at a role, so one
+ * component can change colour without touching everything else that uses
+ * the role. Used like roles, e.g. `bg-nav-menu`.
+ */
+export const componentColors = {
+  /** The bar beside the current nav tab. */
+  "nav-indicator": "accent",
+  /** The WORK dropdown: orange like the live site's. */
+  "nav-menu": "accent-strong",
+  "nav-menu-foreground": "accent-strong-foreground",
+  /** The "Ellie Earle" logo. */
+  logo: "accent",
+} as const satisfies Record<string, ColorRole>;
+
+/** Component sizes in px. Used as `w-<name>` classes. */
+export const componentSizes = {
+  /** Width of the bar beside the current nav tab (same as the live site). */
+  "nav-indicator": 3,
+} as const;
+
+/**
  * Text and background pairings that appear on the site, with the WCAG AA
  * minimum each must meet: "text" 4.5, "large-text" 3 (24px+, or 18.66px+
  * bold), "ui" 3 (icons, focus outlines, button edges). A unit test fails
@@ -311,6 +332,13 @@ export const spacing = {
 export const stateLayers = {
   /** Slightly darker on hover (Ellie, 3 Dec 2026: 6%). */
   hover: { color: [0, 0, 0], opacity: 0.06 },
+  /**
+   * The item for the page you're on, e.g. "Southern Cross" in the WORK
+   * menu (M3, 4 Dec 2026). A stronger version of the hover layer, so
+   * "here" reads as a firmer "hover". Applied automatically to
+   * `state-layer` items marked as the current page.
+   */
+  selected: { color: [0, 0, 0], opacity: 0.16 },
 } as const;
 
 /** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
@@ -325,6 +353,21 @@ export const opacity = {
  */
 export const iconSize = {
   small: 14,
+  /** Nav icons: menu, close, light/dark switch, the WORK chevron. */
+  medium: 20,
+} as const;
+
+/**
+ * Frosted glass (Ellie, 3 Dec 2026: she loves the header's blur). A
+ * see-through version of the page colour with the content behind it
+ * blurred. `opacity` is how solid the tint is (0 to 1); `blur` is in px.
+ * Used as the `glass` class (the nav bar now, tiles later in M3).
+ * Text contrast is tested against the worst case: the darkest (light
+ * mode) or lightest (dark mode) colour on the site showing through.
+ */
+export const glass = {
+  opacity: 0.85,
+  blur: 16,
 } as const;
 
 /** Corner radius in px. `round` makes circles and pill shapes. */
