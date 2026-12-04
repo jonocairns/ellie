@@ -329,6 +329,16 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   switch layout exactly as on a phone, tablet or desktop. The nav's frame
   page is `app/(frames)/styleguide/frames/nav`, outside the `(site)` group
   so it has no site header of its own; `?path=` and `?open=` set its state.
+- (4 Dec 2026, M3) In production, `proxy.ts` sends a security header that
+  forbids showing pages in frames. Only `/styleguide/frames/*` is allowed
+  (same site only). Locally the header isn't sent, so a frame that works on
+  localhost can still be blank on Vercel.
+- (4 Dec 2026, M3) A Tailwind plugin rule with both `backdropFilter` and
+  `WebkitBackdropFilter` lost the standard property in the production
+  build, so Chrome showed no blur. `.glass` lives in `app/globals.css`.
+- (4 Dec 2026) Ellie's reference files and assets (logos, images) arrive
+  as chat attachments. Keep the originals in `assets/` (e.g.
+  `assets/brand/`) so later sessions can use them.
 - (4 Dec 2026, M3) Closed menus use `inert` as well as the `dropdown`
   motion pattern: invisible links would otherwise still take keyboard
   focus.

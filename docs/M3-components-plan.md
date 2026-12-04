@@ -111,3 +111,27 @@ in our tokens, and shown on `/styleguide` under "Navigation".
   background, and for menu text on the selected layer, in both modes.
 - **Questions for Ellie:** see the pull request (WORK menu label wording,
   how visitors reach the new work index page, spacing between tabs).
+
+### 4 Dec 2026: Ellie's first nav review
+
+- **WORK menu current page:** no darker pill (felt cluttered). A bar beside
+  the label instead, like the main tabs, in the menu's text colour (cream
+  in light mode, dark green in dark mode; `nav-menu-indicator`). Hover
+  keeps its background. The `selected` state layer was removed. The phone
+  menu uses the same bar (orange) for its current case study.
+- **Previews were blank on Vercel:** the site's security rule
+  (`frame-ancestors 'none'` in `proxy.ts`) blocked all framing. Now only
+  `/styleguide/frames/*` may be framed, and only by the site itself.
+- **Glass blur missing in production:** the build dropped the standard
+  `backdrop-filter` line from the Tailwind plugin version of `.glass`. It
+  now lives in `app/globals.css`. Tint lowered from 85% to 80% so the blur
+  shows; contrast still passes the worst-case test.
+- **New logo and favicon** from Ellie's files (`assets/brand/`): two-colour
+  wordmark ("ellie" in the new `brand` role, "earle" in `accent`), a
+  favicon that switches with the browser's light/dark setting
+  (`app/icon.svg`), and a home-screen icon (`app/apple-icon.tsx`). Colours
+  mapped to our palette, not the Framer hexes in the files.
+- **Trial:** `heading-2` and `heading-3` now use Newsreader, medium weight.
+  Ellie to compare with semibold in situ (frame page sample).
+- **Open:** whether to keep the work index page (`/work`). Ellie leans to
+  removing it; the Framer site dropped visitors into the latest case study.
