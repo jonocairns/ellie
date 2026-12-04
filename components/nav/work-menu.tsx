@@ -2,64 +2,85 @@
 
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  type MouseEvent,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 
 import { type DemoState, TabIndicator, tabClass } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
+import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
 import { isCurrentPage, isInSection, type NavGroup } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { motion } from "@/tokens/tokens";
 
-/** One link in the WORK menu. Current page: bold, with a bar beside it. */
+/** One link in the WORK menu. Hover and current page: the vertical line. */
 function WorkMenuLink({
   href,
   label,
   page,
+  selecting,
+  onSelect,
   demo,
 }: {
   href: string;
   label: string;
   page: boolean;
+  selecting?: boolean;
+  onSelect?: (href: string, event: MouseEvent) => void;
   demo?: DemoState;
 }) {
   return (
     <Link
       aria-current={page ? "page" : undefined}
       className={cn(
-        "group state-layer flex items-center gap-2 whitespace-nowrap rounded-small py-3 pr-4 pl-3",
-        "type-body font-medium aria-[current=page]:font-semibold",
-        // Focus ring in the menu's text colour, so it shows on orange.
-        "focus-visible:ring-nav-menu-foreground focus-visible:ring-offset-nav-menu",
-        "data-[demo=focus]:ring-nav-menu-foreground data-[demo=focus]:ring-offset-nav-menu",
+        "group flex items-center gap-2 whitespace-nowrap rounded-small py-3 pr-4 pl-3",
+        "type-body font-medium text-muted-foreground transition-colors duration-fast ease-in-out",
+        "hover:text-foreground data-[demo=hover]:text-foreground data-[selecting]:text-foreground",
+        "aria-[current=page]:font-semibold aria-[current=page]:text-foreground",
       )}
       data-demo={demo}
+      data-selecting={selecting ? "" : undefined}
       href={href}
+      onClick={onSelect ? (event) => onSelect(href, event) : undefined}
     >
-      <TabIndicator tone="menu" />
+      <TabIndicator size="item" />
       {label}
     </Link>
   );
 }
 
-/** The orange drawer itself, also used on /styleguide to show states. */
+/** The drawer itself, also used on /styleguide to show states. */
 export function WorkMenuPanel({
   group,
   path,
   id,
   open = true,
+  selecting,
+  onSelect,
   demo,
 }: {
   group: NavGroup;
   path: string;
   id?: string;
   open?: boolean;
+  /** The item just clicked, whose line is growing before the page changes. */
+  selecting?: string | null;
+  onSelect?: (href: string, event: MouseEvent) => void;
   /** Freezes one link's look, by index, for /styleguide. */
   demo?: Partial<Record<number, DemoState>>;
 }) {
   return (
     <ul
       className={cn(
-        "grid gap-1 rounded-b-medium bg-nav-menu p-2 text-nav-menu-foreground shadow-high",
+        // Frosted glass like the bar, with the bar's outline continuing
+        // around it, so the drawer reads as part of the bar (Ellie, 4 Dec
+        // 2026). It covers the bar's bottom line where they meet.
+        "glass grid gap-1 rounded-b-medium border-border border-x border-b p-2 shadow-high",
         "data-[open]:pointer-events-auto",
       )}
       data-dropdown=""
@@ -74,7 +95,9 @@ export function WorkMenuPanel({
             demo={demo?.[index]}
             href={child.href}
             label={child.label}
+            onSelect={onSelect}
             page={isCurrentPage(path, child.href)}
+            selecting={selecting === child.href}
           />
         </li>
       ))}
@@ -84,7 +107,9 @@ export function WorkMenuPanel({
 
 /**
  * The WORK tab and its dropdown (desktop). Opens on hover, like the live
- * site, and on click, tap, Enter or Space. Closes on Escape, a click
+ * site, and on click, tap, Enter or Space. Clicking WORK while the menu is
+ * open goes to All work, the same as choosing it (Ellie, 4 Dec 2026).
+ * Choosing a page: see useSelectThenNavigate. Closes on Escape, a click
  * outside, moving focus away, or the mouse leaving (after a short pause,
  * so it doesn't snap shut on the way down to the menu).
  */
@@ -101,12 +126,12 @@ export function WorkMenu({
   const container = useRef<HTMLLIElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const openedByHover = useRef(false);
   const panelId = useId();
   const current = isInSection(path, group.href);
 
   const close = useCallback(() => setOpen(false), []);
   useDismiss({ open, close, container, trigger });
+  const { selecting, select } = useSelectThenNavigate(close);
 
   // Close after following a link to another page (not on first load,
   // so a preview can start open).
@@ -125,12 +150,11 @@ export function WorkMenu({
       onPointerEnter={(event) => {
         if (event.pointerType !== "mouse") return;
         clearTimeout(closeTimer.current);
-        if (!open) openedByHover.current = true;
-        setOpen(true);
+        if (!selecting) setOpen(true);
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType !== "mouse") return;
-        openedByHover.current = false;
+        // Leaving mid-selection: the selection closes it at the right time.
+        if (event.pointerType !== "mouse" || selecting) return;
         closeTimer.current = setTimeout(close, motion.duration.fast);
       }}
       ref={container}
@@ -141,12 +165,8 @@ export function WorkMenu({
         className={tabClass}
         data-current={current ? "" : undefined}
         onClick={() => {
-          // A mouse click straight after hovering open keeps it open.
-          if (openedByHover.current) {
-            openedByHover.current = false;
-            return;
-          }
-          setOpen((value) => !value);
+          if (open) select(group.href);
+          else setOpen(true);
         }}
         ref={trigger}
         type="button"
@@ -162,7 +182,14 @@ export function WorkMenu({
       {/* Clips the top edge so the drawer slides out from behind the bar,
           with room at the sides and bottom for its shadow. */}
       <div className="pointer-events-none absolute top-full left-0 -ml-6 overflow-clip px-6 pb-12">
-        <WorkMenuPanel group={group} id={panelId} open={open} path={path} />
+        <WorkMenuPanel
+          group={group}
+          id={panelId}
+          onSelect={select}
+          open={open}
+          path={path}
+          selecting={selecting}
+        />
       </div>
     </li>
   );

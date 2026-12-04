@@ -77,13 +77,34 @@
    * content behind it blurred. Solid where the browser can't blur.
    * Written here, not in tailwind.config.ts: the Tailwind plugin version
    * lost the standard backdrop-filter line in the production build.
+   *
+   * Two versions, because browsers only let a glass element blur what's
+   * inside its nearest glass ancestor:
+   * - `glass`: the element itself is the glass (drawers, tiles).
+   * - `glass-container`: the glass is a layer behind the element's
+   *   content, so glass things inside it (the WORK drawer inside the nav
+   *   bar) still blur the page.
    */
-  .glass {
+  .glass,
+  .glass-container::before {
     background-color: var(--color-background);
   }
 
+  .glass-container {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .glass-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
   @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
-    .glass {
+    .glass,
+    .glass-container::before {
       background-color: color-mix(
         in srgb,
         var(--color-background) var(--glass-mix),

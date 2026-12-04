@@ -17,6 +17,8 @@ export const mainNavigation: NavItem[] = [
     label: "Work",
     href: "/work",
     children: [
+      // Opens the work index; clicking WORK again does the same (Ellie, 4 Dec 2026).
+      { label: "All work", href: "/work" },
       { label: "House of Travel", href: "/work/house-of-travel" },
       { label: "Southern Cross", href: "/work/southern-cross" },
       { label: "Be Intent", href: "/work/be-intent" },

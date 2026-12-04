@@ -7,6 +7,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { NavIconButton } from "@/components/nav/nav-icon-button";
 import { NavTab, TabIndicator, tabHeadingClass } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
+import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
 import { isCurrentPage, isGroup, isInSection, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,7 @@ export function MobileMenu({
 
   const close = useCallback(() => setOpen(false), []);
   useDismiss({ open, close, container, trigger });
+  const { selecting, select } = useSelectThenNavigate(close);
 
   // Close after following a link to another page (not on first load,
   // so a preview can start open).
@@ -63,7 +65,7 @@ export function MobileMenu({
           out from behind it, with room below for its shadow. */}
       <div className="pointer-events-none absolute inset-x-0 top-full overflow-clip pb-12">
         <div
-          className="nav-panel-height rounded-b-large bg-background shadow-high data-[open]:pointer-events-auto"
+          className="glass nav-panel-height rounded-b-large border-border border-b shadow-high data-[open]:pointer-events-auto"
           data-dropdown=""
           data-open={open ? "" : undefined}
           id={panelId}
@@ -93,13 +95,15 @@ export function MobileMenu({
                               isCurrentPage(path, child.href) ? "page" : undefined
                             }
                             className={cn(
-                              "group state-layer flex items-center gap-2 rounded-small py-3 pr-3 pl-2",
+                              "group flex items-center gap-2 rounded-small py-3 pr-3 pl-2",
                               "type-body font-medium text-muted-foreground hover:text-foreground",
                               "aria-[current=page]:font-semibold aria-[current=page]:text-foreground",
                             )}
+                            data-selecting={selecting === child.href ? "" : undefined}
                             href={child.href}
+                            onClick={(event) => select(child.href, event)}
                           >
-                            <TabIndicator interactive={false} />
+                            <TabIndicator size="item" />
                             {child.label}
                           </Link>
                         </li>
@@ -110,7 +114,9 @@ export function MobileMenu({
                   <NavTab
                     current={isInSection(path, item.href)}
                     href={item.href}
+                    onSelect={select}
                     page={isCurrentPage(path, item.href)}
+                    selecting={selecting === item.href}
                   >
                     {item.label}
                   </NavTab>

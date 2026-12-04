@@ -1,12 +1,17 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SiteHeader } from "@/components/layout/site-header";
+import { motion } from "@/tokens/tokens";
 
 vi.mock("next-themes", () => ({
   useTheme: () => ({ setTheme: vi.fn(), resolvedTheme: "light" }),
 }));
-vi.mock("next/navigation", () => ({ usePathname: () => "/work/southern-cross" }));
+const push = vi.fn();
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/work/southern-cross",
+  useRouter: () => ({ push }),
+}));
 
 describe("SiteHeader", () => {
   it("links the logo home and shows the main tabs", () => {
@@ -49,6 +54,33 @@ describe("SiteHeader", () => {
     fireEvent.keyDown(document, { key: "Escape" });
     expect(work).toHaveAttribute("aria-expanded", "false");
     expect(work).toHaveFocus();
+  });
+
+  it("lets the line finish before going to the chosen page", () => {
+    vi.useFakeTimers();
+    push.mockClear();
+    render(<SiteHeader defaultOpen="work" />);
+    const work = screen.getByRole("button", { name: "Work" });
+    const menu = document.getElementById(work.getAttribute("aria-controls") ?? "");
+    const allWork = within(menu as HTMLElement).getByRole("link", { name: "All work" });
+    fireEvent.click(allWork);
+    expect(allWork).toHaveAttribute("data-selecting");
+    expect(push).not.toHaveBeenCalled();
+    expect(work).toHaveAttribute("aria-expanded", "true");
+    act(() => vi.advanceTimersByTime(motion.duration.fast));
+    expect(push).toHaveBeenCalledWith("/work");
+    expect(work).toHaveAttribute("aria-expanded", "false");
+    vi.useRealTimers();
+  });
+
+  it("clicking WORK again goes to All work", () => {
+    vi.useFakeTimers();
+    push.mockClear();
+    render(<SiteHeader defaultOpen="work" />);
+    fireEvent.click(screen.getByRole("button", { name: "Work" }));
+    act(() => vi.advanceTimersByTime(motion.duration.fast));
+    expect(push).toHaveBeenCalledWith("/work");
+    vi.useRealTimers();
   });
 
   it("toggles the phone menu", () => {

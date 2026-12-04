@@ -18,7 +18,7 @@ export function SiteHeader({
   defaultOpen?: "work" | "menu";
 }) {
   return (
-    <header className="glass sticky top-0 z-40 border-border border-b">
+    <header className="glass-container sticky top-0 z-40 border-border border-b">
       <div className="container flex h-20 items-center justify-between gap-6">
         <SiteNav currentPath={currentPath} defaultOpen={defaultOpen} />
         <div className="flex items-center gap-4">
