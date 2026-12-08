@@ -509,10 +509,12 @@ export const motion = {
       hoverDelay: 150,
     },
     /**
-     * The phone and tablet menu drawer: the dropdown pattern, slower, and
-     * it visibly slides back when closing, so you can see the movement
-     * both ways (Ellie, 8 Dec 2026). The fade takes the last `1 - fadeStart`
-     * of the time opening and the first part closing.
+     * The phone and tablet menu drawer (Ellie, 8 Dec 2026): slower than
+     * the dropdown, and it travels its full height (phone, dropping from
+     * behind the bar) or width (tablet, from the left), visible all the
+     * way, so you see it move both ways. Opening, it fades in quickly
+     * while moving; closing, the fade takes the first `1 - fadeStart` of
+     * the time.
      */
     drawer: { duration: 550, easing: "out", fadeStart: 0.3 },
   },
