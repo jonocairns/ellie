@@ -200,6 +200,10 @@ Ellie's requests, on branch `rebuild/m3-nav-tweaks`
 - **Slower phone and tablet drawer:** new `drawer` motion pattern
   (550ms, was 400ms). Closing, it slides back while fading instead of a
   quick fade.
+- **Lines back on top-level items (phone and tablet):** correction to the
+  4 Dec round. Only the case studies under WORK drop the vertical line
+  (orange for current and tapped). HOME, WORK and BLOG keep the line,
+  behaving as on desktop.
 
 ### 8 Dec 2026: footer and back-to-top (built, awaiting Ellie's review)
 
