@@ -1,0 +1,11 @@
+/**
+ * Footer wording, in one place (rule of the house 4: content separate from
+ * layout). Copied from the live site's footer (the 2026 version, the most
+ * recently edited). Moves into the content editor with the other site
+ * settings in M4.
+ */
+export const footerContent = {
+  disclaimer:
+    "The work displayed on this site was created by me while working for the mentioned employer, and is displayed with their permission. Any and all designs, artwork and logos displayed are copyrighted and the IP is wholly owned by the respective company.",
+  owner: "Ellie Earle",
+} as const;

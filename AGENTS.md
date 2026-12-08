@@ -354,6 +354,14 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
+- (8 Dec 2026, M3) `pnpm dev` doesn't notice new token *names* (a new
+  icon size, colour or spacing step): Tailwind reads `tokens/tokens.ts`
+  once at start-up, so the new class silently does nothing. Restart the
+  dev server after adding a token.
+- (8 Dec 2026, M3) Lucide's chevrons only fill the middle half of their
+  box, so they look tiny in big buttons. The back-to-top button uses its
+  own `components/icons/chevron-up-icon.tsx`, which fills its width.
+
 ## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.

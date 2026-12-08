@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { FooterDemo } from "@/components/styleguide/footer-demo";
 import { LayoutGridDemo } from "@/components/styleguide/layout-grid-demo";
 import { MotionDemo } from "@/components/styleguide/motion-demo";
 import { NavDemo } from "@/components/styleguide/nav-demo";
@@ -363,6 +364,14 @@ export default function StyleguidePage() {
         title="Navigation"
       >
         <NavDemo />
+      </Section>
+
+      <Section
+        id="footer"
+        intro="The band at the bottom of every page, and the button that floats in the corner once you've scrolled a screen down. The previews open at the bottom of a page: scroll up inside one to watch the button sink away, and click it to jump to the top."
+        title="Footer and back to top"
+      >
+        <FooterDemo />
       </Section>
     </div>
   );

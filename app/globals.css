@@ -49,9 +49,9 @@
 
   /* Safety net: switch off any animation that isn't one of our patterns. */
   @media (prefers-reduced-motion: reduce) {
-    *:not([data-reveal], [data-dropdown]),
-    *:not([data-reveal], [data-dropdown])::before,
-    *:not([data-reveal], [data-dropdown])::after {
+    *:not([data-reveal], [data-dropdown], [data-rise]),
+    *:not([data-reveal], [data-dropdown], [data-rise])::before,
+    *:not([data-reveal], [data-dropdown], [data-rise])::after {
       animation-duration: 0s !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
@@ -221,11 +221,39 @@
     }
   }
 
+  /*
+   * Rise pattern, for floating buttons that come and go (back-to-top):
+   * data-rise on the element, data-visible when it should show. Hidden,
+   * it sits below the screen edge, invisible and unclickable.
+   */
+  [data-rise] {
+    transition-property: transform, opacity;
+    transition-duration: var(--motion-rise-duration);
+    transition-timing-function: var(--motion-rise-easing);
+  }
+
+  [data-rise]:not([data-visible]) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--motion-rise-distance));
+  }
+
+  /*
+   * Where floating buttons sit: in the bottom-right corner, the page's
+   * gutter in from each edge, clear of a phone's home bar.
+   */
+  .float-corner {
+    position: fixed;
+    right: var(--layout-gutter);
+    bottom: calc(var(--layout-gutter) + env(safe-area-inset-bottom));
+  }
+
   /* Reduced motion: every pattern becomes a quick fade, no movement. */
   @media (prefers-reduced-motion: reduce) {
     [data-reveal],
     [data-dropdown],
-    [data-dropdown][data-open] {
+    [data-dropdown][data-open],
+    [data-rise] {
       transform: none !important;
       transition-property: opacity;
       transition-duration: var(--motion-duration-fast);

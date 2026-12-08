@@ -133,6 +133,16 @@ export const componentColors = {
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
+  /** The band at the bottom of every page (live site: a pale grey band). */
+  footer: "surface-subtle",
+  "footer-foreground": "muted-foreground",
+  /**
+   * The round back-to-top button. An icon-only action button (M2 rule:
+   * `action` is for icon buttons), so it matches the style guide's play
+   * buttons.
+   */
+  "back-to-top": "action",
+  "back-to-top-foreground": "action-foreground",
 } as const satisfies Record<string, ColorRole>;
 
 /** Component sizes in px. Used as `w-<name>` classes. */
@@ -383,6 +393,11 @@ export const iconSize = {
   small: 14,
   /** Nav icons: menu, close, light/dark switch, the WORK chevron. */
   medium: 20,
+  /**
+   * The back-to-top arrow. With 16px padding all round it makes a 56px
+   * button, the same size as the live site's.
+   */
+  large: 24,
 } as const;
 
 /**
@@ -496,5 +511,11 @@ export const motion = {
      * over the nav text.
      */
     dropdown: { duration: 400, easing: "out", distance: 48, fadeStart: 0.3 },
+    /**
+     * Floating buttons that come and go, like back-to-top: rises from
+     * below the screen edge as it fades in, and sinks back when hidden
+     * (live site: slides up about 120px).
+     */
+    rise: { duration: 400, easing: "out", distance: 120 },
   },
 } as const;

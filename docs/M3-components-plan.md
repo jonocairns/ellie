@@ -184,6 +184,33 @@ in our tokens, and shown on `/styleguide` under "Navigation".
     is the first item under it.
 - **Merged** by Ellie on 4 Dec 2026 (pull request #8).
 
+### 8 Dec 2026: footer and back-to-top (built, awaiting Ellie's review)
+
+Built from the live site (screenshots at 1440, 1000 and 390px) and shown
+on `/styleguide` under "Footer and back to top". **Not yet swapped into
+the real site**: the new pieces live in `components/footer/`; the site
+still uses Jono's old footer and button until Ellie approves from the
+screenshots and clip (whole-site change).
+
+- **Footer:** the live site's pale band (`footer` → `surface-subtle`),
+  centred permission/IP note and "© year Ellie Earle" in 12px
+  (`x-small`), muted text (`footer-foreground`). Wording from the live
+  site's 2026 version, kept in `lib/footer.ts`. Text is limited to the
+  content width (996px) so it doesn't run in one 1300px line on desktop.
+  Below desktop the footer has extra room at the bottom so the button
+  never covers the text (it does on the live site).
+- **Back-to-top:** 56px round icon-only action button (`back-to-top` →
+  `action`: orange in light mode, sage in dark), a new full-width chevron
+  icon at the new `large` icon size (24px). Hover: state layer plus
+  `button-hover` shadow, no shadow at rest (M2 button rule). Focus: the
+  standard ring. Sits in the bottom-right corner, the page gutter in from
+  each edge. It's a link to `#top`, so the browser scrolls (smoothly unless
+  reduced motion) and keyboard focus returns to the top.
+- **New motion pattern `rise`:** the button rises 120px from below the
+  screen edge as it fades in, once you've scrolled a full screen down, and
+  sinks away near the top. Hidden, it can't be clicked or tabbed to.
+- **Questions for Ellie:** see the pull request.
+
 ### Next session (start of M3 part 2)
 
 Remaining M3 components, in this order unless Ellie says otherwise:
