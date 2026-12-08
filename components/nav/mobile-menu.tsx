@@ -13,7 +13,7 @@ import {
 } from "react";
 
 import { NavIconButton } from "@/components/nav/nav-icon-button";
-import { NavTab, TabIndicator, tabHeadingClass } from "@/components/nav/nav-tab";
+import { NavTab } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
 import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
 import { isCurrentPage, isGroup, isInSection, type NavItem } from "@/lib/navigation";
@@ -62,7 +62,7 @@ function DrawerLink({
  * Phone and tablet menu (below the desktop breakpoint), like the live
  * site: a menu button that turns into an orange cross, and a drawer
  * (dropping from the bar on phones, sliding from the left on tablets)
- * listing every page, with WORK's case studies
+ * listing every page, with WORK (a link to All work) and its case studies
  * shown underneath it. Closes on Escape, a tap outside, or choosing a page.
  */
 export function MobileMenu({
@@ -132,15 +132,18 @@ export function MobileMenu({
               >
                 {isGroup(item) ? (
                   <>
-                    {/* Like the live site, WORK is a heading here, not a link;
-                        All work is the first item under it. */}
-                    <span
-                      className={tabHeadingClass}
-                      data-current={isInSection(path, item.href) ? "" : undefined}
+                    {/* WORK is a link to All work too, so tapping either
+                        goes there (Ellie, 8 Dec 2026). Only All work is
+                        marked as the current page, so it isn't announced
+                        twice. */}
+                    <NavTab
+                      current={isInSection(path, item.href)}
+                      href={item.href}
+                      onSelect={select}
+                      selecting={selecting === item.href}
                     >
-                      <TabIndicator interactive={false} />
                       {item.label}
-                    </span>
+                    </NavTab>
                     <ul className="grid gap-1 pt-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
