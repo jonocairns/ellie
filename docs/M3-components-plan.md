@@ -199,7 +199,9 @@ Ellie's requests, on branch `rebuild/m3-nav-tweaks`
   (before, both were 80% but the drawer's shadow made it look darker).
 - **Slower phone and tablet drawer:** new `drawer` motion pattern
   (550ms, was 400ms). Closing, it slides back while fading instead of a
-  quick fade.
+  quick fade. On phones it now drops its full height from behind the bar
+  like a blind, visible all the way: the old 48px slide happened mostly
+  while invisible, so on Ellie's phone it read as a plain fade.
 - **Lines back on top-level items (phone and tablet):** correction to the
   4 Dec round. Only the case studies under WORK drop the vertical line
   (orange for current and tapped). HOME, WORK and BLOG keep the line,
