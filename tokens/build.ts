@@ -228,6 +228,9 @@ export function buildTokensCss(): string {
     ["motion-dropdown-easing", easing(patterns.dropdown.easing)],
     ["motion-dropdown-distance", rem(patterns.dropdown.distance)],
     ["motion-dropdown-fade-start", patterns.dropdown.fadeStart],
+    ["motion-drawer-duration", `${patterns.drawer.duration}ms`],
+    ["motion-drawer-easing", easing(patterns.drawer.easing)],
+    ["motion-drawer-fade-start", patterns.drawer.fadeStart],
   ];
 
   const atBreakpoint = (name: "tablet" | "desktop") =>
