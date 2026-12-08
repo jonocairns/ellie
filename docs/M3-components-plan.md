@@ -204,6 +204,9 @@ Ellie's requests, on branch `rebuild/m3-nav-tweaks`
   4 Dec round. Only the case studies under WORK drop the vertical line
   (orange for current and tapped). HOME, WORK and BLOG keep the line,
   behaving as on desktop.
+- **WORK is tappable on phone and tablet:** it goes to All work, the same
+  as the All work item, so either tap gets there. (Replaces the 4 Dec
+  "WORK stays a heading" rule.)
 
 ### 8 Dec 2026: footer and back-to-top (built, awaiting Ellie's review)
 
