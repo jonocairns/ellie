@@ -196,6 +196,9 @@
   --motion-dropdown-easing: var(--motion-easing-out);
   --motion-dropdown-distance: 3rem;
   --motion-dropdown-fade-start: 0.3;
+  --motion-drawer-duration: 550ms;
+  --motion-drawer-easing: var(--motion-easing-out);
+  --motion-drawer-fade-start: 0.3;
   --motion-rise-duration: 400ms;
   --motion-rise-easing: var(--motion-easing-out);
   --motion-rise-distance: 7.5rem;

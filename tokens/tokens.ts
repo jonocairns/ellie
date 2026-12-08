@@ -411,8 +411,10 @@ export const iconSize = {
 export const glass = {
   opacity: 0.8,
   /**
-   * Denser tint for the phone and tablet menu drawers, which cover the
-   * page: orange (accent-strong) text needs it to stay AA (4.5:1).
+   * Denser tint for every menu drawer: orange (accent-strong) text in the
+   * phone and tablet menus needs it to stay AA (4.5:1). While a menu is
+   * open the nav bar fades to it too, so bar and drawer look like one
+   * sheet of glass (Ellie, 8 Dec 2026).
    */
   denseOpacity: 0.94,
   blur: 16,
@@ -510,7 +512,26 @@ export const motion = {
      * `fadeStart` of the way through (0.5 = halfway), so it barely shows
      * over the nav text.
      */
-    dropdown: { duration: 400, easing: "out", distance: 48, fadeStart: 0.3 },
+    dropdown: {
+      duration: 400,
+      easing: "out",
+      distance: 48,
+      fadeStart: 0.3,
+      /**
+       * Desktop: how long the mouse rests on WORK before the drawer slides
+       * out. The chevron flips straight away (Ellie, 8 Dec 2026).
+       */
+      hoverDelay: 150,
+    },
+    /**
+     * The phone and tablet menu drawer (Ellie, 8 Dec 2026): slower than
+     * the dropdown, and it travels its full height (phone, dropping from
+     * behind the bar) or width (tablet, from the left), visible all the
+     * way, so you see it move both ways. Opening, it fades in quickly
+     * while moving; closing, the fade takes the first `1 - fadeStart` of
+     * the time.
+     */
+    drawer: { duration: 550, easing: "out", fadeStart: 0.3 },
     /**
      * Floating buttons that come and go, like back-to-top: rises from
      * below the screen edge as it fades in, and sinks back when hidden

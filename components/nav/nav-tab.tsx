@@ -12,7 +12,7 @@ export type DemoState = "hover" | "focus";
  * the label grows halfway on hover and fully on the current section.
  * `data-current` marks the current section; `data-demo` freezes a state.
  */
-export const tabHeadingClass = cn(
+const tabHeadingClass = cn(
   "group flex items-center gap-2 rounded-small py-2 pr-1",
   "type-body-large font-semibold uppercase text-muted-foreground",
   "transition-colors duration-fast ease-in-out data-[current]:text-foreground",
