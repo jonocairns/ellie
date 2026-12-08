@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import { FooterDemo } from "@/components/styleguide/footer-demo";
-import { LayoutGridDemo } from "@/components/styleguide/layout-grid-demo";
-import { MotionDemo } from "@/components/styleguide/motion-demo";
-import { NavDemo } from "@/components/styleguide/nav-demo";
+import { FooterDemo } from "@/components/design-system/footer-demo";
+import { LayoutGridDemo } from "@/components/design-system/layout-grid-demo";
+import { MotionDemo } from "@/components/design-system/motion-demo";
+import { NavDemo } from "@/components/design-system/nav-demo";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
 import {
@@ -22,13 +22,14 @@ import {
 } from "@/tokens/tokens";
 
 /**
- * Hidden style guide: every design token, in light and dark mode. Not in
- * the nav or sitemap, and hidden from search engines.
+ * The design system: every design token and component, in light and dark
+ * mode. Linked from the footer (Ellie, 8 Dec 2026). Still hidden from
+ * search engines and left out of the sitemap until launch (M7).
  */
 export const metadata = pageMetadata({
-  title: "Style guide | Ellie Earle",
-  description: "Design tokens for earle.co.nz.",
-  path: "/styleguide",
+  title: "Design system | Ellie Earle",
+  description: "The design tokens and components behind earle.co.nz.",
+  path: "/design-system",
   noIndex: true,
 });
 
@@ -70,12 +71,12 @@ export default function StyleguidePage() {
   return (
     <div className="container py-12">
       <header className="grid max-w-content gap-4 pb-6">
-        <p className="type-eyebrow text-eyebrow">Style guide</p>
-        <h1 className="type-display">Design tokens</h1>
+        <h1 className="type-display">Design system</h1>
+        {/* Placeholder intro: Ellie to write her own in the content pass. */}
         <p className="type-body-large text-muted-foreground">
-          Every colour, text style, space, corner, shadow and animation the site is
-          allowed to use. Each value is defined once in tokens/tokens.ts; change it
-          there and it changes everywhere, including here.
+          Every colour, text style, space, corner, shadow and animation this site is
+          allowed to use, and the components built from them. Each value is defined
+          once; change it there and it changes everywhere, including here.
         </p>
       </header>
 

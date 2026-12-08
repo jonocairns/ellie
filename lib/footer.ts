@@ -8,4 +8,13 @@ export const footerContent = {
   disclaimer:
     "The work displayed on this site was created by me while working for the mentioned employer, and is displayed with their permission. Any and all designs, artwork and logos displayed are copyrighted and the IP is wholly owned by the respective company.",
   owner: "Ellie Earle",
+  /**
+   * The "how this site is made" pages (Ellie, 8 Dec 2026): linked from the
+   * footer rather than the main nav, so they're on every page at every
+   * size without crowding the menus.
+   */
+  links: [
+    { label: "Design system", href: "/design-system" },
+    { label: "Accessibility", href: "/accessibility" },
+  ],
 } as const;

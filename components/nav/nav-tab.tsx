@@ -3,7 +3,7 @@ import type { MouseEvent, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Look-only states frozen for /styleguide (`data-demo`). */
+/** Look-only states frozen for /design-system (`data-demo`). */
 export type DemoState = "hover" | "focus";
 
 /**

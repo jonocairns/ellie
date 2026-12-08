@@ -23,7 +23,7 @@ type PageMetadataInput = {
   image?: string;
   ogTitle?: string;
   ogDescription?: string;
-  /** Hide the page from search engines (e.g. /styleguide). */
+  /** Hide the page from search engines (e.g. /design-system). */
   noIndex?: boolean;
 };
 

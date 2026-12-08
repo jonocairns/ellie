@@ -54,7 +54,7 @@ function WorkMenuLink({
   );
 }
 
-/** The drawer itself, also used on /styleguide to show states. */
+/** The drawer itself, also used on /design-system to show states. */
 export function WorkMenuPanel({
   group,
   path,
@@ -71,7 +71,7 @@ export function WorkMenuPanel({
   /** The item just clicked, whose line is growing before the page changes. */
   selecting?: string | null;
   onSelect?: (href: string, event: MouseEvent) => void;
-  /** Freezes one link's look, by index, for /styleguide. */
+  /** Freezes one link's look, by index, for /design-system. */
   demo?: Partial<Record<number, DemoState>>;
 }) {
   return (

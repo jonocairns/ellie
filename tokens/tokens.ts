@@ -97,7 +97,7 @@ export const colorRoles = {
   "accent-strong": { light: "orange-700", dark: "orange-400" },
   "accent-strong-foreground": { light: "cream-200", dark: "green-950" },
   /**
-   * Icon-only action buttons, e.g. the play buttons on /styleguide
+   * Icon-only action buttons, e.g. the play buttons on /design-system
    * (Ellie, 3 Dec 2026). The icon passes 3:1 in both modes, but white
    * *text* on the light-mode orange would not pass 4.5:1, so use this for
    * icon buttons only; buttons with words use `accent-strong`.
@@ -138,7 +138,7 @@ export const componentColors = {
   "footer-foreground": "muted-foreground",
   /**
    * The round back-to-top button. An icon-only action button (M2 rule:
-   * `action` is for icon buttons), so it matches the style guide's play
+   * `action` is for icon buttons), so it matches the design system's play
    * buttons.
    */
   "back-to-top": "action",
@@ -158,7 +158,7 @@ export const componentSizes = {
  * minimum each must meet: "text" 4.5, "large-text" 3 (24px+, or 18.66px+
  * bold), "ui" 3 (icons, focus outlines, button edges). A unit test fails
  * the build if any pairing drops below its minimum in either mode, and the
- * style guide shows every ratio.
+ * design system shows every ratio.
  */
 export const contrastPairs: ReadonlyArray<{
   text: ColorRole;
@@ -466,7 +466,7 @@ export const shadows = {
 
 /**
  * All motion settings. Change a value here and every animation that uses
- * it changes. The style guide has replay buttons to compare.
+ * it changes. The design system has replay buttons to compare.
  * Durations are in milliseconds, distances in px.
  */
 export const motion = {

@@ -16,13 +16,13 @@ review notes), before building anything.*
 - **M3 part 2** continues on branch `rebuild/m3-components-2`, draft pull
   request #9: https://github.com/jonocairns/ellie/pull/9. Next up: the
   footer and back-to-top, then buttons (see "Carried over from M2").
-- Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/styleguide
+- Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/design-system
 
 ## What M3 delivers (PRD section 9)
 
 Nav with the WORK dropdown, footer and back-to-top, buttons, cards,
 testimonial, case study section, image group, video. Each one shown on
-`/styleguide` in all its states (normal, hover, keyboard focus, disabled
+`/design-system` in all its states (normal, hover, keyboard focus, disabled
 where relevant), in light and dark mode, at phone, tablet and desktop
 sizes. Look and behaviour come from the live Framer site (earle.co.nz),
 built only from tokens.
@@ -32,7 +32,7 @@ built only from tokens.
 ## How Ellie reviews (agreed 3 Dec 2026)
 
 1. Build one component, or a small group, at a time.
-2. Show it on `/styleguide`. Paste the preview link (and the pull request
+2. Show it on `/design-system`. Paste the preview link (and the pull request
    link) and say what to look at. For quick back-and-forth, run the site
    locally (`nix develop -c pnpm dev`) and give her http://localhost:3000.
 3. Ellie gives feedback in the chat: screenshots, quick Figma mock-ups or
@@ -43,7 +43,7 @@ built only from tokens.
 ## Carried over from M2: must be done in M3
 
 - **Buttons.** Fold the temporary play button
-  (`components/styleguide/motion-demo.tsx`, `ReplayButton`) into the button
+  (`components/design-system/motion-demo.tsx`, `ReplayButton`) into the button
   component as an icon-only "action" variant: no border, pill that hugs the
   icon, `action` colour, `size-icon-small` icon, `PlayIcon` from
   `components/icons/play-icon.tsx`. Then use it on the style guide.
@@ -61,7 +61,7 @@ built only from tokens.
 - **Nav dropdown** uses the `dropdown` motion pattern (`data-dropdown` /
   `data-open`; slides from behind the nav text, fade starts at 0.3).
 - **Focus states:** design a clearly visible keyboard focus state for every
-  component and show it on `/styleguide`. This is where accessibility should
+  component and show it on `/design-system`. This is where accessibility should
   be prominent (WCAG 2.2 AA requires a visible focus indicator; hover
   changes have no contrast requirement).
 - **Component tokens:** when a component needs its own value, add a
@@ -237,12 +237,41 @@ screenshots and clip (whole-site change).
   sinks away near the top. Hidden, it can't be clicked or tabbed to.
 - **Questions for Ellie:** see the pull request.
 
+### 8 Dec 2026: design system unhidden, footer links
+
+- **Renamed and unhidden:** the style guide is now the design system at
+  `/design-system` (`/styleguide` redirects). Heading "Design system";
+  the file-name note in the intro removed; the intro is a placeholder for
+  Ellie to rewrite. Still `noindex` and out of the sitemap until launch
+  (M7): decide then whether search engines should list it.
+- **Footer links** (Ellie agreed, 8 Dec 2026): "Design system" and
+  "Accessibility" above the permission note, on every page at every
+  size; not in the main nav (WORK is full enough, and it's a different
+  kind of thing from the case studies). Links come from `lib/footer.ts`.
+- **Accessibility page:** a short placeholder at `/accessibility` so the
+  footer link leads somewhere; `noindex` until Ellie writes the real
+  statement.
+
+## Content reminders (for the content pass, M5)
+
+- **House of Travel, "Building reusable design systems":** add a line at
+  the end of the section, e.g. "Curious how I approach this? See the
+  system behind this site.", linking to `/design-system` (Ellie, 8 Dec
+  2026). The case study paragraphs can't hold links yet; adding link
+  support means changing the content model in `keystatic.config.ts`
+  (ask Ellie first). A comment marks the spot in
+  `content/case-studies/house-of-travel.mdoc`; saving the case study in
+  the content editor would remove it, so this list is the reliable copy.
+- **Design system intro:** rewrite the placeholder in Ellie's words.
+- **Accessibility statement:** write it (PRD: standard met, how it's
+  tested, known issues).
+
 ### Next session (start of M3 part 2)
 
 Remaining M3 components, in this order unless Ellie says otherwise:
 footer and back-to-top, buttons (with the carried-over items above),
 cards and tiles (glass), testimonial, case study section, image group,
 video. Same method as the nav: look at the live site at 1440, 1000 and
-390px, build one set at a time, show it on `/styleguide`, and record a
+390px, build one set at a time, show it on `/design-system`, and record a
 clip or screenshot for Ellie to approve before any change that affects
 the whole site.

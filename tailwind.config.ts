@@ -33,7 +33,7 @@ const config = {
   darkMode: ["class"],
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   // Always generate every type style, including ones only named in code
-  // (e.g. `type-${step}` on /styleguide), which Tailwind can't spot.
+  // (e.g. `type-${step}` on /design-system), which Tailwind can't spot.
   safelist: Object.keys(typeScale).map((step) => `type-${step}`),
   theme: {
     screens: fromKeys(Object.keys(breakpoints), (key) => {
@@ -126,7 +126,7 @@ const config = {
           transitionDuration: "var(--motion-duration-fast)",
           transitionTimingFunction: "var(--motion-easing-in-out)",
         },
-        // data-demo="hover" freezes the hover look for /styleguide.
+        // data-demo="hover" freezes the hover look for /design-system.
         '.state-layer:hover::after, .state-layer[data-demo="hover"]::after': {
           opacity: "1",
         },

@@ -12,7 +12,7 @@ import { isCurrentPage, isGroup, isInSection, mainNavigation } from "@/lib/navig
  * button and drawer on phones and tablets (same breakpoints as the live
  * site). Items come from lib/navigation.ts.
  *
- * `currentPath` and `defaultOpen` are for /styleguide previews only: they
+ * `currentPath` and `defaultOpen` are for /design-system previews only: they
  * pretend you're on a given page with a menu already open.
  */
 export function SiteNav({

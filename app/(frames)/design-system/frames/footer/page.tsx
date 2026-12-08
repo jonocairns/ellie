@@ -1,19 +1,19 @@
+import { ScrollToEnd } from "@/components/design-system/scroll-to-end";
 import { BackToTop } from "@/components/footer/back-to-top";
 import { SiteFooter } from "@/components/footer/site-footer";
-import { ScrollToEnd } from "@/components/styleguide/scroll-to-end";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
  * A bare page ending in the real footer, with the back-to-top button,
- * shown inside the device previews on /styleguide. It opens scrolled to
+ * shown inside the device previews on /design-system. It opens scrolled to
  * the bottom so the button is showing; scroll up inside the preview to
  * watch it sink away, then down to watch it rise. Hidden from search
  * engines.
  */
 export const metadata = pageMetadata({
   title: "Footer preview | Ellie Earle",
-  description: "Footer and back-to-top preview for the style guide.",
-  path: "/styleguide/frames/footer",
+  description: "Footer and back-to-top preview for the design system.",
+  path: "/design-system/frames/footer",
   noIndex: true,
 });
 

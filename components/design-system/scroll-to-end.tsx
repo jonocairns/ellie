@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** Style guide previews only: opens the page scrolled to the bottom. */
+/** Design system previews only: opens the page scrolled to the bottom. */
 export function ScrollToEnd() {
   useEffect(() => {
     window.scrollTo({

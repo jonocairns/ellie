@@ -1,5 +1,5 @@
+import { DevicePreview } from "@/components/design-system/device-preview";
 import { BackToTopButton } from "@/components/footer/back-to-top";
-import { DevicePreview } from "@/components/styleguide/device-preview";
 
 const modes = ["light", "dark"] as const;
 const states = [
@@ -7,10 +7,10 @@ const states = [
   { name: "Hover", demo: "hover" },
   { name: "Focus", demo: "focus" },
 ] as const;
-const frame = "/styleguide/frames/footer";
+const frame = "/design-system/frames/footer";
 
 /**
- * Footer and back-to-top on /styleguide: the button's states frozen side
+ * Footer and back-to-top on /design-system: the button's states frozen side
  * by side in light and dark mode, then the real footer live at desktop,
  * tablet and phone width.
  */

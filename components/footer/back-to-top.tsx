@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { cn } from "@/lib/utils";
 
-/** Look-only states frozen for /styleguide (`data-demo`). */
+/** Look-only states frozen for /design-system (`data-demo`). */
 type DemoState = "hover" | "focus";
 
 /**

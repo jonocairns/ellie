@@ -1,6 +1,6 @@
 /**
  * Turns tokens/tokens.ts into CSS custom properties (app/tokens.css), and
- * provides the maths the style guide and tests share: contrast ratios and
+ * provides the maths the design system and tests share: contrast ratios and
  * the spring curve. Run `pnpm tokens` after changing tokens.ts; a unit test
  * fails if app/tokens.css is out of date.
  */

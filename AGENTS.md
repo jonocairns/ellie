@@ -209,7 +209,7 @@ of these without asking:
 | --- | --- | --- |
 | M0 | PRD signed off | Ellie has reviewed the PRD and settled every [DECIDE]. |
 | M1 | Project set up | Claude Code set up on Ellie's PC; rules of the house in AGENTS.md; old planning docs marked superseded; a preview deploy works. |
-| M2 | Design tokens | All tokens defined and shown on `/styleguide`; token check running. |
+| M2 | Design tokens | All tokens defined and shown on `/design-system` (was `/styleguide`); token check running. |
 | M3 | Component library | Nav with dropdown, footer and back-to-top, buttons, cards, testimonial, case study section, image group, video; each in the style guide in all states and breakpoints. |
 | M4 | Page templates and content models | Home, work index, case study, other work, blog index and blog post templates render from sample content. |
 | M5 | Content migrated | All content moved, cleaned up, with alt text; images and video self-hosted. |
@@ -325,13 +325,13 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   `BEGIN:nextjs-agent-rules` and `END:nextjs-agent-rules` markers at the
   end of this file. The M2 notes above had ended up inside that block and
   were silently deleted; never write anything inside it.
-- (4 Dec 2026, M3) Component previews on `/styleguide` load real pages in
-  scaled-down frames (`components/styleguide/device-preview.tsx`) so they
+- (4 Dec 2026, M3) Component previews on `/design-system` load real pages in
+  scaled-down frames (`components/design-system/device-preview.tsx`) so they
   switch layout exactly as on a phone, tablet or desktop. The nav's frame
-  page is `app/(frames)/styleguide/frames/nav`, outside the `(site)` group
+  page is `app/(frames)/design-system/frames/nav`, outside the `(site)` group
   so it has no site header of its own; `?path=` and `?open=` set its state.
 - (4 Dec 2026, M3) In production, `proxy.ts` sends a security header that
-  forbids showing pages in frames. Only `/styleguide/frames/*` is allowed
+  forbids showing pages in frames. Only `/design-system/frames/*` is allowed
   (same site only). Locally the header isn't sent, so a frame that works on
   localhost can still be blank on Vercel.
 - (4 Dec 2026, M3) A Tailwind plugin rule with both `backdropFilter` and
@@ -353,14 +353,6 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   focus.
 
 <!-- BEGIN:nextjs-agent-rules -->
-
-- (8 Dec 2026, M3) `pnpm dev` doesn't notice new token *names* (a new
-  icon size, colour or spacing step): Tailwind reads `tokens/tokens.ts`
-  once at start-up, so the new class silently does nothing. Restart the
-  dev server after adding a token.
-- (8 Dec 2026, M3) Lucide's chevrons only fill the middle half of their
-  box, so they look tiny in big buttons. The back-to-top button uses its
-  own `components/icons/chevron-up-icon.tsx`, which fills its width.
 
 ## This is NOT the Next.js you know
 

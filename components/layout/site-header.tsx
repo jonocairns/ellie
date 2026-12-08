@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
  * The bar at the top of every page: navigation on the left, the light/dark
  * switch and the logo (a link home) on the right, like the live site. It
  * stays at the top while you scroll, in frosted glass (`glass` tokens).
- * Props are for /styleguide previews only (see SiteNav).
+ * Props are for /design-system previews only (see SiteNav).
  */
 export function SiteHeader({
   currentPath,
