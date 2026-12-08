@@ -213,10 +213,10 @@ Ellie's requests, on branch `rebuild/m3-nav-tweaks`
 ### 8 Dec 2026: footer and back-to-top (built, awaiting Ellie's review)
 
 Built from the live site (screenshots at 1440, 1000 and 390px) and shown
-on `/styleguide` under "Footer and back to top". **Not yet swapped into
-the real site**: the new pieces live in `components/footer/`; the site
-still uses Jono's old footer and button until Ellie approves from the
-screenshots and clip (whole-site change).
+on the design system (now `/design-system/components`, under
+Organisms). **Swapped into every page on 8 Dec 2026** after Ellie
+approved from screenshots and a clip; the new pieces live in
+`components/footer/`, and Jono's old footer and button are deleted.
 
 - **Footer:** the live site's pale band (`footer` → `surface-subtle`),
   centred permission/IP note and "© year Ellie Earle" in 12px
