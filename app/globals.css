@@ -115,9 +115,27 @@
     }
   }
 
-  /* Denser glass for the phone and tablet menu drawers (glass tokens). */
+  /*
+   * Denser glass for menu drawers (glass tokens). While any menu drawer
+   * is open, the nav bar fades to the same glass, so bar and drawer read
+   * as one sheet (Ellie, 8 Dec 2026). The fade keeps time with the drawer.
+   */
+  .glass-container::before {
+    transition-property: background-color;
+    transition-duration: var(--motion-drawer-duration);
+    transition-timing-function: var(--motion-drawer-easing);
+  }
+
+  @screen desktop {
+    .glass-container::before {
+      transition-duration: var(--motion-dropdown-duration);
+      transition-timing-function: var(--motion-dropdown-easing);
+    }
+  }
+
   @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
-    .glass-dense {
+    .glass-dense,
+    .glass-container:has([data-dropdown][data-open])::before {
       background-color: color-mix(
         in srgb,
         var(--color-background) var(--glass-mix-dense),
@@ -206,18 +224,42 @@
   }
 
   /*
-   * Tablet menu: the same drawer slides in from the left instead of
-   * dropping down (Ellie, 4 Dec 2026). Same duration and easing; it's
-   * visible as it slides, and closes with the same quick fade.
+   * Phone and tablet menu drawer (data-dropdown="side"): the dropdown
+   * pattern with the slower drawer timing. Closing, it slides back while
+   * fading, instead of the quick fade (Ellie, 8 Dec 2026).
    */
+  [data-dropdown="side"] {
+    --motion-dropdown-duration: var(--motion-drawer-duration);
+    --motion-dropdown-easing: var(--motion-drawer-easing);
+    --motion-dropdown-fade-start: var(--motion-drawer-fade-start);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-dropdown="side"]:not([data-open]) {
+      transition-duration:
+        var(--motion-drawer-duration),
+        calc(var(--motion-drawer-duration) * (1 - var(--motion-drawer-fade-start)));
+    }
+  }
+
+  /*
+   * Phone: the menu drops down from behind the bar like a blind, visible
+   * all the way (Ellie, 8 Dec 2026: the short, half-hidden slide read as
+   * a fade). Tablet: it slides in from the left instead (Ellie, 4 Dec
+   * 2026). Both fade in quickly while moving.
+   */
+  [data-dropdown="side"]:not([data-open]) {
+    transform: translateY(-100%);
+  }
+
+  [data-dropdown="side"][data-open] {
+    transition-delay: 0s, 0s;
+    transition-duration: var(--motion-dropdown-duration), var(--motion-duration-fast);
+  }
+
   @screen tablet {
     [data-dropdown="side"]:not([data-open]) {
       transform: translateX(-100%);
-    }
-
-    [data-dropdown="side"][data-open] {
-      transition-delay: 0s, 0s;
-      transition-duration: var(--motion-dropdown-duration), var(--motion-duration-fast);
     }
   }
 

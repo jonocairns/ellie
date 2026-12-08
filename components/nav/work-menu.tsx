@@ -79,7 +79,8 @@ export function WorkMenuPanel({
       className={cn(
         // Frosted glass like the bar; the shadow alone separates it from
         // the page, no outline (Ellie, 4 Dec 2026).
-        "glass grid gap-1 rounded-b-medium p-2 shadow-high",
+        // Dense, like the bar while a menu is open (Ellie, 8 Dec 2026).
+        "glass glass-dense grid gap-1 rounded-b-medium p-2 shadow-high",
         "data-[open]:pointer-events-auto",
       )}
       data-dropdown=""
@@ -105,8 +106,9 @@ export function WorkMenuPanel({
 }
 
 /**
- * The WORK tab and its dropdown (desktop). Opens on hover, like the live
- * site, and on click, tap, Enter or Space. Clicking WORK while the menu is
+ * The WORK tab and its dropdown (desktop). On hover the chevron flips at
+ * once and the drawer slides out after a short beat (`hoverDelay`, Ellie,
+ * 8 Dec 2026); click, tap, Enter or Space open it straight away. Clicking WORK while the menu is
  * open goes to All work, the same as choosing it (Ellie, 4 Dec 2026).
  * Choosing a page: see useSelectThenNavigate. Closes on Escape, a click
  * outside, moving focus away, or the mouse leaving (after a short pause,
@@ -122,9 +124,12 @@ export function WorkMenu({
   defaultOpen?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  // The mouse is resting on WORK: the chevron points up before the drawer opens.
+  const [hovered, setHovered] = useState(false);
   const container = useRef<HTMLLIElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const openTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const panelId = useId();
   const current = isInSection(path, group.href);
 
@@ -141,7 +146,13 @@ export function WorkMenu({
     setOpen(false);
   }, [path]);
 
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(closeTimer.current);
+      clearTimeout(openTimer.current);
+    },
+    [],
+  );
 
   return (
     <li
@@ -149,11 +160,19 @@ export function WorkMenu({
       onPointerEnter={(event) => {
         if (event.pointerType !== "mouse") return;
         clearTimeout(closeTimer.current);
-        if (!selecting) setOpen(true);
+        if (selecting) return;
+        setHovered(true);
+        clearTimeout(openTimer.current);
+        openTimer.current = setTimeout(
+          () => setOpen(true),
+          motion.patterns.dropdown.hoverDelay,
+        );
       }}
       onPointerLeave={(event) => {
         // Leaving mid-selection: the selection closes it at the right time.
         if (event.pointerType !== "mouse" || selecting) return;
+        setHovered(false);
+        clearTimeout(openTimer.current);
         closeTimer.current = setTimeout(close, motion.duration.fast);
       }}
       ref={container}
@@ -163,7 +182,9 @@ export function WorkMenu({
         aria-expanded={open}
         className={tabClass}
         data-current={current ? "" : undefined}
+        data-hovered={hovered ? "" : undefined}
         onClick={() => {
+          clearTimeout(openTimer.current);
           if (open) select(group.href);
           else setOpen(true);
         }}
@@ -174,7 +195,7 @@ export function WorkMenu({
         {group.label}
         <ChevronDown
           aria-hidden="true"
-          className="size-icon-medium transition-transform duration-fast ease-out group-aria-expanded:rotate-180"
+          className="size-icon-medium transition-transform duration-fast ease-out group-aria-expanded:rotate-180 group-data-[hovered]:rotate-180"
         />
       </button>
 

@@ -13,16 +13,18 @@ import {
 } from "react";
 
 import { NavIconButton } from "@/components/nav/nav-icon-button";
-import { tabHeadingClass } from "@/components/nav/nav-tab";
+import { NavTab } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
 import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
 import { isCurrentPage, isGroup, isInSection, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 /**
- * A link in the phone and tablet drawer. No vertical line here (that's
- * desktop only): the current page is orange, and a tapped link fades to
- * orange before the page changes (Ellie, 4 Dec 2026).
+ * A case study link under WORK in the phone and tablet drawer. No vertical
+ * line here (desktop only): the current page is orange, and a tapped link
+ * fades to orange before the page changes (Ellie, 4 Dec 2026). The
+ * top-level pages (HOME, WORK, BLOG) keep the line, as on desktop (Ellie,
+ * 8 Dec 2026).
  */
 function DrawerLink({
   href,
@@ -30,23 +32,18 @@ function DrawerLink({
   page,
   selecting,
   onSelect,
-  heading = false,
 }: {
   href: string;
   children: ReactNode;
   page: boolean;
   selecting: boolean;
   onSelect: (href: string, event: MouseEvent) => void;
-  /** HOME and BLOG: styled like the WORK heading. */
-  heading?: boolean;
 }) {
   return (
     <Link
       aria-current={page ? "page" : undefined}
       className={cn(
-        heading
-          ? tabHeadingClass
-          : "flex rounded-small py-3 type-body font-medium text-muted-foreground",
+        "flex items-center gap-2 rounded-small py-3 type-body font-medium text-muted-foreground",
         "transition-colors duration-fast ease-in-out hover:text-foreground",
         "aria-[current=page]:text-accent-strong data-[selecting]:text-accent-strong",
       )}
@@ -54,6 +51,8 @@ function DrawerLink({
       href={href}
       onClick={(event) => onSelect(href, event)}
     >
+      {/* Same space as the line beside WORK, so the text lines up with it. */}
+      <span aria-hidden="true" className="w-nav-indicator shrink-0" />
       {children}
     </Link>
   );
@@ -63,7 +62,7 @@ function DrawerLink({
  * Phone and tablet menu (below the desktop breakpoint), like the live
  * site: a menu button that turns into an orange cross, and a drawer
  * (dropping from the bar on phones, sliding from the left on tablets)
- * listing every page, with WORK's case studies
+ * listing every page, with WORK (a link to All work) and its case studies
  * shown underneath it. Closes on Escape, a tap outside, or choosing a page.
  */
 export function MobileMenu({
@@ -133,14 +132,18 @@ export function MobileMenu({
               >
                 {isGroup(item) ? (
                   <>
-                    {/* Like the live site, WORK is a heading here, not a link;
-                        All work is the first item under it. */}
-                    <span
-                      className={tabHeadingClass}
-                      data-current={isInSection(path, item.href) ? "" : undefined}
+                    {/* WORK is a link to All work too, so tapping either
+                        goes there (Ellie, 8 Dec 2026). Only All work is
+                        marked as the current page, so it isn't announced
+                        twice. */}
+                    <NavTab
+                      current={isInSection(path, item.href)}
+                      href={item.href}
+                      onSelect={select}
+                      selecting={selecting === item.href}
                     >
                       {item.label}
-                    </span>
+                    </NavTab>
                     <ul className="grid gap-1 pt-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
@@ -157,15 +160,15 @@ export function MobileMenu({
                     </ul>
                   </>
                 ) : (
-                  <DrawerLink
-                    heading
+                  <NavTab
+                    current={isInSection(path, item.href)}
                     href={item.href}
                     onSelect={select}
                     page={isCurrentPage(path, item.href)}
                     selecting={selecting === item.href}
                   >
                     {item.label}
-                  </DrawerLink>
+                  </NavTab>
                 )}
               </li>
             ))}
