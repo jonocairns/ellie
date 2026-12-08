@@ -16,13 +16,13 @@ review notes), before building anything.*
 - **M3 part 2** continues on branch `rebuild/m3-components-2`, draft pull
   request #9: https://github.com/jonocairns/ellie/pull/9. Next up: the
   footer and back-to-top, then buttons (see "Carried over from M2").
-- Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/design-system
+- Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/design-system/components
 
 ## What M3 delivers (PRD section 9)
 
 Nav with the WORK dropdown, footer and back-to-top, buttons, cards,
 testimonial, case study section, image group, video. Each one shown on
-`/design-system` in all its states (normal, hover, keyboard focus, disabled
+`/design-system/components` in all its states (normal, hover, keyboard focus, disabled
 where relevant), in light and dark mode, at phone, tablet and desktop
 sizes. Look and behaviour come from the live Framer site (earle.co.nz),
 built only from tokens.
@@ -32,7 +32,7 @@ built only from tokens.
 ## How Ellie reviews (agreed 3 Dec 2026)
 
 1. Build one component, or a small group, at a time.
-2. Show it on `/design-system`. Paste the preview link (and the pull request
+2. Show it in the component library (`/design-system/components`). Paste the preview link (and the pull request
    link) and say what to look at. For quick back-and-forth, run the site
    locally (`nix develop -c pnpm dev`) and give her http://localhost:3000.
 3. Ellie gives feedback in the chat: screenshots, quick Figma mock-ups or
@@ -248,6 +248,14 @@ screenshots and clip (whole-site change).
   "Accessibility" above the permission note, on every page at every
   size; not in the main nav (WORK is full enough, and it's a different
   kind of thing from the case studies). Links come from `lib/footer.ts`.
+- **Split in two** (Ellie, 8 Dec 2026): `/design-system` is an overview
+  leading to the **style guide** (`/design-system/style-guide`: the
+  tokens) and the **component library** (`/design-system/components`),
+  grouped Atomic Design style: atoms, molecules, organisms, templates.
+  Nav and footer are organisms. Empty groups have placeholder text.
+  Builder's notes (file and class names) reworded for visitors.
+- **Work page card:** a "Personal project" card linking to the design
+  system at the end of `/work`; wording and look are placeholders.
 - **Accessibility page:** a short placeholder at `/accessibility` so the
   footer link leads somewhere; `noindex` until Ellie writes the real
   statement.
@@ -262,7 +270,11 @@ screenshots and clip (whole-site change).
   (ask Ellie first). A comment marks the spot in
   `content/case-studies/house-of-travel.mdoc`; saving the case study in
   the content editor would remove it, so this list is the reliable copy.
-- **Design system intro:** rewrite the placeholder in Ellie's words.
+- **Design system intros:** rewrite the placeholder intros on the
+  overview, style guide and component library pages, and the placeholder
+  text for atoms, molecules and templates, in Ellie's words.
+- **Work page design system card:** write its line (and choose its
+  heading; "Personal project" is a placeholder).
 - **Accessibility statement:** write it (PRD: standard met, how it's
   tested, known issues).
 

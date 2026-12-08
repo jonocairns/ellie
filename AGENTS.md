@@ -209,7 +209,7 @@ of these without asking:
 | --- | --- | --- |
 | M0 | PRD signed off | Ellie has reviewed the PRD and settled every [DECIDE]. |
 | M1 | Project set up | Claude Code set up on Ellie's PC; rules of the house in AGENTS.md; old planning docs marked superseded; a preview deploy works. |
-| M2 | Design tokens | All tokens defined and shown on `/design-system` (was `/styleguide`); token check running. |
+| M2 | Design tokens | All tokens defined and shown on `/design-system/style-guide` (was `/styleguide`); token check running. |
 | M3 | Component library | Nav with dropdown, footer and back-to-top, buttons, cards, testimonial, case study section, image group, video; each in the style guide in all states and breakpoints. |
 | M4 | Page templates and content models | Home, work index, case study, other work, blog index and blog post templates render from sample content. |
 | M5 | Content migrated | All content moved, cleaned up, with alt text; images and video self-hosted. |
@@ -325,7 +325,7 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   `BEGIN:nextjs-agent-rules` and `END:nextjs-agent-rules` markers at the
   end of this file. The M2 notes above had ended up inside that block and
   were silently deleted; never write anything inside it.
-- (4 Dec 2026, M3) Component previews on `/design-system` load real pages in
+- (4 Dec 2026, M3) Component previews on `/design-system/components` load real pages in
   scaled-down frames (`components/design-system/device-preview.tsx`) so they
   switch layout exactly as on a phone, tablet or desktop. The nav's frame
   page is `app/(frames)/design-system/frames/nav`, outside the `(site)` group
@@ -351,6 +351,25 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 - (4 Dec 2026, M3) Closed menus use `inert` as well as the `dropdown`
   motion pattern: invisible links would otherwise still take keyboard
   focus.
+- (8 Dec 2026, M3) `pnpm dev` doesn't notice new token *names* (a new
+  icon size, colour or spacing step): Tailwind reads `tokens/tokens.ts`
+  once at start-up, so the new class silently does nothing. Restart the
+  dev server after adding a token.
+- (8 Dec 2026, M3) Lucide's chevrons only fill the middle half of their
+  box, so they look tiny in big buttons. The back-to-top button uses its
+  own `components/icons/chevron-up-icon.tsx`, which fills its width.
+- (8 Dec 2026) The style guide is now the **design system** at
+  `/design-system`: an overview, the style guide (`/style-guide`, tokens)
+  and the component library (`/components`). Code in
+  `app/(site)/design-system`, `components/design-system`, previews in
+  `app/(frames)/design-system`. Linked from the footer and the work page,
+  but still `noindex` and out of the sitemap until launch (M7).
+  `/styleguide` redirects to it (`next.config.ts`). Older notes and docs
+  may still say "style guide".
+- (8 Dec 2026) Again: new notes must go *above* the
+  `BEGIN:nextjs-agent-rules` marker. Notes added after the "This is NOT
+  the Next.js you know" heading are inside that block and get silently
+  deleted by `next dev` (it happened to the three notes above).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

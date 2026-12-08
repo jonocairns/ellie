@@ -9,12 +9,12 @@ const frame = "/design-system/frames/nav?path=/work/southern-cross";
 /** Menu items that name the state they're frozen in. */
 const stateGroup: NavGroup = {
   label: "Work",
-  href: "/design-system",
+  href: "/design-system/components#nav",
   children: [
-    { label: "Rest", href: "/design-system#nav-rest" },
-    { label: "Current page", href: "/design-system#nav-current" },
-    { label: "Hover", href: "/design-system#nav-hover" },
-    { label: "Keyboard focus", href: "/design-system#nav-focus" },
+    { label: "Rest", href: "/design-system/components#nav-rest" },
+    { label: "Current page", href: "/design-system/components#nav-current" },
+    { label: "Hover", href: "/design-system/components#nav-hover" },
+    { label: "Keyboard focus", href: "/design-system/components#nav-focus" },
   ],
 };
 
@@ -33,20 +33,20 @@ export function NavDemo() {
           >
             <ul className="grid gap-2">
               <li>
-                <NavTab href="/design-system#nav-rest">Rest</NavTab>
+                <NavTab href="/design-system/components#nav-rest">Rest</NavTab>
               </li>
               <li>
-                <NavTab demo="hover" href="/design-system#nav-hover">
+                <NavTab demo="hover" href="/design-system/components#nav-hover">
                   Hover
                 </NavTab>
               </li>
               <li>
-                <NavTab demo="focus" href="/design-system#nav-focus">
+                <NavTab demo="focus" href="/design-system/components#nav-focus">
                   Focus
                 </NavTab>
               </li>
               <li>
-                <NavTab current href="/design-system#nav-current">
+                <NavTab current href="/design-system/components#nav-current">
                   Current
                 </NavTab>
               </li>
@@ -54,7 +54,7 @@ export function NavDemo() {
             <WorkMenuPanel
               demo={{ 2: "hover", 3: "focus" }}
               group={stateGroup}
-              path="/design-system#nav-current"
+              path="/design-system/components#nav-current"
             />
           </div>
         ))}

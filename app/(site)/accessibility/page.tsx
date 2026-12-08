@@ -24,7 +24,7 @@ export default function AccessibilityPage() {
         checked automatically. You can see those checks in the{" "}
         <Link
           className="text-accent-strong underline underline-offset-4"
-          href="/design-system#contrast"
+          href="/design-system/style-guide#contrast"
         >
           design system
         </Link>
