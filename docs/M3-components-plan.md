@@ -184,6 +184,23 @@ in our tokens, and shown on `/styleguide` under "Navigation".
     is the first item under it.
 - **Merged** by Ellie on 4 Dec 2026 (pull request #8).
 
+### 8 Dec 2026: nav tweaks (separate pull request #10)
+
+Ellie's requests, on branch `rebuild/m3-nav-tweaks`
+(https://github.com/jonocairns/ellie/pull/10), approved from clips first:
+
+- **Desktop WORK drawer on hover:** the chevron flips up straight away;
+  the drawer slides out after a short beat (`dropdown.hoverDelay`,
+  150ms). A quick pass over WORK flips the chevron but doesn't open the
+  drawer. Click, Enter and Space still open it at once.
+- **One sheet of glass:** while any menu drawer is open, the nav bar fades
+  to the denser glass (`glass-dense`, 94%), in time with the drawer. The
+  desktop WORK drawer uses the dense glass too, so bar and drawer match
+  (before, both were 80% but the drawer's shadow made it look darker).
+- **Slower phone and tablet drawer:** new `drawer` motion pattern
+  (550ms, was 400ms). Closing, it slides back while fading instead of a
+  quick fade.
+
 ### 8 Dec 2026: footer and back-to-top (built, awaiting Ellie's review)
 
 Built from the live site (screenshots at 1440, 1000 and 390px) and shown
