@@ -150,6 +150,12 @@
     overflow-y: auto;
   }
 
+  /* The About this site phone menu: below the header and its own bar. */
+  .section-menu-height {
+    max-height: calc(100dvh - var(--space-20) - var(--space-16));
+    overflow-y: auto;
+  }
+
   [data-reveal] {
     transition-property: opacity, transform;
     transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));

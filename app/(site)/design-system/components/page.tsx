@@ -1,6 +1,7 @@
 import { FooterDemo } from "@/components/design-system/footer-demo";
+import { ModeSwitchDemo } from "@/components/design-system/mode-switch-demo";
 import { NavDemo } from "@/components/design-system/nav-demo";
-import { PageHeader, Section, SubSection } from "@/components/design-system/section";
+import { Section, SubSection } from "@/components/design-system/section";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -19,19 +20,24 @@ export const metadata = pageMetadata({
 
 export default function ComponentLibraryPage() {
   return (
-    <div className="container py-12">
-      <PageHeader title="Component library">
-        {/* Placeholder: Ellie to write this intro in the content pass. */}
-        The building blocks of every page, from the smallest atoms to whole page
-        templates, each shown in every state, in light and dark mode. The previews are
-        live: hover, click and tab through them.
-      </PageHeader>
+    <div className="container pb-12">
+      {/* The page name is in the nav (sidebar, or the phone bar), so the
+          visible page starts with its first section (Ellie, 11 Dec 2026). */}
+      <h1 className="sr-only">Component library</h1>
 
       <Section
         id="atoms"
-        intro="Placeholder: the smallest building blocks, such as buttons, links and icons. Coming next in this milestone."
+        intro="The smallest building blocks, such as buttons, links and icons. More are coming in this milestone."
         title="Atoms"
-      />
+      >
+        <SubSection
+          id="mode-switch"
+          intro="Switches between light and dark mode, at the top right of every page. The knob shows the mode you're in; hovering or tabbing to it shows what a click will do."
+          title="Light/dark switch"
+        >
+          <ModeSwitchDemo />
+        </SubSection>
+      </Section>
 
       <Section
         id="molecules"

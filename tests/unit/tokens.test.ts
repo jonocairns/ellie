@@ -25,7 +25,10 @@ describe("design tokens", () => {
   for (const mode of ["light", "dark"] as const) {
     for (const pair of contrastPairs) {
       it(`${mode}: ${pair.text} on ${pair.on} meets WCAG AA (${pair.minimum})`, () => {
-        const ratio = contrastRatio(roleHex(pair.text, mode), roleHex(pair.on, mode));
+        const ratio = contrastRatio(
+          roleHex(pair.text, pair.textMode ?? mode),
+          roleHex(pair.on, mode),
+        );
         expect(ratio).toBeGreaterThanOrEqual(contrastMinimums[pair.minimum]);
       });
     }

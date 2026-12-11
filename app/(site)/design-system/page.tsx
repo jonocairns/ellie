@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 export default function DesignSystemPage() {
   return (
     <div className="container grid gap-10 py-12">
-      <PageHeader parent={false} title="Design system">
+      <PageHeader title="Design system">
         {/* Placeholder: Ellie to write this intro in the content pass. */}
         Placeholder intro: why I built a design system for my own portfolio, how it's
         organised, and what it shows about the way I work. Lorem ipsum dolor sit amet,
