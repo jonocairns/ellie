@@ -1,5 +1,5 @@
 import Link from "next/link";
-
+import { LinkTile } from "@/components/design-system/section";
 import {
   PageShell,
   SectionContainer,
@@ -108,6 +108,22 @@ export default async function WorkPage() {
             </ul>
           </section>
         ) : null}
+
+        {/* Design system card (Ellie, 8 Dec 2026). Linked up now; the
+            wording and look are placeholders until this page is rebuilt
+            (M4) and the content pass (M5). */}
+        <section
+          aria-labelledby="design-system-heading"
+          className="mt-24 grid gap-6 border-border border-t pt-12"
+        >
+          <h2 className="type-heading-2" id="design-system-heading">
+            Personal project
+          </h2>
+          <LinkTile href="/design-system" title="Design system">
+            Placeholder: a short line on the design system behind this site, the style
+            guide and component library, and why I built it. Lorem ipsum dolor sit amet.
+          </LinkTile>
+        </section>
       </SectionContainer>
     </PageShell>
   );

@@ -1,25 +1,25 @@
+import { DevicePreview } from "@/components/design-system/device-preview";
 import { NavTab } from "@/components/nav/nav-tab";
 import { WorkMenuPanel } from "@/components/nav/work-menu";
-import { DevicePreview } from "@/components/styleguide/device-preview";
 import type { NavGroup } from "@/lib/navigation";
 
 const modes = ["light", "dark"] as const;
-const frame = "/styleguide/frames/nav?path=/work/southern-cross";
+const frame = "/design-system/frames/nav?path=/work/southern-cross";
 
 /** Menu items that name the state they're frozen in. */
 const stateGroup: NavGroup = {
   label: "Work",
-  href: "/styleguide",
+  href: "/design-system/components#nav",
   children: [
-    { label: "Rest", href: "/styleguide#nav-rest" },
-    { label: "Current page", href: "/styleguide#nav-current" },
-    { label: "Hover", href: "/styleguide#nav-hover" },
-    { label: "Keyboard focus", href: "/styleguide#nav-focus" },
+    { label: "Rest", href: "/design-system/components#nav-rest" },
+    { label: "Current page", href: "/design-system/components#nav-current" },
+    { label: "Hover", href: "/design-system/components#nav-hover" },
+    { label: "Keyboard focus", href: "/design-system/components#nav-focus" },
   ],
 };
 
 /**
- * The nav on /styleguide: every state frozen side by side in light and
+ * The nav on /design-system: every state frozen side by side in light and
  * dark mode, then the real header live at phone, tablet and desktop width.
  */
 export function NavDemo() {
@@ -33,20 +33,20 @@ export function NavDemo() {
           >
             <ul className="grid gap-2">
               <li>
-                <NavTab href="/styleguide#nav-rest">Rest</NavTab>
+                <NavTab href="/design-system/components#nav-rest">Rest</NavTab>
               </li>
               <li>
-                <NavTab demo="hover" href="/styleguide#nav-hover">
+                <NavTab demo="hover" href="/design-system/components#nav-hover">
                   Hover
                 </NavTab>
               </li>
               <li>
-                <NavTab demo="focus" href="/styleguide#nav-focus">
+                <NavTab demo="focus" href="/design-system/components#nav-focus">
                   Focus
                 </NavTab>
               </li>
               <li>
-                <NavTab current href="/styleguide#nav-current">
+                <NavTab current href="/design-system/components#nav-current">
                   Current
                 </NavTab>
               </li>
@@ -54,7 +54,7 @@ export function NavDemo() {
             <WorkMenuPanel
               demo={{ 2: "hover", 3: "focus" }}
               group={stateGroup}
-              path="/styleguide#nav-current"
+              path="/design-system/components#nav-current"
             />
           </div>
         ))}

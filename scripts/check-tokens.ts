@@ -29,7 +29,6 @@ const temporaryExceptions = new Set([
   "components/case-study/artifact-frame.tsx",
   "components/case-study/shell.tsx",
   "components/layout/page-shell.tsx",
-  "components/layout/site-footer.tsx",
   "lib/og-image.tsx",
 ]);
 

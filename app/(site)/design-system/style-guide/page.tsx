@@ -1,8 +1,7 @@
-import type { CSSProperties, ReactNode } from "react";
-
-import { LayoutGridDemo } from "@/components/styleguide/layout-grid-demo";
-import { MotionDemo } from "@/components/styleguide/motion-demo";
-import { NavDemo } from "@/components/styleguide/nav-demo";
+import type { CSSProperties } from "react";
+import { LayoutGridDemo } from "@/components/design-system/layout-grid-demo";
+import { MotionDemo } from "@/components/design-system/motion-demo";
+import { PageHeader, Section } from "@/components/design-system/section";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
 import {
@@ -21,62 +20,35 @@ import {
 } from "@/tokens/tokens";
 
 /**
- * Hidden style guide: every design token, in light and dark mode. Not in
- * the nav or sitemap, and hidden from search engines.
+ * Style guide, the first half of the design system: every design token,
+ * in light and dark mode. Hidden from search engines until launch (M7).
  */
 export const metadata = pageMetadata({
-  title: "Style guide | Ellie Earle",
-  description: "Design tokens for earle.co.nz.",
-  path: "/styleguide",
+  title: "Style guide | Design system | Ellie Earle",
+  description: "The design tokens behind earle.co.nz.",
+  path: "/design-system/style-guide",
   noIndex: true,
 });
 
 const modes = ["light", "dark"] as const;
 const roles = Object.keys(colorRoles) as ColorRole[];
 
-function Section({
-  id,
-  title,
-  intro,
-  children,
-}: {
-  id: string;
-  title: string;
-  intro: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="grid gap-6 border-border border-t py-12">
-      <div className="grid max-w-content gap-2">
-        <h2 className="type-heading-2" id={id}>
-          {title}
-        </h2>
-        <p className="type-body text-muted-foreground">{intro}</p>
-      </div>
-      {children}
-    </section>
-  );
-}
-
 function fontName(key: keyof typeof fontFamilies) {
   return fontFamilies[key].split(",")[0].replaceAll('"', "").replace(" Variable", "");
 }
 
-export default function StyleguidePage() {
+export default function StyleGuidePage() {
   const { patterns } = motion;
   const flip = springCurve(patterns["flip-up"].spring);
 
   return (
     <div className="container py-12">
-      <header className="grid max-w-content gap-4 pb-6">
-        <p className="type-eyebrow text-eyebrow">Style guide</p>
-        <h1 className="type-display">Design tokens</h1>
-        <p className="type-body-large text-muted-foreground">
-          Every colour, text style, space, corner, shadow and animation the site is
-          allowed to use. Each value is defined once in tokens/tokens.ts; change it
-          there and it changes everywhere, including here.
-        </p>
-      </header>
+      <PageHeader title="Style guide">
+        {/* Placeholder: Ellie to write this intro in the content pass. */}
+        The foundations everything on this site is built from: colour, type, spacing,
+        corners, shadows, layout and motion. Each value is defined once and used by name
+        everywhere, so changing it here changes the whole site.
+      </PageHeader>
 
       <Section
         id="colour"
@@ -181,7 +153,7 @@ export default function StyleguidePage() {
 
       <Section
         id="type"
-        intro={`Text styles, like Figma text styles. Use them as type-<name> classes. ${fontName("title")} is the accent font for main headings; ${fontName("body")} is for everything else. Resize the window to see sizes change at each breakpoint.`}
+        intro={`Text styles, each with its own size at each screen width. ${fontName("title")} is the accent font for headings; ${fontName("body")} is for everything else. Resize the window to see the sizes change.`}
         title="Type"
       >
         <div className="grid gap-8">
@@ -203,7 +175,7 @@ export default function StyleguidePage() {
 
       <Section
         id="spacing"
-        intro={`One spacing scale on a ${spacing["1"]}px grid, for every gap, margin and padding. Use the number in class names, e.g. gap-6 is ${spacing["6"]}px.`}
+        intro={`One spacing scale on a ${spacing["1"]}px grid, for every gap, margin and padding.`}
         title="Spacing"
       >
         <ul className="grid gap-3">
@@ -258,7 +230,7 @@ export default function StyleguidePage() {
 
       <Section
         id="shadow"
-        intro="Three heights above the page. The tiles use surface-raised, which is lighter in dark mode, so they lift off the page by colour as well as shadow."
+        intro="Three heights above the page. In dark mode, raised surfaces are also a little lighter, so they lift off the page by colour as well as shadow."
         title="Shadows"
       >
         <div className="grid gap-6 desktop:grid-cols-2">
@@ -283,7 +255,7 @@ export default function StyleguidePage() {
 
       <Section
         id="layout"
-        intro="Phone is the base layout; tablet and desktop layouts start at these widths. Same as the live site."
+        intro="Phone is the base layout; tablet and desktop layouts start at these widths."
         title="Breakpoints and widths"
       >
         <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
@@ -311,7 +283,7 @@ export default function StyleguidePage() {
 
       <Section
         id="motion"
-        intro="Four entrance patterns and a menu dropdown, each with its own settings. Change a setting in tokens/tokens.ts and every animation using it follows. With reduced motion switched on in your device settings, each pattern becomes a quick fade."
+        intro="Named animations, each with its own settings, so every animation of the same kind moves the same way. With reduced motion switched on in your device settings, each one becomes a quick fade."
         title="Motion"
       >
         <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
@@ -355,14 +327,6 @@ export default function StyleguidePage() {
           </dd>
         </dl>
         <MotionDemo />
-      </Section>
-
-      <Section
-        id="nav"
-        intro="The bar at the top of every page. Below: every state in light and dark mode, then the real nav at three device widths, pretending you're on the Southern Cross case study. The previews are live: hover, click and tab through them."
-        title="Navigation"
-      >
-        <NavDemo />
       </Section>
     </div>
   );

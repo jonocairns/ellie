@@ -17,7 +17,7 @@ const menuItems = [
 /**
  * Play button that replays a demo. Switched off (and faded to the disabled
  * opacity) while its animation plays; fades back in when it ends.
- * Temporary: built for /styleguide only.
+ * Temporary: built for /design-system only.
  * TODO(M3): fold into the button component as the icon-only "action"
  * variant (no border, hugs the icon, `action` colour), then use that here.
  */

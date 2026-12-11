@@ -9,17 +9,22 @@ review notes), before building anything.*
 - **M2 is done and merged** (pull request #7): every design value is a token
   in `tokens/tokens.ts`, shown on the hidden `/styleguide`, with the token
   check and contrast tests running in `pnpm run ci`.
-- **M3 has started** on branch `rebuild/m3-components`, draft pull request
-  #8: https://github.com/jonocairns/ellie/pull/8. So far: the style guide's
-  motion tiles were decluttered and the working rules updated. No
-  components have been built yet.
-- Preview: https://ellie-git-rebuild-m3-components-jonosma.vercel.app/styleguide
+- **M3 part 1 is done and merged** (pull request #8, merged 4 Dec 2026):
+  the navigation (tabs, WORK dropdown, phone and tablet menus), Ellie's
+  new logo and favicon, Newsreader on heading-2 and heading-3, and the
+  eyebrow text style. See the progress log below.
+- **M3 part 2** (pull request #9, https://github.com/jonocairns/ellie/pull/9):
+  footer and back-to-top, the light/dark switch, the design system
+  unhidden as "About this site". Ready for Ellie to merge on 11 Dec 2026.
+  Next: Ellie's design for the About this site navigation (drawer), then
+  buttons (see "Carried over from M2") on a new branch.
+- Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/design-system/components
 
 ## What M3 delivers (PRD section 9)
 
 Nav with the WORK dropdown, footer and back-to-top, buttons, cards,
 testimonial, case study section, image group, video. Each one shown on
-`/styleguide` in all its states (normal, hover, keyboard focus, disabled
+`/design-system/components` in all its states (normal, hover, keyboard focus, disabled
 where relevant), in light and dark mode, at phone, tablet and desktop
 sizes. Look and behaviour come from the live Framer site (earle.co.nz),
 built only from tokens.
@@ -29,7 +34,7 @@ built only from tokens.
 ## How Ellie reviews (agreed 3 Dec 2026)
 
 1. Build one component, or a small group, at a time.
-2. Show it on `/styleguide`. Paste the preview link (and the pull request
+2. Show it in the component library (`/design-system/components`). Paste the preview link (and the pull request
    link) and say what to look at. For quick back-and-forth, run the site
    locally (`nix develop -c pnpm dev`) and give her http://localhost:3000.
 3. Ellie gives feedback in the chat: screenshots, quick Figma mock-ups or
@@ -40,7 +45,7 @@ built only from tokens.
 ## Carried over from M2: must be done in M3
 
 - **Buttons.** Fold the temporary play button
-  (`components/styleguide/motion-demo.tsx`, `ReplayButton`) into the button
+  (`components/design-system/motion-demo.tsx`, `ReplayButton`) into the button
   component as an icon-only "action" variant: no border, pill that hugs the
   icon, `action` colour, `size-icon-small` icon, `PlayIcon` from
   `components/icons/play-icon.tsx`. Then use it on the style guide.
@@ -58,7 +63,7 @@ built only from tokens.
 - **Nav dropdown** uses the `dropdown` motion pattern (`data-dropdown` /
   `data-open`; slides from behind the nav text, fade starts at 0.3).
 - **Focus states:** design a clearly visible keyboard focus state for every
-  component and show it on `/styleguide`. This is where accessibility should
+  component and show it on `/design-system`. This is where accessibility should
   be prominent (WCAG 2.2 AA requires a visible focus indicator; hover
   changes have no contrast requirement).
 - **Component tokens:** when a component needs its own value, add a
@@ -179,6 +184,159 @@ in our tokens, and shown on `/styleguide` under "Navigation".
     passes AA over anything behind; a token test checks it.
   - WORK stays a heading in these menus, like the live site; All work
     is the first item under it.
-- **Next:** this pull request is merged with the nav done; the remaining
-  M3 components (footer and back-to-top, buttons, cards, testimonial,
-  case study section, image group, video) continue on a new branch.
+- **Merged** by Ellie on 4 Dec 2026 (pull request #8).
+
+### 8 Dec 2026: nav tweaks (separate pull request #10)
+
+Ellie's requests, on branch `rebuild/m3-nav-tweaks`
+(https://github.com/jonocairns/ellie/pull/10), approved from clips first:
+
+- **Desktop WORK drawer on hover:** the chevron flips up straight away;
+  the drawer slides out after a short beat (`dropdown.hoverDelay`,
+  150ms). A quick pass over WORK flips the chevron but doesn't open the
+  drawer. Click, Enter and Space still open it at once.
+- **One sheet of glass:** while any menu drawer is open, the nav bar fades
+  to the denser glass (`glass-dense`, 94%), in time with the drawer. The
+  desktop WORK drawer uses the dense glass too, so bar and drawer match
+  (before, both were 80% but the drawer's shadow made it look darker).
+- **Slower phone and tablet drawer:** new `drawer` motion pattern
+  (550ms, was 400ms). Closing, it slides back while fading instead of a
+  quick fade. On phones it now drops its full height from behind the bar
+  like a blind, visible all the way: the old 48px slide happened mostly
+  while invisible, so on Ellie's phone it read as a plain fade.
+- **Lines back on top-level items (phone and tablet):** correction to the
+  4 Dec round. Only the case studies under WORK drop the vertical line
+  (orange for current and tapped). HOME, WORK and BLOG keep the line,
+  behaving as on desktop.
+- **WORK is tappable on phone and tablet:** it goes to All work, the same
+  as the All work item, so either tap gets there. (Replaces the 4 Dec
+  "WORK stays a heading" rule.)
+
+### 8 Dec 2026: footer and back-to-top (built, awaiting Ellie's review)
+
+Built from the live site (screenshots at 1440, 1000 and 390px) and shown
+on the design system (now `/design-system/components`, under
+Organisms). **Swapped into every page on 8 Dec 2026** after Ellie
+approved from screenshots and a clip; the new pieces live in
+`components/footer/`, and Jono's old footer and button are deleted.
+
+- **Footer:** the live site's pale band (`footer` → `surface-subtle`),
+  centred permission/IP note and "© year Ellie Earle" in 12px
+  (`x-small`), muted text (`footer-foreground`). Wording from the live
+  site's 2026 version, kept in `lib/footer.ts`. Text is limited to the
+  content width (996px) so it doesn't run in one 1300px line on desktop.
+  Below desktop the footer has extra room at the bottom so the button
+  never covers the text (it does on the live site).
+- **Back-to-top:** 56px round icon-only action button (`back-to-top` →
+  `action`: orange in light mode, sage in dark), a new full-width chevron
+  icon at the new `large` icon size (24px). Hover: state layer plus
+  `button-hover` shadow, no shadow at rest (M2 button rule). Focus: the
+  standard ring. Sits in the bottom-right corner, the page gutter in from
+  each edge. It's a link to `#top`, so the browser scrolls (smoothly unless
+  reduced motion) and keyboard focus returns to the top.
+- **New motion pattern `rise`:** the button rises 120px from below the
+  screen edge as it fades in, once you've scrolled a full screen down, and
+  sinks away near the top. Hidden, it can't be clicked or tabbed to.
+- **Questions for Ellie:** see the pull request.
+
+### 8 Dec 2026: design system unhidden, footer links
+
+- **Renamed and unhidden:** the style guide is now the design system at
+  `/design-system` (`/styleguide` redirects). Heading "Design system";
+  the file-name note in the intro removed; the intro is a placeholder for
+  Ellie to rewrite. Still `noindex` and out of the sitemap until launch
+  (M7): decide then whether search engines should list it.
+- **Footer links** (Ellie agreed, 8 Dec 2026): "Design system" and
+  "Accessibility" above the permission note, on every page at every
+  size; not in the main nav (WORK is full enough, and it's a different
+  kind of thing from the case studies). Links come from `lib/footer.ts`.
+- **Split in two** (Ellie, 8 Dec 2026): `/design-system` is an overview
+  leading to the **style guide** (`/design-system/style-guide`: the
+  tokens) and the **component library** (`/design-system/components`),
+  grouped Atomic Design style: atoms, molecules, organisms, templates.
+  Nav and footer are organisms. Empty groups have placeholder text.
+  Builder's notes (file and class names) reworded for visitors.
+- **Work page card:** a "Personal project" card linking to the design
+  system at the end of `/work`; wording and look are placeholders.
+- **Accessibility page:** a short placeholder at `/accessibility` so the
+  footer link leads somewhere; `noindex` until Ellie writes the real
+  statement.
+
+### 11 Dec 2026: light/dark switch (Ellie's design)
+
+- Ellie's own design (`assets/brand/Mode-switch-*.svg`) replaces the
+  sun/moon button: a knob on a faint track (16%). Light mode: orange knob,
+  white sun, on the right. Dark mode: white knob, dark green moon, on the
+  left. Knob 24px, track 44px. New `brand-accent` role and `mode-switch-*`
+  component tokens; contrast tested.
+- Moved to the very top right, after the logo.
+- Hover (mouse only) or keyboard focus shows a small label, "Switch to
+  dark mode" / "Switch to light mode" (`tooltip` tokens). It hides on
+  click until the pointer leaves.
+- Click runs in two steps, not all at once (Ellie, from clips and her
+  phone): the knob slides at once (150ms, eases out) while its icon fades
+  from sun to moon or back, colours unchanged; a short beat (40ms); then
+  the page, knob included, cross-fades (200ms) using the browser's view
+  transitions. Tuned with Ellie on her phone: slide 250 → 200 → 150ms,
+  beat 120 → 80 → 40ms, fade 250 → 200ms. A version with a separate icon step and longer beats
+  felt laggy. `mode-switch` motion pattern. Reduced motion: instant.
+- Settled (11 Dec 2026): only the icon changes during the slide; the
+  knob's colour changes with the page.
+- Not yet on `/design-system/components`.
+
+### 11 Dec 2026: "About this site"
+
+- **Footer:** one link, "About this site" (→ `/design-system`). The
+  Accessibility link is gone; the statement will become part of About
+  this site. The `/accessibility` placeholder page still exists, unlinked.
+- **Header in that section** (`components/layout/header-parts.tsx`): the
+  main navigation is replaced by "Back to portfolio": a small left
+  chevron and capitals (new `tagline` type style) in the wordmark's
+  colour, no circle, level with the logo's tagline. It returns to the
+  last portfolio page visited (remembered for the browser session), or
+  home. The logo gains "ABOUT THIS SITE" under the wordmark (Ellie's
+  files in `assets/brand/logo-about-this-site-*.svg`; `logo-tagline` →
+  `accent`, the same orange as "earle", so the logo barely changes
+  between modes).
+- **Links in that section** (Ellie, 11 Dec 2026): only the wordmark
+  links home (the logo always goes home, from anywhere); "ABOUT THIS
+  SITE" under it is plain text. The footer link there says "Back to
+  portfolio", like the header, and goes to the same place.
+- **Rule added to AGENTS.md:** Ellie's designs are visual references;
+  build from existing tokens and components, and flag anything that
+  would need a new token or component before adding it.
+- **Pull request #9 made ready to merge** with the footer, back-to-top,
+  switch and About this site work. Buttons and the remaining components
+  move to a new branch and pull request.
+- **Phone and tablet menus:** a tapped item turns orange at once and the
+  drawer starts closing in the same moment (no wait); desktop keeps the
+  200ms line beat. Wordmark stays the normal size, so
+  the lockup is 32px tall on phone and tablet, 48px on desktop.
+
+## Content reminders (for the content pass, M5)
+
+- **House of Travel, "Building reusable design systems":** add a line at
+  the end of the section, e.g. "Curious how I approach this? See the
+  system behind this site.", linking to `/design-system` (Ellie, 8 Dec
+  2026). The case study paragraphs can't hold links yet; adding link
+  support means changing the content model in `keystatic.config.ts`
+  (ask Ellie first). A comment marks the spot in
+  `content/case-studies/house-of-travel.mdoc`; saving the case study in
+  the content editor would remove it, so this list is the reliable copy.
+- **Design system intros:** rewrite the placeholder intros on the
+  overview, style guide and component library pages, and the placeholder
+  text for atoms, molecules and templates, in Ellie's words.
+- **Work page design system card:** write its line (and choose its
+  heading; "Personal project" is a placeholder).
+- **Accessibility statement:** write it (PRD: standard met, how it's
+  tested, known issues).
+
+### Next session (start of M3 part 2)
+
+Remaining M3 components, in this order unless Ellie says otherwise:
+footer and back-to-top, buttons (with the carried-over items above),
+cards and tiles (glass), testimonial, case study section, image group,
+video. Same method as the nav: look at the live site at 1440, 1000 and
+390px, build one set at a time, show it on `/design-system`, and record a
+clip or screenshot for Ellie to approve before any change that affects
+the whole site.

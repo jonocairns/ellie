@@ -97,7 +97,7 @@ export const colorRoles = {
   "accent-strong": { light: "orange-700", dark: "orange-400" },
   "accent-strong-foreground": { light: "cream-200", dark: "green-950" },
   /**
-   * Icon-only action buttons, e.g. the play buttons on /styleguide
+   * Icon-only action buttons, e.g. the play buttons on /design-system
    * (Ellie, 3 Dec 2026). The icon passes 3:1 in both modes, but white
    * *text* on the light-mode orange would not pass 4.5:1, so use this for
    * icon buttons only; buttons with words use `accent-strong`.
@@ -114,6 +114,13 @@ export const colorRoles = {
   /** Decorative lines and card edges (not for form fields). */
   border: { light: "sand-500", dark: "green-700" },
   input: { light: "sand-500", dark: "green-700" },
+  /**
+   * The light/dark switch's knob (Ellie's files, 11 Dec 2026): orange in
+   * light mode, white in dark mode, with a white icon in light mode and a
+   * dark green one in dark mode.
+   */
+  "brand-accent": { light: "orange-500", dark: "cream-50" },
+  "brand-accent-foreground": { light: "cream-50", dark: "green-600" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
@@ -133,6 +140,31 @@ export const componentColors = {
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
+  /**
+   * "ABOUT THIS SITE" under the logo in that section: the same orange as
+   * "earle", so the logo barely changes between modes (Ellie, 11 Dec 2026).
+   */
+  "logo-tagline": "accent",
+  /** The band at the bottom of every page (live site: a pale grey band). */
+  footer: "surface-subtle",
+  "footer-foreground": "muted-foreground",
+  /**
+   * The round back-to-top button. An icon-only action button (M2 rule:
+   * `action` is for icon buttons), so it matches the design system's play
+   * buttons.
+   */
+  "back-to-top": "action",
+  "back-to-top-foreground": "action-foreground",
+  /**
+   * The light/dark switch (Ellie's design, 11 Dec 2026): a knob carrying a
+   * sun or moon, on a faint track in the text colour.
+   */
+  "mode-switch-thumb": "brand-accent",
+  "mode-switch-thumb-foreground": "brand-accent-foreground",
+  "mode-switch-track": "foreground",
+  /** The small hover label ("Switch to dark mode"). */
+  tooltip: "foreground",
+  "tooltip-foreground": "background",
 } as const satisfies Record<string, ColorRole>;
 
 /** Component sizes in px. Used as `w-<name>` classes. */
@@ -141,6 +173,11 @@ export const componentSizes = {
   "nav-indicator": 3,
   /** Width of the tablet menu drawer that slides in from the left (Ellie, 4 Dec 2026). */
   "nav-drawer": 320,
+  /**
+   * The light/dark switch's track (Ellie's design, 11 Dec 2026). The knob
+   * is 24px (spacing 6) and travels the track minus its own width.
+   */
+  "mode-switch": 44,
 } as const;
 
 /**
@@ -148,7 +185,7 @@ export const componentSizes = {
  * minimum each must meet: "text" 4.5, "large-text" 3 (24px+, or 18.66px+
  * bold), "ui" 3 (icons, focus outlines, button edges). A unit test fails
  * the build if any pairing drops below its minimum in either mode, and the
- * style guide shows every ratio.
+ * design system shows every ratio.
  */
 export const contrastPairs: ReadonlyArray<{
   text: ColorRole;
@@ -178,6 +215,9 @@ export const contrastPairs: ReadonlyArray<{
   { text: "ring", on: "background", minimum: "ui" },
   { text: "brand", on: "background", minimum: "ui" },
   { text: "action-foreground", on: "action", minimum: "ui" },
+  /** The light/dark switch: its icon on the knob, and the knob on the page. */
+  { text: "brand-accent-foreground", on: "brand-accent", minimum: "ui" },
+  { text: "brand-accent", on: "background", minimum: "ui" },
   { text: "action", on: "background", minimum: "ui" },
 ];
 
@@ -327,6 +367,19 @@ export const typeScale = {
     tracking: "wide",
     uppercase: true,
   },
+  /**
+   * Small capitals matching "ABOUT THIS SITE" in the About this site logo
+   * (Ellie, 11 Dec 2026), for "BACK TO PORTFOLIO" beside it. Line height 1
+   * so it lines up with the logo's tagline.
+   */
+  tagline: {
+    size: { phone: 12, tablet: 12, desktop: 15 },
+    lineHeight: 1,
+    font: "body",
+    weight: "medium",
+    tracking: "normal",
+    uppercase: true,
+  },
 } as const satisfies Record<string, TypeStep>;
 
 /* ------------------------------------------------------------------ */
@@ -373,6 +426,8 @@ export const opacity = {
    * height on click.
    */
   "indicator-hover": 0.5,
+  /** The light/dark switch's track (Ellie's design, 11 Dec 2026). */
+  track: 0.16,
 } as const;
 
 /**
@@ -383,6 +438,11 @@ export const iconSize = {
   small: 14,
   /** Nav icons: menu, close, light/dark switch, the WORK chevron. */
   medium: 20,
+  /**
+   * The back-to-top arrow. With 16px padding all round it makes a 56px
+   * button, the same size as the live site's.
+   */
+  large: 24,
 } as const;
 
 /**
@@ -451,7 +511,7 @@ export const shadows = {
 
 /**
  * All motion settings. Change a value here and every animation that uses
- * it changes. The style guide has replay buttons to compare.
+ * it changes. The design system has replay buttons to compare.
  * Durations are in milliseconds, distances in px.
  */
 export const motion = {
@@ -517,5 +577,19 @@ export const motion = {
      * the time.
      */
     drawer: { duration: 550, easing: "out", fadeStart: 0.3 },
+    /**
+     * Floating buttons that come and go, like back-to-top: rises from
+     * below the screen edge as it fades in, and sinks back when hidden
+     * (live site: slides up about 120px).
+     */
+    rise: { duration: 400, easing: "out", distance: 120 },
+    /**
+     * The light/dark switch (Ellie, 11 Dec 2026): two steps, not all at
+     * once. The knob slides across straight away (`duration`, settling
+     * gently) while its icon fades from sun to moon or back, colours
+     * unchanged; after a short beat (`pause`) the whole page, knob
+     * included, cross-fades to the other colours (`fade`).
+     */
+    "mode-switch": { duration: 150, easing: "out", pause: 40, fade: 200 },
   },
 } as const;

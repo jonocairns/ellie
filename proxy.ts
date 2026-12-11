@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-// The style guide's device previews show /styleguide/frames/* inside the
+// The design system's device previews show /design-system/frames/* inside the
 // site's own pages, so only those may be framed, and only by this site.
 const publicCsp = (frameAncestors: string) =>
   [
@@ -48,7 +48,7 @@ export function proxy(request: NextRequest) {
   const isKeystatic =
     pathname.startsWith("/keystatic") || pathname.startsWith("/api/keystatic");
 
-  const isFramePreview = pathname.startsWith("/styleguide/frames/");
+  const isFramePreview = pathname.startsWith("/design-system/frames/");
 
   response.headers.set(
     "Content-Security-Policy",

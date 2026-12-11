@@ -1,6 +1,6 @@
 /**
  * Turns tokens/tokens.ts into CSS custom properties (app/tokens.css), and
- * provides the maths the style guide and tests share: contrast ratios and
+ * provides the maths the design system and tests share: contrast ratios and
  * the spring curve. Run `pnpm tokens` after changing tokens.ts; a unit test
  * fails if app/tokens.css is out of date.
  */
@@ -231,6 +231,13 @@ export function buildTokensCss(): string {
     ["motion-drawer-duration", `${patterns.drawer.duration}ms`],
     ["motion-drawer-easing", easing(patterns.drawer.easing)],
     ["motion-drawer-fade-start", patterns.drawer.fadeStart],
+    ["motion-mode-switch-duration", `${patterns["mode-switch"].duration}ms`],
+    ["motion-mode-switch-easing", easing(patterns["mode-switch"].easing)],
+    ["motion-mode-switch-pause", `${patterns["mode-switch"].pause}ms`],
+    ["motion-mode-switch-fade", `${patterns["mode-switch"].fade}ms`],
+    ["motion-rise-duration", `${patterns.rise.duration}ms`],
+    ["motion-rise-easing", easing(patterns.rise.easing)],
+    ["motion-rise-distance", rem(patterns.rise.distance)],
   ];
 
   const atBreakpoint = (name: "tablet" | "desktop") =>

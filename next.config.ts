@@ -17,6 +17,17 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
+  // The style guide was renamed the design system (Ellie, 8 Dec 2026).
+  async redirects() {
+    return [
+      { source: "/styleguide", destination: "/design-system", permanent: true },
+      {
+        source: "/styleguide/:path*",
+        destination: "/design-system/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     if (process.env.NODE_ENV !== "production") {
       return [];

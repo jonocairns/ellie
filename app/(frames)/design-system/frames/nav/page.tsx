@@ -3,13 +3,13 @@ import { pageMetadata } from "@/lib/metadata";
 
 /**
  * A bare page with the real site header, shown inside the device previews
- * on /styleguide. `?path=` pretends you're on that page; `?open=work` or
+ * on /design-system. `?path=` pretends you're on that page; `?open=work` or
  * `?open=menu` starts with a menu open. Hidden from search engines.
  */
 export const metadata = pageMetadata({
   title: "Nav preview | Ellie Earle",
-  description: "Navigation preview for the style guide.",
-  path: "/styleguide/frames/nav",
+  description: "Navigation preview for the design system.",
+  path: "/design-system/frames/nav",
   noIndex: true,
 });
 

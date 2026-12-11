@@ -41,7 +41,7 @@
     @apply bg-accent-strong text-accent-strong-foreground;
   }
 
-  /* data-demo="focus" freezes the focus look for /styleguide. */
+  /* data-demo="focus" freezes the focus look for /design-system. */
   :focus-visible,
   [data-demo="focus"] {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
@@ -49,9 +49,9 @@
 
   /* Safety net: switch off any animation that isn't one of our patterns. */
   @media (prefers-reduced-motion: reduce) {
-    *:not([data-reveal], [data-dropdown]),
-    *:not([data-reveal], [data-dropdown])::before,
-    *:not([data-reveal], [data-dropdown])::after {
+    *:not([data-reveal], [data-dropdown], [data-rise]),
+    *:not([data-reveal], [data-dropdown], [data-rise])::before,
+    *:not([data-reveal], [data-dropdown], [data-rise])::after {
       animation-duration: 0s !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
@@ -263,11 +263,127 @@
     }
   }
 
+  /*
+   * Rise pattern, for floating buttons that come and go (back-to-top):
+   * data-rise on the element, data-visible when it should show. Hidden,
+   * it sits below the screen edge, invisible and unclickable.
+   */
+  [data-rise] {
+    transition-property: transform, opacity;
+    transition-duration: var(--motion-rise-duration);
+    transition-timing-function: var(--motion-rise-easing);
+  }
+
+  [data-rise]:not([data-visible]) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--motion-rise-distance));
+  }
+
+  /*
+   * Where floating buttons sit: in the bottom-right corner, the page's
+   * gutter in from each edge, clear of a phone's home bar.
+   */
+  .float-corner {
+    position: fixed;
+    right: var(--layout-gutter);
+    bottom: calc(var(--layout-gutter) + env(safe-area-inset-bottom));
+  }
+
+  /*
+   * The light/dark switch (components/theme/mode-switch.tsx). The knob
+   * sits on the right in light mode and slides left for dark mode. Its
+   * size (spacing 6) and the track (`mode-switch` size) set the distance.
+   * The slide happens before the page fade (see the component).
+   */
+  .mode-switch-thumb {
+    transform: translateX(calc(var(--size-mode-switch) - var(--space-6)));
+    transition-property: transform, box-shadow;
+    transition-duration:
+      var(--motion-mode-switch-duration), var(--motion-duration-fast);
+    transition-timing-function: var(--motion-mode-switch-easing);
+  }
+
+  .mode-switch[data-dark] .mode-switch-thumb {
+    transform: none;
+  }
+
+  /* The icon fades from sun to moon (or back) over the slide. */
+  .mode-switch-sun,
+  .mode-switch-moon {
+    transition-property: opacity;
+    transition-duration: var(--motion-mode-switch-duration);
+    transition-timing-function: var(--motion-mode-switch-easing);
+  }
+
+  .mode-switch:not([data-dark]) .mode-switch-moon,
+  .mode-switch[data-dark] .mode-switch-sun {
+    opacity: 0;
+  }
+
+  /* Hover anywhere on the switch: the knob's state layer and button shadow. */
+  .mode-switch:hover .mode-switch-thumb::after,
+  .mode-switch[data-demo="hover"] .mode-switch-thumb::after {
+    opacity: 1;
+  }
+
+  .mode-switch:hover .mode-switch-thumb,
+  .mode-switch[data-demo="hover"] .mode-switch-thumb {
+    box-shadow: var(--shadow-button-hover);
+  }
+
+  /*
+   * Small label under a control, shown on mouse hover and keyboard focus
+   * (not on touch screens, where hover doesn't exist). Right-aligned so
+   * it never runs off the right edge of the screen.
+   */
+  .tooltip {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    right: 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-small);
+    background-color: var(--color-tooltip);
+    color: var(--color-tooltip-foreground);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-in-out);
+  }
+
+  @media (hover: hover) {
+    .group:hover .tooltip {
+      opacity: 1;
+      transition-delay: var(--motion-duration-fast);
+    }
+  }
+
+  .group:focus-visible .tooltip,
+  .group[data-demo] .tooltip {
+    opacity: 1;
+  }
+
+  /* Hidden again straight after a click, until the pointer leaves. */
+  /* (:hover so it outranks the hover rule, wherever the build puts it.) */
+  .group[data-quiet] .tooltip,
+  .group[data-quiet]:hover .tooltip {
+    opacity: 0;
+    transition: none;
+  }
+
+  /* The page cross-fade when the switch is flipped. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--motion-mode-switch-fade);
+    animation-timing-function: var(--motion-mode-switch-easing);
+  }
+
   /* Reduced motion: every pattern becomes a quick fade, no movement. */
   @media (prefers-reduced-motion: reduce) {
     [data-reveal],
     [data-dropdown],
-    [data-dropdown][data-open] {
+    [data-dropdown][data-open],
+    [data-rise] {
       transform: none !important;
       transition-property: opacity;
       transition-duration: var(--motion-duration-fast);

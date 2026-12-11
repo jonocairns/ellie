@@ -42,3 +42,14 @@ export function isInSection(path: string, href: string): boolean {
   if (href === "/") return path === "/";
   return path === href || path.startsWith(`${href}/`);
 }
+
+/**
+ * The "About this site" section (the design system pages; Ellie, 11 Dec
+ * 2026). Its header has "Back to portfolio" instead of the main navigation, and
+ * its own logo.
+ */
+export const aboutSiteHref = "/design-system";
+
+export function isAboutSite(path: string): boolean {
+  return isInSection(path, aboutSiteHref);
+}

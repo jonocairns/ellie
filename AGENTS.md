@@ -11,9 +11,10 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (3 Dec 2026): M2 done and merged; M3 (components) in
-progress.** Also read `docs/M3-components-plan.md` (where M3 stands, how
-Ellie reviews, and what carries over from M2).
+**Current status (4 Dec 2026): M2 done; M3 part 1 (navigation) merged;
+M3 part 2 (remaining components) next, on `rebuild/m3-components-2`.**
+Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
+reviews, what carries over from M2, and the progress log).
 
 Both are copies. The master versions live in Ellie's Google Drive (see
 `docs/HANDOVER.md` section 1a); if they seem out of date, ask Ellie.
@@ -169,6 +170,22 @@ Exceptions: colours and fonts come from this repo (`app/globals.css` palette,
 light and dark; Plus Jakarta Sans and Newsreader). Scales for type, spacing,
 radius, shadow and motion are set fresh (PRD section 6).
 
+### Ellie's design files are visual references (added 11 Dec 2026)
+
+Ellie's mock-ups, SVGs and screenshots show the *intent*: layout,
+hierarchy, behaviour. They are not pixel-perfect specs to copy exactly.
+Build them from the design system that already exists: existing tokens
+(colours, type styles, spacing, sizes, motion) and existing components.
+Map her values to the nearest token (e.g. a hex in her file to our
+palette, 13px text to the nearest type step).
+
+**Avoid library creep.** If a design has no matching token or component,
+or doesn't fit the system (a colour off the palette, a size between
+steps, a one-off variant), **flag it to Ellie before creating a token or
+component**: say what's missing, show the nearest existing option, and
+let her decide whether to reuse it, adjust the design or add to the
+library.
+
 ## Stop and ask Ellie first
 
 Ellie decides whether to involve Jono. Don't change, or try to "fix", any
@@ -184,6 +201,8 @@ of these without asking:
   through a pull request.
 - Anything that rewrites history or deletes work: force-push, deleting
   branches, resetting `main`.
+- Adding a new token or component because one of Ellie's designs seems to
+  need it (see "Ellie's design files are visual references" above).
 
 ## Git rules
 
@@ -208,7 +227,7 @@ of these without asking:
 | --- | --- | --- |
 | M0 | PRD signed off | Ellie has reviewed the PRD and settled every [DECIDE]. |
 | M1 | Project set up | Claude Code set up on Ellie's PC; rules of the house in AGENTS.md; old planning docs marked superseded; a preview deploy works. |
-| M2 | Design tokens | All tokens defined and shown on `/styleguide`; token check running. |
+| M2 | Design tokens | All tokens defined and shown on `/design-system/style-guide` (was `/styleguide`); token check running. |
 | M3 | Component library | Nav with dropdown, footer and back-to-top, buttons, cards, testimonial, case study section, image group, video; each in the style guide in all states and breakpoints. |
 | M4 | Page templates and content models | Home, work index, case study, other work, blog index and blog post templates render from sample content. |
 | M5 | Content migrated | All content moved, cleaned up, with alt text; images and video self-hosted. |
@@ -324,13 +343,13 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   `BEGIN:nextjs-agent-rules` and `END:nextjs-agent-rules` markers at the
   end of this file. The M2 notes above had ended up inside that block and
   were silently deleted; never write anything inside it.
-- (4 Dec 2026, M3) Component previews on `/styleguide` load real pages in
-  scaled-down frames (`components/styleguide/device-preview.tsx`) so they
+- (4 Dec 2026, M3) Component previews on `/design-system/components` load real pages in
+  scaled-down frames (`components/design-system/device-preview.tsx`) so they
   switch layout exactly as on a phone, tablet or desktop. The nav's frame
-  page is `app/(frames)/styleguide/frames/nav`, outside the `(site)` group
+  page is `app/(frames)/design-system/frames/nav`, outside the `(site)` group
   so it has no site header of its own; `?path=` and `?open=` set its state.
 - (4 Dec 2026, M3) In production, `proxy.ts` sends a security header that
-  forbids showing pages in frames. Only `/styleguide/frames/*` is allowed
+  forbids showing pages in frames. Only `/design-system/frames/*` is allowed
   (same site only). Locally the header isn't sent, so a frame that works on
   localhost can still be blank on Vercel.
 - (4 Dec 2026, M3) A Tailwind plugin rule with both `backdropFilter` and
@@ -350,6 +369,25 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 - (4 Dec 2026, M3) Closed menus use `inert` as well as the `dropdown`
   motion pattern: invisible links would otherwise still take keyboard
   focus.
+- (8 Dec 2026, M3) `pnpm dev` doesn't notice new token *names* (a new
+  icon size, colour or spacing step): Tailwind reads `tokens/tokens.ts`
+  once at start-up, so the new class silently does nothing. Restart the
+  dev server after adding a token.
+- (8 Dec 2026, M3) Lucide's chevrons only fill the middle half of their
+  box, so they look tiny in big buttons. The back-to-top button uses its
+  own `components/icons/chevron-up-icon.tsx`, which fills its width.
+- (8 Dec 2026) The style guide is now the **design system** at
+  `/design-system`: an overview, the style guide (`/style-guide`, tokens)
+  and the component library (`/components`). Code in
+  `app/(site)/design-system`, `components/design-system`, previews in
+  `app/(frames)/design-system`. Linked from the footer and the work page,
+  but still `noindex` and out of the sitemap until launch (M7).
+  `/styleguide` redirects to it (`next.config.ts`). Older notes and docs
+  may still say "style guide".
+- (8 Dec 2026) Again: new notes must go *above* the
+  `BEGIN:nextjs-agent-rules` marker. Notes added after the "This is NOT
+  the Next.js you know" heading are inside that block and get silently
+  deleted by `next dev` (it happened to the three notes above).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
