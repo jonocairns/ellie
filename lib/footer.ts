@@ -17,4 +17,6 @@ export const footerContent = {
    * 11 Dec 2026); the accessibility statement will become part of it.
    */
   links: [{ label: "About this site", href: aboutSiteHref }],
+  /** Inside About this site: the footer link and the header link. */
+  backToPortfolio: "Back to portfolio",
 } as const;

@@ -170,6 +170,22 @@ Exceptions: colours and fonts come from this repo (`app/globals.css` palette,
 light and dark; Plus Jakarta Sans and Newsreader). Scales for type, spacing,
 radius, shadow and motion are set fresh (PRD section 6).
 
+### Ellie's design files are visual references (added 11 Dec 2026)
+
+Ellie's mock-ups, SVGs and screenshots show the *intent*: layout,
+hierarchy, behaviour. They are not pixel-perfect specs to copy exactly.
+Build them from the design system that already exists: existing tokens
+(colours, type styles, spacing, sizes, motion) and existing components.
+Map her values to the nearest token (e.g. a hex in her file to our
+palette, 13px text to the nearest type step).
+
+**Avoid library creep.** If a design has no matching token or component,
+or doesn't fit the system (a colour off the palette, a size between
+steps, a one-off variant), **flag it to Ellie before creating a token or
+component**: say what's missing, show the nearest existing option, and
+let her decide whether to reuse it, adjust the design or add to the
+library.
+
 ## Stop and ask Ellie first
 
 Ellie decides whether to involve Jono. Don't change, or try to "fix", any
@@ -185,6 +201,8 @@ of these without asking:
   through a pull request.
 - Anything that rewrites history or deletes work: force-push, deleting
   branches, resetting `main`.
+- Adding a new token or component because one of Ellie's designs seems to
+  need it (see "Ellie's design files are visual references" above).
 
 ## Git rules
 
@@ -372,14 +390,6 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   deleted by `next dev` (it happened to the three notes above).
 
 <!-- BEGIN:nextjs-agent-rules -->
-
-- (11 Dec 2026, M3) CSS custom properties read back in the browser may be
-  rewritten: `--motion-...: 250ms` comes back as `.25s`. Code that reads a
-  timing token at runtime must handle both units (see `waitFor` in
-  `components/theme/mode-switch.tsx`).
-- (11 Dec 2026, M3) In `app/globals.css`, Tailwind moves `@media` blocks
-  after the plain rules in the same layer, so a later rule with equal
-  specificity can still lose to a hover rule inside `@media (hover: hover)`.
 
 ## This is NOT the Next.js you know
 

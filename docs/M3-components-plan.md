@@ -13,9 +13,11 @@ review notes), before building anything.*
   the navigation (tabs, WORK dropdown, phone and tablet menus), Ellie's
   new logo and favicon, Newsreader on heading-2 and heading-3, and the
   eyebrow text style. See the progress log below.
-- **M3 part 2** continues on branch `rebuild/m3-components-2`, draft pull
-  request #9: https://github.com/jonocairns/ellie/pull/9. Next up: the
-  footer and back-to-top, then buttons (see "Carried over from M2").
+- **M3 part 2** (pull request #9, https://github.com/jonocairns/ellie/pull/9):
+  footer and back-to-top, the light/dark switch, the design system
+  unhidden as "About this site". Ready for Ellie to merge on 11 Dec 2026.
+  Next: Ellie's design for the About this site navigation (drawer), then
+  buttons (see "Carried over from M2") on a new branch.
 - Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/design-system/components
 
 ## What M3 delivers (PRD section 9)
@@ -296,6 +298,16 @@ approved from screenshots and a clip; the new pieces live in
   files in `assets/brand/logo-about-this-site-*.svg`; `logo-tagline` →
   `accent`, the same orange as "earle", so the logo barely changes
   between modes).
+- **Links in that section** (Ellie, 11 Dec 2026): only the wordmark
+  links home (the logo always goes home, from anywhere); "ABOUT THIS
+  SITE" under it is plain text. The footer link there says "Back to
+  portfolio", like the header, and goes to the same place.
+- **Rule added to AGENTS.md:** Ellie's designs are visual references;
+  build from existing tokens and components, and flag anything that
+  would need a new token or component before adding it.
+- **Pull request #9 made ready to merge** with the footer, back-to-top,
+  switch and About this site work. Buttons and the remaining components
+  move to a new branch and pull request.
 - **Phone and tablet menus:** a tapped item turns orange at once and the
   drawer starts closing in the same moment (no wait); desktop keeps the
   200ms line beat. Wordmark stays the normal size, so

@@ -12,7 +12,8 @@ import { isAboutSite } from "@/lib/navigation";
 /*
  * The two ends of the header, which change in the "About this site"
  * section (Ellie, 11 Dec 2026): "Back to portfolio" instead of the main
- * navigation, and the logo with "ABOUT THIS SITE" under it.
+ * navigation, and the logo with "ABOUT THIS SITE" under it. The logo
+ * always links home, from anywhere on the site.
  * `currentPath` and `defaultOpen` are for /design-system previews only.
  */
 
@@ -42,13 +43,25 @@ export function HeaderLogo({ currentPath }: { currentPath?: string }) {
   const path = currentPath ?? pathname ?? "/";
   const about = isAboutSite(path);
 
-  return (
-    <Link aria-label="Ellie Earle, home" className="rounded-small text-logo" href="/">
-      {about ? (
+  if (about) {
+    // Only the wordmark (the top half of the lockup) links home;
+    // "ABOUT THIS SITE" under it is plain text (Ellie, 11 Dec 2026).
+    return (
+      <div className="relative">
         <AboutSiteLogo className="h-8 desktop:h-12" />
-      ) : (
-        <Logo className="h-4 desktop:h-6" />
-      )}
+        <Link
+          aria-label="Ellie Earle, home"
+          className="absolute inset-x-0 top-0 h-1/2 rounded-small"
+          href="/"
+        />
+        <p className="sr-only">About this site</p>
+      </div>
+    );
+  }
+
+  return (
+    <Link aria-label="Ellie Earle, home" className="rounded-small" href="/">
+      <Logo className="h-4 desktop:h-6" />
     </Link>
   );
 }
