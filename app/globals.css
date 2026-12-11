@@ -308,6 +308,19 @@
     transform: none;
   }
 
+  /* The icon fades from sun to moon (or back) over the slide. */
+  .mode-switch-sun,
+  .mode-switch-moon {
+    transition-property: opacity;
+    transition-duration: var(--motion-mode-switch-duration);
+    transition-timing-function: var(--motion-mode-switch-easing);
+  }
+
+  .mode-switch:not([data-dark]) .mode-switch-moon,
+  .mode-switch[data-dark] .mode-switch-sun {
+    opacity: 0;
+  }
+
   /* Hover anywhere on the switch: the knob's state layer and button shadow. */
   .mode-switch:hover .mode-switch-thumb::after,
   .mode-switch[data-demo="hover"] .mode-switch-thumb::after {

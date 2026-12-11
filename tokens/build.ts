@@ -233,7 +233,6 @@ export function buildTokensCss(): string {
     ["motion-drawer-fade-start", patterns.drawer.fadeStart],
     ["motion-mode-switch-duration", `${patterns["mode-switch"].duration}ms`],
     ["motion-mode-switch-easing", easing(patterns["mode-switch"].easing)],
-    ["motion-mode-switch-settle", `${patterns["mode-switch"].settle}ms`],
     ["motion-mode-switch-pause", `${patterns["mode-switch"].pause}ms`],
     ["motion-mode-switch-fade", `${patterns["mode-switch"].fade}ms`],
     ["motion-rise-duration", `${patterns.rise.duration}ms`],

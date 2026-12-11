@@ -271,13 +271,14 @@ approved from screenshots and a clip; the new pieces live in
 - Hover (mouse only) or keyboard focus shows a small label, "Switch to
   dark mode" / "Switch to light mode" (`tooltip` tokens). It hides on
   click until the pointer leaves.
-- Click runs in steps, not all at once (Ellie, from clips): the knob
-  slides at once (250ms, eases out), a beat (120ms), the icon swaps in the
-  current colours, another beat (200ms), then the page cross-fades
-  (250ms) using the browser's view transitions. `mode-switch` motion
-  pattern. Reduced motion: instant.
-- Open: going dark to light, the knob shows a dark green sun on white for
-  a moment (colours unchanged); Ellie had described "white sun on teal".
+- Click runs in two steps, not all at once (Ellie, from clips and her
+  phone): the knob slides at once (250ms, eases out) while its icon fades
+  from sun to moon or back, colours unchanged; a short beat (120ms); then
+  the page, knob included, cross-fades (250ms) using the browser's view
+  transitions. A version with a separate icon step and longer beats felt
+  laggy. `mode-switch` motion pattern. Reduced motion: instant.
+- Settled (11 Dec 2026): only the icon changes during the slide; the
+  knob's colour changes with the page.
 - Not yet on `/design-system/components`.
 
 ## Content reminders (for the content pass, M5)

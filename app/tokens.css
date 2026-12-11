@@ -217,8 +217,7 @@
   --motion-drawer-fade-start: 0.3;
   --motion-mode-switch-duration: 250ms;
   --motion-mode-switch-easing: var(--motion-easing-out);
-  --motion-mode-switch-settle: 120ms;
-  --motion-mode-switch-pause: 200ms;
+  --motion-mode-switch-pause: 120ms;
   --motion-mode-switch-fade: 250ms;
   --motion-rise-duration: 400ms;
   --motion-rise-easing: var(--motion-easing-out);

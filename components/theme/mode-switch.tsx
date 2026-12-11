@@ -24,11 +24,11 @@ function waitFor(token: string) {
 
 /**
  * The light/dark switch (Ellie's design, 11 Dec 2026). One click or tap
- * flips it in small steps, one after the other (`mode-switch` motion
- * pattern): the knob slides across straight away; a beat after it settles
- * its icon swaps (still in the current colours); after another beat the
- * whole page cross-fades to the other mode. The knob shows the mode you're in;
- * hovering with a mouse (or reaching it with the keyboard) shows a small
+ * flips it in two steps, one after the other (`mode-switch` motion
+ * pattern): the knob slides across straight away while its sun fades
+ * into a moon (or back), still in the current colours; a beat after it
+ * settles, the whole page, knob included, cross-fades to the other mode.
+ * The knob shows the mode you're in; hovering with a mouse (or reaching it with the keyboard) shows a small
  * label saying what a click will do.
  */
 export function ModeSwitch({
@@ -43,8 +43,8 @@ export function ModeSwitch({
 }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  // While switching, the knob and icon run ahead of the page's colours.
-  const [ahead, setAhead] = useState<{ position: Mode; icon: Mode } | null>(null);
+  // While switching, the knob (and its icon) run ahead of the page's colours.
+  const [ahead, setAhead] = useState<Mode | null>(null);
   // After a click the label stays hidden until the pointer or focus leaves.
   const [quiet, setQuiet] = useState(false);
   // Ignores clicks mid-switch, and the browser's false "pointer left"
@@ -58,8 +58,7 @@ export function ModeSwitch({
   const mode: Mode =
     demoTheme ?? (mounted && resolvedTheme === "dark" ? "dark" : "light");
   const target: Mode = mode === "dark" ? "light" : "dark";
-  const position = ahead?.position ?? mode;
-  const icon = ahead?.icon ?? mode;
+  const position = ahead ?? mode;
   const label = `Switch to ${target} mode`;
 
   async function toggle() {
@@ -69,16 +68,14 @@ export function ModeSwitch({
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!reduceMotion) {
-      // 1. The knob slides across, icon and colours unchanged.
-      setAhead({ position: target, icon: mode });
+      // 1. The knob slides across as its icon fades to the other one;
+      // colours unchanged. Then a beat.
+      setAhead(target);
       await waitFor("mode-switch-duration");
-      // 2. A beat once it has settled, then the icon swaps; another beat.
-      await waitFor("mode-switch-settle");
-      setAhead({ position: target, icon: target });
       await waitFor("mode-switch-pause");
     }
 
-    // 3. The page changes colour. The new colours are set straight away so
+    // 2. The page changes colour. The new colours are set straight away so
     // the cross-fade captures them; next-themes remembers the choice.
     const apply = () =>
       flushSync(() => {
@@ -116,13 +113,18 @@ export function ModeSwitch({
     >
       {/* The faint track. */}
       <span className="block h-4 w-mode-switch rounded-round bg-mode-switch-track opacity-track" />
-      {/* The knob: right in light mode, left in dark mode. */}
-      <span className="mode-switch-thumb state-layer absolute top-2 left-0 flex size-6 items-center justify-center rounded-round bg-mode-switch-thumb text-mode-switch-thumb-foreground">
-        {icon === "dark" ? (
-          <Moon aria-hidden="true" className="size-icon-small" strokeWidth={2.75} />
-        ) : (
-          <Sun aria-hidden="true" className="size-icon-small" strokeWidth={2.75} />
-        )}
+      {/* The knob: right with a sun in light mode, left with a moon in dark. */}
+      <span className="mode-switch-thumb state-layer absolute top-2 left-0 grid size-6 place-items-center rounded-round bg-mode-switch-thumb text-mode-switch-thumb-foreground">
+        <Sun
+          aria-hidden="true"
+          className="mode-switch-sun col-start-1 row-start-1 size-icon-small"
+          strokeWidth={2.75}
+        />
+        <Moon
+          aria-hidden="true"
+          className="mode-switch-moon col-start-1 row-start-1 size-icon-small"
+          strokeWidth={2.75}
+        />
       </span>
       <span aria-hidden="true" className="tooltip type-x-small">
         {label}

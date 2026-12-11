@@ -566,13 +566,12 @@ export const motion = {
      */
     rise: { duration: 400, easing: "out", distance: 120 },
     /**
-     * The light/dark switch (Ellie, 11 Dec 2026): small steps one after
-     * the other, not all at once. The knob slides across straight away
-     * (`duration`, settling gently); after a beat (`settle`) its icon
-     * swaps; after another beat (`pause`) the whole page cross-fades to the
-     * other colours (`fade`). The beats keep the eye from seeing two
-     * changes at once.
+     * The light/dark switch (Ellie, 11 Dec 2026): two steps, not all at
+     * once. The knob slides across straight away (`duration`, settling
+     * gently) while its icon fades from sun to moon or back, colours
+     * unchanged; after a short beat (`pause`) the whole page, knob
+     * included, cross-fades to the other colours (`fade`).
      */
-    "mode-switch": { duration: 250, easing: "out", settle: 120, pause: 200, fade: 250 },
+    "mode-switch": { duration: 250, easing: "out", pause: 120, fade: 250 },
   },
 } as const;
