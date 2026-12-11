@@ -12,10 +12,14 @@ import { motion } from "@/tokens/tokens";
  * close. The drawer lives in the shared header, so its closing animation
  * carries on smoothly while the new page loads behind it.
  *
+ * Phone and tablet menus (`instant`, Ellie, 11 Dec 2026): no wait. The
+ * tapped item turns orange at once and the drawer starts closing in the
+ * same moment, so the tap feels immediate.
+ *
  * With reduced motion switched on, it goes straight to the page.
  * Ctrl/Cmd-click and middle-click still open a new tab as normal.
  */
-export function useSelectThenNavigate(close: () => void) {
+export function useSelectThenNavigate(close: () => void, { instant = false } = {}) {
   const router = useRouter();
   const [selecting, setSelecting] = useState<string | null>(null);
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
@@ -36,7 +40,10 @@ export function useSelectThenNavigate(close: () => void) {
       }
       const reduced =
         window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-      const lineTime = reduced ? 0 : motion.duration.fast;
+      const lineTime = reduced || instant ? 0 : motion.duration.fast;
+      const drawerTime = instant
+        ? motion.patterns.drawer.duration
+        : motion.patterns.dropdown.duration;
       setSelecting(href);
       timers.current.push(
         setTimeout(() => {
@@ -44,13 +51,10 @@ export function useSelectThenNavigate(close: () => void) {
           router.push(href);
         }, lineTime),
         // Keep the line full until the drawer has faded away.
-        setTimeout(
-          () => setSelecting(null),
-          lineTime + motion.patterns.dropdown.duration,
-        ),
+        setTimeout(() => setSelecting(null), lineTime + drawerTime),
       );
     },
-    [close, router],
+    [close, router, instant],
   );
 
   return { selecting, select };

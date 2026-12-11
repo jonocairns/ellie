@@ -35,7 +35,7 @@
   --color-eyebrow: var(--color-accent-strong);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
-  --color-logo-tagline: var(--color-brand-accent);
+  --color-logo-tagline: var(--color-accent);
   --color-footer: var(--color-surface-subtle);
   --color-footer-foreground: var(--color-muted-foreground);
   --color-back-to-top: var(--color-action);
@@ -85,7 +85,7 @@
   --color-eyebrow: var(--color-accent-strong);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
-  --color-logo-tagline: var(--color-brand-accent);
+  --color-logo-tagline: var(--color-accent);
   --color-footer: var(--color-surface-subtle);
   --color-footer-foreground: var(--color-muted-foreground);
   --color-back-to-top: var(--color-action);
@@ -120,6 +120,7 @@
   --type-small-size: 0.875rem;
   --type-x-small-size: 0.75rem;
   --type-eyebrow-size: 0.875rem;
+  --type-tagline-size: 0.75rem;
   --type-display-line-height: 1.3;
   --type-display-font: var(--font-title);
   --type-display-weight: var(--font-weight-medium);
@@ -156,6 +157,10 @@
   --type-eyebrow-font: var(--font-body);
   --type-eyebrow-weight: var(--font-weight-semibold);
   --type-eyebrow-tracking: var(--tracking-wide);
+  --type-tagline-line-height: 1;
+  --type-tagline-font: var(--font-body);
+  --type-tagline-weight: var(--font-weight-medium);
+  --type-tagline-tracking: var(--tracking-normal);
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -237,6 +242,7 @@
     --type-small-size: 0.875rem;
     --type-x-small-size: 0.75rem;
     --type-eyebrow-size: 0.875rem;
+    --type-tagline-size: 0.75rem;
     --layout-gutter: 2rem;
     --layout-columns: 8;
     --layout-gap: 1.5rem;
@@ -254,6 +260,7 @@
     --type-small-size: 0.875rem;
     --type-x-small-size: 0.75rem;
     --type-eyebrow-size: 1rem;
+    --type-tagline-size: 0.9375rem;
     --layout-gutter: 4rem;
     --layout-columns: 12;
     --layout-gap: 1.5rem;

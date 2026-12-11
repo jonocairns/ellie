@@ -288,12 +288,17 @@ approved from screenshots and a clip; the new pieces live in
   Accessibility link is gone; the statement will become part of About
   this site. The `/accessibility` placeholder page still exists, unlinked.
 - **Header in that section** (`components/layout/header-parts.tsx`): the
-  main navigation is replaced by a round back button (same as
-  back-to-top, chevron pointing left; goes back a page, or home with no
-  history), and the logo gains "ABOUT THIS SITE" under the wordmark
-  (Ellie's files in `assets/brand/logo-about-this-site-*.svg`;
-  `logo-tagline` → new `brand-accent` role: orange in light, white in
-  dark, shared with the switch knob). Wordmark stays the normal size, so
+  main navigation is replaced by "Back to portfolio": a small left
+  chevron and capitals (new `tagline` type style) in the wordmark's
+  colour, no circle, level with the logo's tagline. It returns to the
+  last portfolio page visited (remembered for the browser session), or
+  home. The logo gains "ABOUT THIS SITE" under the wordmark (Ellie's
+  files in `assets/brand/logo-about-this-site-*.svg`; `logo-tagline` →
+  `accent`, the same orange as "earle", so the logo barely changes
+  between modes).
+- **Phone and tablet menus:** a tapped item turns orange at once and the
+  drawer starts closing in the same moment (no wait); desktop keeps the
+  200ms line beat. Wordmark stays the normal size, so
   the lockup is 32px tall on phone and tablet, 48px on desktop.
 
 ## Content reminders (for the content pass, M5)

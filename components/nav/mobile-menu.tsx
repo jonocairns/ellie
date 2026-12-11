@@ -45,7 +45,7 @@ function DrawerLink({
       className={cn(
         "flex items-center gap-2 rounded-small py-3 type-body font-medium text-muted-foreground",
         "transition-colors duration-fast ease-in-out hover:text-foreground",
-        "aria-[current=page]:text-accent-strong data-[selecting]:text-accent-strong",
+        "aria-[current=page]:text-accent-strong data-[selecting]:text-accent-strong data-[selecting]:transition-none",
       )}
       data-selecting={selecting ? "" : undefined}
       href={href}
@@ -81,7 +81,7 @@ export function MobileMenu({
 
   const close = useCallback(() => setOpen(false), []);
   useDismiss({ open, close, container, trigger });
-  const { selecting, select } = useSelectThenNavigate(close);
+  const { selecting, select } = useSelectThenNavigate(close, { instant: true });
 
   // Close after following a link to another page (not on first load,
   // so a preview can start open).

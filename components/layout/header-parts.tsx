@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 import { AboutSiteLogo, Logo } from "@/components/brand/logo";
 import { SiteNav } from "@/components/layout/site-nav";
-import { BackButton } from "@/components/nav/back-button";
+import { BackButton, rememberPortfolioPage } from "@/components/nav/back-button";
 import { isAboutSite } from "@/lib/navigation";
 
 /*
  * The two ends of the header, which change in the "About this site"
- * section (Ellie, 11 Dec 2026): a back button instead of the main
+ * section (Ellie, 11 Dec 2026): "Back to portfolio" instead of the main
  * navigation, and the logo with "ABOUT THIS SITE" under it.
  * `currentPath` and `defaultOpen` are for /design-system previews only.
  */
@@ -24,6 +25,14 @@ export function HeaderStart({
 }) {
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "/";
+
+  // Outside About this site, remember the page for "Back to portfolio".
+  useEffect(() => {
+    if (!currentPath && pathname && !isAboutSite(pathname)) {
+      rememberPortfolioPage(pathname);
+    }
+  }, [currentPath, pathname]);
+
   if (isAboutSite(path)) return <BackButton />;
   return <SiteNav currentPath={currentPath} defaultOpen={defaultOpen} />;
 }

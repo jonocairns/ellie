@@ -5,7 +5,7 @@ import { ModeSwitch } from "@/components/theme/mode-switch";
  * The bar at the top of every page: navigation on the left, the logo (a
  * link home) and then the light/dark switch on the right (Ellie, 11 Dec
  * 2026: the switch sits at the very top right). In the "About this site"
- * section the navigation becomes a back button and the logo gains
+ * section the navigation becomes "Back to portfolio" and the logo gains
  * "ABOUT THIS SITE" (see header-parts.tsx). It stays at the top while
  * you scroll, in frosted glass (`glass` tokens).
  * Props are for /design-system previews only (see SiteNav).

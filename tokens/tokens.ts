@@ -115,10 +115,9 @@ export const colorRoles = {
   border: { light: "sand-500", dark: "green-700" },
   input: { light: "sand-500", dark: "green-700" },
   /**
-   * Second brand colour (Ellie's files, 11 Dec 2026): orange in light mode,
-   * white in dark mode. The light/dark switch's knob (with a white icon in
-   * light mode, dark green in dark mode) and the "About this site" logo's
-   * tagline.
+   * The light/dark switch's knob (Ellie's files, 11 Dec 2026): orange in
+   * light mode, white in dark mode, with a white icon in light mode and a
+   * dark green one in dark mode.
    */
   "brand-accent": { light: "orange-500", dark: "cream-50" },
   "brand-accent-foreground": { light: "cream-50", dark: "green-600" },
@@ -141,8 +140,11 @@ export const componentColors = {
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
-  /** "ABOUT THIS SITE" under the logo in that section (Ellie, 11 Dec 2026). */
-  "logo-tagline": "brand-accent",
+  /**
+   * "ABOUT THIS SITE" under the logo in that section: the same orange as
+   * "earle", so the logo barely changes between modes (Ellie, 11 Dec 2026).
+   */
+  "logo-tagline": "accent",
   /** The band at the bottom of every page (live site: a pale grey band). */
   footer: "surface-subtle",
   "footer-foreground": "muted-foreground",
@@ -363,6 +365,19 @@ export const typeScale = {
     font: "body",
     weight: "semibold",
     tracking: "wide",
+    uppercase: true,
+  },
+  /**
+   * Small capitals matching "ABOUT THIS SITE" in the About this site logo
+   * (Ellie, 11 Dec 2026), for "BACK TO PORTFOLIO" beside it. Line height 1
+   * so it lines up with the logo's tagline.
+   */
+  tagline: {
+    size: { phone: 12, tablet: 12, desktop: 15 },
+    lineHeight: 1,
+    font: "body",
+    weight: "medium",
+    tracking: "normal",
     uppercase: true,
   },
 } as const satisfies Record<string, TypeStep>;

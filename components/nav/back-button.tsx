@@ -1,27 +1,47 @@
 "use client";
 
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 
+/** Where "Back to portfolio" returns to; set by `rememberPortfolioPage`. */
+const storageKey = "last-portfolio-page";
+
+/** Notes the page you're on, so the About this site section can return there. */
+export function rememberPortfolioPage(path: string) {
+  try {
+    sessionStorage.setItem(storageKey, path);
+  } catch {
+    // Storage blocked (e.g. private browsing): the link falls back to home.
+  }
+}
+
 /**
- * Round back button for the "About this site" section's header (Ellie,
- * 11 Dec 2026): the same icon-only action button as back-to-top, with the
- * chevron pointing left. Goes back a page, like the browser's back button;
- * with nothing to go back to (opened in a new tab), it goes home.
+ * "Back to portfolio" in the About this site section's header (Ellie,
+ * 11 Dec 2026): a chevron and small capitals in the wordmark's colour
+ * (dark green in light mode, white in dark), level with "ABOUT THIS SITE"
+ * in the logo opposite. Returns to the last portfolio page you were on,
+ * or home.
  */
 export function BackButton() {
+  const [href, setHref] = useState("/");
+
+  useEffect(() => {
+    try {
+      setHref(sessionStorage.getItem(storageKey) ?? "/");
+    } catch {
+      // Keep home.
+    }
+  }, []);
+
   return (
-    <a
-      aria-label="Back"
-      className="state-layer inline-flex items-center justify-center rounded-round bg-back-to-top p-4 text-back-to-top-foreground shadow-none transition duration-fast hover:shadow-button-hover"
-      href="/"
-      onClick={(event) => {
-        if (window.history.length > 1) {
-          event.preventDefault();
-          window.history.back();
-        }
-      }}
+    <Link
+      className="flex h-8 items-end gap-2 rounded-small text-logo underline-offset-4 hover:underline desktop:h-12"
+      href={href}
     >
-      <ChevronUpIcon className="size-icon-large -rotate-90" />
-    </a>
+      <ChevronUpIcon className="size-icon-small -rotate-90" />
+      <span className="type-tagline">Back to portfolio</span>
+    </Link>
   );
 }

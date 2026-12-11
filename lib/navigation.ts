@@ -45,7 +45,7 @@ export function isInSection(path: string, href: string): boolean {
 
 /**
  * The "About this site" section (the design system pages; Ellie, 11 Dec
- * 2026). Its header has a back button instead of the main navigation, and
+ * 2026). Its header has "Back to portfolio" instead of the main navigation, and
  * its own logo.
  */
 export const aboutSiteHref = "/design-system";
