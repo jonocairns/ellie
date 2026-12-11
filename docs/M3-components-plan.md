@@ -265,7 +265,7 @@ approved from screenshots and a clip; the new pieces live in
 - Ellie's own design (`assets/brand/Mode-switch-*.svg`) replaces the
   sun/moon button: a knob on a faint track (16%). Light mode: orange knob,
   white sun, on the right. Dark mode: white knob, dark green moon, on the
-  left. Knob 24px, track 44px. New `switch` role and `mode-switch-*`
+  left. Knob 24px, track 44px. New `brand-accent` role and `mode-switch-*`
   component tokens; contrast tested.
 - Moved to the very top right, after the logo.
 - Hover (mouse only) or keyboard focus shows a small label, "Switch to
@@ -273,14 +273,28 @@ approved from screenshots and a clip; the new pieces live in
   click until the pointer leaves.
 - Click runs in two steps, not all at once (Ellie, from clips and her
   phone): the knob slides at once (150ms, eases out) while its icon fades
-  from sun to moon or back, colours unchanged; a short beat (80ms); then
+  from sun to moon or back, colours unchanged; a short beat (40ms); then
   the page, knob included, cross-fades (200ms) using the browser's view
   transitions. Tuned with Ellie on her phone: slide 250 → 200 → 150ms,
-  beat 120 → 80ms, fade 250 → 200ms. A version with a separate icon step and longer beats
+  beat 120 → 80 → 40ms, fade 250 → 200ms. A version with a separate icon step and longer beats
   felt laggy. `mode-switch` motion pattern. Reduced motion: instant.
 - Settled (11 Dec 2026): only the icon changes during the slide; the
   knob's colour changes with the page.
 - Not yet on `/design-system/components`.
+
+### 11 Dec 2026: "About this site"
+
+- **Footer:** one link, "About this site" (→ `/design-system`). The
+  Accessibility link is gone; the statement will become part of About
+  this site. The `/accessibility` placeholder page still exists, unlinked.
+- **Header in that section** (`components/layout/header-parts.tsx`): the
+  main navigation is replaced by a round back button (same as
+  back-to-top, chevron pointing left; goes back a page, or home with no
+  history), and the logo gains "ABOUT THIS SITE" under the wordmark
+  (Ellie's files in `assets/brand/logo-about-this-site-*.svg`;
+  `logo-tagline` → new `brand-accent` role: orange in light, white in
+  dark, shared with the switch knob). Wordmark stays the normal size, so
+  the lockup is 32px tall on phone and tablet, 48px on desktop.
 
 ## Content reminders (for the content pass, M5)
 

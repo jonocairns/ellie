@@ -115,12 +115,13 @@ export const colorRoles = {
   border: { light: "sand-500", dark: "green-700" },
   input: { light: "sand-500", dark: "green-700" },
   /**
-   * Switches (Ellie's light/dark switch, 11 Dec 2026): an orange knob with
-   * a white icon in light mode, a white knob with a dark green icon in
-   * dark mode.
+   * Second brand colour (Ellie's files, 11 Dec 2026): orange in light mode,
+   * white in dark mode. The light/dark switch's knob (with a white icon in
+   * light mode, dark green in dark mode) and the "About this site" logo's
+   * tagline.
    */
-  switch: { light: "orange-500", dark: "cream-50" },
-  "switch-foreground": { light: "cream-50", dark: "green-600" },
+  "brand-accent": { light: "orange-500", dark: "cream-50" },
+  "brand-accent-foreground": { light: "cream-50", dark: "green-600" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
@@ -140,6 +141,8 @@ export const componentColors = {
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
+  /** "ABOUT THIS SITE" under the logo in that section (Ellie, 11 Dec 2026). */
+  "logo-tagline": "brand-accent",
   /** The band at the bottom of every page (live site: a pale grey band). */
   footer: "surface-subtle",
   "footer-foreground": "muted-foreground",
@@ -154,8 +157,8 @@ export const componentColors = {
    * The light/dark switch (Ellie's design, 11 Dec 2026): a knob carrying a
    * sun or moon, on a faint track in the text colour.
    */
-  "mode-switch-thumb": "switch",
-  "mode-switch-thumb-foreground": "switch-foreground",
+  "mode-switch-thumb": "brand-accent",
+  "mode-switch-thumb-foreground": "brand-accent-foreground",
   "mode-switch-track": "foreground",
   /** The small hover label ("Switch to dark mode"). */
   tooltip: "foreground",
@@ -211,8 +214,8 @@ export const contrastPairs: ReadonlyArray<{
   { text: "brand", on: "background", minimum: "ui" },
   { text: "action-foreground", on: "action", minimum: "ui" },
   /** The light/dark switch: its icon on the knob, and the knob on the page. */
-  { text: "switch-foreground", on: "switch", minimum: "ui" },
-  { text: "switch", on: "background", minimum: "ui" },
+  { text: "brand-accent-foreground", on: "brand-accent", minimum: "ui" },
+  { text: "brand-accent", on: "background", minimum: "ui" },
   { text: "action", on: "background", minimum: "ui" },
 ];
 
@@ -572,6 +575,6 @@ export const motion = {
      * unchanged; after a short beat (`pause`) the whole page, knob
      * included, cross-fades to the other colours (`fade`).
      */
-    "mode-switch": { duration: 150, easing: "out", pause: 80, fade: 200 },
+    "mode-switch": { duration: 150, easing: "out", pause: 40, fade: 200 },
   },
 } as const;

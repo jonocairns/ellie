@@ -1,0 +1,45 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { AboutSiteLogo, Logo } from "@/components/brand/logo";
+import { SiteNav } from "@/components/layout/site-nav";
+import { BackButton } from "@/components/nav/back-button";
+import { isAboutSite } from "@/lib/navigation";
+
+/*
+ * The two ends of the header, which change in the "About this site"
+ * section (Ellie, 11 Dec 2026): a back button instead of the main
+ * navigation, and the logo with "ABOUT THIS SITE" under it.
+ * `currentPath` and `defaultOpen` are for /design-system previews only.
+ */
+
+export function HeaderStart({
+  currentPath,
+  defaultOpen,
+}: {
+  currentPath?: string;
+  defaultOpen?: "work" | "menu";
+}) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
+  if (isAboutSite(path)) return <BackButton />;
+  return <SiteNav currentPath={currentPath} defaultOpen={defaultOpen} />;
+}
+
+export function HeaderLogo({ currentPath }: { currentPath?: string }) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
+  const about = isAboutSite(path);
+
+  return (
+    <Link aria-label="Ellie Earle, home" className="rounded-small text-logo" href="/">
+      {about ? (
+        <AboutSiteLogo className="h-8 desktop:h-12" />
+      ) : (
+        <Logo className="h-4 desktop:h-6" />
+      )}
+    </Link>
+  );
+}
