@@ -28,6 +28,8 @@
   --color-destructive-foreground: #FAF6F0;
   --color-border: #D2C9BC;
   --color-input: #D2C9BC;
+  --color-switch: #DA5E1B;
+  --color-switch-foreground: #FEFDFB;
   --color-ring: #DA5E1B;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);
@@ -37,6 +39,11 @@
   --color-footer-foreground: var(--color-muted-foreground);
   --color-back-to-top: var(--color-action);
   --color-back-to-top-foreground: var(--color-action-foreground);
+  --color-mode-switch-thumb: var(--color-switch);
+  --color-mode-switch-thumb-foreground: var(--color-switch-foreground);
+  --color-mode-switch-track: var(--color-foreground);
+  --color-tooltip: var(--color-foreground);
+  --color-tooltip-foreground: var(--color-background);
   --shadow-low: 0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06);
   --shadow-medium: 0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12);
   --shadow-button-hover: 0 1px 2px rgb(18 33 33 / 0.14), 0 2px 4px -1px rgb(18 33 33 / 0.12);
@@ -70,6 +77,8 @@
   --color-destructive-foreground: #0D1C1B;
   --color-border: #344B4A;
   --color-input: #344B4A;
+  --color-switch: #FEFDFB;
+  --color-switch-foreground: #183E3D;
   --color-ring: #EAB475;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);
@@ -79,6 +88,11 @@
   --color-footer-foreground: var(--color-muted-foreground);
   --color-back-to-top: var(--color-action);
   --color-back-to-top-foreground: var(--color-action-foreground);
+  --color-mode-switch-thumb: var(--color-switch);
+  --color-mode-switch-thumb-foreground: var(--color-switch-foreground);
+  --color-mode-switch-track: var(--color-foreground);
+  --color-tooltip: var(--color-foreground);
+  --color-tooltip-foreground: var(--color-background);
   --shadow-low: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14);
   --shadow-medium: 0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22);
   --shadow-button-hover: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24);
@@ -160,12 +174,14 @@
   --radius-round: 9999px;
   --opacity-disabled: 0.16;
   --opacity-indicator-hover: 0.5;
+  --opacity-track: 0.16;
   --state-layer-hover: rgb(0 0 0 / 0.06);
   --glass-mix: 80%;
   --glass-mix-dense: 94%;
   --glass-blur: 1rem;
   --size-nav-indicator: 0.1875rem;
   --size-nav-drawer: 20rem;
+  --size-mode-switch: 2.75rem;
   --icon-size-small: 0.875rem;
   --icon-size-medium: 1.25rem;
   --icon-size-large: 1.5rem;
@@ -199,6 +215,11 @@
   --motion-drawer-duration: 550ms;
   --motion-drawer-easing: var(--motion-easing-out);
   --motion-drawer-fade-start: 0.3;
+  --motion-mode-switch-duration: 250ms;
+  --motion-mode-switch-easing: var(--motion-easing-out);
+  --motion-mode-switch-settle: 120ms;
+  --motion-mode-switch-pause: 200ms;
+  --motion-mode-switch-fade: 250ms;
   --motion-rise-duration: 400ms;
   --motion-rise-easing: var(--motion-easing-out);
   --motion-rise-distance: 7.5rem;

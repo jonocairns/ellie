@@ -31,12 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </noscript>
       </head>
       <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          disableTransitionOnChange
-          enableSystem
-        >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
         <Analytics />

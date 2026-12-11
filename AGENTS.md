@@ -373,6 +373,14 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
+- (11 Dec 2026, M3) CSS custom properties read back in the browser may be
+  rewritten: `--motion-...: 250ms` comes back as `.25s`. Code that reads a
+  timing token at runtime must handle both units (see `waitFor` in
+  `components/theme/mode-switch.tsx`).
+- (11 Dec 2026, M3) In `app/globals.css`, Tailwind moves `@media` blocks
+  after the plain rules in the same layer, so a later rule with equal
+  specificity can still lose to a hover rule inside `@media (hover: hover)`.
+
 ## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.

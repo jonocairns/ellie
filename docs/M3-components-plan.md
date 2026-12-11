@@ -260,6 +260,26 @@ approved from screenshots and a clip; the new pieces live in
   footer link leads somewhere; `noindex` until Ellie writes the real
   statement.
 
+### 11 Dec 2026: light/dark switch (Ellie's design)
+
+- Ellie's own design (`assets/brand/Mode-switch-*.svg`) replaces the
+  sun/moon button: a knob on a faint track (16%). Light mode: orange knob,
+  white sun, on the right. Dark mode: white knob, dark green moon, on the
+  left. Knob 24px, track 44px. New `switch` role and `mode-switch-*`
+  component tokens; contrast tested.
+- Moved to the very top right, after the logo.
+- Hover (mouse only) or keyboard focus shows a small label, "Switch to
+  dark mode" / "Switch to light mode" (`tooltip` tokens). It hides on
+  click until the pointer leaves.
+- Click runs in steps, not all at once (Ellie, from clips): the knob
+  slides at once (250ms, eases out), a beat (120ms), the icon swaps in the
+  current colours, another beat (200ms), then the page cross-fades
+  (250ms) using the browser's view transitions. `mode-switch` motion
+  pattern. Reduced motion: instant.
+- Open: going dark to light, the knob shows a dark green sun on white for
+  a moment (colours unchanged); Ellie had described "white sun on teal".
+- Not yet on `/design-system/components`.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at

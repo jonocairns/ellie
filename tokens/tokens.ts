@@ -114,6 +114,13 @@ export const colorRoles = {
   /** Decorative lines and card edges (not for form fields). */
   border: { light: "sand-500", dark: "green-700" },
   input: { light: "sand-500", dark: "green-700" },
+  /**
+   * Switches (Ellie's light/dark switch, 11 Dec 2026): an orange knob with
+   * a white icon in light mode, a white knob with a dark green icon in
+   * dark mode.
+   */
+  switch: { light: "orange-500", dark: "cream-50" },
+  "switch-foreground": { light: "cream-50", dark: "green-600" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
@@ -143,6 +150,16 @@ export const componentColors = {
    */
   "back-to-top": "action",
   "back-to-top-foreground": "action-foreground",
+  /**
+   * The light/dark switch (Ellie's design, 11 Dec 2026): a knob carrying a
+   * sun or moon, on a faint track in the text colour.
+   */
+  "mode-switch-thumb": "switch",
+  "mode-switch-thumb-foreground": "switch-foreground",
+  "mode-switch-track": "foreground",
+  /** The small hover label ("Switch to dark mode"). */
+  tooltip: "foreground",
+  "tooltip-foreground": "background",
 } as const satisfies Record<string, ColorRole>;
 
 /** Component sizes in px. Used as `w-<name>` classes. */
@@ -151,6 +168,11 @@ export const componentSizes = {
   "nav-indicator": 3,
   /** Width of the tablet menu drawer that slides in from the left (Ellie, 4 Dec 2026). */
   "nav-drawer": 320,
+  /**
+   * The light/dark switch's track (Ellie's design, 11 Dec 2026). The knob
+   * is 24px (spacing 6) and travels the track minus its own width.
+   */
+  "mode-switch": 44,
 } as const;
 
 /**
@@ -188,6 +210,9 @@ export const contrastPairs: ReadonlyArray<{
   { text: "ring", on: "background", minimum: "ui" },
   { text: "brand", on: "background", minimum: "ui" },
   { text: "action-foreground", on: "action", minimum: "ui" },
+  /** The light/dark switch: its icon on the knob, and the knob on the page. */
+  { text: "switch-foreground", on: "switch", minimum: "ui" },
+  { text: "switch", on: "background", minimum: "ui" },
   { text: "action", on: "background", minimum: "ui" },
 ];
 
@@ -383,6 +408,8 @@ export const opacity = {
    * height on click.
    */
   "indicator-hover": 0.5,
+  /** The light/dark switch's track (Ellie's design, 11 Dec 2026). */
+  track: 0.16,
 } as const;
 
 /**
@@ -538,5 +565,14 @@ export const motion = {
      * (live site: slides up about 120px).
      */
     rise: { duration: 400, easing: "out", distance: 120 },
+    /**
+     * The light/dark switch (Ellie, 11 Dec 2026): small steps one after
+     * the other, not all at once. The knob slides across straight away
+     * (`duration`, settling gently); after a beat (`settle`) its icon
+     * swaps; after another beat (`pause`) the whole page cross-fades to the
+     * other colours (`fade`). The beats keep the eye from seeing two
+     * changes at once.
+     */
+    "mode-switch": { duration: 250, easing: "out", settle: 120, pause: 200, fade: 250 },
   },
 } as const;

@@ -290,6 +290,81 @@
     bottom: calc(var(--layout-gutter) + env(safe-area-inset-bottom));
   }
 
+  /*
+   * The light/dark switch (components/theme/mode-switch.tsx). The knob
+   * sits on the right in light mode and slides left for dark mode. Its
+   * size (spacing 6) and the track (`mode-switch` size) set the distance.
+   * The slide happens before the page fade (see the component).
+   */
+  .mode-switch-thumb {
+    transform: translateX(calc(var(--size-mode-switch) - var(--space-6)));
+    transition-property: transform, box-shadow;
+    transition-duration:
+      var(--motion-mode-switch-duration), var(--motion-duration-fast);
+    transition-timing-function: var(--motion-mode-switch-easing);
+  }
+
+  .mode-switch[data-dark] .mode-switch-thumb {
+    transform: none;
+  }
+
+  /* Hover anywhere on the switch: the knob's state layer and button shadow. */
+  .mode-switch:hover .mode-switch-thumb::after,
+  .mode-switch[data-demo="hover"] .mode-switch-thumb::after {
+    opacity: 1;
+  }
+
+  .mode-switch:hover .mode-switch-thumb,
+  .mode-switch[data-demo="hover"] .mode-switch-thumb {
+    box-shadow: var(--shadow-button-hover);
+  }
+
+  /*
+   * Small label under a control, shown on mouse hover and keyboard focus
+   * (not on touch screens, where hover doesn't exist). Right-aligned so
+   * it never runs off the right edge of the screen.
+   */
+  .tooltip {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    right: 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-small);
+    background-color: var(--color-tooltip);
+    color: var(--color-tooltip-foreground);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-in-out);
+  }
+
+  @media (hover: hover) {
+    .group:hover .tooltip {
+      opacity: 1;
+      transition-delay: var(--motion-duration-fast);
+    }
+  }
+
+  .group:focus-visible .tooltip,
+  .group[data-demo] .tooltip {
+    opacity: 1;
+  }
+
+  /* Hidden again straight after a click, until the pointer leaves. */
+  /* (:hover so it outranks the hover rule, wherever the build puts it.) */
+  .group[data-quiet] .tooltip,
+  .group[data-quiet]:hover .tooltip {
+    opacity: 0;
+    transition: none;
+  }
+
+  /* The page cross-fade when the switch is flipped. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--motion-mode-switch-fade);
+    animation-timing-function: var(--motion-mode-switch-easing);
+  }
+
   /* Reduced motion: every pattern becomes a quick fade, no movement. */
   @media (prefers-reduced-motion: reduce) {
     [data-reveal],
