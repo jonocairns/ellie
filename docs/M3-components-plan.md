@@ -272,11 +272,11 @@ approved from screenshots and a clip; the new pieces live in
   dark mode" / "Switch to light mode" (`tooltip` tokens). It hides on
   click until the pointer leaves.
 - Click runs in two steps, not all at once (Ellie, from clips and her
-  phone): the knob slides at once (200ms, eases out) while its icon fades
-  from sun to moon or back, colours unchanged; a short beat (120ms); then
+  phone): the knob slides at once (150ms, eases out) while its icon fades
+  from sun to moon or back, colours unchanged; a short beat (80ms); then
   the page, knob included, cross-fades (200ms) using the browser's view
-  transitions. Slide and fade were 250ms until Ellie asked for both
-  slightly snappier. A version with a separate icon step and longer beats
+  transitions. Tuned with Ellie on her phone: slide 250 → 200 → 150ms,
+  beat 120 → 80ms, fade 250 → 200ms. A version with a separate icon step and longer beats
   felt laggy. `mode-switch` motion pattern. Reduced motion: instant.
 - Settled (11 Dec 2026): only the icon changes during the slide; the
   knob's colour changes with the page.

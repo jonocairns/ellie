@@ -572,6 +572,6 @@ export const motion = {
      * unchanged; after a short beat (`pause`) the whole page, knob
      * included, cross-fades to the other colours (`fade`).
      */
-    "mode-switch": { duration: 200, easing: "out", pause: 120, fade: 200 },
+    "mode-switch": { duration: 150, easing: "out", pause: 80, fade: 200 },
   },
 } as const;
