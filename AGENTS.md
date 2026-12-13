@@ -11,9 +11,9 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (11 Dec 2026): M2 done; M3 parts 1 and 2 merged;
-M3 part 3 (About this site navigation) on `rebuild/m3-about-nav`;
-buttons next.**
+**Current status (14 Dec 2026): M2 done; M3 parts 1, 2 and 3 merged
+(part 3, About this site navigation, is pull request #11); buttons in
+progress on `rebuild/m3-buttons`.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 

@@ -16,11 +16,12 @@ review notes), before building anything.*
 - **M3 part 2 is done and merged** (pull request #9, merged 11 Dec 2026):
   footer and back-to-top, the light/dark switch, the design system
   unhidden as "About this site".
-- **M3 part 3** (branch `rebuild/m3-about-nav`, 11 Dec 2026, in review):
-  the About this site navigation and the light/dark switch on
-  `/design-system/components`. See the progress log. Next: buttons (see
-  "Carried over from M2"), and Ellie's remaining calls on the 11 Dec
-  tokens.
+- **M3 part 3 is done and merged** (pull request #11): the About this
+  site navigation and the light/dark switch on
+  `/design-system/components`. See the progress log.
+- **M3 part 4: buttons, in progress** (branch `rebuild/m3-buttons`,
+  started 14 Dec 2026; see "Carried over from M2"). Also open: Ellie's
+  remaining calls on the 11 Dec tokens.
 
 ## What M3 delivers (PRD section 9)
 
