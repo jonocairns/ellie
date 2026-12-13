@@ -387,6 +387,29 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   fold. Suggested: pin "Back to portfolio" to the bottom of the sidebar
   and let only the page list scroll above it, fading out at the cut-off.
 
+### 14 Dec 2026: Ellie's decisions, round 1
+
+- **Action buttons** (back to top, play): white with a dark green icon in
+  dark mode, at 90% at rest (new per-mode token `modeOpacity.action-rest`,
+  1 in light mode; Ellie said 80 or 90%, shown both) and solid on hover,
+  focus and click. `action` now equals the switch knob's old
+  `brand-accent`, so `brand-accent` was removed and the knob uses
+  `action`. Large size is now 52px (20px icon + 16px padding); the 24px
+  `large` icon size and the `back-to-top` colour tokens were removed as
+  unused. Back-to-top and play now use the shared `Button`.
+- **Play buttons:** hidden while their example plays, then fade in
+  (fade-in pattern) each time it ends; no disabled state on the site.
+  The disabled look stays in the library.
+- **"View case study" (quiet):** approved.
+- **Switch:** knob colours as built (white knob in dark mode); track and
+  disabled stay separate tokens, both 16%. Size (44 vs 32px) still open.
+- **Sidebar:** "Back to portfolio" pinned to the bottom; the page list
+  scrolls above it with a fade if needed. Ellie wants fewer items so
+  nothing scrolls on desktop or tablet: options A (only the current page
+  open), B (fewer, grouped style guide sections), C (both) shown.
+- **Still open:** contact icons (A filled or B outline), dark-mode hover
+  on quiet buttons, switch size, sidebar option.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at

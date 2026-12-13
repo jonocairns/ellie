@@ -3,7 +3,7 @@ import type { SVGProps } from "react";
 /**
  * An upward chevron that fills the icon's width (Lucide's only fills the
  * middle half, so it looked tiny in the back-to-top button). Rounded ends,
- * drawn in the text colour. Sized by its className, e.g. `size-icon-large`.
+ * drawn in the text colour. Sized by its className, e.g. `size-icon-medium`.
  */
 export function ChevronUpIcon(props: SVGProps<SVGSVGElement>) {
   return (

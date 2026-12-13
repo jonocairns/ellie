@@ -10,6 +10,7 @@ import {
   fontWeights,
   iconSize,
   letterSpacing,
+  modeOpacity,
   motion,
   opacity,
   radius,
@@ -101,7 +102,10 @@ const config = {
     },
     extend: {
       width: fromKeys(Object.keys(componentSizes), (key) => `var(--size-${key})`),
-      opacity: fromKeys(Object.keys(opacity), (key) => `var(--opacity-${key})`),
+      opacity: fromKeys(
+        [...Object.keys(opacity), ...Object.keys(modeOpacity)],
+        (key) => `var(--opacity-${key})`,
+      ),
     },
   },
   plugins: [

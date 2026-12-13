@@ -169,14 +169,18 @@ function AboutSiteSidebar({ path, current }: { path: string; current?: string })
     <div className="hidden shrink-0 bg-section-nav tablet:block tablet:w-nav-drawer">
       <nav
         aria-label={aboutSiteLabel}
-        className="dark nav-panel-height sticky top-20 flex flex-col gap-6 py-10 pr-8 pl-10"
+        className="dark nav-panel-height sticky top-20 flex flex-col overflow-hidden"
       >
-        {aboutSiteNavigation.map((page) => (
-          <div className="grid gap-6 border-border border-b pb-6" key={page.href}>
-            <PageGroup current={current} onSelect={jump} page={page} path={path} />
-          </div>
-        ))}
-        <div className="mt-auto grid">
+        {/* The pages scroll if the screen is too short for them; "Back to
+            portfolio" stays pinned at the bottom (Ellie, 14 Dec 2026). */}
+        <div className="scroll-fade flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-10 pr-8 pb-12 pl-10">
+          {aboutSiteNavigation.map((page) => (
+            <div className="grid gap-6 border-border border-b pb-6" key={page.href}>
+              <PageGroup current={current} onSelect={jump} page={page} path={path} />
+            </div>
+          ))}
+        </div>
+        <div className="grid pr-8 pb-10 pl-10">
           <BackButton />
         </div>
       </nav>

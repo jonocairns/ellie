@@ -15,6 +15,7 @@ import {
   iconSize,
   layoutGrid,
   letterSpacing,
+  modeOpacity,
   motion,
   opacity,
   primitives,
@@ -137,6 +138,9 @@ function modeBlock(mode: Mode): string {
   }
   for (const [name, value] of Object.entries(shadows)) {
     entries.push([`shadow-${name}`, value[mode]]);
+  }
+  for (const [name, value] of Object.entries(modeOpacity)) {
+    entries.push([`opacity-${name}`, String(value[mode])]);
   }
   return declarations(entries);
 }

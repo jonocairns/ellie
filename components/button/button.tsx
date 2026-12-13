@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
  *   `accent-strong` (the darker orange), because light text on the
  *   lighter `action` orange fails contrast (M2 rule).
  * - `action`: an icon-only button filled with `action` (orange in light
- *   mode, sage in dark), e.g. play and back to top. Needs an aria-label.
+ *   mode; white in dark, slightly see-through at rest), e.g. play and back
+ *   to top. Needs an aria-label.
  * - `quiet`: no fill; takes the colour of the text around it, e.g. the
  *   nav's menu button.
  *
@@ -35,7 +36,7 @@ const buttonVariants = cva(
       variant: {
         primary:
           "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
-        action: "rounded-round bg-action text-action-foreground",
+        action: "action-rest rounded-round bg-action text-action-foreground",
         quiet: "rounded-round",
       },
       size: {
@@ -48,7 +49,7 @@ const buttonVariants = cva(
     compoundVariants: [
       { variant: "primary", class: "px-6 py-4" },
       { variant: "action", size: "small", class: "px-4 py-2 [&_svg]:size-icon-small" },
-      { variant: "action", size: "large", class: "p-4 [&_svg]:size-icon-large" },
+      { variant: "action", size: "large", class: "p-4 [&_svg]:size-icon-medium" },
       { variant: "quiet", size: "small", class: "px-3 py-2" },
       { variant: "quiet", size: "large", class: "p-3 [&_svg]:size-icon-medium" },
       // Filled buttons lift on hover; quiet ones have no edge to lift.

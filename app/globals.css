@@ -150,10 +150,33 @@
     overflow-y: auto;
   }
 
+  /*
+   * A scrolling list that fades out at the bottom, so it's clear there's
+   * more below (the About this site sidebar on short screens). Pair it
+   * with bottom padding of at least the fade (space-12), so nothing is
+   * faded when the list fits.
+   */
+  .scroll-fade {
+    mask-image: linear-gradient(
+      to bottom,
+      black calc(100% - var(--space-12)),
+      transparent
+    );
+  }
+
   /* The About this site phone menu: below the header and its own bar. */
   .section-menu-height {
     max-height: calc(100dvh - var(--space-20) - var(--space-16));
     overflow-y: auto;
+  }
+
+  /*
+   * Icon-only action buttons (components/button) rest at the
+   * action-rest opacity: solid in light mode, slightly see-through in dark
+   * mode. Solid on hover, keyboard focus and click.
+   */
+  .action-rest:not(:hover, :focus-visible, :active, [data-demo]) {
+    opacity: var(--opacity-action-rest);
   }
 
   [data-reveal] {
