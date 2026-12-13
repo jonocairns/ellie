@@ -131,3 +131,5 @@
 **Variant**: one named version of a component, e.g. the button's primary, action and quiet versions. Like variants of a component in Figma: same base, a few set differences, each with a name, never a one-off tweak.
 
 **Sticky**: something that scrolls with the page until it reaches an edge, then stays put. Like a frozen header row in a spreadsheet: the rows scroll under it, it stays in view. The About this site sidebar is sticky.
+
+**Opacity**: how solid something is, from 0% (invisible) to 100% (fully solid). Like the opacity slider on a layer in Figma. The dark-mode back-to-top button is 90% at rest, so a little of the page shows through.
