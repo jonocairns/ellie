@@ -125,3 +125,9 @@
 ## Added on 4 Dec 2026 (M3 nav)
 
 **Hydration error**: the browser compares the page the server sent with the page it builds itself, and they don't match. Like printing a proof from an older version of a file while the designer has already saved a newer one. On your own computer it usually means the browser has an old copy; a refresh clears it.
+
+## Added on 14 Dec 2026 (M3 buttons)
+
+**Variant**: one named version of a component, e.g. the button's primary, action and quiet versions. Like variants of a component in Figma: same base, a few set differences, each with a name, never a one-off tweak.
+
+**Sticky**: something that scrolls with the page until it reaches an edge, then stays put. Like a frozen header row in a spreadsheet: the rows scroll under it, it stays in view. The About this site sidebar is sticky.

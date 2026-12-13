@@ -360,6 +360,33 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   opacities (both 16%), and the switch size (44px built; Figma shows
   32px).
 
+### 14 Dec 2026: buttons (first draft, awaiting Ellie's review)
+
+- **Live site** (screenshots at 1440, 1000 and 390px): four kinds of
+  button. "View CV" (peach fill, navy 30px semibold words, 20px corners,
+  62px tall; hover darker orange); the contact icons (50px orange outline
+  circles that fill on hover); "VIEW CASE STUDY" with a chevron (no fill;
+  hover turns the text brown); back to top (56px navy circle).
+- **Draft** (`components/button/button.tsx`, on
+  `/design-system/components` under Atoms): one button, three variants,
+  existing tokens only. `primary` (words: `accent-strong`, body-large
+  semibold, 20px corners, 62px tall); `action` (icon only, `action`
+  colour; small = the play button, large = back to top); `quiet` (no
+  fill, takes the surrounding text colour; e.g. "View case study" and the
+  nav's menu button). Hover = state layer, plus the `button-hover` shadow
+  on filled buttons; focus ring; disabled 16%. Not yet swapped into the
+  site: the play button, back-to-top, nav icon buttons and Jono's old
+  `components/ui/button.tsx` move over once Ellie approves.
+- **Questions for Ellie:** contact icons (reuse `action`, or a new
+  outline variant that fills on hover; either way a LinkedIn icon is
+  needed, as our icon set has none); the state layer is black, so the
+  quiet button's hover is invisible in dark mode (the nav menu button
+  already has this).
+- **Sidebar on short screens:** its contents are 780px tall; on a
+  1366×768 laptop it has 688px, so "Back to portfolio" is below the
+  fold. Suggested: pin "Back to portfolio" to the bottom of the sidebar
+  and let only the page list scroll above it, fading out at the cut-off.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at

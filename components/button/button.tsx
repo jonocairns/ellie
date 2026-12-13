@@ -1,0 +1,92 @@
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
+
+import { cn } from "@/lib/utils";
+
+/**
+ * Every button on the site (M3, December 2026). Three variants, all built
+ * from existing tokens:
+ *
+ * - `primary`: a button with words, e.g. "View CV". Filled with
+ *   `accent-strong` (the darker orange), because light text on the
+ *   lighter `action` orange fails contrast (M2 rule).
+ * - `action`: an icon-only button filled with `action` (orange in light
+ *   mode, sage in dark), e.g. play and back to top. Needs an aria-label.
+ * - `quiet`: no fill; takes the colour of the text around it, e.g. the
+ *   nav's menu button.
+ *
+ * Shared behaviour: hover fades in the state layer (6% black over the
+ * button's own colour); filled buttons also lift with the `button-hover`
+ * shadow, none at rest. Keyboard focus shows the standard focus ring.
+ * Disabled buttons fade to `opacity-disabled` (16%) and ignore hover.
+ *
+ * Use `asChild` to make a link look like a button:
+ * `<Button asChild><a href="...">View CV</a></Button>`.
+ */
+const buttonVariants = cva(
+  [
+    "state-layer inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap transition duration-fast",
+    "disabled:pointer-events-none disabled:opacity-disabled",
+    "aria-disabled:pointer-events-none aria-disabled:opacity-disabled",
+  ],
+  {
+    variants: {
+      variant: {
+        primary:
+          "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
+        action: "rounded-round bg-action text-action-foreground",
+        quiet: "rounded-round",
+      },
+      size: {
+        /** Hugs the icon or words. */
+        small: "",
+        /** Bigger target, e.g. back to top. */
+        large: "",
+      },
+    },
+    compoundVariants: [
+      { variant: "primary", class: "px-6 py-4" },
+      { variant: "action", size: "small", class: "px-4 py-2 [&_svg]:size-icon-small" },
+      { variant: "action", size: "large", class: "p-4 [&_svg]:size-icon-large" },
+      { variant: "quiet", size: "small", class: "px-3 py-2" },
+      { variant: "quiet", size: "large", class: "p-3 [&_svg]:size-icon-medium" },
+      // Filled buttons lift on hover; quiet ones have no edge to lift.
+      {
+        variant: ["primary", "action"],
+        class:
+          "shadow-none hover:shadow-button-hover data-[demo=hover]:shadow-button-hover",
+      },
+    ],
+    defaultVariants: { variant: "primary", size: "small" },
+  },
+);
+
+/** Look-only states frozen for /design-system (`data-demo`). */
+type DemoState = "hover" | "focus";
+
+export type ButtonProps = ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+    demo?: DemoState;
+  };
+
+export function Button({
+  asChild = false,
+  className,
+  demo,
+  size,
+  variant,
+  ...props
+}: ButtonProps) {
+  const Component = asChild ? Slot : "button";
+
+  return (
+    <Component
+      className={cn(buttonVariants({ variant, size }), className)}
+      data-demo={demo}
+      {...(asChild ? {} : { type: "button" })}
+      {...props}
+    />
+  );
+}

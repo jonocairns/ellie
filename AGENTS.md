@@ -390,8 +390,6 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   the Next.js you know" heading are inside that block and get silently
   deleted by `next dev` (it happened to the three notes above).
 
-<!-- BEGIN:nextjs-agent-rules -->
-
 - (11 Dec 2026, M3) The About this site nav's panel uses the `dark`
   class so its contents take dark-mode colours in both modes. A contrast
   pair for text on it needs `textMode: "dark"` in `contrastPairs`, or the
@@ -399,6 +397,12 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 - (11 Dec 2026) Ellie's rule: when tidying or updating, remove tokens,
   components and files that nothing references any more. She hates
   clutter.
+- (14 Dec 2026) It happened a third time: the two notes above were
+  written just below the `BEGIN:nextjs-agent-rules` marker and `next dev`
+  deleted them. Before adding a note, check it ends up *before* the line
+  `<!-- BEGIN:nextjs-agent-rules -->`.
+
+<!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 
