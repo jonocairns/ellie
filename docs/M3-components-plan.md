@@ -13,12 +13,14 @@ review notes), before building anything.*
   the navigation (tabs, WORK dropdown, phone and tablet menus), Ellie's
   new logo and favicon, Newsreader on heading-2 and heading-3, and the
   eyebrow text style. See the progress log below.
-- **M3 part 2** (pull request #9, https://github.com/jonocairns/ellie/pull/9):
+- **M3 part 2 is done and merged** (pull request #9, merged 11 Dec 2026):
   footer and back-to-top, the light/dark switch, the design system
-  unhidden as "About this site". Ready for Ellie to merge on 11 Dec 2026.
-  Next: Ellie's design for the About this site navigation (drawer), then
-  buttons (see "Carried over from M2") on a new branch.
-- Preview (part 2): https://ellie-git-rebuild-m3-components-2-jonosma.vercel.app/design-system/components
+  unhidden as "About this site".
+- **M3 part 3** (branch `rebuild/m3-about-nav`, 11 Dec 2026, in review):
+  the About this site navigation and the light/dark switch on
+  `/design-system/components`. See the progress log. Next: buttons (see
+  "Carried over from M2"), and Ellie's remaining calls on the 11 Dec
+  tokens.
 
 ## What M3 delivers (PRD section 9)
 
@@ -313,6 +315,50 @@ approved from screenshots and a clip; the new pieces live in
   200ms line beat. Wordmark stays the normal size, so
   the lockup is 32px tall on phone and tablet, 48px on desktop.
 
+### 11 Dec 2026: About this site navigation (M3 part 3)
+
+Ellie's design (Figma file "Ellie Earle UX portfolio", node 20:902),
+second version. Code: `components/nav/about-site-nav.tsx`, pages and
+sections in `lib/navigation.ts` (`aboutSiteNavigation`).
+
+- **Layout:** a sidebar on tablet and desktop (320px, the existing
+  `nav-drawer` width), stays in view while scrolling. On phones, a bar
+  under the header ("STYLE GUIDE / Colour") with a menu button on the
+  right; the menu drops down from behind it.
+- **Content:** each page (Style guide, Component library) with its
+  sections under it. Only the pages are pages; sections are jump links.
+  The section you're reading is orange and follows the scroll; the
+  current page has the nav's orange line (on phones, beside the bar's
+  page name while the menu is open). Every item on one line; "Breakpoints
+  and widths" shows as "Layout" in the nav. The open phone menu leaves
+  out the current section (the bar names it). Accessibility left out
+  until the statement exists; the placeholder `/accessibility` page was
+  deleted.
+- **Jumping to a section:** the browser's own smooth scroll, eased at
+  both ends like back-to-top (Ellie: a fixed 400ms scroll was too fast
+  and jarring). On phones it starts at once, behind the closing menu.
+- **Colour:** new role `surface-contrast` (green-900 light, green-750
+  dark; component token `section-nav`). Its contents use dark-mode
+  colours in both modes (`dark` class), so contrast pairs on it have
+  `textMode: "dark"`. Ellie's lighter dark-mode green (#3F5B57) failed
+  contrast for grey and orange text.
+- **Header in the section:** "About this site" (heading-3) on the left,
+  linking to the overview, which is the section's main page; the plain
+  logo on the right. The logo with "ABOUT THIS SITE", its files, the
+  `logo-tagline` colour and the `tagline` text style were removed
+  (unused). "Back to portfolio" moved to the bottom of the nav (x-small
+  capitals, cream words, orange chevron).
+- **Pages start with their first section:** the page name is a hidden
+  heading (the nav shows it); the placeholder page intros went, and the
+  "DESIGN SYSTEM" link above titles went (the header does that job).
+- **Light/dark switch** shown under Atoms on `/design-system/components`.
+- **Ellie's rule (11 Dec 2026):** when tidying, remove tokens,
+  components and files that nothing uses any more.
+- **Still Ellie's call** (11 Dec tokens): switch knob colours
+  (`brand-accent` vs `accent`), merging the `track` and `disabled`
+  opacities (both 16%), and the switch size (44px built; Figma shows
+  32px).
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at
@@ -329,7 +375,8 @@ approved from screenshots and a clip; the new pieces live in
 - **Work page design system card:** write its line (and choose its
   heading; "Personal project" is a placeholder).
 - **Accessibility statement:** write it (PRD: standard met, how it's
-  tested, known issues).
+  tested, known issues), as a page in About this site, and add it to
+  `aboutSiteNavigation`.
 
 ### Next session (start of M3 part 2)
 

@@ -11,8 +11,9 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (4 Dec 2026): M2 done; M3 part 1 (navigation) merged;
-M3 part 2 (remaining components) next, on `rebuild/m3-components-2`.**
+**Current status (11 Dec 2026): M2 done; M3 parts 1 and 2 merged;
+M3 part 3 (About this site navigation) on `rebuild/m3-about-nav`;
+buttons next.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
@@ -390,6 +391,14 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   deleted by `next dev` (it happened to the three notes above).
 
 <!-- BEGIN:nextjs-agent-rules -->
+
+- (11 Dec 2026, M3) The About this site nav's panel uses the `dark`
+  class so its contents take dark-mode colours in both modes. A contrast
+  pair for text on it needs `textMode: "dark"` in `contrastPairs`, or the
+  test checks the wrong colours.
+- (11 Dec 2026) Ellie's rule: when tidying or updating, remove tokens,
+  components and files that nothing references any more. She hates
+  clutter.
 
 ## This is NOT the Next.js you know
 

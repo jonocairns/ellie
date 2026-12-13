@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { LayoutGridDemo } from "@/components/design-system/layout-grid-demo";
 import { MotionDemo } from "@/components/design-system/motion-demo";
-import { PageHeader, Section } from "@/components/design-system/section";
+import { Section } from "@/components/design-system/section";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
 import {
@@ -42,13 +42,10 @@ export default function StyleGuidePage() {
   const flip = springCurve(patterns["flip-up"].spring);
 
   return (
-    <div className="container py-12">
-      <PageHeader title="Style guide">
-        {/* Placeholder: Ellie to write this intro in the content pass. */}
-        The foundations everything on this site is built from: colour, type, spacing,
-        corners, shadows, layout and motion. Each value is defined once and used by name
-        everywhere, so changing it here changes the whole site.
-      </PageHeader>
+    <div className="container pb-12">
+      {/* The page name is in the nav (sidebar, or the phone bar), so the
+          visible page starts with its first section (Ellie, 11 Dec 2026). */}
+      <h1 className="sr-only">Style guide</h1>
 
       <Section
         id="colour"
@@ -122,7 +119,7 @@ export default function StyleGuidePage() {
                   </td>
                   {modes.map((mode) => {
                     const ratio = contrastRatio(
-                      roleHex(pair.text, mode),
+                      roleHex(pair.text, pair.textMode ?? mode),
                       roleHex(pair.on, mode),
                     );
                     const passes = ratio >= contrastMinimums[pair.minimum];
@@ -132,7 +129,7 @@ export default function StyleGuidePage() {
                           className={`${mode} inline-flex items-center gap-2 rounded-small px-2 py-1`}
                           style={{
                             background: `var(--color-${pair.on})`,
-                            color: `var(--color-${pair.text})`,
+                            color: roleHex(pair.text, pair.textMode ?? mode),
                           }}
                         >
                           <span className="font-semibold">Aa</span>

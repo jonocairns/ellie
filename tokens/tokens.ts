@@ -121,6 +121,14 @@ export const colorRoles = {
    */
   "brand-accent": { light: "orange-500", dark: "cream-50" },
   "brand-accent-foreground": { light: "cream-50", dark: "green-600" },
+  /**
+   * A panel that stands apart from the page: darker than the page in
+   * light mode, lighter in dark mode (Ellie's About this site nav, 11 Dec
+   * 2026). Its contents use the dark-mode colours in both modes (the
+   * `dark` class on them), so text on it is always light. Dark mode uses
+   * green-750, not the lighter green-700, so orange text passes on it.
+   */
+  "surface-contrast": { light: "green-900", dark: "green-750" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
@@ -140,11 +148,6 @@ export const componentColors = {
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
-  /**
-   * "ABOUT THIS SITE" under the logo in that section: the same orange as
-   * "earle", so the logo barely changes between modes (Ellie, 11 Dec 2026).
-   */
-  "logo-tagline": "accent",
   /** The band at the bottom of every page (live site: a pale grey band). */
   footer: "surface-subtle",
   "footer-foreground": "muted-foreground",
@@ -165,6 +168,11 @@ export const componentColors = {
   /** The small hover label ("Switch to dark mode"). */
   tooltip: "foreground",
   "tooltip-foreground": "background",
+  /**
+   * The About this site navigation: a sidebar on tablet and desktop, a
+   * bar with a drop-down menu on phones (Ellie, 11 Dec 2026).
+   */
+  "section-nav": "surface-contrast",
 } as const satisfies Record<string, ColorRole>;
 
 /** Component sizes in px. Used as `w-<name>` classes. */
@@ -186,11 +194,14 @@ export const componentSizes = {
  * bold), "ui" 3 (icons, focus outlines, button edges). A unit test fails
  * the build if any pairing drops below its minimum in either mode, and the
  * design system shows every ratio.
+ * `textMode: "dark"` is for text on `surface-contrast`, which always uses
+ * its dark-mode colour (the panel's contents are in dark mode).
  */
 export const contrastPairs: ReadonlyArray<{
   text: ColorRole;
   on: ColorRole;
   minimum: "text" | "large-text" | "ui";
+  textMode?: "dark";
 }> = [
   { text: "foreground", on: "background", minimum: "text" },
   { text: "foreground", on: "surface", minimum: "text" },
@@ -219,6 +230,17 @@ export const contrastPairs: ReadonlyArray<{
   { text: "brand-accent-foreground", on: "brand-accent", minimum: "ui" },
   { text: "brand-accent", on: "background", minimum: "ui" },
   { text: "action", on: "background", minimum: "ui" },
+  /** The About this site nav: current page, other items, current section, orange line and icons. */
+  { text: "foreground", on: "surface-contrast", minimum: "text", textMode: "dark" },
+  {
+    text: "muted-foreground",
+    on: "surface-contrast",
+    minimum: "text",
+    textMode: "dark",
+  },
+  { text: "accent-strong", on: "surface-contrast", minimum: "text", textMode: "dark" },
+  { text: "accent", on: "surface-contrast", minimum: "ui", textMode: "dark" },
+  { text: "ring", on: "surface-contrast", minimum: "ui", textMode: "dark" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -365,19 +387,6 @@ export const typeScale = {
     font: "body",
     weight: "semibold",
     tracking: "wide",
-    uppercase: true,
-  },
-  /**
-   * Small capitals matching "ABOUT THIS SITE" in the About this site logo
-   * (Ellie, 11 Dec 2026), for "BACK TO PORTFOLIO" beside it. Line height 1
-   * so it lines up with the logo's tagline.
-   */
-  tagline: {
-    size: { phone: 12, tablet: 12, desktop: 15 },
-    lineHeight: 1,
-    font: "body",
-    weight: "medium",
-    tracking: "normal",
     uppercase: true,
   },
 } as const satisfies Record<string, TypeStep>;

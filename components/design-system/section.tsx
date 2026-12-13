@@ -2,29 +2,18 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
- * Top of a design system page: the title and a short intro. Sub-pages
- * name the design system above the title as a link back to its overview.
+ * Top of a design system page: the title and a short intro. (The way
+ * back to the overview is "About this site" in the header.)
  */
 export function PageHeader({
   title,
-  parent = true,
   children,
 }: {
   title: string;
-  /** Show the "Design system" link back to the overview. */
-  parent?: boolean;
   children: ReactNode;
 }) {
   return (
     <header className="grid max-w-content gap-4 pb-6">
-      {parent ? (
-        <Link
-          className="type-eyebrow justify-self-start rounded-small text-eyebrow underline-offset-4 hover:underline"
-          href="/design-system"
-        >
-          Design system
-        </Link>
-      ) : null}
       <h1 className="type-display">{title}</h1>
       <p className="type-body-large text-muted-foreground">{children}</p>
     </header>
@@ -44,9 +33,13 @@ export function Section({
   children?: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="grid gap-6 border-border border-t py-12">
+    <section
+      aria-labelledby={`${id}-title`}
+      className="grid scroll-mt-24 gap-6 border-border border-t py-12 first-of-type:border-t-0 tablet:scroll-mt-20"
+      id={id}
+    >
       <div className="grid max-w-content gap-2">
-        <h2 className="type-heading-2" id={id}>
+        <h2 className="type-heading-2" id={`${id}-title`}>
           {title}
         </h2>
         <p className="type-body text-muted-foreground">{intro}</p>

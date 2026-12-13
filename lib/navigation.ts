@@ -45,10 +45,48 @@ export function isInSection(path: string, href: string): boolean {
 
 /**
  * The "About this site" section (the design system pages; Ellie, 11 Dec
- * 2026). Its header has "Back to portfolio" instead of the main navigation, and
- * its own logo.
+ * 2026). Its header shows the section's name (a link to its overview)
+ * instead of the main navigation. Its own nav lists each page with the
+ * page's sections under it (jump links), then "Back to portfolio":
+ * a sidebar on tablet and desktop, a drop-down menu on phones. Section
+ * labels are short so every item fits on one line; `id` is the section's
+ * id on its page. The accessibility statement joins it once it's written.
  */
 export const aboutSiteHref = "/design-system";
+export const aboutSiteLabel = "About this site";
+
+export type AboutSitePage = {
+  label: string;
+  href: string;
+  sections: { label: string; id: string }[];
+};
+
+export const aboutSiteNavigation: AboutSitePage[] = [
+  {
+    label: "Style guide",
+    href: "/design-system/style-guide",
+    sections: [
+      { label: "Colour", id: "colour" },
+      { label: "Contrast", id: "contrast" },
+      { label: "Type", id: "type" },
+      { label: "Spacing", id: "spacing" },
+      { label: "Corners", id: "radius" },
+      { label: "Shadows", id: "shadow" },
+      { label: "Layout", id: "layout" },
+      { label: "Motion", id: "motion" },
+    ],
+  },
+  {
+    label: "Component library",
+    href: "/design-system/components",
+    sections: [
+      { label: "Atoms", id: "atoms" },
+      { label: "Molecules", id: "molecules" },
+      { label: "Organisms", id: "organisms" },
+      { label: "Templates", id: "templates" },
+    ],
+  },
+];
 
 export function isAboutSite(path: string): boolean {
   return isInSection(path, aboutSiteHref);
