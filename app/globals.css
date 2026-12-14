@@ -181,21 +181,25 @@
 
   /*
    * Press (motion pattern `press`, Ellie 14 Dec 2026): things with an
-   * outline (contact buttons, clickable cards) shrink a little while
-   * pressed. The shrink is quick; colours and shadows fade at
-   * --press-fade (fast by default; `press-shrink-slow` for the outlined
-   * contact buttons, which fade to filled over the base duration).
+   * outline (contact buttons, clickable cards) and the floating back to
+   * top button shrink a little while pressed, and their shadow sinks.
+   * Pressing snaps down at once, so even a quick click shows it; letting
+   * go eases back over the press duration. Colours, shadows and opacity
+   * fade at --press-fade (fast by default; `press-shrink-slow` for the
+   * outlined contact buttons, which fade to filled over the base
+   * duration).
    */
   .press-shrink {
     --press-fade: var(--motion-duration-fast);
-    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-property:
+      color, background-color, border-color, box-shadow, opacity, transform;
     transition-duration:
       var(--press-fade), var(--press-fade), var(--press-fade), var(--press-fade),
-      var(--motion-press-duration);
+      var(--press-fade), var(--motion-press-duration);
     transition-timing-function:
       var(--motion-easing-in-out), var(--motion-easing-in-out),
       var(--motion-easing-in-out), var(--motion-easing-in-out),
-      var(--motion-press-easing);
+      var(--motion-easing-in-out), var(--motion-press-easing);
   }
 
   .press-shrink-slow {
@@ -205,6 +209,7 @@
   .press-shrink:active,
   .press-shrink[data-demo="pressed"] {
     transform: scale(var(--motion-press-scale));
+    transition-duration: 0s;
   }
 
   [data-reveal] {
@@ -273,6 +278,39 @@
 
   /* Opening: slides at once; the fade waits until fade-start. */
   [data-dropdown][data-open] {
+    transition-duration:
+      var(--motion-dropdown-duration),
+      calc(var(--motion-dropdown-duration) * (1 - var(--motion-dropdown-fade-start)));
+    transition-delay:
+      0s, calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
+  }
+
+  /*
+   * Expanding list (dropdown motion pattern, Ellie 14 Dec 2026): a list
+   * that opens and closes in place, pushing what's below it, e.g. a
+   * page's sections in the About this site nav. Add data-open when it's
+   * open. Opening, it grows at once and fades in from fade-start;
+   * closing, it fades quickly while it shrinks.
+   */
+  .expand-rows {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition-property: grid-template-rows, opacity;
+    transition-duration:
+      var(--motion-dropdown-duration),
+      calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
+    transition-timing-function: var(--motion-dropdown-easing);
+  }
+
+  .expand-rows > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .expand-rows[data-open] {
+    grid-template-rows: 1fr;
+    opacity: 1;
     transition-duration:
       var(--motion-dropdown-duration),
       calc(var(--motion-dropdown-duration) * (1 - var(--motion-dropdown-fade-start)));
@@ -418,10 +456,13 @@
     transition: opacity var(--motion-duration-fast) var(--motion-easing-in-out);
   }
 
-  @media (hover: hover) {
+  /* Hover labels: desktop width with a mouse only, after a short wait
+     (Ellie, 14 Dec 2026: was the fast duration, now base). */
+  /* biome-ignore lint/correctness/noUnknownFunction: Tailwind's theme() reads the desktop breakpoint token. */
+  @media (hover: hover) and (min-width: theme("screens.desktop")) {
     .group:hover .tooltip {
       opacity: 1;
-      transition-delay: var(--motion-duration-fast);
+      transition-delay: var(--motion-duration-base);
     }
   }
 

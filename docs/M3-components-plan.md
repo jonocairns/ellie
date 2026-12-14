@@ -88,6 +88,12 @@ built only from tokens.
 
 ## Still open (ask Ellie when relevant)
 
+- **Component library state tables** (Ellie, 14 Dec 2026): the buttons
+  table feels chunky and scrolls sideways. Options suggested: one
+  interactive example per variant with a state picker; a compact grid
+  with states as small labelled tiles; or collapse each variant to rest
+  only with an "all states" toggle. Decide before the testimonial demo.
+
 - **Layout grid column tint in dark mode:** the orange tint on the style
   guide's grid drawings reads a bit brown on dark green. Not yet discussed.
 - **Layout grid values** (4/8/12 columns, gaps 16/24/24px) are Claude's
@@ -552,6 +558,33 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   a faint `card-pressed-outline` (→ `surface-subtle`) edge while pressed.
 - Both are under Molecules on `/design-system/components`. The trial
   playgrounds were local only and are deleted.
+
+### 14 Dec 2026: Ellie's review of pull request #13
+
+- **Back to top** shrinks to 95% and sinks to the `pressed` shadow when
+  pressed, in both modes. Pressing now snaps down at once (it used to
+  fade over 200ms, so a quick click never showed it) and eases back on
+  release; this applies to everything with `press-shrink`.
+- **Pages open at the very top:** `ArriveAtTop` now runs on every page
+  (it was About this site only); Next.js stopped a header's height
+  short. The browser's back and forward buttons still return to where
+  you were.
+- **Tooltips:** hover labels only at desktop width with a mouse, after
+  the base duration (400ms, was 200ms; the light/dark switch label too).
+  Below desktop (or on any touch screen) holding a contact button for
+  400ms shows its label, and letting go after a hold doesn't follow the
+  link. Links always act on release (browser behaviour). Tablet and
+  phone previews added to the contact buttons demo.
+- **"Type" is now "Typography"** (style guide heading and nav). The
+  link address stays `#type` so old links work.
+- **About this site phone menu:** pages in the sidebar's fixed order
+  (style guide, then component library); each page's section list opens
+  and closes with the dropdown motion pattern (new `expand-rows` class),
+  in the sidebar too. After choosing another page the menu stays open
+  for the switch, then closes. The bar always shows the orange line.
+- **Flagged for later (Ellie):** the button states table in the
+  component library feels chunky and scrolls sideways on smaller
+  screens. Suggestions sent; not changed.
 
 ## Content reminders (for the content pass, M5)
 

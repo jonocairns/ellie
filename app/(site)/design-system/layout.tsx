@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/footer/site-footer";
 import { AboutSiteNav } from "@/components/nav/about-site-nav";
-import { ArriveAtTop } from "@/components/nav/arrive-at-top";
 
 /**
  * Every About this site page: the section's own navigation (a bar with a
@@ -13,7 +12,6 @@ import { ArriveAtTop } from "@/components/nav/arrive-at-top";
 export default function AboutSiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col tablet:flex-row">
-      <ArriveAtTop />
       <AboutSiteNav />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex-1">{children}</div>

@@ -72,7 +72,7 @@ export const aboutSiteNavigation: AboutSitePage[] = [
     href: "/design-system/style-guide",
     sections: [
       { label: "Colour and contrast", id: "colour" },
-      { label: "Type", id: "type" },
+      { label: "Typography", id: "type" },
       { label: "Space and layout", id: "space" },
       { label: "Corners and shadows", id: "shape" },
       { label: "Motion", id: "motion" },

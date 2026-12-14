@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/footer/back-to-top";
 import { OutsideAboutSite } from "@/components/footer/outside-about-site";
 import { SiteFooter } from "@/components/footer/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ArriveAtTop } from "@/components/nav/arrive-at-top";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       >
         Skip to main content
       </a>
+      <ArriveAtTop />
       <SiteHeader />
       {/* A flex column, so a layout inside can fill the height (About
           this site's sidebar reaches the bottom of the screen). */}

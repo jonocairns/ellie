@@ -87,7 +87,11 @@ const buttonVariants = cva(
       // Filled buttons lift on hover and press down on click or tap;
       // quiet ones have no edge to lift, and change colour at once (the
       // nav's menu icon turns orange the moment it becomes a cross).
-      { variant: ["primary", "action"], class: "transition duration-fast" },
+      {
+        variant: ["primary", "action"],
+        floating: false,
+        class: "transition duration-fast",
+      },
       {
         variant: ["primary", "action"],
         floating: false,
@@ -97,7 +101,9 @@ const buttonVariants = cva(
       {
         variant: ["primary", "action"],
         floating: true,
-        class: "shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
+        // Floating buttons also shrink a little while pressed (Ellie, 14 Dec 2026).
+        class:
+          "press-shrink shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
       },
       {
         variant: ["primary", "action"],

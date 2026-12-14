@@ -674,8 +674,10 @@ export const motion = {
     "mode-switch": { duration: 150, easing: "out", pause: 40, fade: 200 },
     /**
      * Press (Ellie, 14 Dec 2026): things with an outline (the contact
-     * buttons and clickable cards) shrink to 95% while pressed, quickly,
-     * on top of the pressed shadow. Used with the `press-shrink` class.
+     * buttons and clickable cards) and the floating back to top button
+     * shrink to 95% while pressed, on top of the pressed shadow. They snap
+     * down at once and ease back over `duration` when let go. Used with
+     * the `press-shrink` class.
      */
     press: { scale: 0.95, duration: 200, easing: "out" },
   },

@@ -6,7 +6,7 @@ import { Button, type ButtonProps } from "@/components/button/button";
 import { EmailIcon } from "@/components/icons/email-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PhoneIcon } from "@/components/icons/phone-icon";
-import { motion } from "@/tokens/tokens";
+import { breakpoints, motion } from "@/tokens/tokens";
 
 export type ContactDetails = {
   email: string;
@@ -16,10 +16,11 @@ export type ContactDetails = {
 };
 
 /**
- * Shows the tooltip while a finger holds the button (touch screens have no
- * hover). After a hold, lifting the finger doesn't follow the link, so
- * people can read the details without being sent to the phone or email
- * app.
+ * Below desktop width, or on any touch screen, there's no hover label:
+ * holding the button (finger or mouse) for a moment shows it instead.
+ * After a hold, letting go doesn't follow the link, so people can read
+ * the details without being sent to the phone or email app. A normal
+ * tap or click follows the link when it's let go, as links always do.
  */
 function useLongPress() {
   const [open, setOpen] = useState(false);
@@ -35,7 +36,10 @@ function useLongPress() {
     "data-tooltip-open": open || undefined,
     onPointerDown: (event: PointerEvent) => {
       held.current = false;
-      if (event.pointerType !== "touch") return;
+      const desktop = window.matchMedia(
+        `(min-width: ${breakpoints.desktop}px)`,
+      ).matches;
+      if (event.pointerType !== "touch" && desktop) return;
       timer.current = setTimeout(() => {
         held.current = true;
         setOpen(true);
@@ -99,9 +103,9 @@ function ContactButton({
 
 /**
  * LinkedIn, phone and email as outlined buttons, for the contact band
- * (`bg-contact-band`; Ellie, 14 Dec 2026). Hovering one (mouse only)
- * shows its details in a small label after a short delay; on touch
- * screens, holding it does the same.
+ * (`bg-contact-band`; Ellie, 14 Dec 2026). On desktop, hovering one
+ * shows its details in a small label after a short delay; on tablet and
+ * phone (and any touch screen), holding it does the same.
  */
 export function ContactButtons({
   details,
