@@ -482,6 +482,46 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   already there). The overview page is gone; `/design-system` redirects
   to the style guide.
 
+### 14 Dec 2026: M3 part 5, contact buttons and nav tidy-up
+
+- **Email and phone icons** from Ellie (`assets/icons/email.svg`,
+  `phone.svg`; `components/icons/email-icon.tsx`, `phone-icon.tsx`). Each
+  is centred in a square box so it sizes like the LinkedIn icon.
+- **Live site contact icons:** 50px orange outline circles (2px) that fill
+  on hover. Desktop: a row beside "View CV" across the right half;
+  tablet: a row just after it (on the live site the row overlaps the next
+  section, a bug); phone: a row under it, spread full width.
+- **Nav icon button folded in:** `NavIconButton` is gone; the nav menu
+  buttons are `Button variant="quiet" size="large"` (40px round). Quiet
+  buttons no longer transition colour. Screenshots before and after are
+  pixel-identical.
+- **Outlined trial** (Ellie, from a local playground, nothing in the
+  library changed yet): `action` colour (orange in light mode, white in
+  dark), 2px outline, fades to filled over `duration.base` (400ms),
+  shown on the dark green band (`surface-contrast`) as in her Figma,
+  where it should sit on the page. Hover lift and press shadows are on
+  but barely show on dark green (black shadows on a dark surface);
+  stronger lift and a 95% press shrink were added to the playground for
+  her to try. Open: outline thickness has no token (all borders are 1px).
+
+### 14 Dec 2026: Ellie's round 2 on contact buttons and cards
+
+- **Contact buttons (still in the playground):** light mode sits on the
+  logo green (green-600, `primary` in light mode) with lighter orange
+  (orange-400) buttons: outline at rest, filled on hover and press with
+  a green-600 icon (4.54:1 both ways). Dark mode as before (white on the
+  dark green band). Both the strong lift (`high` shadow) and a 95%
+  shrink on press. To build: a 2px border width, a press scale and a
+  band colour that is green-600 in light mode and green-750 in dark mode
+  have no tokens yet; plus an outlined Button variant.
+- **Cards (playground option D):** C's frosted glass, A's shadows (`low`
+  at rest, `high` on hover, `pressed` on click), and a faint outline
+  only while pressed (outline colour being chosen: `surface-subtle`,
+  `muted` or `border`). Glass shows only over something colourful.
+- **About this site headings:** section titles (e.g. "Colour and
+  contrast") use the heading-1 style; sub-section titles (e.g. "Colour")
+  are orange eyebrow capitals. Done in `components/design-system/section.tsx`.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at
