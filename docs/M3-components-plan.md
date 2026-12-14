@@ -522,6 +522,37 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   contrast") use the heading-1 style; sub-section titles (e.g. "Colour")
   are orange eyebrow capitals. Done in `components/design-system/section.tsx`.
 
+### 14 Dec 2026: contact buttons and work card built (Ellie's round 3)
+
+- **Border width tokens:** `borderWidth.thin` (1px, the plain `border`
+  class: every existing divider and edge, no visible change) and
+  `strong` (2px, the contact buttons' ring). No other widths exist.
+- **Press shrink:** motion pattern `press` (95%, 200ms, out) and the
+  `press-shrink` class, on things with an outline: the contact buttons
+  and clickable cards (Ellie's choice; other buttons don't shrink).
+- **Band colour:** role `surface-band` (green-600 light, green-750
+  dark), component token `contact-band`. Its buttons use new roles
+  `band-action` (orange-400 / white) and `band-action-foreground`
+  (green-600). Unlike `surface-contrast`, the band's contents keep their
+  own mode (the buttons differ by mode). Contrast tested.
+- **Outline button variant** (`components/button/button.tsx`): only for
+  the contact buttons. 2px ring, fades to filled over 400ms on hover,
+  focus and press, `high` shadow on hover, `pressed` and shrink on click,
+  no state layer.
+- **Contact buttons** (`components/contact/contact-buttons.tsx`): LinkedIn,
+  phone, email links. Hovering (mouse only) shows the details in the
+  existing tooltip after its 200ms delay; on touch screens, holding for
+  400ms (`duration.base`) shows it, and lifting the finger then doesn't
+  follow the link. Details are in the library demo for now; the real
+  band needs them in site settings (needs a phone field: a change to
+  `keystatic.config.ts`, ask Ellie; the email and LinkedIn there are old
+  placeholders).
+- **Work card** (`components/card/work-card.tsx`): whole card is one
+  link; glass, `low` shadow lifting to `high`, pressed shadow, shrink and
+  a faint `card-pressed-outline` (→ `surface-subtle`) edge while pressed.
+- Both are under Molecules on `/design-system/components`. The trial
+  playgrounds were local only and are deleted.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at

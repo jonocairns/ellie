@@ -5,6 +5,7 @@
  * fails if app/tokens.css is out of date.
  */
 import {
+  borderWidth,
   breakpoints,
   colorRoles,
   componentColors,
@@ -188,6 +189,10 @@ export function buildTokensCss(): string {
       `space-${k}`,
       rem(v),
     ]),
+    ...Object.entries(borderWidth).map(([k, v]): [string, string] => [
+      `border-${k}`,
+      `${v}px`,
+    ]),
     ...Object.entries(radius).map(([k, v]): [string, string] => [
       `radius-${k}`,
       k === "round" ? `${v}px` : rem(v),
@@ -248,6 +253,9 @@ export function buildTokensCss(): string {
     ["motion-rise-duration", `${patterns.rise.duration}ms`],
     ["motion-rise-easing", easing(patterns.rise.easing)],
     ["motion-rise-distance", rem(patterns.rise.distance)],
+    ["motion-press-scale", patterns.press.scale],
+    ["motion-press-duration", `${patterns.press.duration}ms`],
+    ["motion-press-easing", easing(patterns.press.easing)],
   ];
 
   const atBreakpoint = (name: "tablet" | "desktop") =>

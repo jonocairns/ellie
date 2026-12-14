@@ -179,6 +179,34 @@
     opacity: var(--opacity-action-rest);
   }
 
+  /*
+   * Press (motion pattern `press`, Ellie 14 Dec 2026): things with an
+   * outline (contact buttons, clickable cards) shrink a little while
+   * pressed. The shrink is quick; colours and shadows fade at
+   * --press-fade (fast by default; `press-shrink-slow` for the outlined
+   * contact buttons, which fade to filled over the base duration).
+   */
+  .press-shrink {
+    --press-fade: var(--motion-duration-fast);
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration:
+      var(--press-fade), var(--press-fade), var(--press-fade), var(--press-fade),
+      var(--motion-press-duration);
+    transition-timing-function:
+      var(--motion-easing-in-out), var(--motion-easing-in-out),
+      var(--motion-easing-in-out), var(--motion-easing-in-out),
+      var(--motion-press-easing);
+  }
+
+  .press-shrink-slow {
+    --press-fade: var(--motion-duration-base);
+  }
+
+  .press-shrink:active,
+  .press-shrink[data-demo="pressed"] {
+    transform: scale(var(--motion-press-scale));
+  }
+
   [data-reveal] {
     transition-property: opacity, transform;
     transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
@@ -397,9 +425,23 @@
     }
   }
 
+  /* Buttons whose tooltip shows on a long press: no text selection or
+     phone link menu getting in the way. */
+  .hold-for-tooltip {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  /* Touch screens: shown while a finger holds the button (useLongPress). */
   .group:focus-visible .tooltip,
+  .group[data-tooltip-open] .tooltip,
   .group[data-demo] .tooltip {
     opacity: 1;
+  }
+
+  /* Frozen demos with several buttons show one label only. */
+  .group[data-demo][data-tooltip-hidden] .tooltip {
+    opacity: 0;
   }
 
   /* Hidden again straight after a click, until the pointer leaves. */

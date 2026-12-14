@@ -2,6 +2,7 @@ import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
 
 import {
+  borderWidth,
   breakpoints,
   colorRoles,
   componentColors,
@@ -55,6 +56,13 @@ const config = {
         Object.keys(iconSize).map((key) => [`icon-${key}`, `var(--icon-size-${key})`]),
       ),
       full: "100%",
+    },
+    // `border` (and `border-t`, `border-b`...) is the thin token; `border-strong`
+    // the 2px one. No other widths exist.
+    borderWidth: {
+      DEFAULT: "var(--border-thin)",
+      "0": "0",
+      ...fromKeys(Object.keys(borderWidth), (key) => `var(--border-${key})`),
     },
     borderRadius: fromKeys(Object.keys(radius), (key) => `var(--radius-${key})`),
     boxShadow: {

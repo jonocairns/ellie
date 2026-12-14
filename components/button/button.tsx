@@ -14,6 +14,12 @@ import { cn } from "@/lib/utils";
  * - `action`: an icon-only button filled with `action` (orange in light
  *   mode; white in dark, 80% at rest), e.g. play and back to top. Needs an
  *   aria-label.
+ * - `outline`: the contact buttons on the contact band (Ellie, 14 Dec
+ *   2026): a `strong`-width ring in `contact-button` (lighter orange in light mode,
+ *   white in dark) that fades to filled over the base duration on hover,
+ *   focus and press, lifts with the `high` shadow and shrinks a little
+ *   while pressed (`press` motion pattern). Only for the contact band;
+ *   no state layer (the fill is the hover). Needs an aria-label.
  * - `quiet`: no fill; takes the colour of the text around it, e.g.
  *   "View case study" (small) and the nav's round menu buttons (large, spacing 10 square).
  *
@@ -38,6 +44,14 @@ const buttonVariants = cva(
         primary:
           "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
         action: "action-rest rounded-round bg-action text-action-foreground",
+        outline: [
+          "press-shrink press-shrink-slow rounded-round border-strong border-contact-button bg-transparent text-contact-button after:hidden",
+          "hover:bg-contact-button hover:text-contact-button-foreground hover:shadow-high",
+          "focus-visible:bg-contact-button focus-visible:text-contact-button-foreground focus-visible:ring-offset-contact-band",
+          "active:bg-contact-button active:text-contact-button-foreground active:shadow-pressed",
+          "data-[demo]:bg-contact-button data-[demo]:text-contact-button-foreground",
+          "data-[demo=hover]:shadow-high data-[demo=pressed]:shadow-pressed data-[demo=focus]:ring-offset-contact-band",
+        ],
         quiet: "state-layer-quiet rounded-round",
       },
       size: {
@@ -58,6 +72,11 @@ const buttonVariants = cva(
       { variant: "action", size: "small", class: "px-4 py-2 [&_svg]:size-icon-small" },
       {
         variant: "action",
+        size: "large",
+        class: "size-action-large [&_svg]:size-icon-medium",
+      },
+      {
+        variant: "outline",
         size: "large",
         class: "size-action-large [&_svg]:size-icon-medium",
       },

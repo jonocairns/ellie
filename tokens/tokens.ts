@@ -129,6 +129,21 @@ export const colorRoles = {
    * green-750, not the lighter green-700, so orange text passes on it.
    */
   "surface-contrast": { light: "green-900", dark: "green-750" },
+  /**
+   * A full-width band that sets a section apart, e.g. Contact (Ellie,
+   * 14 Dec 2026): the logo green in light mode, the same dark green as
+   * `surface-contrast` in dark mode. Unlike `surface-contrast`, its
+   * contents keep their own mode's colours (the buttons on it differ by
+   * mode), so things on it use the `band-*` roles.
+   */
+  "surface-band": { light: "green-600", dark: "green-750" },
+  /**
+   * Outlined buttons on the band (Ellie, 14 Dec 2026): the lighter orange
+   * in light mode, white in dark mode. Filled on hover, with the logo
+   * green icon (`band-action-foreground`).
+   */
+  "band-action": { light: "orange-400", dark: "cream-50" },
+  "band-action-foreground": { light: "green-600", dark: "green-600" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
@@ -166,6 +181,18 @@ export const componentColors = {
    * bar with a drop-down menu on phones (Ellie, 11 Dec 2026).
    */
   "section-nav": "surface-contrast",
+  /**
+   * The contact band and its outlined buttons (LinkedIn, phone, email;
+   * Ellie, 14 Dec 2026).
+   */
+  "contact-band": "surface-band",
+  "contact-button": "band-action",
+  "contact-button-foreground": "band-action-foreground",
+  /**
+   * Clickable cards: the faint edge that appears only while a card is
+   * pressed, to set it apart from the page (Ellie, 14 Dec 2026).
+   */
+  "card-pressed-outline": "surface-subtle",
 } as const satisfies Record<string, ColorRole>;
 
 /** Component sizes in px. Used as `w-<name>` classes. */
@@ -237,6 +264,10 @@ export const contrastPairs: ReadonlyArray<{
   { text: "accent-strong", on: "surface-contrast", minimum: "text", textMode: "dark" },
   { text: "accent", on: "surface-contrast", minimum: "ui", textMode: "dark" },
   { text: "ring", on: "surface-contrast", minimum: "ui", textMode: "dark" },
+  /** The contact band: outlined buttons at rest, their icon when filled, and the focus ring. */
+  { text: "band-action", on: "surface-band", minimum: "ui" },
+  { text: "band-action-foreground", on: "band-action", minimum: "ui" },
+  { text: "ring", on: "surface-band", minimum: "ui" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -494,6 +525,17 @@ export const glass = {
   blur: 16,
 } as const;
 
+/**
+ * Border widths in px (Ellie, 14 Dec 2026). `thin` is every divider and
+ * edge on the site (the plain `border` class); `strong` is the outline of
+ * the outlined contact buttons. Kept in px, not rem: hairlines stay
+ * crisp whatever the visitor's text size.
+ */
+export const borderWidth = {
+  thin: 1,
+  strong: 2,
+} as const;
+
 /** Corner radius in px. `round` makes circles and pill shapes. */
 export const radius = {
   none: 0,
@@ -630,5 +672,11 @@ export const motion = {
      * included, cross-fades to the other colours (`fade`).
      */
     "mode-switch": { duration: 150, easing: "out", pause: 40, fade: 200 },
+    /**
+     * Press (Ellie, 14 Dec 2026): things with an outline (the contact
+     * buttons and clickable cards) shrink to 95% while pressed, quickly,
+     * on top of the pressed shadow. Used with the `press-shrink` class.
+     */
+    press: { scale: 0.95, duration: 200, easing: "out" },
   },
 } as const;

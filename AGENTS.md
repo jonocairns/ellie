@@ -410,6 +410,13 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
+- (14 Dec 2026, M3) `cn()` (tailwind-merge) drops the earlier of two
+  classes it thinks clash, and it doesn't know our token names: it read
+  `border-strong` (a width) as a colour and silently dropped it beside
+  `border-contact-button`. `lib/utils.ts` now tells it the border widths;
+  add any new token-named class group there if a class mysteriously
+  vanishes.
+
 ## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
