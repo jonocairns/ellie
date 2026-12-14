@@ -25,6 +25,8 @@ const examples: {
   {
     name: "Action, small",
     props: { variant: "action", size: "small", "aria-label": "Play" },
+    // The play buttons' own colours: white in dark mode, 90% at rest.
+    className: "action-rest bg-replay-button text-replay-button-foreground",
     children: <PlayIcon />,
   },
   {

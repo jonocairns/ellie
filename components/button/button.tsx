@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
  *   `accent-strong` (the darker orange), because light text on the
  *   lighter `action` orange fails contrast (M2 rule).
  * - `action`: an icon-only button filled with `action` (orange in light
- *   mode; white in dark, slightly see-through at rest), e.g. play and back
- *   to top. Needs an aria-label.
+ *   mode, sage in dark), e.g. back to top and play (the play buttons
+ *   take the `replay-button` colours instead). Needs an aria-label.
  * - `quiet`: no fill; takes the colour of the text around it, e.g. the
  *   nav's menu button.
  *
@@ -36,7 +36,7 @@ const buttonVariants = cva(
       variant: {
         primary:
           "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
-        action: "action-rest rounded-round bg-action text-action-foreground",
+        action: "rounded-round bg-action text-action-foreground",
         quiet: "rounded-round",
       },
       size: {

@@ -171,9 +171,9 @@
   }
 
   /*
-   * Icon-only action buttons (components/button) rest at the
-   * action-rest opacity: solid in light mode, slightly see-through in dark
-   * mode. Solid on hover, keyboard focus and click.
+   * The play buttons (motion demo) rest at the action-rest opacity: solid
+   * in light mode, slightly see-through in dark mode. Solid on hover,
+   * keyboard focus and click.
    */
   .action-rest:not(:hover, :focus-visible, :active, [data-demo]) {
     opacity: var(--opacity-action-rest);
