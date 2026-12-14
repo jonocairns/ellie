@@ -412,6 +412,31 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
 - **Still open:** contact icons (A filled or B outline), dark-mode hover
   on quiet buttons, switch size, sidebar option.
 
+### 14 Dec 2026: Ellie's decisions, round 2 (supersedes round 1 where they differ)
+
+- **All action buttons** (back to top and play): white with a dark
+  green icon in dark mode, 80% at rest (`modeOpacity.action-rest`), solid
+  on hover, focus and press. `action` now equals the knob's old
+  `brand-accent`, so `brand-accent` and the short-lived `replay-button`
+  tokens were removed; the knob uses `action`.
+- **Back to top: 46px** (14px arrow + 16px padding, existing tokens). A
+  20px arrow would need a new size token; shown to Ellie, her call.
+- **Pressed state** (new shadow token `pressed`, Ellie's rule): anything
+  clickable with a shadow pulls the shadow in closer and darker on click
+  or tap. Done for filled buttons, the switch knob and the design system
+  link tiles; a "Pressed" column is in every state demo
+  (`data-demo="pressed"`).
+- **Sidebar, option C:** only the open page lists its sections (also in
+  the phone menu); the style guide is grouped into five sections (Colour
+  and contrast, Type, Space and layout, Corners and shadows, Motion), the
+  old sections now sub-sections with their old anchors. Nothing scrolls
+  at 1280×720; the pinned "Back to portfolio" and fade stay for safety.
+- **Switch:** stays 44px.
+- **Contact icons:** option A (filled action buttons, no new style);
+  Ellie will supply a LinkedIn icon.
+- **Still open:** dark-mode hover on quiet buttons (screenshot sent),
+  14 vs 20px back-to-top arrow.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at

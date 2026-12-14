@@ -97,13 +97,15 @@ export const colorRoles = {
   "accent-strong": { light: "orange-700", dark: "orange-400" },
   "accent-strong-foreground": { light: "cream-200", dark: "green-950" },
   /**
-   * Icon-only action buttons, e.g. back to top (Ellie, 3 Dec 2026). The
-   * icon passes 3:1 in both modes, but white *text* on the light-mode
-   * orange would not pass 4.5:1, so use this for icon buttons only;
-   * buttons with words use `accent-strong`.
+   * Icon-only action buttons: back to top, the play buttons on
+   * /design-system and the light/dark switch's knob. Orange with a white
+   * icon in light mode; white with a dark green icon in dark mode (Ellie,
+   * 11 and 14 Dec 2026). The icon passes 3:1 in both modes, but white
+   * *text* on the light-mode orange would not pass 4.5:1, so use this for
+   * icon buttons only; buttons with words use `accent-strong`.
    */
-  action: { light: "orange-500", dark: "sage-500" },
-  "action-foreground": { light: "cream-50", dark: "cream-50" },
+  action: { light: "orange-500", dark: "cream-50" },
+  "action-foreground": { light: "cream-50", dark: "green-600" },
   /**
    * The first word of the logo and the favicon (Ellie's logo files, 4 Dec
    * 2026: dark green in light mode, white in dark mode).
@@ -122,13 +124,6 @@ export const colorRoles = {
    * green-750, not the lighter green-700, so orange text passes on it.
    */
   "surface-contrast": { light: "green-900", dark: "green-750" },
-  /**
-   * Orange in light mode, white in dark mode, with a white icon in light
-   * mode and a dark green one in dark mode (Ellie's files, 11 Dec 2026):
-   * the light/dark switch's knob and the play buttons on /design-system.
-   */
-  "brand-accent": { light: "orange-500", dark: "cream-50" },
-  "brand-accent-foreground": { light: "cream-50", dark: "green-600" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
@@ -155,15 +150,8 @@ export const componentColors = {
    * The light/dark switch (Ellie's design, 11 Dec 2026): a knob carrying a
    * sun or moon, on a faint track in the text colour.
    */
-  "mode-switch-thumb": "brand-accent",
-  "mode-switch-thumb-foreground": "brand-accent-foreground",
-  /**
-   * The play buttons on /design-system (Ellie, 14 Dec 2026): small action
-   * buttons, but white in dark mode like the switch knob, and slightly
-   * see-through at rest (`action-rest` opacity).
-   */
-  "replay-button": "brand-accent",
-  "replay-button-foreground": "brand-accent-foreground",
+  "mode-switch-thumb": "action",
+  "mode-switch-thumb-foreground": "action-foreground",
   "mode-switch-track": "foreground",
   /** The small hover label ("Switch to dark mode"). */
   tooltip: "foreground",
@@ -228,8 +216,6 @@ export const contrastPairs: ReadonlyArray<{
   { text: "action-foreground", on: "action", minimum: "ui" },
   /** The light/dark switch: its icon on the knob, and the knob on the page. */
   { text: "action", on: "background", minimum: "ui" },
-  { text: "brand-accent-foreground", on: "brand-accent", minimum: "ui" },
-  { text: "brand-accent", on: "background", minimum: "ui" },
   /** The About this site nav: current page, other items, current section, orange line and icons. */
   { text: "foreground", on: "surface-contrast", minimum: "text", textMode: "dark" },
   {
@@ -445,11 +431,11 @@ export const opacity = {
  */
 export const modeOpacity = {
   /**
-   * The play buttons at rest (Ellie, 14 Dec 2026): solid in light mode,
-   * slightly see-through in dark mode, so the white button doesn't glare.
-   * Full on hover, keyboard focus and click.
+   * Icon-only action buttons at rest (Ellie, 14 Dec 2026): solid in light
+   * mode, 80% in dark mode, so the white button doesn't glare. Full on
+   * hover, keyboard focus and click.
    */
-  "action-rest": { light: 1, dark: 0.9 },
+  "action-rest": { light: 1, dark: 0.8 },
 } as const;
 
 /**
@@ -457,12 +443,13 @@ export const modeOpacity = {
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
+  /**
+   * Small icons, e.g. play. Also the back-to-top arrow: with 16px padding
+   * all round it makes a 46px button (Ellie, 14 Dec 2026).
+   */
   small: 14,
   /**
-   * Nav icons (menu, close, light/dark switch, the WORK chevron) and the
-   * back-to-top arrow: with 16px padding all round it makes a 52px button
-   * (Ellie, 14 Dec 2026: the live site's was too big).
-   */
+  /** Nav icons: menu, close, light/dark switch, the WORK chevron. */
   medium: 20,
 } as const;
 
@@ -518,6 +505,15 @@ export const shadows = {
   "button-hover": {
     light: "0 1px 2px rgb(18 33 33 / 0.14), 0 2px 4px -1px rgb(18 33 33 / 0.12)",
     dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24)",
+  },
+  /**
+   * Component token: buttons and other clickable things with a shadow,
+   * while pressed (click or tap; Ellie, 14 Dec 2026). Pulled in closer
+   * and darker than `button-hover`, so it looks pushed down.
+   */
+  pressed: {
+    light: "0 1px 1px rgb(18 33 33 / 0.24)",
+    dark: "0 1px 1px rgb(0 0 0 / 0.5)",
   },
   high: {
     light:

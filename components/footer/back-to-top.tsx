@@ -6,7 +6,7 @@ import { Button } from "@/components/button/button";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 
 /** Look-only states frozen for /design-system (`data-demo`). */
-type DemoState = "hover" | "focus";
+type DemoState = "hover" | "focus" | "pressed";
 
 /**
  * The round button itself: a large action button. It's a link to the top

@@ -20,7 +20,10 @@ export function PageHeader({
   );
 }
 
-/** One topic on a design system page (Colour, Atoms, ...). */
+/**
+ * One topic on a design system page (Colour and contrast, Atoms, ...).
+ * Leave out `intro` when its sub-sections introduce themselves.
+ */
 export function Section({
   id,
   title,
@@ -29,7 +32,7 @@ export function Section({
 }: {
   id: string;
   title: string;
-  intro: string;
+  intro?: string;
   children?: ReactNode;
 }) {
   return (
@@ -42,7 +45,7 @@ export function Section({
         <h2 className="type-heading-2" id={`${id}-title`}>
           {title}
         </h2>
-        <p className="type-body text-muted-foreground">{intro}</p>
+        {intro ? <p className="type-body text-muted-foreground">{intro}</p> : null}
       </div>
       {children}
     </section>
@@ -89,7 +92,7 @@ export function LinkTile({
 }) {
   return (
     <Link
-      className="state-layer grid content-start gap-2 rounded-medium border border-border bg-surface-raised p-6 shadow-low transition duration-fast hover:shadow-medium"
+      className="state-layer grid content-start gap-2 rounded-medium border border-border bg-surface-raised p-6 shadow-low transition duration-fast hover:shadow-medium active:shadow-pressed"
       href={href}
     >
       <span className="type-heading-3">{title}</span>

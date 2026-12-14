@@ -31,8 +31,8 @@ import { cn } from "@/lib/utils";
  * in dark mode. Its contents use the dark-mode colours in both modes (the
  * `dark` class), so the text is always light on it.
  *
- * Each page (STYLE GUIDE, COMPONENT LIBRARY) is listed with its sections
- * under it. The section you're reading is orange and follows you as you
+ * Each page (STYLE GUIDE, COMPONENT LIBRARY) is listed; the page you're
+ * on also lists its sections under it. The section you're reading is orange and follows you as you
  * scroll; the page you're on has the main nav's orange line. Every item
  * stays on one line.
  * - Tablet and desktop: a sidebar beside the page that stays in view.
@@ -149,11 +149,8 @@ function PageGroup({
       <NavTab className="whitespace-nowrap" current={here} href={page.href} page={here}>
         {page.label}
       </NavTab>
-      <SectionLinks
-        current={here ? current : undefined}
-        onSelect={here ? onSelect : undefined}
-        page={page}
-      />
+      {/* Only the page you're on lists its sections (Ellie, 14 Dec 2026). */}
+      {here ? <SectionLinks current={current} onSelect={onSelect} page={page} /> : null}
     </div>
   );
 }

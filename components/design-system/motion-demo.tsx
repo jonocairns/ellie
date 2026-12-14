@@ -16,8 +16,7 @@ const menuItems = [
 ];
 
 /**
- * Play button that replays a demo: a small action button in the
- * `replay-button` colours (white in dark mode, 90% at rest). Hidden while
+ * Play button that replays a demo (a small action button). Hidden while
  * its animation plays; fades in (fade-in pattern) each time it ends
  * (Ellie, 14 Dec 2026). While hidden it can't be clicked or reached with
  * the keyboard.
@@ -33,12 +32,7 @@ function ReplayButton({
 }) {
   return (
     <div data-reveal="fade-in" data-visible={playing ? undefined : ""} inert={playing}>
-      <Button
-        aria-label={`Replay ${label}`}
-        className="action-rest bg-replay-button text-replay-button-foreground"
-        onClick={onClick}
-        variant="action"
-      >
+      <Button aria-label={`Replay ${label}`} onClick={onClick} variant="action">
         <PlayIcon />
       </Button>
     </div>

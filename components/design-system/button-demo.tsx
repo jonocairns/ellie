@@ -10,6 +10,7 @@ const modes = ["light", "dark"] as const;
 const states = [
   { name: "Rest", props: {} },
   { name: "Hover", props: { demo: "hover" } },
+  { name: "Pressed", props: { demo: "pressed" } },
   { name: "Focus", props: { demo: "focus" } },
   { name: "Disabled", props: { disabled: true } },
 ] as const satisfies { name: string; props: Partial<ButtonProps> }[];
@@ -25,8 +26,6 @@ const examples: {
   {
     name: "Action, small",
     props: { variant: "action", size: "small", "aria-label": "Play" },
-    // The play buttons' own colours: white in dark mode, 90% at rest.
-    className: "action-rest bg-replay-button text-replay-button-foreground",
     children: <PlayIcon />,
   },
   {

@@ -8,7 +8,7 @@ import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
 
 /** Look-only states frozen for /design-system (`data-demo`). */
-type DemoState = "hover" | "focus";
+type DemoState = "hover" | "focus" | "pressed";
 
 type Mode = "light" | "dark";
 
