@@ -11,9 +11,12 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (11 Dec 2026): M2 done; M3 parts 1 and 2 merged;
-M3 part 3 (About this site navigation) on `rebuild/m3-about-nav`;
-buttons next.**
+**Current status (14 Dec 2026): M2 done; M3 parts 1, 2 and 3 merged
+(part 3, About this site navigation, is pull request #11); part 4
+(buttons, pressed state, dark-mode tweaks, sidebar regrouping) in review
+on `rebuild/m3-buttons`. Still to come in M3: email and phone contact
+icons (Ellie has the files), cards, testimonial, case study section,
+image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
@@ -390,8 +393,6 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   the Next.js you know" heading are inside that block and get silently
   deleted by `next dev` (it happened to the three notes above).
 
-<!-- BEGIN:nextjs-agent-rules -->
-
 - (11 Dec 2026, M3) The About this site nav's panel uses the `dark`
   class so its contents take dark-mode colours in both modes. A contrast
   pair for text on it needs `textMode: "dark"` in `contrastPairs`, or the
@@ -399,6 +400,14 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
 - (11 Dec 2026) Ellie's rule: when tidying or updating, remove tokens,
   components and files that nothing references any more. She hates
   clutter.
+- (14 Dec 2026) It happened a third time: the two notes above were
+  written just below the `BEGIN:nextjs-agent-rules` marker and `next dev`
+  deleted them. Before adding a note, check it ends up *before* the
+  BEGIN marker line (an HTML comment). Never quote that marker in full
+  anywhere in this file: `next dev` finds the first copy, so a quoted
+  marker in a note made it delete the real one (14 Dec 2026).
+
+<!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 

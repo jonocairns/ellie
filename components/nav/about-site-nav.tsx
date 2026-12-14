@@ -31,8 +31,8 @@ import { cn } from "@/lib/utils";
  * in dark mode. Its contents use the dark-mode colours in both modes (the
  * `dark` class), so the text is always light on it.
  *
- * Each page (STYLE GUIDE, COMPONENT LIBRARY) is listed with its sections
- * under it. The section you're reading is orange and follows you as you
+ * Each page (STYLE GUIDE, COMPONENT LIBRARY) is listed; the page you're
+ * on also lists its sections under it. The section you're reading is orange and follows you as you
  * scroll; the page you're on has the main nav's orange line. Every item
  * stays on one line.
  * - Tablet and desktop: a sidebar beside the page that stays in view.
@@ -149,11 +149,10 @@ function PageGroup({
       <NavTab className="whitespace-nowrap" current={here} href={page.href} page={here}>
         {page.label}
       </NavTab>
-      <SectionLinks
-        current={here ? current : undefined}
-        onSelect={here ? onSelect : undefined}
-        page={page}
-      />
+      {/* Only the page you're on lists its sections (Ellie, 14 Dec 2026). */}
+      {here && page.sections.length > 0 ? (
+        <SectionLinks current={current} onSelect={onSelect} page={page} />
+      ) : null}
     </div>
   );
 }
@@ -169,14 +168,18 @@ function AboutSiteSidebar({ path, current }: { path: string; current?: string })
     <div className="hidden shrink-0 bg-section-nav tablet:block tablet:w-nav-drawer">
       <nav
         aria-label={aboutSiteLabel}
-        className="dark nav-panel-height sticky top-20 flex flex-col gap-6 py-10 pr-8 pl-10"
+        className="dark nav-panel-height sticky top-20 flex flex-col overflow-hidden"
       >
-        {aboutSiteNavigation.map((page) => (
-          <div className="grid gap-6 border-border border-b pb-6" key={page.href}>
-            <PageGroup current={current} onSelect={jump} page={page} path={path} />
-          </div>
-        ))}
-        <div className="mt-auto grid">
+        {/* The pages scroll if the screen is too short for them; "Back to
+            portfolio" stays pinned at the bottom (Ellie, 14 Dec 2026). */}
+        <div className="scroll-fade flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-10 pr-8 pb-12 pl-10">
+          {aboutSiteNavigation.map((page) => (
+            <div className="grid gap-6 border-border border-b pb-6" key={page.href}>
+              <PageGroup current={current} onSelect={jump} page={page} path={path} />
+            </div>
+          ))}
+        </div>
+        <div className="grid pr-8 pb-10 pl-10">
           <BackButton />
         </div>
       </nav>
@@ -283,7 +286,7 @@ function AboutSiteMenu({
           inert={!open}
         >
           <div className="dark container grid gap-6 pb-6">
-            {page ? (
+            {page && page.sections.length > 1 ? (
               // The rest of this page's sections (the bar names the current one).
               <div className="border-border border-b pb-6">
                 <SectionLinks hide={current} onSelect={jump} page={page} />

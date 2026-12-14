@@ -15,9 +15,11 @@ import {
   iconSize,
   layoutGrid,
   letterSpacing,
+  modeOpacity,
   motion,
   opacity,
   primitives,
+  quietStateLayer,
   radius,
   shadows,
   spacing,
@@ -138,6 +140,14 @@ function modeBlock(mode: Mode): string {
   for (const [name, value] of Object.entries(shadows)) {
     entries.push([`shadow-${name}`, value[mode]]);
   }
+  for (const [name, value] of Object.entries(modeOpacity)) {
+    entries.push([`opacity-${name}`, String(value[mode])]);
+  }
+  const quiet = quietStateLayer[mode];
+  entries.push([
+    "state-layer-quiet",
+    `rgb(${quiet.color.join(" ")} / ${quiet.opacity})`,
+  ]);
   return declarations(entries);
 }
 

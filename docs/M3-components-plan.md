@@ -16,11 +16,15 @@ review notes), before building anything.*
 - **M3 part 2 is done and merged** (pull request #9, merged 11 Dec 2026):
   footer and back-to-top, the light/dark switch, the design system
   unhidden as "About this site".
-- **M3 part 3** (branch `rebuild/m3-about-nav`, 11 Dec 2026, in review):
-  the About this site navigation and the light/dark switch on
-  `/design-system/components`. See the progress log. Next: buttons (see
-  "Carried over from M2"), and Ellie's remaining calls on the 11 Dec
-  tokens.
+- **M3 part 3 is done and merged** (pull request #11): the About this
+  site navigation and the light/dark switch on
+  `/design-system/components`. See the progress log.
+- **M3 part 4: buttons, in review** (branch `rebuild/m3-buttons`,
+  14 Dec 2026): one Button component (primary, action, quiet), pressed
+  shadows, dark-mode page and shadow tweaks, the quiet hover pill, the
+  LinkedIn icon, and the About this site sidebar regrouped. The 11 Dec
+  token calls are settled (see the 14 Dec log). Next: email and phone
+  icons from Ellie, then the rest of M3.
 
 ## What M3 delivers (PRD section 9)
 
@@ -359,6 +363,121 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   opacities (both 16%), and the switch size (44px built; Figma shows
   32px).
 
+### 14 Dec 2026: buttons (first draft, awaiting Ellie's review)
+
+- **Live site** (screenshots at 1440, 1000 and 390px): four kinds of
+  button. "View CV" (peach fill, navy 30px semibold words, 20px corners,
+  62px tall; hover darker orange); the contact icons (50px orange outline
+  circles that fill on hover); "VIEW CASE STUDY" with a chevron (no fill;
+  hover turns the text brown); back to top (56px navy circle).
+- **Draft** (`components/button/button.tsx`, on
+  `/design-system/components` under Atoms): one button, three variants,
+  existing tokens only. `primary` (words: `accent-strong`, body-large
+  semibold, 20px corners, 62px tall); `action` (icon only, `action`
+  colour; small = the play button, large = back to top); `quiet` (no
+  fill, takes the surrounding text colour; e.g. "View case study" and the
+  nav's menu button). Hover = state layer, plus the `button-hover` shadow
+  on filled buttons; focus ring; disabled 16%. Not yet swapped into the
+  site: the play button, back-to-top, nav icon buttons and Jono's old
+  `components/ui/button.tsx` move over once Ellie approves.
+- **Questions for Ellie:** contact icons (reuse `action`, or a new
+  outline variant that fills on hover; either way a LinkedIn icon is
+  needed, as our icon set has none); the state layer is black, so the
+  quiet button's hover is invisible in dark mode (the nav menu button
+  already has this).
+- **Sidebar on short screens:** its contents are 780px tall; on a
+  1366×768 laptop it has 688px, so "Back to portfolio" is below the
+  fold. Suggested: pin "Back to portfolio" to the bottom of the sidebar
+  and let only the page list scroll above it, fading out at the cut-off.
+
+### 14 Dec 2026: Ellie's decisions, round 1
+
+- **Play buttons only** (Ellie corrected: she meant the play button,
+  not back to top): white with a dark green icon in dark mode, at 90% at
+  rest (new per-mode token `modeOpacity.action-rest`, 1 in light mode;
+  Ellie said 80 or 90%, shown both) and solid on hover, focus and click.
+  They use new component colours `replay-button` (pointing at
+  `brand-accent`, the switch knob's colours) on the small action button.
+- **Back to top:** stays orange / sage (`action`), now 52px (20px icon +
+  16px padding); the 24px `large` icon size and the `back-to-top` colour
+  tokens were removed as unused. Back-to-top and play now use the shared
+  `Button`.
+- **Play buttons:** hidden while their example plays, then fade in
+  (fade-in pattern) each time it ends; no disabled state on the site.
+  The disabled look stays in the library.
+- **"View case study" (quiet):** approved.
+- **Switch:** knob colours as built (white knob in dark mode); track and
+  disabled stay separate tokens, both 16%. Size (44 vs 32px) still open.
+- **Sidebar:** "Back to portfolio" pinned to the bottom; the page list
+  scrolls above it with a fade if needed. Ellie wants fewer items so
+  nothing scrolls on desktop or tablet: options A (only the current page
+  open), B (fewer, grouped style guide sections), C (both) shown.
+- **Still open:** contact icons (A filled or B outline), dark-mode hover
+  on quiet buttons, switch size, sidebar option.
+
+### 14 Dec 2026: Ellie's decisions, round 2 (supersedes round 1 where they differ)
+
+- **All action buttons** (back to top and play): white with a dark
+  green icon in dark mode, 80% at rest (`modeOpacity.action-rest`), solid
+  on hover, focus and press. `action` now equals the knob's old
+  `brand-accent`, so `brand-accent` and the short-lived `replay-button`
+  tokens were removed; the knob uses `action`.
+- **Back to top: 46px** (14px arrow + 16px padding, existing tokens). A
+  20px arrow would need a new size token; shown to Ellie, her call.
+- **Pressed state** (new shadow token `pressed`, Ellie's rule): anything
+  clickable with a shadow pulls the shadow in closer and darker on click
+  or tap. Done for filled buttons, the switch knob and the design system
+  link tiles; a "Pressed" column is in every state demo
+  (`data-demo="pressed"`).
+- **Sidebar, option C:** only the open page lists its sections (also in
+  the phone menu); the style guide is grouped into five sections (Colour
+  and contrast, Type, Space and layout, Corners and shadows, Motion), the
+  old sections now sub-sections with their old anchors. Nothing scrolls
+  at 1280×720; the pinned "Back to portfolio" and fade stay for safety.
+- **Switch:** stays 44px.
+- **Contact icons:** option A (filled action buttons, no new style);
+  Ellie will supply a LinkedIn icon.
+- **Still open:** dark-mode hover on quiet buttons (screenshot sent),
+  14 vs 20px back-to-top arrow.
+
+### 14 Dec 2026: Ellie's decisions, round 3
+
+- **Back to top:** new component size `action-large` (46px) with the
+  20px (medium) arrow centred.
+- **Dark mode:** page background green-950 → green-900 (a touch
+  lighter); `red-400` nudged to #E65A5A so destructive text stays AA on
+  it. Every dark-mode shadow keeps the light-mode shapes in a darker,
+  more solid black (including hover and pressed).
+- **Quiet hover pill:** new per-mode `quietStateLayer` (`state-layer-quiet`
+  class): black 6% in light mode, white 8% in dark mode (white 16%, Ellie's
+  suggestion, would drop orange eyebrow text to 3.87:1, failing AA; 8%
+  gives 5.09:1). Used by quiet buttons and nav icon buttons.
+- **Contact icons:** Ellie's LinkedIn logo is `components/icons/linkedin-icon.tsx`
+  (original in `assets/icons/`), shown as a large action button in the
+  library. Asked her for email (and phone) in the same filled style.
+- **Play buttons:** confirmed hidden while their example plays, fading in
+  after; clip sent.
+
+### 14 Dec 2026: round 4 (last before the pull request)
+
+- Back to top is `floating`: `medium` shadow at rest, `high` on hover,
+  `pressed` on click, in both modes (new Button option).
+- Motion example tiles: `medium` shadow. Their wrapper now clips only
+  sideways: clipping up and down too had hidden slide-down completely,
+  so it never played (an older bug).
+
+### 14 Dec 2026: round 5 (About this site layout)
+
+- Inside About this site the sidebar runs the full height of the page;
+  the footer is plain (divider above, no band colour, no link: the
+  sidebar has "Back to portfolio") and centred under the page, beside
+  the sidebar. The portfolio footer is hidden there (`OutsideAboutSite`).
+- Every link to the section lands on the style guide, scrolled to the
+  very top, with Style guide and Colour and contrast selected
+  (`aboutSiteHref`; `ArriveAtTop`; the header link scrolls up if you're
+  already there). The overview page is gone; `/design-system` redirects
+  to the style guide.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at
@@ -370,7 +489,8 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   `content/case-studies/house-of-travel.mdoc`; saving the case study in
   the content editor would remove it, so this list is the reliable copy.
 - **Design system intros:** rewrite the placeholder intros on the
-  overview, style guide and component library pages, and the placeholder
+  style guide and component library pages (the overview page was folded
+  into the style guide on 14 Dec 2026), and the placeholder
   text for atoms, molecules and templates, in Ellie's words.
 - **Work page design system card:** write its line (and choose its
   heading; "Personal project" is a placeholder).

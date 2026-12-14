@@ -2,6 +2,7 @@
 
 import { type ReactNode, useState } from "react";
 
+import { Button } from "@/components/button/button";
 import { PlayIcon } from "@/components/icons/play-icon";
 import { Reveal, type RevealPattern } from "@/components/motion/reveal";
 
@@ -15,11 +16,10 @@ const menuItems = [
 ];
 
 /**
- * Play button that replays a demo. Switched off (and faded to the disabled
- * opacity) while its animation plays; fades back in when it ends.
- * Temporary: built for /design-system only.
- * TODO(M3): fold into the button component as the icon-only "action"
- * variant (no border, hugs the icon, `action` colour), then use that here.
+ * Play button that replays a demo (a small action button). Hidden while
+ * its animation plays; fades in (fade-in pattern) each time it ends
+ * (Ellie, 14 Dec 2026). While hidden it can't be clicked or reached with
+ * the keyboard.
  */
 function ReplayButton({
   label,
@@ -31,22 +31,18 @@ function ReplayButton({
   onClick: () => void;
 }) {
   return (
-    <button
-      aria-label={`Replay ${label}`}
-      className="state-layer inline-flex shrink-0 items-center justify-center rounded-round bg-action px-4 py-2 text-action-foreground shadow-none transition duration-fast enabled:hover:shadow-button-hover disabled:opacity-disabled"
-      disabled={playing}
-      onClick={onClick}
-      type="button"
-    >
-      <PlayIcon className="size-icon-small" />
-    </button>
+    <div data-reveal="fade-in" data-visible={playing ? undefined : ""} inert={playing}>
+      <Button aria-label={`Replay ${label}`} onClick={onClick} variant="action">
+        <PlayIcon />
+      </Button>
+    </div>
   );
 }
 
 /** A tile that names itself and holds its own controls. */
 function Tile({ label, children }: { label: string; children?: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-medium border border-border bg-surface p-6 shadow-low">
+    <div className="flex items-center justify-between gap-4 rounded-medium border border-border bg-surface p-6 shadow-medium">
       {/* Empty tiles keep the same height as named ones. */}
       <p aria-hidden={label ? undefined : true} className="type-heading-3">
         {label || " "}
@@ -60,7 +56,7 @@ function Tile({ label, children }: { label: string; children?: ReactNode }) {
 function DropdownDemo() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="grid justify-items-start gap-4 rounded-medium border border-border bg-surface p-6 shadow-low">
+    <div className="grid justify-items-start gap-4 rounded-medium border border-border bg-surface p-6 shadow-medium">
       <p className="type-heading-3">dropdown</p>
       <div className="grid justify-items-start">
         <button
@@ -104,7 +100,10 @@ export function MotionDemo() {
     <div className="grid gap-6">
       <div className="grid gap-6 tablet:grid-cols-2">
         {patterns.map((pattern) => (
-          <div className="overflow-hidden" key={pattern}>
+          // Clips sideways only (slide-in comes from outside the tile),
+          // with room so the tile's shadow isn't cut off. Clipping up and
+          // down too hid slide-down completely, so it never started.
+          <div className="-mx-4 overflow-x-clip px-4" key={pattern}>
             <Reveal
               key={replays[pattern] ?? 0}
               onFinish={() => finish(pattern)}

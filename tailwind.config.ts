@@ -10,6 +10,7 @@ import {
   fontWeights,
   iconSize,
   letterSpacing,
+  modeOpacity,
   motion,
   opacity,
   radius,
@@ -101,7 +102,12 @@ const config = {
     },
     extend: {
       width: fromKeys(Object.keys(componentSizes), (key) => `var(--size-${key})`),
-      opacity: fromKeys(Object.keys(opacity), (key) => `var(--opacity-${key})`),
+      // Same component sizes for width and height together (`size-*`).
+      size: fromKeys(Object.keys(componentSizes), (key) => `var(--size-${key})`),
+      opacity: fromKeys(
+        [...Object.keys(opacity), ...Object.keys(modeOpacity)],
+        (key) => `var(--opacity-${key})`,
+      ),
     },
   },
   plugins: [
@@ -126,11 +132,15 @@ const config = {
           transitionDuration: "var(--motion-duration-fast)",
           transitionTimingFunction: "var(--motion-easing-in-out)",
         },
-        // data-demo="hover" freezes the hover look for /design-system.
-        '.state-layer:hover::after, .state-layer[data-demo="hover"]::after': {
-          opacity: "1",
-        },
+        // data-demo="hover" (or "pressed": a press is also a hover) freezes
+        // the look for /design-system.
+        '.state-layer:hover::after, .state-layer[data-demo="hover"]::after, .state-layer[data-demo="pressed"]::after':
+          {
+            opacity: "1",
+          },
         ".state-layer:disabled::after": { opacity: "0" },
+        // Quiet things (no fill): the per-mode quiet overlay instead.
+        ".state-layer-quiet::after": { background: "var(--state-layer-quiet)" },
       });
     }),
     // The layout grid: `layout-grid` splits its width into the token's

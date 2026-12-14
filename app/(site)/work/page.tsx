@@ -7,6 +7,7 @@ import {
 } from "@/components/layout/page-shell";
 import { getCaseStudies, getWorkPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
+import { aboutSiteHref } from "@/lib/navigation";
 
 type CaseStudyEntry = Awaited<ReturnType<typeof getCaseStudies>>[number];
 
@@ -119,7 +120,7 @@ export default async function WorkPage() {
           <h2 className="type-heading-2" id="design-system-heading">
             Personal project
           </h2>
-          <LinkTile href="/design-system" title="Design system">
+          <LinkTile href={aboutSiteHref} title="Design system">
             Placeholder: a short line on the design system behind this site, the style
             guide and component library, and why I built it. Lorem ipsum dolor sit amet.
           </LinkTile>

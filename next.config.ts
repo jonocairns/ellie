@@ -20,7 +20,18 @@ const nextConfig: NextConfig = {
   // The style guide was renamed the design system (Ellie, 8 Dec 2026).
   async redirects() {
     return [
-      { source: "/styleguide", destination: "/design-system", permanent: true },
+      // The design system overview was folded into the style guide
+      // (Ellie, 14 Dec 2026).
+      {
+        source: "/design-system",
+        destination: "/design-system/style-guide",
+        permanent: false,
+      },
+      {
+        source: "/styleguide",
+        destination: "/design-system/style-guide",
+        permanent: true,
+      },
       {
         source: "/styleguide/:path*",
         destination: "/design-system/:path*",

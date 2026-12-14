@@ -2,25 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
- * Top of a design system page: the title and a short intro. (The way
- * back to the overview is "About this site" in the header.)
+ * One topic on a design system page (Colour and contrast, Atoms, ...).
+ * Leave out `intro` when its sub-sections introduce themselves.
  */
-export function PageHeader({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <header className="grid max-w-content gap-4 pb-6">
-      <h1 className="type-display">{title}</h1>
-      <p className="type-body-large text-muted-foreground">{children}</p>
-    </header>
-  );
-}
-
-/** One topic on a design system page (Colour, Atoms, ...). */
 export function Section({
   id,
   title,
@@ -29,7 +13,7 @@ export function Section({
 }: {
   id: string;
   title: string;
-  intro: string;
+  intro?: string;
   children?: ReactNode;
 }) {
   return (
@@ -42,7 +26,7 @@ export function Section({
         <h2 className="type-heading-2" id={`${id}-title`}>
           {title}
         </h2>
-        <p className="type-body text-muted-foreground">{intro}</p>
+        {intro ? <p className="type-body text-muted-foreground">{intro}</p> : null}
       </div>
       {children}
     </section>
@@ -89,7 +73,7 @@ export function LinkTile({
 }) {
   return (
     <Link
-      className="state-layer grid content-start gap-2 rounded-medium border border-border bg-surface-raised p-6 shadow-low transition duration-fast hover:shadow-medium"
+      className="state-layer grid content-start gap-2 rounded-medium border border-border bg-surface-raised p-6 shadow-low transition duration-fast hover:shadow-medium active:shadow-pressed"
       href={href}
     >
       <span className="type-heading-3">{title}</span>

@@ -45,14 +45,19 @@ export function isInSection(path: string, href: string): boolean {
 
 /**
  * The "About this site" section (the design system pages; Ellie, 11 Dec
- * 2026). Its header shows the section's name (a link to its overview)
- * instead of the main navigation. Its own nav lists each page with the
+ * 2026). Its header shows the section's name instead of the main
+ * navigation. Every link to the section lands on the style guide, at the
+ * top, so a page is always selected in its nav (Ellie, 14 Dec 2026; the
+ * old overview page at /design-system now redirects there). Its own nav lists each page with the
  * page's sections under it (jump links), then "Back to portfolio":
  * a sidebar on tablet and desktop, a drop-down menu on phones. Section
  * labels are short so every item fits on one line; `id` is the section's
  * id on its page. The accessibility statement joins it once it's written.
  */
-export const aboutSiteHref = "/design-system";
+/** Every page of the section lives under this address. */
+const aboutSiteRoot = "/design-system";
+/** Where links to the section land: the style guide. */
+export const aboutSiteHref = "/design-system/style-guide";
 export const aboutSiteLabel = "About this site";
 
 export type AboutSitePage = {
@@ -66,13 +71,10 @@ export const aboutSiteNavigation: AboutSitePage[] = [
     label: "Style guide",
     href: "/design-system/style-guide",
     sections: [
-      { label: "Colour", id: "colour" },
-      { label: "Contrast", id: "contrast" },
+      { label: "Colour and contrast", id: "colour" },
       { label: "Type", id: "type" },
-      { label: "Spacing", id: "spacing" },
-      { label: "Corners", id: "radius" },
-      { label: "Shadows", id: "shadow" },
-      { label: "Layout", id: "layout" },
+      { label: "Space and layout", id: "space" },
+      { label: "Corners and shadows", id: "shape" },
       { label: "Motion", id: "motion" },
     ],
   },
@@ -89,5 +91,5 @@ export const aboutSiteNavigation: AboutSitePage[] = [
 ];
 
 export function isAboutSite(path: string): boolean {
-  return isInSection(path, aboutSiteHref);
+  return isInSection(path, aboutSiteRoot);
 }

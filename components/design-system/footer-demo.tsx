@@ -5,6 +5,7 @@ const modes = ["light", "dark"] as const;
 const states = [
   { name: "Rest", demo: undefined },
   { name: "Hover", demo: "hover" },
+  { name: "Pressed", demo: "pressed" },
   { name: "Focus", demo: "focus" },
 ] as const;
 const frame = "/design-system/frames/footer";

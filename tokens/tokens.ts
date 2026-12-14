@@ -62,7 +62,8 @@ export const primitives = {
   "green-850": "#142424",
   "green-900": "#122121",
   "green-950": "#0D1C1B",
-  "red-400": "#E45353",
+  /** Lightened a hair from #E45353 (14 Dec 2026) to stay AA on the lighter dark-mode page. */
+  "red-400": "#E65A5A",
   "red-600": "#CA2121",
 } as const;
 
@@ -74,7 +75,11 @@ export type Primitive = keyof typeof primitives;
  * colour used on top of the matching background.
  */
 export const colorRoles = {
-  background: { light: "cream-200", dark: "green-950" },
+  /**
+   * The page. Dark mode was green-950; lightened a touch to green-900
+   * (Ellie, 14 Dec 2026) so shadows show better.
+   */
+  background: { light: "cream-200", dark: "green-900" },
   foreground: { light: "green-900", dark: "cream-300" },
   surface: { light: "cream-100", dark: "green-850" },
   /** Tiles and cards that lift off the page (lighter in dark mode). */
@@ -97,13 +102,15 @@ export const colorRoles = {
   "accent-strong": { light: "orange-700", dark: "orange-400" },
   "accent-strong-foreground": { light: "cream-200", dark: "green-950" },
   /**
-   * Icon-only action buttons, e.g. the play buttons on /design-system
-   * (Ellie, 3 Dec 2026). The icon passes 3:1 in both modes, but white
+   * Icon-only action buttons: back to top, the play buttons on
+   * /design-system and the light/dark switch's knob. Orange with a white
+   * icon in light mode; white with a dark green icon in dark mode (Ellie,
+   * 11 and 14 Dec 2026). The icon passes 3:1 in both modes, but white
    * *text* on the light-mode orange would not pass 4.5:1, so use this for
    * icon buttons only; buttons with words use `accent-strong`.
    */
-  action: { light: "orange-500", dark: "sage-500" },
-  "action-foreground": { light: "cream-50", dark: "cream-50" },
+  action: { light: "orange-500", dark: "cream-50" },
+  "action-foreground": { light: "cream-50", dark: "green-600" },
   /**
    * The first word of the logo and the favicon (Ellie's logo files, 4 Dec
    * 2026: dark green in light mode, white in dark mode).
@@ -114,13 +121,6 @@ export const colorRoles = {
   /** Decorative lines and card edges (not for form fields). */
   border: { light: "sand-500", dark: "green-700" },
   input: { light: "sand-500", dark: "green-700" },
-  /**
-   * The light/dark switch's knob (Ellie's files, 11 Dec 2026): orange in
-   * light mode, white in dark mode, with a white icon in light mode and a
-   * dark green one in dark mode.
-   */
-  "brand-accent": { light: "orange-500", dark: "cream-50" },
-  "brand-accent-foreground": { light: "cream-50", dark: "green-600" },
   /**
    * A panel that stands apart from the page: darker than the page in
    * light mode, lighter in dark mode (Ellie's About this site nav, 11 Dec
@@ -152,18 +152,11 @@ export const componentColors = {
   footer: "surface-subtle",
   "footer-foreground": "muted-foreground",
   /**
-   * The round back-to-top button. An icon-only action button (M2 rule:
-   * `action` is for icon buttons), so it matches the design system's play
-   * buttons.
-   */
-  "back-to-top": "action",
-  "back-to-top-foreground": "action-foreground",
-  /**
    * The light/dark switch (Ellie's design, 11 Dec 2026): a knob carrying a
    * sun or moon, on a faint track in the text colour.
    */
-  "mode-switch-thumb": "brand-accent",
-  "mode-switch-thumb-foreground": "brand-accent-foreground",
+  "mode-switch-thumb": "action",
+  "mode-switch-thumb-foreground": "action-foreground",
   "mode-switch-track": "foreground",
   /** The small hover label ("Switch to dark mode"). */
   tooltip: "foreground",
@@ -186,6 +179,11 @@ export const componentSizes = {
    * is 24px (spacing 6) and travels the track minus its own width.
    */
   "mode-switch": 44,
+  /**
+   * Large action buttons, e.g. back to top (Ellie, 14 Dec 2026): 46px
+   * across, with the 20px (medium) arrow centred.
+   */
+  "action-large": 46,
 } as const;
 
 /**
@@ -227,8 +225,6 @@ export const contrastPairs: ReadonlyArray<{
   { text: "brand", on: "background", minimum: "ui" },
   { text: "action-foreground", on: "action", minimum: "ui" },
   /** The light/dark switch: its icon on the knob, and the knob on the page. */
-  { text: "brand-accent-foreground", on: "brand-accent", minimum: "ui" },
-  { text: "brand-accent", on: "background", minimum: "ui" },
   { text: "action", on: "background", minimum: "ui" },
   /** The About this site nav: current page, other items, current section, orange line and icons. */
   { text: "foreground", on: "surface-contrast", minimum: "text", textMode: "dark" },
@@ -424,6 +420,18 @@ export const stateLayers = {
   hover: { color: [0, 0, 0], opacity: 0.06 },
 } as const;
 
+/**
+ * Hover for quiet things with no fill of their own (quiet buttons, nav
+ * icon buttons), per mode (Ellie, 14 Dec 2026): a darker pill in light
+ * mode, a lighter one in dark mode, where black wouldn't show. White at
+ * 8%: at 16% the orange "VIEW CASE STUDY" words would fail contrast on
+ * the pill. Used with the `state-layer-quiet` class.
+ */
+export const quietStateLayer = {
+  light: { color: [0, 0, 0], opacity: 0.06 },
+  dark: { color: [255, 255, 255], opacity: 0.08 },
+} as const;
+
 /** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
 export const opacity = {
   /** Controls that can't be used right now (e.g. play while playing). */
@@ -440,18 +448,30 @@ export const opacity = {
 } as const;
 
 /**
+ * Opacities that differ between light and dark mode, 0 to 1. Used as
+ * `opacity-<name>` classes, like `opacity` above.
+ */
+export const modeOpacity = {
+  /**
+   * Icon-only action buttons at rest (Ellie, 14 Dec 2026): solid in light
+   * mode, 80% in dark mode, so the white button doesn't glare. Full on
+   * hover, keyboard focus and click.
+   */
+  "action-rest": { light: 1, dark: 0.8 },
+} as const;
+
+/**
  * Icon sizes in px (height and width). Change one here and every icon of
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
   small: 14,
-  /** Nav icons: menu, close, light/dark switch, the WORK chevron. */
-  medium: 20,
   /**
-   * The back-to-top arrow. With 16px padding all round it makes a 56px
-   * button, the same size as the live site's.
+  /**
+   * Nav icons (menu, close, light/dark switch, the WORK chevron) and the
+   * back-to-top arrow.
    */
-  large: 24,
+  medium: 20,
 } as const;
 
 /**
@@ -485,18 +505,19 @@ export const radius = {
 
 /**
  * Shadows: three heights above the page. Light mode is tinted with the
- * dark green (18 33 33) so it sits naturally on cream; dark mode uses
- * stronger black so it still shows on a dark page.
+ * dark green (18 33 33) so it sits naturally on cream. Dark mode keeps
+ * the same shapes in a much darker, more solid black, so every shadow
+ * (resting and pressed) still shows on the dark page (Ellie, 14 Dec 2026).
  */
 export const shadows = {
   low: {
     light: "0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px rgb(0 0 0 / 0.35)",
   },
   medium: {
     light:
       "0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.35), 0 4px 8px -2px rgb(0 0 0 / 0.4), 0 12px 24px -6px rgb(0 0 0 / 0.5)",
   },
   /**
    * Component token: buttons on hover (Ellie, 3 Dec 2026). Sits closer to
@@ -505,12 +526,21 @@ export const shadows = {
    */
   "button-hover": {
     light: "0 1px 2px rgb(18 33 33 / 0.14), 0 2px 4px -1px rgb(18 33 33 / 0.12)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.55), 0 2px 4px -1px rgb(0 0 0 / 0.5)",
+  },
+  /**
+   * Component token: buttons and other clickable things with a shadow,
+   * while pressed (click or tap; Ellie, 14 Dec 2026). Pulled in closer
+   * and darker than `button-hover`, so it looks pushed down.
+   */
+  pressed: {
+    light: "0 1px 1px rgb(18 33 33 / 0.24)",
+    dark: "0 1px 1px rgb(0 0 0 / 0.75)",
   },
   high: {
     light:
       "0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1), 0 24px 48px -12px rgb(18 33 33 / 0.18)",
-    dark: "0 2px 4px rgb(0 0 0 / 0.16), 0 8px 16px -4px rgb(0 0 0 / 0.2), 0 24px 48px -12px rgb(0 0 0 / 0.28)",
+    dark: "0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.45), 0 24px 48px -12px rgb(0 0 0 / 0.55)",
   },
 } as const;
 

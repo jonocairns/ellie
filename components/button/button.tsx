@@ -1,0 +1,116 @@
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
+
+import { cn } from "@/lib/utils";
+
+/**
+ * Every button on the site (M3, December 2026). Three variants, all built
+ * from existing tokens:
+ *
+ * - `primary`: a button with words, e.g. "View CV". Filled with
+ *   `accent-strong` (the darker orange), because light text on the
+ *   lighter `action` orange fails contrast (M2 rule).
+ * - `action`: an icon-only button filled with `action` (orange in light
+ *   mode; white in dark, 80% at rest), e.g. play and back to top. Needs an
+ *   aria-label.
+ * - `quiet`: no fill; takes the colour of the text around it, e.g. the
+ *   nav's menu button.
+ *
+ * Shared behaviour: hover fades in the state layer (6% black over the
+ * button's own colour); filled buttons also lift with the `button-hover`
+ * shadow, none at rest, and press down on click or tap (the closer,
+ * darker `pressed` shadow). Keyboard focus shows the standard focus ring.
+ * Disabled buttons fade to `opacity-disabled` (16%) and ignore hover.
+ *
+ * Use `asChild` to make a link look like a button:
+ * `<Button asChild><a href="...">View CV</a></Button>`.
+ */
+const buttonVariants = cva(
+  [
+    "state-layer inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap transition duration-fast",
+    "disabled:pointer-events-none disabled:opacity-disabled",
+    "aria-disabled:pointer-events-none aria-disabled:opacity-disabled",
+  ],
+  {
+    variants: {
+      variant: {
+        primary:
+          "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
+        action: "action-rest rounded-round bg-action text-action-foreground",
+        quiet: "state-layer-quiet rounded-round",
+      },
+      size: {
+        /** Hugs the icon or words. */
+        small: "",
+        /** Bigger target, e.g. back to top. */
+        large: "",
+      },
+      /**
+       * Floats over the page, e.g. back to top (Ellie, 14 Dec 2026): a
+       * `medium` shadow at rest, `high` on hover, so it stands off the
+       * content scrolling under it. Others have no shadow at rest.
+       */
+      floating: { true: "", false: "" },
+    },
+    compoundVariants: [
+      { variant: "primary", class: "px-6 py-4" },
+      { variant: "action", size: "small", class: "px-4 py-2 [&_svg]:size-icon-small" },
+      {
+        variant: "action",
+        size: "large",
+        class: "size-action-large [&_svg]:size-icon-medium",
+      },
+      { variant: "quiet", size: "small", class: "px-3 py-2" },
+      { variant: "quiet", size: "large", class: "p-3 [&_svg]:size-icon-medium" },
+      // Filled buttons lift on hover and press down on click or tap;
+      // quiet ones have no edge to lift.
+      {
+        variant: ["primary", "action"],
+        floating: false,
+        class:
+          "shadow-none hover:shadow-button-hover data-[demo=hover]:shadow-button-hover",
+      },
+      {
+        variant: ["primary", "action"],
+        floating: true,
+        class: "shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
+      },
+      {
+        variant: ["primary", "action"],
+        class: "active:shadow-pressed data-[demo=pressed]:shadow-pressed",
+      },
+    ],
+    defaultVariants: { variant: "primary", size: "small", floating: false },
+  },
+);
+
+/** Look-only states frozen for /design-system (`data-demo`). */
+type DemoState = "hover" | "focus" | "pressed";
+
+export type ButtonProps = ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+    demo?: DemoState;
+  };
+
+export function Button({
+  asChild = false,
+  className,
+  demo,
+  floating,
+  size,
+  variant,
+  ...props
+}: ButtonProps) {
+  const Component = asChild ? Slot : "button";
+
+  return (
+    <Component
+      className={cn(buttonVariants({ variant, size, floating }), className)}
+      data-demo={demo}
+      {...(asChild ? {} : { type: "button" })}
+      {...props}
+    />
+  );
+}

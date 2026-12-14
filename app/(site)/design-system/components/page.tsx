@@ -1,3 +1,4 @@
+import { ButtonDemo } from "@/components/design-system/button-demo";
 import { FooterDemo } from "@/components/design-system/footer-demo";
 import { ModeSwitchDemo } from "@/components/design-system/mode-switch-demo";
 import { NavDemo } from "@/components/design-system/nav-demo";
@@ -30,6 +31,13 @@ export default function ComponentLibraryPage() {
         intro="The smallest building blocks, such as buttons, links and icons. More are coming in this milestone."
         title="Atoms"
       >
+        <SubSection
+          id="buttons"
+          intro="Three kinds: primary for actions with words, action for icon-only buttons, and quiet for buttons that sit in text or a bar. Each in every state."
+          title="Buttons"
+        >
+          <ButtonDemo />
+        </SubSection>
         <SubSection
           id="mode-switch"
           intro="Switches between light and dark mode, at the top right of every page. The knob shows the mode you're in; hovering or tabbing to it shows what a click will do."
