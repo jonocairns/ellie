@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
  * - `action`: an icon-only button filled with `action` (orange in light
  *   mode; white in dark, 80% at rest), e.g. play and back to top. Needs an
  *   aria-label.
- * - `quiet`: no fill; takes the colour of the text around it, e.g. the
- *   nav's menu button.
+ * - `quiet`: no fill; takes the colour of the text around it, e.g.
+ *   "View case study" (small) and the nav's round menu buttons (large, spacing 10 square).
  *
  * Shared behaviour: hover fades in the state layer (6% black over the
  * button's own colour); filled buttons also lift with the `button-hover`
@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
  */
 const buttonVariants = cva(
   [
-    "state-layer inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap transition duration-fast",
+    "state-layer inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
     "disabled:pointer-events-none disabled:opacity-disabled",
     "aria-disabled:pointer-events-none aria-disabled:opacity-disabled",
   ],
@@ -62,9 +62,13 @@ const buttonVariants = cva(
         class: "size-action-large [&_svg]:size-icon-medium",
       },
       { variant: "quiet", size: "small", class: "px-3 py-2" },
-      { variant: "quiet", size: "large", class: "p-3 [&_svg]:size-icon-medium" },
+      // The nav's menu buttons (phone and tablet, About this site): spacing 10
+      // round, icon centred. Was its own NavIconButton until 14 Dec 2026.
+      { variant: "quiet", size: "large", class: "size-10 [&_svg]:size-icon-medium" },
       // Filled buttons lift on hover and press down on click or tap;
-      // quiet ones have no edge to lift.
+      // quiet ones have no edge to lift, and change colour at once (the
+      // nav's menu icon turns orange the moment it becomes a cross).
+      { variant: ["primary", "action"], class: "transition duration-fast" },
       {
         variant: ["primary", "action"],
         floating: false,
