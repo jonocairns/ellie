@@ -62,7 +62,8 @@ export const primitives = {
   "green-850": "#142424",
   "green-900": "#122121",
   "green-950": "#0D1C1B",
-  "red-400": "#E45353",
+  /** Lightened a hair from #E45353 (14 Dec 2026) to stay AA on the lighter dark-mode page. */
+  "red-400": "#E65A5A",
   "red-600": "#CA2121",
 } as const;
 
@@ -74,7 +75,11 @@ export type Primitive = keyof typeof primitives;
  * colour used on top of the matching background.
  */
 export const colorRoles = {
-  background: { light: "cream-200", dark: "green-950" },
+  /**
+   * The page. Dark mode was green-950; lightened a touch to green-900
+   * (Ellie, 14 Dec 2026) so shadows show better.
+   */
+  background: { light: "cream-200", dark: "green-900" },
   foreground: { light: "green-900", dark: "cream-300" },
   surface: { light: "cream-100", dark: "green-850" },
   /** Tiles and cards that lift off the page (lighter in dark mode). */
@@ -174,6 +179,11 @@ export const componentSizes = {
    * is 24px (spacing 6) and travels the track minus its own width.
    */
   "mode-switch": 44,
+  /**
+   * Large action buttons, e.g. back to top (Ellie, 14 Dec 2026): 46px
+   * across, with the 20px (medium) arrow centred.
+   */
+  "action-large": 46,
 } as const;
 
 /**
@@ -410,6 +420,18 @@ export const stateLayers = {
   hover: { color: [0, 0, 0], opacity: 0.06 },
 } as const;
 
+/**
+ * Hover for quiet things with no fill of their own (quiet buttons, nav
+ * icon buttons), per mode (Ellie, 14 Dec 2026): a darker pill in light
+ * mode, a lighter one in dark mode, where black wouldn't show. White at
+ * 8%: at 16% the orange "VIEW CASE STUDY" words would fail contrast on
+ * the pill. Used with the `state-layer-quiet` class.
+ */
+export const quietStateLayer = {
+  light: { color: [0, 0, 0], opacity: 0.06 },
+  dark: { color: [255, 255, 255], opacity: 0.08 },
+} as const;
+
 /** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
 export const opacity = {
   /** Controls that can't be used right now (e.g. play while playing). */
@@ -443,13 +465,12 @@ export const modeOpacity = {
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
-  /**
-   * Small icons, e.g. play. Also the back-to-top arrow: with 16px padding
-   * all round it makes a 46px button (Ellie, 14 Dec 2026).
-   */
   small: 14,
   /**
-  /** Nav icons: menu, close, light/dark switch, the WORK chevron. */
+  /**
+   * Nav icons (menu, close, light/dark switch, the WORK chevron) and the
+   * back-to-top arrow.
+   */
   medium: 20,
 } as const;
 
@@ -484,18 +505,19 @@ export const radius = {
 
 /**
  * Shadows: three heights above the page. Light mode is tinted with the
- * dark green (18 33 33) so it sits naturally on cream; dark mode uses
- * stronger black so it still shows on a dark page.
+ * dark green (18 33 33) so it sits naturally on cream. Dark mode keeps
+ * the same shapes in a much darker, more solid black, so every shadow
+ * (resting and pressed) still shows on the dark page (Ellie, 14 Dec 2026).
  */
 export const shadows = {
   low: {
     light: "0 1px 2px rgb(18 33 33 / 0.06), 0 2px 8px rgb(18 33 33 / 0.06)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px rgb(0 0 0 / 0.35)",
   },
   medium: {
     light:
       "0 1px 2px rgb(18 33 33 / 0.06), 0 4px 8px -2px rgb(18 33 33 / 0.08), 0 12px 24px -6px rgb(18 33 33 / 0.12)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.35), 0 4px 8px -2px rgb(0 0 0 / 0.4), 0 12px 24px -6px rgb(0 0 0 / 0.5)",
   },
   /**
    * Component token: buttons on hover (Ellie, 3 Dec 2026). Sits closer to
@@ -504,7 +526,7 @@ export const shadows = {
    */
   "button-hover": {
     light: "0 1px 2px rgb(18 33 33 / 0.14), 0 2px 4px -1px rgb(18 33 33 / 0.12)",
-    dark: "0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24)",
+    dark: "0 1px 2px rgb(0 0 0 / 0.55), 0 2px 4px -1px rgb(0 0 0 / 0.5)",
   },
   /**
    * Component token: buttons and other clickable things with a shadow,
@@ -513,12 +535,12 @@ export const shadows = {
    */
   pressed: {
     light: "0 1px 1px rgb(18 33 33 / 0.24)",
-    dark: "0 1px 1px rgb(0 0 0 / 0.5)",
+    dark: "0 1px 1px rgb(0 0 0 / 0.75)",
   },
   high: {
     light:
       "0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1), 0 24px 48px -12px rgb(18 33 33 / 0.18)",
-    dark: "0 2px 4px rgb(0 0 0 / 0.16), 0 8px 16px -4px rgb(0 0 0 / 0.2), 0 24px 48px -12px rgb(0 0 0 / 0.28)",
+    dark: "0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.45), 0 24px 48px -12px rgb(0 0 0 / 0.55)",
   },
 } as const;
 

@@ -399,8 +399,10 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   clutter.
 - (14 Dec 2026) It happened a third time: the two notes above were
   written just below the `BEGIN:nextjs-agent-rules` marker and `next dev`
-  deleted them. Before adding a note, check it ends up *before* the line
-  `<!-- BEGIN:nextjs-agent-rules -->`.
+  deleted them. Before adding a note, check it ends up *before* the
+  BEGIN marker line (an HTML comment). Never quote that marker in full
+  anywhere in this file: `next dev` finds the first copy, so a quoted
+  marker in a note made it delete the real one (14 Dec 2026).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

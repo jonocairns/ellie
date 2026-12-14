@@ -38,7 +38,7 @@ const buttonVariants = cva(
         primary:
           "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
         action: "action-rest rounded-round bg-action text-action-foreground",
-        quiet: "rounded-round",
+        quiet: "state-layer-quiet rounded-round",
       },
       size: {
         /** Hugs the icon or words. */
@@ -50,7 +50,11 @@ const buttonVariants = cva(
     compoundVariants: [
       { variant: "primary", class: "px-6 py-4" },
       { variant: "action", size: "small", class: "px-4 py-2 [&_svg]:size-icon-small" },
-      { variant: "action", size: "large", class: "p-4 [&_svg]:size-icon-small" },
+      {
+        variant: "action",
+        size: "large",
+        class: "size-action-large [&_svg]:size-icon-medium",
+      },
       { variant: "quiet", size: "small", class: "px-3 py-2" },
       { variant: "quiet", size: "large", class: "p-3 [&_svg]:size-icon-medium" },
       // Filled buttons lift on hover and press down on click or tap;

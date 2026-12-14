@@ -102,6 +102,8 @@ const config = {
     },
     extend: {
       width: fromKeys(Object.keys(componentSizes), (key) => `var(--size-${key})`),
+      // Same component sizes for width and height together (`size-*`).
+      size: fromKeys(Object.keys(componentSizes), (key) => `var(--size-${key})`),
       opacity: fromKeys(
         [...Object.keys(opacity), ...Object.keys(modeOpacity)],
         (key) => `var(--opacity-${key})`,
@@ -137,6 +139,8 @@ const config = {
             opacity: "1",
           },
         ".state-layer:disabled::after": { opacity: "0" },
+        // Quiet things (no fill): the per-mode quiet overlay instead.
+        ".state-layer-quiet::after": { background: "var(--state-layer-quiet)" },
       });
     }),
     // The layout grid: `layout-grid` splits its width into the token's

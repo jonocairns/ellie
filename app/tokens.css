@@ -48,10 +48,11 @@
   --shadow-pressed: 0 1px 1px rgb(18 33 33 / 0.24);
   --shadow-high: 0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1), 0 24px 48px -12px rgb(18 33 33 / 0.18);
   --opacity-action-rest: 1;
+  --state-layer-quiet: rgb(0 0 0 / 0.06);
 }
 
 .dark {
-  --color-background: #0D1C1B;
+  --color-background: #122121;
   --color-foreground: #F4EFE7;
   --color-surface: #142424;
   --color-surface-raised: #213634;
@@ -73,7 +74,7 @@
   --color-action: #FEFDFB;
   --color-action-foreground: #183E3D;
   --color-brand: #FEFDFB;
-  --color-destructive: #E45353;
+  --color-destructive: #E65A5A;
   --color-destructive-foreground: #0D1C1B;
   --color-border: #344B4A;
   --color-input: #344B4A;
@@ -91,12 +92,13 @@
   --color-tooltip: var(--color-foreground);
   --color-tooltip-foreground: var(--color-background);
   --color-section-nav: var(--color-surface-contrast);
-  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.14);
-  --shadow-medium: 0 1px 2px rgb(0 0 0 / 0.14), 0 4px 8px -2px rgb(0 0 0 / 0.16), 0 12px 24px -6px rgb(0 0 0 / 0.22);
-  --shadow-button-hover: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.24);
-  --shadow-pressed: 0 1px 1px rgb(0 0 0 / 0.5);
-  --shadow-high: 0 2px 4px rgb(0 0 0 / 0.16), 0 8px 16px -4px rgb(0 0 0 / 0.2), 0 24px 48px -12px rgb(0 0 0 / 0.28);
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px rgb(0 0 0 / 0.35);
+  --shadow-medium: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 8px -2px rgb(0 0 0 / 0.4), 0 12px 24px -6px rgb(0 0 0 / 0.5);
+  --shadow-button-hover: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 4px -1px rgb(0 0 0 / 0.5);
+  --shadow-pressed: 0 1px 1px rgb(0 0 0 / 0.75);
+  --shadow-high: 0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.45), 0 24px 48px -12px rgb(0 0 0 / 0.55);
   --opacity-action-rest: 0.8;
+  --state-layer-quiet: rgb(255 255 255 / 0.08);
 }
 
 :root {
@@ -182,6 +184,7 @@
   --size-nav-indicator: 0.1875rem;
   --size-nav-drawer: 20rem;
   --size-mode-switch: 2.75rem;
+  --size-action-large: 2.875rem;
   --icon-size-small: 0.875rem;
   --icon-size-medium: 1.25rem;
   --width-content: 62.25rem;

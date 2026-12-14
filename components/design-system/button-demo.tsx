@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { Button, type ButtonProps } from "@/components/button/button";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
+import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
 
 const modes = ["light", "dark"] as const;
@@ -32,6 +33,11 @@ const examples: {
     name: "Action, large",
     props: { variant: "action", size: "large", "aria-label": "Back to top" },
     children: <ChevronUpIcon />,
+  },
+  {
+    name: "Action, large: contact",
+    props: { variant: "action", size: "large", "aria-label": "LinkedIn" },
+    children: <LinkedInIcon />,
   },
   {
     name: "Quiet, small",

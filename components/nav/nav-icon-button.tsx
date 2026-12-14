@@ -11,7 +11,7 @@ export function NavIconButton({ className, ...props }: ComponentProps<"button">)
   return (
     <button
       className={cn(
-        "state-layer inline-flex size-10 shrink-0 items-center justify-center rounded-round text-foreground",
+        "state-layer state-layer-quiet inline-flex size-10 shrink-0 items-center justify-center rounded-round text-foreground",
         className,
       )}
       type="button"

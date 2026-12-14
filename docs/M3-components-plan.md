@@ -437,6 +437,24 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
 - **Still open:** dark-mode hover on quiet buttons (screenshot sent),
   14 vs 20px back-to-top arrow.
 
+### 14 Dec 2026: Ellie's decisions, round 3
+
+- **Back to top:** new component size `action-large` (46px) with the
+  20px (medium) arrow centred.
+- **Dark mode:** page background green-950 → green-900 (a touch
+  lighter); `red-400` nudged to #E65A5A so destructive text stays AA on
+  it. Every dark-mode shadow keeps the light-mode shapes in a darker,
+  more solid black (including hover and pressed).
+- **Quiet hover pill:** new per-mode `quietStateLayer` (`state-layer-quiet`
+  class): black 6% in light mode, white 8% in dark mode (white 16%, Ellie's
+  suggestion, would drop orange eyebrow text to 3.87:1, failing AA; 8%
+  gives 5.09:1). Used by quiet buttons and nav icon buttons.
+- **Contact icons:** Ellie's LinkedIn logo is `components/icons/linkedin-icon.tsx`
+  (original in `assets/icons/`), shown as a large action button in the
+  library. Asked her for email (and phone) in the same filled style.
+- **Play buttons:** confirmed hidden while their example plays, fading in
+  after; clip sent.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at
