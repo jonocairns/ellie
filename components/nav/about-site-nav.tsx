@@ -189,7 +189,7 @@ function AboutSiteSidebar({ path, current }: { path: string; current?: string })
           ))}
         </div>
         <div className="grid pr-8 pb-10 pl-10">
-          <BackButton />
+          <BackButton className="self-end justify-self-end" />
         </div>
       </nav>
     </div>
@@ -244,32 +244,44 @@ function AboutSiteMenu({
       ref={container}
     >
       <div className="dark container flex h-16 items-center justify-between gap-4">
-        {/* Where you are: the page, with the orange line like the current
-            page in the sidebar (always, Ellie 14 Dec 2026), then the
-            section in view. */}
-        <p
-          className="group flex min-w-0 items-center gap-2 whitespace-nowrap"
-          data-current=""
-        >
-          {page ? (
-            <>
-              <TabIndicator interactive={false} />
-              <span className="type-body-large font-semibold text-foreground uppercase">
-                {page.label}
-              </span>
-              {section ? (
-                <>
-                  <span aria-hidden="true" className="type-body text-accent">
-                    /
-                  </span>
-                  <span className="truncate type-body font-medium text-accent-strong">
-                    {section.label}
-                  </span>
-                </>
-              ) : null}
-            </>
-          ) : null}
-        </p>
+        {/* Closed: where you are, the page (with the orange line, like
+            the current page in the sidebar) and the section in view.
+            Open: the menu shows where you are, so "Back to portfolio"
+            fades in here instead (Ellie, 14 Dec 2026). */}
+        <div className="grid min-w-0 items-center">
+          <p
+            className="fade-swap group col-start-1 row-start-1 flex min-w-0 items-center gap-2 whitespace-nowrap"
+            data-current=""
+            data-shown={open ? undefined : ""}
+            inert={open}
+          >
+            {page ? (
+              <>
+                <TabIndicator interactive={false} />
+                <span className="type-body-large font-semibold text-foreground uppercase">
+                  {page.label}
+                </span>
+                {section ? (
+                  <>
+                    <span aria-hidden="true" className="type-body text-accent">
+                      /
+                    </span>
+                    <span className="truncate type-body font-medium text-accent-strong">
+                      {section.label}
+                    </span>
+                  </>
+                ) : null}
+              </>
+            ) : null}
+          </p>
+          <div
+            className="fade-swap col-start-1 row-start-1"
+            data-shown={open ? "" : undefined}
+            inert={!open}
+          >
+            <BackButton className="justify-self-start" />
+          </div>
+        </div>
         <Button
           aria-controls={panelId}
           aria-expanded={open}
@@ -301,11 +313,13 @@ function AboutSiteMenu({
               you're on listing its sections (Ellie, 14 Dec 2026). */}
           <div className="dark container grid gap-6 pb-6">
             {aboutSiteNavigation.map((item) => (
-              <div className="border-border border-b pb-6" key={item.href}>
+              <div
+                className="border-border border-b pb-6 last:border-b-0"
+                key={item.href}
+              >
                 <PageGroup current={current} onSelect={jump} page={item} path={path} />
               </div>
             ))}
-            <BackButton />
           </div>
         </div>
       </div>

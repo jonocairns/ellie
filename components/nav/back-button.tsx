@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { footerContent } from "@/lib/footer";
+import { cn } from "@/lib/utils";
 
 /** Where "Back to portfolio" returns to; set by `rememberPortfolioPage`. */
 const storageKey = "last-portfolio-page";
@@ -42,14 +43,17 @@ function usePortfolioReturn() {
  * pages above it because it leaves the section rather than moving within
  * it. Words in the text colour (orange words would fail contrast at this
  * size on the dark-mode panel). Returns to the last portfolio page you
- * were on, or home.
+ * were on, or home. On phones it sits in the bar while the menu is open.
  */
-export function BackButton() {
+export function BackButton({ className }: { className?: string }) {
   const href = usePortfolioReturn();
 
   return (
     <Link
-      className="flex items-center gap-2 self-end justify-self-end rounded-small py-2 text-foreground underline-offset-4 hover:underline"
+      className={cn(
+        "flex items-center gap-2 rounded-small py-2 text-foreground underline-offset-4 hover:underline",
+        className,
+      )}
       href={href}
     >
       <ChevronUpIcon className="size-icon-small -rotate-90 text-accent" />

@@ -35,7 +35,7 @@ export default function ComponentLibraryPage() {
       >
         <SubSection
           id="buttons"
-          intro="Four kinds: primary for actions with words, action for icon-only buttons, quiet for buttons that sit in text or a bar, and outline for the contact buttons (shown under Molecules). Each in every state."
+          intro="Four kinds: primary for actions with words, action for icon-only buttons, quiet for buttons that sit in text or a bar, and outline for the contact buttons (shown under Molecules). Pick a state to see them all in it; at rest, try them."
           title="Buttons"
         >
           <ButtonDemo />

@@ -88,11 +88,9 @@ built only from tokens.
 
 ## Still open (ask Ellie when relevant)
 
-- **Component library state tables** (Ellie, 14 Dec 2026): the buttons
-  table feels chunky and scrolls sideways. Options suggested: one
-  interactive example per variant with a state picker; a compact grid
-  with states as small labelled tiles; or collapse each variant to rest
-  only with an "all states" toggle. Decide before the testimonial demo.
+- **State picker for other demos** (Ellie chose option A for buttons,
+  14 Dec 2026): if she's happy with it, use it for the contact buttons
+  and work card demos too.
 
 - **Layout grid column tint in dark mode:** the orange tint on the style
   guide's grid drawings reads a bit brown on dark green. Not yet discussed.
@@ -585,6 +583,24 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
 - **Flagged for later (Ellie):** the button states table in the
   component library feels chunky and scrolls sideways on smaller
   screens. Suggestions sent; not changed.
+
+### 14 Dec 2026: Ellie's second review of pull request #13
+
+- **Tooltips on the preview:** hover and hold both work in a test
+  browser on the preview. Hover labels now check `any-hover` (any
+  pointer that can hover) instead of the main pointer, since a
+  touchscreen laptop with a mouse reports touch as its main pointer and
+  got neither. Safari's own no-selection setting added for the hold.
+  Ellie asked about 500ms: not a token (200/400/600), so it's still
+  400ms until she decides.
+- **Button states (option A):** one example of each button, light and
+  dark side by side, and a state picker (Rest, Hover, Pressed, Focus,
+  Disabled) in the nav tab style. Rest is live.
+- **Sections** on the design system pages: 96px apart on desktop (64px
+  below), with a `strong` divider.
+- **Phone menu bar:** when the menu opens, the page title fades out and
+  "Back to portfolio" fades in in its place (`fade-swap`, drawer
+  timing); it's no longer at the bottom of the menu.
 
 ## Content reminders (for the content pass, M5)
 

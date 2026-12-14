@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
  * Its title is the page's biggest visible heading, in the heading-1 style
  * (Ellie, 14 Dec 2026); the real page name is a hidden h1, so it stays an
  * h2 underneath. Leave out `intro` when its sub-sections introduce
- * themselves.
+ * themselves. Sections are set well apart, with a `strong` divider
+ * between them, so it's clear where one ends (Ellie, 14 Dec 2026).
  */
 export function Section({
   id,
@@ -22,7 +23,7 @@ export function Section({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="grid scroll-mt-24 gap-6 border-border border-t py-12 first-of-type:border-t-0 tablet:scroll-mt-20"
+      className="grid scroll-mt-24 gap-6 border-border border-t-strong py-16 first-of-type:border-t-0 first-of-type:pt-12 tablet:scroll-mt-20 desktop:py-24 desktop:first-of-type:pt-12"
       id={id}
     >
       <div className="grid max-w-content gap-2">

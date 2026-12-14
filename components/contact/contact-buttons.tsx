@@ -36,10 +36,12 @@ function useLongPress() {
     "data-tooltip-open": open || undefined,
     onPointerDown: (event: PointerEvent) => {
       held.current = false;
-      const desktop = window.matchMedia(
-        `(min-width: ${breakpoints.desktop}px)`,
+      // A mouse at desktop width already gets the hover label (the same
+      // test as the CSS hover rule), so a slow click still follows the link.
+      const hoverLabels = window.matchMedia(
+        `(any-hover: hover) and (min-width: ${breakpoints.desktop}px)`,
       ).matches;
-      if (event.pointerType !== "touch" && desktop) return;
+      if (event.pointerType === "mouse" && hoverLabels) return;
       timer.current = setTimeout(() => {
         held.current = true;
         setOpen(true);
