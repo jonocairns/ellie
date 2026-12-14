@@ -1,8 +1,10 @@
 import { ButtonDemo } from "@/components/design-system/button-demo";
+import { ContactDemo } from "@/components/design-system/contact-demo";
 import { FooterDemo } from "@/components/design-system/footer-demo";
 import { ModeSwitchDemo } from "@/components/design-system/mode-switch-demo";
 import { NavDemo } from "@/components/design-system/nav-demo";
 import { Section, SubSection } from "@/components/design-system/section";
+import { WorkCardDemo } from "@/components/design-system/work-card-demo";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -33,7 +35,7 @@ export default function ComponentLibraryPage() {
       >
         <SubSection
           id="buttons"
-          intro="Three kinds: primary for actions with words, action for icon-only buttons, and quiet for buttons that sit in text or a bar. Each in every state."
+          intro="Four kinds: primary for actions with words, action for icon-only buttons, quiet for buttons that sit in text or a bar, and outline for the contact buttons (shown under Molecules). Pick a state to see them all in it; at rest, try them."
           title="Buttons"
         >
           <ButtonDemo />
@@ -49,9 +51,24 @@ export default function ComponentLibraryPage() {
 
       <Section
         id="molecules"
-        intro="Placeholder: small groups of atoms that work together, such as a card or a testimonial. Coming later in this milestone."
+        intro="Small groups of atoms that work together, such as a card or a testimonial."
         title="Molecules"
-      />
+      >
+        <SubSection
+          id="contact-buttons"
+          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. Hover (or hold on a phone) to see the details."
+          title="Contact buttons"
+        >
+          <ContactDemo />
+        </SubSection>
+        <SubSection
+          id="work-card"
+          intro="One card per case study. The whole card is a link: frosted glass at rest, it lifts on hover, and when pressed it sinks, shrinks a little and shows a faint edge."
+          title="Work card"
+        >
+          <WorkCardDemo />
+        </SubSection>
+      </Section>
 
       <Section
         id="organisms"

@@ -11,8 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-
-import { NavIconButton } from "@/components/nav/nav-icon-button";
+import { Button } from "@/components/button/button";
 import { NavTab } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
 import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
@@ -94,11 +93,13 @@ export function MobileMenu({
 
   return (
     <div className="desktop:hidden" ref={container}>
-      <NavIconButton
+      <Button
         aria-controls={panelId}
         aria-expanded={open}
         aria-label="Menu"
-        className={open ? "text-accent" : undefined}
+        className={open ? "text-accent" : "text-foreground"}
+        size="large"
+        variant="quiet"
         onClick={() => setOpen((value) => !value)}
         ref={trigger}
       >
@@ -107,7 +108,7 @@ export function MobileMenu({
         ) : (
           <Menu aria-hidden="true" className="size-icon-medium" />
         )}
-      </NavIconButton>
+      </Button>
 
       {/* Under the bar, down to the bottom of the screen; clips the top
           edge so the phone drawer slides out from behind the bar. */}

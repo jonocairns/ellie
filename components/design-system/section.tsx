@@ -3,7 +3,11 @@ import type { ReactNode } from "react";
 
 /**
  * One topic on a design system page (Colour and contrast, Atoms, ...).
- * Leave out `intro` when its sub-sections introduce themselves.
+ * Its title is the page's biggest visible heading, in the heading-1 style
+ * (Ellie, 14 Dec 2026); the real page name is a hidden h1, so it stays an
+ * h2 underneath. Leave out `intro` when its sub-sections introduce
+ * themselves. Sections are set well apart, with a `strong` divider
+ * between them, so it's clear where one ends (Ellie, 14 Dec 2026).
  */
 export function Section({
   id,
@@ -19,11 +23,11 @@ export function Section({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="grid scroll-mt-24 gap-6 border-border border-t py-12 first-of-type:border-t-0 tablet:scroll-mt-20"
+      className="grid scroll-mt-24 gap-6 border-border border-t-strong py-16 first-of-type:border-t-0 first-of-type:pt-12 tablet:scroll-mt-20 desktop:py-24 desktop:first-of-type:pt-12"
       id={id}
     >
       <div className="grid max-w-content gap-2">
-        <h2 className="type-heading-2" id={`${id}-title`}>
+        <h2 className="type-heading-1" id={`${id}-title`}>
           {title}
         </h2>
         {intro ? <p className="type-body text-muted-foreground">{intro}</p> : null}
@@ -33,7 +37,11 @@ export function Section({
   );
 }
 
-/** A component inside a section (e.g. Navigation under Organisms). */
+/**
+ * A topic inside a section (e.g. Colour under Colour and contrast,
+ * Navigation under Organisms). Its title is orange capitals in the
+ * eyebrow style (Ellie, 14 Dec 2026).
+ */
 export function SubSection({
   id,
   title,
@@ -48,7 +56,7 @@ export function SubSection({
   return (
     <section aria-labelledby={id} className="grid gap-6 pt-6">
       <div className="grid max-w-content gap-2">
-        <h3 className="type-heading-3" id={id}>
+        <h3 className="type-eyebrow text-eyebrow" id={id}>
           {title}
         </h3>
         <p className="type-body text-muted-foreground">{intro}</p>

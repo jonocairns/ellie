@@ -183,7 +183,7 @@ export default function StyleGuidePage() {
       <Section
         id="type"
         intro={`Text styles, each with its own size at each screen width. ${fontName("title")} is the accent font for headings; ${fontName("body")} is for everything else. Resize the window to see the sizes change.`}
-        title="Type"
+        title="Typography"
       >
         <div className="grid gap-8">
           {Object.entries(typeScale).map(([step, spec]) => (

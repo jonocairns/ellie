@@ -19,12 +19,16 @@ review notes), before building anything.*
 - **M3 part 3 is done and merged** (pull request #11): the About this
   site navigation and the light/dark switch on
   `/design-system/components`. See the progress log.
-- **M3 part 4: buttons, in review** (branch `rebuild/m3-buttons`,
-  14 Dec 2026): one Button component (primary, action, quiet), pressed
-  shadows, dark-mode page and shadow tweaks, the quiet hover pill, the
-  LinkedIn icon, and the About this site sidebar regrouped. The 11 Dec
-  token calls are settled (see the 14 Dec log). Next: email and phone
-  icons from Ellie, then the rest of M3.
+- **M3 part 4 is done and merged** (pull request #12, 14 Dec 2026):
+  one Button component (primary, action, quiet), pressed shadows,
+  dark-mode page and shadow tweaks, the quiet hover pill, the LinkedIn
+  icon, and the About this site sidebar regrouped. See the 14 Dec log.
+- **M3 part 5, in progress** (branch `rebuild/m3-contact-cards`,
+  14 Dec 2026): email and phone icons and the contact buttons (Ellie is
+  trialling an outlined button that fades to filled on hover, in a
+  preview before any token changes), folding the nav's icon button into
+  the shared quiet button, then work/case study cards. After that:
+  testimonial, case study section, image group, video.
 
 ## What M3 delivers (PRD section 9)
 
@@ -83,6 +87,10 @@ built only from tokens.
   exist. Rebuild them from tokens rather than patching.
 
 ## Still open (ask Ellie when relevant)
+
+- **State picker for other demos** (Ellie chose option A for buttons,
+  14 Dec 2026): if she's happy with it, use it for the contact buttons
+  and work card demos too.
 
 - **Layout grid column tint in dark mode:** the orange tint on the style
   guide's grid drawings reads a bit brown on dark green. Not yet discussed.
@@ -477,6 +485,136 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   (`aboutSiteHref`; `ArriveAtTop`; the header link scrolls up if you're
   already there). The overview page is gone; `/design-system` redirects
   to the style guide.
+
+### 14 Dec 2026: M3 part 5, contact buttons and nav tidy-up
+
+- **Email and phone icons** from Ellie (`assets/icons/email.svg`,
+  `phone.svg`; `components/icons/email-icon.tsx`, `phone-icon.tsx`). Each
+  is centred in a square box so it sizes like the LinkedIn icon.
+- **Live site contact icons:** 50px orange outline circles (2px) that fill
+  on hover. Desktop: a row beside "View CV" across the right half;
+  tablet: a row just after it (on the live site the row overlaps the next
+  section, a bug); phone: a row under it, spread full width.
+- **Nav icon button folded in:** `NavIconButton` is gone; the nav menu
+  buttons are `Button variant="quiet" size="large"` (40px round). Quiet
+  buttons no longer transition colour. Screenshots before and after are
+  pixel-identical.
+- **Outlined trial** (Ellie, from a local playground, nothing in the
+  library changed yet): `action` colour (orange in light mode, white in
+  dark), 2px outline, fades to filled over `duration.base` (400ms),
+  shown on the dark green band (`surface-contrast`) as in her Figma,
+  where it should sit on the page. Hover lift and press shadows are on
+  but barely show on dark green (black shadows on a dark surface);
+  stronger lift and a 95% press shrink were added to the playground for
+  her to try. Open: outline thickness has no token (all borders are 1px).
+
+### 14 Dec 2026: Ellie's round 2 on contact buttons and cards
+
+- **Contact buttons (still in the playground):** light mode sits on the
+  logo green (green-600, `primary` in light mode) with lighter orange
+  (orange-400) buttons: outline at rest, filled on hover and press with
+  a green-600 icon (4.54:1 both ways). Dark mode as before (white on the
+  dark green band). Both the strong lift (`high` shadow) and a 95%
+  shrink on press. To build: a 2px border width, a press scale and a
+  band colour that is green-600 in light mode and green-750 in dark mode
+  have no tokens yet; plus an outlined Button variant.
+- **Cards (playground option D):** C's frosted glass, A's shadows (`low`
+  at rest, `high` on hover, `pressed` on click), and a faint outline
+  only while pressed (outline colour being chosen: `surface-subtle`,
+  `muted` or `border`). Glass shows only over something colourful.
+- **About this site headings:** section titles (e.g. "Colour and
+  contrast") use the heading-1 style; sub-section titles (e.g. "Colour")
+  are orange eyebrow capitals. Done in `components/design-system/section.tsx`.
+
+### 14 Dec 2026: contact buttons and work card built (Ellie's round 3)
+
+- **Border width tokens:** `borderWidth.thin` (1px, the plain `border`
+  class: every existing divider and edge, no visible change) and
+  `strong` (2px, the contact buttons' ring). No other widths exist.
+- **Press shrink:** motion pattern `press` (95%, 200ms, out) and the
+  `press-shrink` class, on things with an outline: the contact buttons
+  and clickable cards (Ellie's choice; other buttons don't shrink).
+- **Band colour:** role `surface-band` (green-600 light, green-750
+  dark), component token `contact-band`. Its buttons use new roles
+  `band-action` (orange-400 / white) and `band-action-foreground`
+  (green-600). Unlike `surface-contrast`, the band's contents keep their
+  own mode (the buttons differ by mode). Contrast tested.
+- **Outline button variant** (`components/button/button.tsx`): only for
+  the contact buttons. 2px ring, fades to filled over 400ms on hover,
+  focus and press, `high` shadow on hover, `pressed` and shrink on click,
+  no state layer.
+- **Contact buttons** (`components/contact/contact-buttons.tsx`): LinkedIn,
+  phone, email links. Hovering (mouse only) shows the details in the
+  existing tooltip after its 200ms delay; on touch screens, holding for
+  400ms (`duration.base`) shows it, and lifting the finger then doesn't
+  follow the link. Details are in the library demo for now; the real
+  band needs them in site settings (needs a phone field: a change to
+  `keystatic.config.ts`, ask Ellie; the email and LinkedIn there are old
+  placeholders).
+- **Work card** (`components/card/work-card.tsx`): whole card is one
+  link; glass, `low` shadow lifting to `high`, pressed shadow, shrink and
+  a faint `card-pressed-outline` (→ `surface-subtle`) edge while pressed.
+- Both are under Molecules on `/design-system/components`. The trial
+  playgrounds were local only and are deleted.
+
+### 14 Dec 2026: Ellie's review of pull request #13
+
+- **Back to top** shrinks to 95% and sinks to the `pressed` shadow when
+  pressed, in both modes. Pressing now snaps down at once (it used to
+  fade over 200ms, so a quick click never showed it) and eases back on
+  release; this applies to everything with `press-shrink`.
+- **Pages open at the very top:** `ArriveAtTop` now runs on every page
+  (it was About this site only); Next.js stopped a header's height
+  short. The browser's back and forward buttons still return to where
+  you were.
+- **Tooltips:** hover labels only at desktop width with a mouse, after
+  the base duration (400ms, was 200ms; the light/dark switch label too).
+  Below desktop (or on any touch screen) holding a contact button for
+  400ms shows its label, and letting go after a hold doesn't follow the
+  link. Links always act on release (browser behaviour). Tablet and
+  phone previews added to the contact buttons demo.
+- **"Type" is now "Typography"** (style guide heading and nav). The
+  link address stays `#type` so old links work.
+- **About this site phone menu:** pages in the sidebar's fixed order
+  (style guide, then component library); each page's section list opens
+  and closes with the dropdown motion pattern (new `expand-rows` class),
+  in the sidebar too. After choosing another page the menu stays open
+  for the switch, then closes. The bar always shows the orange line.
+- **Flagged for later (Ellie):** the button states table in the
+  component library feels chunky and scrolls sideways on smaller
+  screens. Suggestions sent; not changed.
+
+### 14 Dec 2026: Ellie's second review of pull request #13
+
+- **Tooltips on the preview:** hover and hold both work in a test
+  browser on the preview. Hover labels now check `any-hover` (any
+  pointer that can hover) instead of the main pointer, since a
+  touchscreen laptop with a mouse reports touch as its main pointer and
+  got neither. Safari's own no-selection setting added for the hold.
+  Ellie asked about 500ms: not a token (200/400/600), so it's still
+  400ms until she decides.
+- **Button states (option A):** one example of each button, light and
+  dark side by side, and a state picker (Rest, Hover, Pressed, Focus,
+  Disabled) in the nav tab style. Rest is live.
+- **Sections** on the design system pages: 96px apart on desktop (64px
+  below), with a `strong` divider.
+- **Phone menu bar:** when the menu opens, the page title fades out and
+  "Back to portfolio" fades in in its place (`fade-swap`, drawer
+  timing); it's no longer at the bottom of the menu.
+
+### 14 Dec 2026: Ellie's third review of pull request #13
+
+- **Tooltips:** hover labels at any window size with a mouse or
+  trackpad (`any-hover`); touch screens use a hold, now with touch
+  events (an iPhone cancels pointer events when its magnifier starts).
+  The label stays after you let go, until the next touch. The magnifier
+  is allowed (Ellie: sliding over the label magnifies it); only the link
+  preview menu is switched off.
+- **About this site layout (Ellie's Figma, node 20-902):** "Back to
+  portfolio" is in the header's start on every screen size, as the
+  quiet small button with its chevron first (no new variant: the icon
+  goes either side). "About this site" heads the sidebar, and fades in
+  beside the X in the phone bar when the menu opens.
 
 ## Content reminders (for the content pass, M5)
 

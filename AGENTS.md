@@ -11,12 +11,13 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (14 Dec 2026): M2 done; M3 parts 1, 2 and 3 merged
-(part 3, About this site navigation, is pull request #11); part 4
-(buttons, pressed state, dark-mode tweaks, sidebar regrouping) in review
-on `rebuild/m3-buttons`. Still to come in M3: email and phone contact
-icons (Ellie has the files), cards, testimonial, case study section,
-image group, video.**
+**Current status (14 Dec 2026): M2 done; M3 parts 1 to 4 merged
+(part 4, buttons, pressed state, dark-mode tweaks and sidebar
+regrouping, is pull request #12). Now on `rebuild/m3-contact-cards`:
+email and phone contact buttons (an outlined style being trialled),
+folding the nav's icon button into the shared button, then cards. Still
+to come in M3 after that: testimonial, case study section, image group,
+video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
@@ -408,6 +409,13 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   marker in a note made it delete the real one (14 Dec 2026).
 
 <!-- BEGIN:nextjs-agent-rules -->
+
+- (14 Dec 2026, M3) `cn()` (tailwind-merge) drops the earlier of two
+  classes it thinks clash, and it doesn't know our token names: it read
+  `border-strong` (a width) as a colour and silently dropped it beside
+  `border-contact-button`. `lib/utils.ts` now tells it the border widths;
+  add any new token-named class group there if a class mysteriously
+  vanishes.
 
 ## This is NOT the Next.js you know
 

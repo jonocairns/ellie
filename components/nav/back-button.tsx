@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { Button } from "@/components/button/button";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { footerContent } from "@/lib/footer";
+import { cn } from "@/lib/utils";
 
 /** Where "Back to portfolio" returns to; set by `rememberPortfolioPage`. */
 const storageKey = "last-portfolio-page";
@@ -37,25 +39,26 @@ function usePortfolioReturn() {
 }
 
 /**
- * "Back to portfolio" at the bottom of the About this site nav (Ellie,
- * 11 Dec 2026): small capitals with an orange chevron, smaller than the
- * pages above it because it leaves the section rather than moving within
- * it. Words in the text colour (orange words would fail contrast at this
- * size on the dark-mode panel). Returns to the last portfolio page you
- * were on, or home.
+ * "Back to portfolio" (Ellie, 14 Dec 2026): the quiet small button with
+ * its chevron on the left, at the start of the header throughout About
+ * this site. Small capitals in the text colour with an orange chevron
+ * (orange words would fail contrast at this size on dark mode). Returns
+ * to the last portfolio page you were on, or home.
  */
-export function BackButton() {
+export function BackButton({ className }: { className?: string }) {
   const href = usePortfolioReturn();
 
   return (
-    <Link
-      className="flex items-center gap-2 self-end justify-self-end rounded-small py-2 text-foreground underline-offset-4 hover:underline"
-      href={href}
+    <Button
+      asChild
+      className={cn("type-x-small font-semibold uppercase text-foreground", className)}
+      size="small"
+      variant="quiet"
     >
-      <ChevronUpIcon className="size-icon-small -rotate-90 text-accent" />
-      <span className="type-x-small font-semibold uppercase">
+      <Link href={href}>
+        <ChevronUpIcon className="size-icon-small -rotate-90 text-accent" />
         {footerContent.backToPortfolio}
-      </span>
-    </Link>
+      </Link>
+    </Button>
   );
 }

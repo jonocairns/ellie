@@ -14,8 +14,15 @@ import { cn } from "@/lib/utils";
  * - `action`: an icon-only button filled with `action` (orange in light
  *   mode; white in dark, 80% at rest), e.g. play and back to top. Needs an
  *   aria-label.
- * - `quiet`: no fill; takes the colour of the text around it, e.g. the
- *   nav's menu button.
+ * - `outline`: the contact buttons on the contact band (Ellie, 14 Dec
+ *   2026): a `strong`-width ring in `contact-button` (lighter orange in light mode,
+ *   white in dark) that fades to filled over the base duration on hover,
+ *   focus and press, lifts with the `high` shadow and shrinks a little
+ *   while pressed (`press` motion pattern). Only for the contact band;
+ *   no state layer (the fill is the hover). Needs an aria-label.
+ * - `quiet`: no fill; takes the colour of the text around it, e.g.
+ *   "View case study" (small; icon after the words) and "Back to
+ *   portfolio" (small; icon first), and the nav's round menu buttons (large, spacing 10 square).
  *
  * Shared behaviour: hover fades in the state layer (6% black over the
  * button's own colour); filled buttons also lift with the `button-hover`
@@ -28,7 +35,7 @@ import { cn } from "@/lib/utils";
  */
 const buttonVariants = cva(
   [
-    "state-layer inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap transition duration-fast",
+    "state-layer inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
     "disabled:pointer-events-none disabled:opacity-disabled",
     "aria-disabled:pointer-events-none aria-disabled:opacity-disabled",
   ],
@@ -38,6 +45,14 @@ const buttonVariants = cva(
         primary:
           "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
         action: "action-rest rounded-round bg-action text-action-foreground",
+        outline: [
+          "press-shrink press-shrink-slow rounded-round border-strong border-contact-button bg-transparent text-contact-button after:hidden",
+          "hover:bg-contact-button hover:text-contact-button-foreground hover:shadow-high",
+          "focus-visible:bg-contact-button focus-visible:text-contact-button-foreground focus-visible:ring-offset-contact-band",
+          "active:bg-contact-button active:text-contact-button-foreground active:shadow-pressed",
+          "data-[demo]:bg-contact-button data-[demo]:text-contact-button-foreground",
+          "data-[demo=hover]:shadow-high data-[demo=pressed]:shadow-pressed data-[demo=focus]:ring-offset-contact-band",
+        ],
         quiet: "state-layer-quiet rounded-round",
       },
       size: {
@@ -61,10 +76,23 @@ const buttonVariants = cva(
         size: "large",
         class: "size-action-large [&_svg]:size-icon-medium",
       },
+      {
+        variant: "outline",
+        size: "large",
+        class: "size-action-large [&_svg]:size-icon-medium",
+      },
       { variant: "quiet", size: "small", class: "px-3 py-2" },
-      { variant: "quiet", size: "large", class: "p-3 [&_svg]:size-icon-medium" },
+      // The nav's menu buttons (phone and tablet, About this site): spacing 10
+      // round, icon centred. Was its own NavIconButton until 14 Dec 2026.
+      { variant: "quiet", size: "large", class: "size-10 [&_svg]:size-icon-medium" },
       // Filled buttons lift on hover and press down on click or tap;
-      // quiet ones have no edge to lift.
+      // quiet ones have no edge to lift, and change colour at once (the
+      // nav's menu icon turns orange the moment it becomes a cross).
+      {
+        variant: ["primary", "action"],
+        floating: false,
+        class: "transition duration-fast",
+      },
       {
         variant: ["primary", "action"],
         floating: false,
@@ -74,7 +102,9 @@ const buttonVariants = cva(
       {
         variant: ["primary", "action"],
         floating: true,
-        class: "shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
+        // Floating buttons also shrink a little while pressed (Ellie, 14 Dec 2026).
+        class:
+          "press-shrink shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
       },
       {
         variant: ["primary", "action"],
