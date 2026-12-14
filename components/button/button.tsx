@@ -21,7 +21,8 @@ import { cn } from "@/lib/utils";
  *   while pressed (`press` motion pattern). Only for the contact band;
  *   no state layer (the fill is the hover). Needs an aria-label.
  * - `quiet`: no fill; takes the colour of the text around it, e.g.
- *   "View case study" (small) and the nav's round menu buttons (large, spacing 10 square).
+ *   "View case study" (small; icon after the words) and "Back to
+ *   portfolio" (small; icon first), and the nav's round menu buttons (large, spacing 10 square).
  *
  * Shared behaviour: hover fades in the state layer (6% black over the
  * button's own colour); filled buttons also lift with the `button-hover`

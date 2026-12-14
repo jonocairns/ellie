@@ -1,12 +1,12 @@
 "use client";
 
-import { type PointerEvent, type ReactNode, useRef, useState } from "react";
+import { type ReactNode, type TouchEvent, useEffect, useRef, useState } from "react";
 
 import { Button, type ButtonProps } from "@/components/button/button";
 import { EmailIcon } from "@/components/icons/email-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PhoneIcon } from "@/components/icons/phone-icon";
-import { breakpoints, motion } from "@/tokens/tokens";
+import { motion } from "@/tokens/tokens";
 
 export type ContactDetails = {
   email: string;
@@ -16,41 +16,58 @@ export type ContactDetails = {
 };
 
 /**
- * Below desktop width, or on any touch screen, there's no hover label:
- * holding the button (finger or mouse) for a moment shows it instead.
- * After a hold, letting go doesn't follow the link, so people can read
- * the details without being sent to the phone or email app. A normal
- * tap or click follows the link when it's let go, as links always do.
+ * Touch screens have no hover label: holding the button for a moment
+ * shows it instead, and it stays after you let go until you next touch
+ * the screen (Ellie, 14 Dec 2026). After a hold, letting go doesn't
+ * follow the link, so people can read the details without being sent to
+ * the phone or email app. A normal tap follows the link, as always.
+ * Touch events rather than pointer events: iPhones cancel a pointer
+ * when their magnifier starts, and the magnifier is fine (sliding over
+ * the label magnifies it), so a cancelled touch still counts as a hold.
  */
 function useLongPress() {
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const start = useRef({ x: 0, y: 0 });
   const held = useRef(false);
 
-  const stop = () => {
-    clearTimeout(timer.current);
-    setOpen(false);
-  };
+  // An open label closes at the next touch anywhere.
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    document.addEventListener("touchstart", close, { once: true });
+    return () => document.removeEventListener("touchstart", close);
+  }, [open]);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   return {
     "data-tooltip-open": open || undefined,
-    onPointerDown: (event: PointerEvent) => {
+    onTouchStart: (event: TouchEvent) => {
+      const touch = event.touches[0];
+      start.current = { x: touch.clientX, y: touch.clientY };
       held.current = false;
-      // A mouse at desktop width already gets the hover label (the same
-      // test as the CSS hover rule), so a slow click still follows the link.
-      const hoverLabels = window.matchMedia(
-        `(any-hover: hover) and (min-width: ${breakpoints.desktop}px)`,
-      ).matches;
-      if (event.pointerType === "mouse" && hoverLabels) return;
+      clearTimeout(timer.current);
       timer.current = setTimeout(() => {
         held.current = true;
         setOpen(true);
       }, motion.duration.base);
     },
-    onPointerUp: stop,
-    onPointerCancel: stop,
-    onPointerLeave: stop,
-    // No phone "copy link" menu, so the tooltip is what a hold shows.
+    // Moving the finger (scrolling) isn't a hold.
+    onTouchMove: (event: TouchEvent) => {
+      const touch = event.touches[0];
+      const moved = Math.hypot(
+        touch.clientX - start.current.x,
+        touch.clientY - start.current.y,
+      );
+      if (moved > touchSlop) clearTimeout(timer.current);
+    },
+    onTouchEnd: (event: TouchEvent) => {
+      clearTimeout(timer.current);
+      // After a hold, no tap: the label stays and the link isn't followed.
+      if (held.current && event.cancelable) event.preventDefault();
+    },
+    // No "copy link" menu, so the label is what a hold shows.
     onContextMenu: (event: { preventDefault: () => void }) => event.preventDefault(),
     onClick: (event: { preventDefault: () => void }) => {
       if (held.current) event.preventDefault();
@@ -58,6 +75,9 @@ function useLongPress() {
     },
   };
 }
+
+/** How far a finger can drift during a hold, in px (a browser default). */
+const touchSlop = 10;
 
 function ContactButton({
   href,

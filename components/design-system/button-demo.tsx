@@ -59,6 +59,18 @@ const examples: {
     ),
   },
   {
+    // The icon can go either side: before the words for going back.
+    name: "Quiet, small: icon first",
+    props: { variant: "quiet", size: "small" },
+    className: "type-x-small font-semibold uppercase text-foreground",
+    children: (
+      <>
+        <ChevronUpIcon className="size-icon-small -rotate-90 text-accent" />
+        Back to portfolio
+      </>
+    ),
+  },
+  {
     name: "Quiet, large",
     props: { variant: "quiet", size: "large", "aria-label": "Menu" },
     children: <Menu aria-hidden="true" />,

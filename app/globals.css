@@ -483,12 +483,11 @@
     transition: opacity var(--motion-duration-fast) var(--motion-easing-in-out);
   }
 
-  /* Hover labels: desktop width with a mouse only, after a short wait
-     (Ellie, 14 Dec 2026: was the fast duration, now base). any-hover,
-     not hover: touchscreen laptops report touch as their main pointer,
-     which would hide the labels even when a mouse is used. */
-  /* biome-ignore lint/correctness/noUnknownFunction: Tailwind's theme() reads the desktop breakpoint token. */
-  @media (any-hover: hover) and (min-width: theme("screens.desktop")) {
+  /* Hover labels: any screen with a mouse or trackpad, at any window
+     size, after a short wait (Ellie, 14 Dec 2026). any-hover, not hover:
+     touchscreen laptops report touch as their main pointer. Touch
+     screens use a hold instead (contact-buttons.tsx). */
+  @media (any-hover: hover) {
     .group:hover .tooltip {
       opacity: 1;
       transition-delay: var(--motion-duration-base);
@@ -497,10 +496,11 @@
 
   /* Buttons whose tooltip shows on a long press: no text selection or
      phone link menu getting in the way. */
+  /* No link preview menu on a long press (it would cover the label).
+     The iPhone magnifier is allowed: the label shows underneath it, so
+     sliding over the label magnifies it (Ellie, 14 Dec 2026). */
   .hold-for-tooltip {
     -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
   }
 
   /* Touch screens: shown while a finger holds the button (useLongPress). */

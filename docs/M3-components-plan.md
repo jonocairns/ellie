@@ -602,6 +602,20 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   "Back to portfolio" fades in in its place (`fade-swap`, drawer
   timing); it's no longer at the bottom of the menu.
 
+### 14 Dec 2026: Ellie's third review of pull request #13
+
+- **Tooltips:** hover labels at any window size with a mouse or
+  trackpad (`any-hover`); touch screens use a hold, now with touch
+  events (an iPhone cancels pointer events when its magnifier starts).
+  The label stays after you let go, until the next touch. The magnifier
+  is allowed (Ellie: sliding over the label magnifies it); only the link
+  preview menu is switched off.
+- **About this site layout (Ellie's Figma, node 20-902):** "Back to
+  portfolio" is in the header's start on every screen size, as the
+  quiet small button with its chevron first (no new variant: the icon
+  goes either side). "About this site" heads the sidebar, and fades in
+  beside the X in the phone bar when the menu opens.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at

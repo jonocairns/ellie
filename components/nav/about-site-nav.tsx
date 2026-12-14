@@ -12,12 +12,12 @@ import {
   useState,
 } from "react";
 import { Button } from "@/components/button/button";
-import { BackButton } from "@/components/nav/back-button";
 import { NavTab, TabIndicator } from "@/components/nav/nav-tab";
-import { scrollToSection } from "@/components/nav/scroll-to-section";
+import { scrollToSection, scrollToTop } from "@/components/nav/scroll-to-section";
 import { useDismiss } from "@/components/nav/use-dismiss";
 import {
   type AboutSitePage,
+  aboutSiteHref,
   aboutSiteLabel,
   aboutSiteNavigation,
   isCurrentPage,
@@ -166,6 +166,28 @@ function PageGroup({
   );
 }
 
+/**
+ * The section's name at the top of its nav (Ellie's Figma, 14 Dec 2026):
+ * a link to the style guide, or back to its top if you're already there.
+ */
+function AboutSiteTitle({ path, className }: { path: string; className?: string }) {
+  return (
+    <Link
+      className={cn(
+        "justify-self-start rounded-small type-heading-3 text-muted-foreground",
+        "transition-colors duration-fast ease-in-out hover:text-foreground",
+        className,
+      )}
+      href={aboutSiteHref}
+      onClick={() => {
+        if (path === aboutSiteHref) scrollToTop();
+      }}
+    >
+      {aboutSiteLabel}
+    </Link>
+  );
+}
+
 function AboutSiteSidebar({ path, current }: { path: string; current?: string }) {
   const jump = (id: string, event: MouseEvent) => {
     if (!isPlainClick(event)) return;
@@ -179,17 +201,18 @@ function AboutSiteSidebar({ path, current }: { path: string; current?: string })
         aria-label={aboutSiteLabel}
         className="dark nav-panel-height sticky top-20 flex flex-col overflow-hidden"
       >
-        {/* The pages scroll if the screen is too short for them; "Back to
-            portfolio" stays pinned at the bottom (Ellie, 14 Dec 2026). */}
+        {/* The section's name, then its pages; they scroll if the screen
+            is too short for them. */}
         <div className="scroll-fade flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-10 pr-8 pb-12 pl-10">
+          <AboutSiteTitle path={path} />
           {aboutSiteNavigation.map((page) => (
-            <div className="grid gap-6 border-border border-b pb-6" key={page.href}>
+            <div
+              className="grid gap-6 border-border border-b pb-6 last:border-b-0"
+              key={page.href}
+            >
               <PageGroup current={current} onSelect={jump} page={page} path={path} />
             </div>
           ))}
-        </div>
-        <div className="grid pr-8 pb-10 pl-10">
-          <BackButton className="self-end justify-self-end" />
         </div>
       </nav>
     </div>
@@ -246,7 +269,7 @@ function AboutSiteMenu({
       <div className="dark container flex h-16 items-center justify-between gap-4">
         {/* Closed: where you are, the page (with the orange line, like
             the current page in the sidebar) and the section in view.
-            Open: the menu shows where you are, so "Back to portfolio"
+            Open: the menu shows where you are, so the section's name
             fades in here instead (Ellie, 14 Dec 2026). */}
         <div className="grid min-w-0 items-center">
           <p
@@ -279,7 +302,7 @@ function AboutSiteMenu({
             data-shown={open ? "" : undefined}
             inert={!open}
           >
-            <BackButton className="justify-self-start" />
+            <AboutSiteTitle path={path} />
           </div>
         </div>
         <Button
