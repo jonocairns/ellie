@@ -23,12 +23,12 @@ review notes), before building anything.*
   one Button component (primary, action, quiet), pressed shadows,
   dark-mode page and shadow tweaks, the quiet hover pill, the LinkedIn
   icon, and the About this site sidebar regrouped. See the 14 Dec log.
-- **M3 part 5, in progress** (branch `rebuild/m3-contact-cards`,
-  14 Dec 2026): email and phone icons and the contact buttons (Ellie is
-  trialling an outlined button that fades to filled on hover, in a
-  preview before any token changes), folding the nav's icon button into
-  the shared quiet button, then work/case study cards. After that:
-  testimonial, case study section, image group, video.
+- **M3 part 5 is done and merged** (pull request #13, 14 Dec 2026):
+  contact buttons (outline variant), work card, border and press tokens,
+  the nav's icon button folded into the shared button. See the 14 Dec log.
+- **M3 part 6, in progress** (branch `rebuild/m3-testimonial`,
+  15 Dec 2026): the testimonial component. Still to come after it:
+  case study section, image group, video.
 
 ## What M3 delivers (PRD section 9)
 

@@ -11,13 +11,11 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (14 Dec 2026): M2 done; M3 parts 1 to 4 merged
-(part 4, buttons, pressed state, dark-mode tweaks and sidebar
-regrouping, is pull request #12). Now on `rebuild/m3-contact-cards`:
-email and phone contact buttons (an outlined style being trialled),
-folding the nav's icon button into the shared button, then cards. Still
-to come in M3 after that: testimonial, case study section, image group,
-video.**
+**Current status (15 Dec 2026): M2 done; M3 parts 1 to 5 merged
+(part 5, contact buttons, work card and nav button tidy-up, is pull
+request #13). Now on `rebuild/m3-testimonial`: the testimonial
+component. Still to come in M3: testimonial, case study section, image
+group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
