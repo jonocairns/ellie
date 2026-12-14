@@ -46,6 +46,12 @@ const buttonVariants = cva(
         /** Bigger target, e.g. back to top. */
         large: "",
       },
+      /**
+       * Floats over the page, e.g. back to top (Ellie, 14 Dec 2026): a
+       * `medium` shadow at rest, `high` on hover, so it stands off the
+       * content scrolling under it. Others have no shadow at rest.
+       */
+      floating: { true: "", false: "" },
     },
     compoundVariants: [
       { variant: "primary", class: "px-6 py-4" },
@@ -61,13 +67,21 @@ const buttonVariants = cva(
       // quiet ones have no edge to lift.
       {
         variant: ["primary", "action"],
-        class: [
+        floating: false,
+        class:
           "shadow-none hover:shadow-button-hover data-[demo=hover]:shadow-button-hover",
-          "active:shadow-pressed data-[demo=pressed]:shadow-pressed",
-        ],
+      },
+      {
+        variant: ["primary", "action"],
+        floating: true,
+        class: "shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
+      },
+      {
+        variant: ["primary", "action"],
+        class: "active:shadow-pressed data-[demo=pressed]:shadow-pressed",
       },
     ],
-    defaultVariants: { variant: "primary", size: "small" },
+    defaultVariants: { variant: "primary", size: "small", floating: false },
   },
 );
 
@@ -84,6 +98,7 @@ export function Button({
   asChild = false,
   className,
   demo,
+  floating,
   size,
   variant,
   ...props
@@ -92,7 +107,7 @@ export function Button({
 
   return (
     <Component
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant, size, floating }), className)}
       data-demo={demo}
       {...(asChild ? {} : { type: "button" })}
       {...props}

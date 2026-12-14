@@ -12,8 +12,11 @@ Framer). Before touching anything, read:
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
 **Current status (14 Dec 2026): M2 done; M3 parts 1, 2 and 3 merged
-(part 3, About this site navigation, is pull request #11); buttons in
-progress on `rebuild/m3-buttons`.**
+(part 3, About this site navigation, is pull request #11); part 4
+(buttons, pressed state, dark-mode tweaks, sidebar regrouping) in review
+on `rebuild/m3-buttons`. Still to come in M3: email and phone contact
+icons (Ellie has the files), cards, testimonial, case study section,
+image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 

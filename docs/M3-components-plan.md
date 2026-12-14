@@ -19,9 +19,12 @@ review notes), before building anything.*
 - **M3 part 3 is done and merged** (pull request #11): the About this
   site navigation and the light/dark switch on
   `/design-system/components`. See the progress log.
-- **M3 part 4: buttons, in progress** (branch `rebuild/m3-buttons`,
-  started 14 Dec 2026; see "Carried over from M2"). Also open: Ellie's
-  remaining calls on the 11 Dec tokens.
+- **M3 part 4: buttons, in review** (branch `rebuild/m3-buttons`,
+  14 Dec 2026): one Button component (primary, action, quiet), pressed
+  shadows, dark-mode page and shadow tweaks, the quiet hover pill, the
+  LinkedIn icon, and the About this site sidebar regrouped. The 11 Dec
+  token calls are settled (see the 14 Dec log). Next: email and phone
+  icons from Ellie, then the rest of M3.
 
 ## What M3 delivers (PRD section 9)
 
@@ -454,6 +457,14 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   library. Asked her for email (and phone) in the same filled style.
 - **Play buttons:** confirmed hidden while their example plays, fading in
   after; clip sent.
+
+### 14 Dec 2026: round 4 (last before the pull request)
+
+- Back to top is `floating`: `medium` shadow at rest, `high` on hover,
+  `pressed` on click, in both modes (new Button option).
+- Motion example tiles: `medium` shadow. Their wrapper now clips only
+  sideways: clipping up and down too had hidden slide-down completely,
+  so it never played (an older bug).
 
 ## Content reminders (for the content pass, M5)
 

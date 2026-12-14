@@ -30,8 +30,13 @@ const examples: {
     children: <PlayIcon />,
   },
   {
-    name: "Action, large",
-    props: { variant: "action", size: "large", "aria-label": "Back to top" },
+    name: "Action, large: floating",
+    props: {
+      variant: "action",
+      size: "large",
+      floating: true,
+      "aria-label": "Back to top",
+    },
     children: <ChevronUpIcon />,
   },
   {

@@ -42,7 +42,7 @@ function ReplayButton({
 /** A tile that names itself and holds its own controls. */
 function Tile({ label, children }: { label: string; children?: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-medium border border-border bg-surface p-6 shadow-low">
+    <div className="flex items-center justify-between gap-4 rounded-medium border border-border bg-surface p-6 shadow-medium">
       {/* Empty tiles keep the same height as named ones. */}
       <p aria-hidden={label ? undefined : true} className="type-heading-3">
         {label || " "}
@@ -56,7 +56,7 @@ function Tile({ label, children }: { label: string; children?: ReactNode }) {
 function DropdownDemo() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="grid justify-items-start gap-4 rounded-medium border border-border bg-surface p-6 shadow-low">
+    <div className="grid justify-items-start gap-4 rounded-medium border border-border bg-surface p-6 shadow-medium">
       <p className="type-heading-3">dropdown</p>
       <div className="grid justify-items-start">
         <button
@@ -100,7 +100,10 @@ export function MotionDemo() {
     <div className="grid gap-6">
       <div className="grid gap-6 tablet:grid-cols-2">
         {patterns.map((pattern) => (
-          <div className="overflow-hidden" key={pattern}>
+          // Clips sideways only (slide-in comes from outside the tile),
+          // with room so the tile's shadow isn't cut off. Clipping up and
+          // down too hid slide-down completely, so it never started.
+          <div className="-mx-4 overflow-x-clip px-4" key={pattern}>
             <Reveal
               key={replays[pattern] ?? 0}
               onFinish={() => finish(pattern)}

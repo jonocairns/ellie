@@ -16,7 +16,7 @@ type DemoState = "hover" | "focus" | "pressed";
  */
 export function BackToTopButton({ demo }: { demo?: DemoState }) {
   return (
-    <Button asChild demo={demo} size="large" variant="action">
+    <Button asChild demo={demo} floating size="large" variant="action">
       <a aria-label="Back to top" href="#top">
         <ChevronUpIcon />
       </a>
