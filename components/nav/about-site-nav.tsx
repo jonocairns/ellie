@@ -150,7 +150,9 @@ function PageGroup({
         {page.label}
       </NavTab>
       {/* Only the page you're on lists its sections (Ellie, 14 Dec 2026). */}
-      {here ? <SectionLinks current={current} onSelect={onSelect} page={page} /> : null}
+      {here && page.sections.length > 0 ? (
+        <SectionLinks current={current} onSelect={onSelect} page={page} />
+      ) : null}
     </div>
   );
 }
@@ -284,7 +286,7 @@ function AboutSiteMenu({
           inert={!open}
         >
           <div className="dark container grid gap-6 pb-6">
-            {page ? (
+            {page && page.sections.length > 1 ? (
               // The rest of this page's sections (the bar names the current one).
               <div className="border-border border-b pb-6">
                 <SectionLinks hide={current} onSelect={jump} page={page} />

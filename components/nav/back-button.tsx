@@ -22,7 +22,7 @@ export function rememberPortfolioPage(path: string) {
  * The last portfolio page you were on before About this site, or home
  * if there isn't one (e.g. the section was opened from a shared link).
  */
-export function usePortfolioReturn() {
+function usePortfolioReturn() {
   const [href, setHref] = useState("/");
 
   useEffect(() => {

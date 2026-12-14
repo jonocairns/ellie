@@ -6,11 +6,12 @@ import { useEffect } from "react";
 
 import { SiteNav } from "@/components/layout/site-nav";
 import { rememberPortfolioPage } from "@/components/nav/back-button";
+import { scrollToTop } from "@/components/nav/scroll-to-section";
 import { aboutSiteHref, aboutSiteLabel, isAboutSite } from "@/lib/navigation";
 
 /*
  * The start of the header. In the "About this site" section the main
- * navigation is replaced by the section's name, a link to its overview
+ * navigation is replaced by the section's name, a link to the style guide
  * (Ellie, 11 Dec 2026); the section's own nav sits under the header.
  * `currentPath` and `defaultOpen` are for /design-system previews only.
  */
@@ -34,7 +35,14 @@ export function HeaderStart({
 
   if (isAboutSite(path)) {
     return (
-      <Link className="type-heading-3 rounded-small" href={aboutSiteHref}>
+      <Link
+        className="type-heading-3 rounded-small"
+        href={aboutSiteHref}
+        // Already on the style guide: go back up to its top.
+        onClick={() => {
+          if (path === aboutSiteHref) scrollToTop();
+        }}
+      >
         {aboutSiteLabel}
       </Link>
     );

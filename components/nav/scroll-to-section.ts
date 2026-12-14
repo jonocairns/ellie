@@ -12,3 +12,10 @@ export function scrollToSection(id: string) {
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
 }
+
+/** The same smooth scroll, to the very top of the page. */
+export function scrollToTop() {
+  const reduced =
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+}

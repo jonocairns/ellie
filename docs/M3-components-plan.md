@@ -466,6 +466,18 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   sideways: clipping up and down too had hidden slide-down completely,
   so it never played (an older bug).
 
+### 14 Dec 2026: round 5 (About this site layout)
+
+- Inside About this site the sidebar runs the full height of the page;
+  the footer is plain (divider above, no band colour, no link: the
+  sidebar has "Back to portfolio") and centred under the page, beside
+  the sidebar. The portfolio footer is hidden there (`OutsideAboutSite`).
+- Every link to the section lands on the style guide, scrolled to the
+  very top, with Style guide and Colour and contrast selected
+  (`aboutSiteHref`; `ArriveAtTop`; the header link scrolls up if you're
+  already there). The overview page is gone; `/design-system` redirects
+  to the style guide.
+
 ## Content reminders (for the content pass, M5)
 
 - **House of Travel, "Building reusable design systems":** add a line at
@@ -477,7 +489,8 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   `content/case-studies/house-of-travel.mdoc`; saving the case study in
   the content editor would remove it, so this list is the reliable copy.
 - **Design system intros:** rewrite the placeholder intros on the
-  overview, style guide and component library pages, and the placeholder
+  style guide and component library pages (the overview page was folded
+  into the style guide on 14 Dec 2026), and the placeholder
   text for atoms, molecules and templates, in Ellie's words.
 - **Work page design system card:** write its line (and choose its
   heading; "Personal project" is a placeholder).

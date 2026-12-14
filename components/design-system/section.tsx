@@ -2,25 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
- * Top of a design system page: the title and a short intro. (The way
- * back to the overview is "About this site" in the header.)
- */
-export function PageHeader({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <header className="grid max-w-content gap-4 pb-6">
-      <h1 className="type-display">{title}</h1>
-      <p className="type-body-large text-muted-foreground">{children}</p>
-    </header>
-  );
-}
-
-/**
  * One topic on a design system page (Colour and contrast, Atoms, ...).
  * Leave out `intro` when its sub-sections introduce themselves.
  */

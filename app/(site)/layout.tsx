@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { BackToTop } from "@/components/footer/back-to-top";
+import { OutsideAboutSite } from "@/components/footer/outside-about-site";
 import { SiteFooter } from "@/components/footer/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
@@ -16,10 +17,14 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <SiteHeader />
-      <main className="flex-1" id="main-content">
+      {/* A flex column, so a layout inside can fill the height (About
+          this site's sidebar reaches the bottom of the screen). */}
+      <main className="flex flex-1 flex-col" id="main-content">
         {children}
       </main>
-      <SiteFooter />
+      <OutsideAboutSite>
+        <SiteFooter />
+      </OutsideAboutSite>
       <BackToTop />
     </div>
   );
