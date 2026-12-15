@@ -1,26 +1,42 @@
 "use client";
 
+import { Monitor, Smartphone, Tablet } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
+
+import { ModeLabel, TileLabel } from "@/components/design-system/mode-pair";
+
+const devices = {
+  phone: { name: "Phone", icon: Smartphone },
+  tablet: { name: "Tablet", icon: Tablet },
+  desktop: { name: "Desktop", icon: Monitor },
+};
 
 /**
  * Shows a real page at a real device width, scaled down to fit, so the
  * layout switches exactly as it would on that device. It's live: you can
- * hover, click and tab inside it.
+ * hover, click and tab inside it. Labelled inside its tile with a
+ * device icon and the width (bottom left) and the mode it's showing,
+ * which follows the site's (bottom right; Ellie, 15 Dec 2026).
  */
 export function DevicePreview({
   src,
-  name,
+  device,
   width,
   height,
 }: {
   src: string;
-  /** Device name, e.g. "Phone". */
-  name: string;
+  device: keyof typeof devices;
   /** Device width and height in px, before scaling. */
   width: number;
   height: number;
 }) {
-  const title = `${name}, ${width}px`;
+  const { name, icon: Icon } = devices[device];
+  const title = `${name} preview, ${width}px`;
+  // The mode is only known in the browser.
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -35,12 +51,8 @@ export function DevicePreview({
   }, [width]);
 
   return (
-    <figure className="grid gap-2">
-      <div
-        className="overflow-hidden rounded-medium border border-border shadow-low"
-        ref={box}
-        style={{ height: height * scale }}
-      >
+    <figure className="overflow-hidden rounded-medium border border-border bg-background shadow-low">
+      <div ref={box} style={{ height: height * scale }}>
         <iframe
           className="origin-top-left bg-background"
           loading="lazy"
@@ -49,7 +61,15 @@ export function DevicePreview({
           title={title}
         />
       </div>
-      <figcaption className="type-small text-muted-foreground">{title}</figcaption>
+      <figcaption className="flex items-center justify-between gap-4 border-border border-t px-6 py-2">
+        <TileLabel icon={<Icon aria-hidden="true" />}>
+          <span className="sr-only">{name}, </span>
+          {width}px
+        </TileLabel>
+        {mounted && (resolvedTheme === "light" || resolvedTheme === "dark") ? (
+          <ModeLabel mode={resolvedTheme} />
+        ) : null}
+      </figcaption>
     </figure>
   );
 }

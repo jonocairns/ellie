@@ -84,7 +84,7 @@ export default function StyleGuidePage() {
           <ModePair>
             {(mode) => (
               <div
-                className={`${mode} rounded-large border border-border bg-background p-6 text-foreground`}
+                className={`${mode} rounded-large border border-border bg-background p-6 pb-10 text-foreground`}
               >
                 <ul className="grid gap-3 tablet:grid-cols-2">
                   {roles.map((role) => (

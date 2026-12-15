@@ -28,7 +28,9 @@ export function Eyebrow({
       className={cn(
         "type-eyebrow",
         highlight
-          ? "w-fit bg-eyebrow-highlight px-1 text-eyebrow-highlight-foreground"
+          ? // Bold in dark mode: dark text on a light block looks thinner
+            // than light on dark (Ellie, 15 Dec 2026).
+            "w-fit bg-eyebrow-highlight px-1 text-eyebrow-highlight-foreground dark:font-bold"
           : "text-eyebrow",
         className,
       )}

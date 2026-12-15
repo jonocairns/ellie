@@ -11,11 +11,10 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (15 Dec 2026): M2 done; M3 parts 1 to 5 merged
-(part 5, contact buttons, work card and nav button tidy-up, is pull
-request #13). Now on `rebuild/m3-testimonial`: the testimonial
-component. Still to come in M3: testimonial, case study section, image
-group, video.**
+**Current status (15 Dec 2026): M2 done; M3 parts 1 to 6 merged
+(part 6, testimonial, copy tip and form dropdown, is pull request #14).
+Now on `rebuild/m3-tidy-labels`: review tidy-ups. Still to come in M3:
+case study section, image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 

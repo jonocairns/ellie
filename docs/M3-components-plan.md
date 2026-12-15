@@ -26,8 +26,11 @@ review notes), before building anything.*
 - **M3 part 5 is done and merged** (pull request #13, 14 Dec 2026):
   contact buttons (outline variant), work card, border and press tokens,
   the nav's icon button folded into the shared button. See the 14 Dec log.
-- **M3 part 6, in progress** (branch `rebuild/m3-testimonial`,
-  15 Dec 2026): the testimonial component. Still to come after it:
+- **M3 part 6 is done and merged** (pull request #14, 15 Dec 2026):
+  testimonial, copy tip on the contact buttons, form dropdown,
+  light/dark captions, highlighted eyebrow. See the 15 Dec log.
+- **M3 part 7, in progress** (branch `rebuild/m3-tidy-labels`,
+  15 Dec 2026): review tidy-ups (see the log). Still to come after it:
   case study section, image group, video.
 
 ## What M3 delivers (PRD section 9)
@@ -697,6 +700,24 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   - *Background idea*: Ellie is happy for a fresh take on the blurred
     orange background, ideally live vector shapes (very light on the
     computer), not a looping video.
+
+### 15 Dec 2026: M3 part 7, review tidy-ups
+
+- **Dropdown:** text up to body size (label, box and list), box padding
+  spacing 3. The focus ring shows for the keyboard only: after a
+  choice with a mouse or finger, Radix puts focus back on the box and
+  browsers treat that as keyboard focus, so the ring is hidden until a
+  key is pressed or focus leaves.
+- **Contact buttons:** 56px (`action-xlarge`) with 24px icons below
+  desktop width, the phone back-to-top size; 46px on desktop.
+- **Highlighted eyebrow:** bold in dark mode (dark text on a light block
+  looked thinner than light on dark).
+- **Tile labels as watermarks:** light/dark labels sit inside each tile,
+  bottom right, in the tile's text colour at the new `opacity.watermark`
+  (70%), tested AA on the page colour and the contact band. Device
+  previews have a strip inside the tile: device icon (Lucide phone,
+  tablet, monitor) and width bottom left, the mode it's showing bottom
+  right.
 
 ## Content reminders (for the content pass, M5)
 

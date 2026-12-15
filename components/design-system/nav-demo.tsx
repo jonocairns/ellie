@@ -62,18 +62,18 @@ export function NavDemo() {
       <DevicePreview
         height={440}
         src={`${frame}&open=work`}
-        name="Desktop"
+        device="desktop"
         width={1440}
       />
       <div className="layout-grid gap-y-6">
         <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">
-          <DevicePreview height={640} src={frame} name="Tablet" width={1000} />
+          <DevicePreview height={640} src={frame} device="tablet" width={1000} />
         </div>
         <div className="col-span-4 tablet:col-span-3 desktop:col-span-4">
           <DevicePreview
             height={760}
             src={`${frame}&open=menu`}
-            name="Phone"
+            device="phone"
             width={390}
           />
         </div>

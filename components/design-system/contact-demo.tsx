@@ -40,7 +40,7 @@ export function ContactDemo({ details }: { details: ContactDetails }) {
         options={states.map(({ name }) => name)}
         value={state}
       />
-      <ModePair>
+      <ModePair onBand>
         {(mode) => (
           <div className={`${mode} rounded-large bg-contact-band px-8 pt-8 pb-16`}>
             <ContactButtons demo={demo} details={details} />
@@ -49,10 +49,10 @@ export function ContactDemo({ details }: { details: ContactDetails }) {
       </ModePair>
       <div className="layout-grid gap-y-6">
         <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">
-          <DevicePreview height={320} name="Tablet" src={frame} width={1000} />
+          <DevicePreview height={320} device="tablet" src={frame} width={1000} />
         </div>
         <div className="col-span-4 tablet:col-span-3 desktop:col-span-4">
-          <DevicePreview height={320} name="Phone" src={frame} width={390} />
+          <DevicePreview height={320} device="phone" src={frame} width={390} />
         </div>
       </div>
     </div>

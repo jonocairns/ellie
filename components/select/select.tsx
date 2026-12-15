@@ -2,7 +2,10 @@
 
 import * as RadixSelect from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
-import { useId } from "react";
+
+import { useId, useRef, useState } from "react";
+
+import { cn } from "@/lib/utils";
 
 /** Look-only states frozen for /design-system. */
 export type SelectDemoState = "hover" | "focus";
@@ -14,6 +17,11 @@ export type SelectDemoState = "hover" | "focus";
  * works with a keyboard (arrows, Enter, Escape, typing a letter) and a
  * screen reader without custom code. For forms and pickers, not the
  * nav: the nav's WORK menu is its own component.
+ *
+ * Focus ring for the keyboard only (Ellie, 15 Dec 2026): after choosing
+ * with a mouse or finger, Radix puts focus back on the box, which some
+ * browsers treat as keyboard focus. So a pointer choice hides the ring
+ * until the next key press.
  */
 export function Select<Value extends string>({
   label,
@@ -35,16 +43,34 @@ export function Select<Value extends string>({
   container?: HTMLElement | null;
 }) {
   const id = useId();
+  const [byPointer, setByPointer] = useState(false);
+  const open = useRef(false);
   return (
     <div className="flex items-center gap-3 justify-self-start">
-      <span className="type-small font-medium text-foreground" id={id}>
+      <span className="type-body font-medium text-foreground" id={id}>
         {label}
       </span>
-      <RadixSelect.Root onValueChange={(next) => onChange(next as Value)} value={value}>
+      <RadixSelect.Root
+        onOpenChange={(next) => {
+          open.current = next;
+        }}
+        onValueChange={(next) => onChange(next as Value)}
+        value={value}
+      >
         <RadixSelect.Trigger
           aria-labelledby={id}
-          className="type-small state-layer state-layer-quiet inline-flex items-center gap-3 rounded-small border border-input px-2 py-1 font-semibold text-accent-strong"
+          className={cn(
+            "type-body state-layer state-layer-quiet inline-flex items-center gap-3 rounded-small border border-input px-3 py-1 font-semibold text-accent-strong",
+            byPointer && "focus-visible:ring-0 focus-visible:ring-offset-0",
+          )}
           data-demo={demo}
+          // Leaving the box (not into its own list) or a key press: back
+          // to normal, so the ring shows when the keyboard returns.
+          onBlur={() => {
+            if (!open.current) setByPointer(false);
+          }}
+          onKeyDown={() => setByPointer(false)}
+          onPointerDown={() => setByPointer(true)}
           tabIndex={demo ? -1 : undefined}
         >
           <RadixSelect.Value />
@@ -64,7 +90,7 @@ export function Select<Value extends string>({
             <RadixSelect.Viewport>
               {options.map((option) => (
                 <RadixSelect.Item
-                  className="type-small relative flex cursor-pointer select-none items-center gap-3 rounded-small py-1 pr-2 pl-8 outline-none focus-visible:ring-0 data-[highlighted]:bg-muted data-[state=checked]:font-semibold"
+                  className="type-body relative flex cursor-pointer select-none items-center gap-3 rounded-small py-1 pr-3 pl-9 outline-none focus-visible:ring-0 data-[highlighted]:bg-muted data-[state=checked]:font-semibold"
                   key={option}
                   value={option}
                 >
