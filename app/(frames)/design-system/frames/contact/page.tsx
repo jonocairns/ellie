@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 export default async function ContactFramePage() {
   const details = await getContactDetails();
   return (
-    <main className="grid min-h-screen content-center gap-6 bg-contact-band p-8">
+    <main className="grid min-h-screen overflow-x-clip content-center gap-6 bg-contact-band p-8">
       <p className="dark type-body text-foreground">
         Hold a button, then tap the tip to copy.
       </p>

@@ -13,7 +13,7 @@ export type TestimonialProps = {
  * (only clickable things react). The glass shows only over something
  * colourful; on the plain page it reads as the page colour.
  */
-export function Testimonial({ name, role, quote }: TestimonialProps) {
+function Testimonial({ name, role, quote }: TestimonialProps) {
   return (
     <figure className="glass grid gap-4 rounded-medium p-6 text-card-foreground shadow-low">
       <blockquote className="type-body-large">

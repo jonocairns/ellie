@@ -95,7 +95,10 @@ build process than she does. So:
   (`state-table.tsx`), never behind a dropdown, and never fewer than two
   at once. Every example sits in an `ExamplePanel`, which has its own
   light/dark switch; don't lay light and dark out side by side (the
-  contrast table is the one exception: comparing is its job).
+  contrast table is the one exception: comparing is its job). Anything
+  whose layout changes with the screen has one example, not three:
+  `LayoutPreview` opens in the layout of the visitor's own screen, with a
+  "Select layout width" dropdown for the others.
 - **Design system headings (Ellie, 16 Dec 2026).** The page's name
   (`PageTitle`) lines up with "About this site"; every topic is headed
   "SECTION / TOPIC" (`SubSection`). On phones the bar under the header
@@ -375,7 +378,7 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   end of this file. The M2 notes above had ended up inside that block and
   were silently deleted; never write anything inside it.
 - (4 Dec 2026, M3) Component previews on `/design-system/components` load real pages in
-  scaled-down frames (`components/design-system/device-preview.tsx`) so they
+  scaled-down frames (`components/design-system/layout-preview.tsx`) so they
   switch layout exactly as on a phone, tablet or desktop. The nav's frame
   page is `app/(frames)/design-system/frames/nav`, outside the `(site)` group
   so it has no site header of its own; `?path=` and `?open=` set its state.

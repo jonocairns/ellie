@@ -15,20 +15,14 @@ import { cn } from "@/lib/utils";
  */
 export function ExamplePanel({
   label,
-  caption,
   wide = false,
-  maxWidth,
   className,
   children,
 }: {
   /** What it shows, for screen readers, e.g. "Buttons". */
   label: string;
-  /** Bottom left, opposite the switch, e.g. a device's width. */
-  caption?: ReactNode;
-  /** Edge to edge on phones, for the states table. */
+  /** Edge to edge on phones, for states tables and layouts. */
   wide?: boolean;
-  /** In px. */
-  maxWidth?: number;
   /** Classes for the part around the example, e.g. its padding. */
   className?: string;
   children: ReactNode;
@@ -62,11 +56,9 @@ export function ExamplePanel({
           own,
         )}
         data-wide={wide || undefined}
-        style={{ maxWidth }}
       >
         <div className={className}>{children}</div>
-        <div className="flex items-center justify-between gap-4 border-border border-t px-6 py-1">
-          <div>{caption}</div>
+        <div className="flex justify-end border-border border-t px-6 py-1">
           <ModeSwitch tipSide="top" />
         </div>
       </figure>

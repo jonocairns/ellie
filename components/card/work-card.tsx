@@ -81,3 +81,16 @@ export function WorkCard({
     </Link>
   );
 }
+
+/** Work cards together: two across on desktop, one on tablet and phone. */
+export function WorkCardGrid({ cards }: { cards: WorkCardProps[] }) {
+  return (
+    <ul className="grid gap-6 desktop:grid-cols-2">
+      {cards.map((card) => (
+        <li key={card.href}>
+          <WorkCard {...card} />
+        </li>
+      ))}
+    </ul>
+  );
+}

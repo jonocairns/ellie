@@ -9,8 +9,8 @@ import {
   ContactButton,
   type ContactDetails,
 } from "@/components/contact/contact-buttons";
-import { DevicePreview } from "@/components/design-system/device-preview";
 import { ExamplePanel } from "@/components/design-system/example-panel";
+import { LayoutPreview } from "@/components/design-system/layout-preview";
 import { BackToTopButton } from "@/components/footer/back-to-top";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
@@ -200,14 +200,11 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
         />
       </ExamplePanel>
 
-      <div className="layout-grid gap-y-6">
-        <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">
-          <DevicePreview device="tablet" height={480} src={frame} width={1000} />
-        </div>
-        <div className="col-span-4 tablet:col-span-3 desktop:col-span-4">
-          <DevicePreview device="phone" height={480} src={frame} width={390} />
-        </div>
-      </div>
+      <LayoutPreview
+        heights={{ desktop: 480, tablet: 480, phone: 480 }}
+        label="Tips"
+        src={frame}
+      />
     </div>
   );
 }

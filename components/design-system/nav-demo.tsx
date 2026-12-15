@@ -1,5 +1,5 @@
-import { DevicePreview } from "@/components/design-system/device-preview";
 import { ExamplePanel } from "@/components/design-system/example-panel";
+import { LayoutPreview } from "@/components/design-system/layout-preview";
 import { StateTable, type StateTableRow } from "@/components/design-system/state-table";
 import { type DemoState, NavTab } from "@/components/nav/nav-tab";
 import { WorkMenuLink } from "@/components/nav/work-menu";
@@ -43,7 +43,7 @@ const rows: StateTableRow[] = [
 
 /**
  * The nav in the component library: every state in the states table, then
- * the real header live at phone, tablet and desktop width.
+ * the real header, live.
  */
 export function NavDemo() {
   return (
@@ -56,25 +56,15 @@ export function NavDemo() {
         />
       </ExamplePanel>
 
-      <DevicePreview
-        height={440}
-        src={`${frame}&open=work`}
-        device="desktop"
-        width={1440}
+      <LayoutPreview
+        heights={{ desktop: 640, tablet: 640, phone: 760 }}
+        label="Header"
+        src={{
+          desktop: `${frame}&open=work`,
+          tablet: frame,
+          phone: `${frame}&open=menu`,
+        }}
       />
-      <div className="layout-grid gap-y-6">
-        <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">
-          <DevicePreview height={640} src={frame} device="tablet" width={1000} />
-        </div>
-        <div className="col-span-4 tablet:col-span-3 desktop:col-span-4">
-          <DevicePreview
-            height={760}
-            src={`${frame}&open=menu`}
-            device="phone"
-            width={390}
-          />
-        </div>
-      </div>
     </div>
   );
 }

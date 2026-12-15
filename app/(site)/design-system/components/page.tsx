@@ -6,15 +6,14 @@ import { PageTitle, Section, SubSection } from "@/components/design-system/secti
 import { SelectDemo } from "@/components/design-system/select-demo";
 import { TestimonialDemo } from "@/components/design-system/testimonial-demo";
 import { WorkCardDemo } from "@/components/design-system/work-card-demo";
-import { getTestimonials } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
  * Component library, the second half of the design system (Ellie, 8 Dec
  * 2026), grouped by what things are (buttons, form fields, cards,
  * navigation, page templates; Ellie, 15 Dec 2026). Each component in every
- * state (the states table) at phone, tablet and desktop sizes; every
- * example has its own light/dark switch. Hidden from search engines until launch (M7).
+ * state (the states table), and its layout at any screen
+ * size; every example has its own light/dark switch. Hidden from search engines until launch (M7).
  * An empty group holds placeholder text until its components are built.
  */
 export const metadata = pageMetadata({
@@ -24,8 +23,7 @@ export const metadata = pageMetadata({
   noIndex: true,
 });
 
-export default async function ComponentLibraryPage() {
-  const testimonials = await getTestimonials();
+export default function ComponentLibraryPage() {
   return (
     <div className="container pb-12">
       <PageTitle>Component Library</PageTitle>
@@ -72,10 +70,10 @@ export default async function ComponentLibraryPage() {
         <SubSection
           id="testimonial"
           section="Cards"
-          intro="Kind words from people I've worked with: the quote first, then who said it, on a frosted tile. Not a link, so it doesn't react to hover. Three columns on desktop, two on tablet, one on phone."
+          intro="Kind words from people I've worked with: the quote first, then who said it, on a frosted tile. Not a link, so it doesn't react to hover."
           title="Testimonial"
         >
-          <TestimonialDemo sample={testimonials[0]} />
+          <TestimonialDemo />
         </SubSection>
       </Section>
 
@@ -83,7 +81,7 @@ export default async function ComponentLibraryPage() {
         <SubSection
           id="nav"
           section="Navigation"
-          intro="The bar at the top of every page. Every state, then the real nav at three device widths, pretending you're on the Southern Cross case study."
+          intro="The bar at the top of every page. Every state, then the real nav, pretending you're on the Southern Cross case study."
           title="Header"
         >
           <NavDemo />
@@ -91,7 +89,7 @@ export default async function ComponentLibraryPage() {
         <SubSection
           id="footer"
           section="Navigation"
-          intro="The band at the bottom of every page, and the button that floats in the corner once you've scrolled a screen down. The button's states are in the buttons table, as Floating icon. The previews open at the bottom of a page: scroll up inside one to watch the button sink away, and click it to jump to the top."
+          intro="The band at the bottom of every page, and the button that floats in the corner once you've scrolled a screen down. The button's states are in the buttons table, as Floating icon. The example opens at the bottom of a page: scroll up inside it to watch the button sink away, and click it to jump to the top."
           title="Footer and back to top"
         >
           <FooterDemo />

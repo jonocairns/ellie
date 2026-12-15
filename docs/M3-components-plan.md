@@ -872,6 +872,19 @@ review.**
   (green, then the orange block); the big section titles are gone. Green
   can't be read on the dark green page, so it's the logo's white in dark
   mode (`brand`). Phones: only the orange topic, as the bar names the rest.
+- **One layout example, not three (Ellie's second idea, same day):** the
+  contact buttons, work cards, testimonials, header, footer and tips each
+  show one layout, opening in the one for your screen, with a "Select
+  layout width" dropdown (device icon plus the breakpoint range) for the
+  others (`layout-preview.tsx`). States still sit side by side, because
+  comparing them is the point; layouts don't need comparing.
+- **New work card layout example**, with the three case studies from the
+  content files (sample pictures): two across on desktop, one below.
+- **Dropdown:** options can have icons. It no longer opens by itself when
+  the page scrolls it under a still mouse.
+- The `watermark` opacity token is gone (nothing used it any more). The
+  style guide's layout grid drawings still show all three sizes together:
+  they explain the columns by comparing them.
 - No new tokens. `brand` is now tested at the stricter contrast for text.
 
 ## Content reminders (for the content pass, M5)

@@ -2,7 +2,7 @@
 
 import * as RadixSelect from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 import { motion } from "@/tokens/tokens";
@@ -42,6 +42,7 @@ export function Select<Value extends string>({
   options,
   value,
   onChange,
+  optionContent,
   demo,
   container,
 }: {
@@ -50,6 +51,8 @@ export function Select<Value extends string>({
   options: readonly Value[];
   value: Value;
   onChange: (value: Value) => void;
+  /** What each option shows, e.g. an icon and words. Default: its value. */
+  optionContent?: Record<Value, ReactNode>;
   /** Freezes a look for /design-system. */
   demo?: SelectDemoState;
   /** Where the list opens in the page (for a demo in a fixed mode, so
@@ -57,6 +60,7 @@ export function Select<Value extends string>({
   container?: HTMLElement | null;
 }) {
   const id = useId();
+  const content = (option: Value) => optionContent?.[option] ?? option;
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState<"pointer" | "keyboard">("pointer");
   const openedByHover = useRef(false);
@@ -64,7 +68,11 @@ export function Select<Value extends string>({
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const cancel = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+  }, []);
+  useEffect(() => cancel, [cancel]);
 
   // Opened by resting the mouse: closes once the mouse is off the box
   // and the list for the hover delay.
@@ -75,26 +83,26 @@ export function Select<Value extends string>({
       const over =
         inside(trigger.current, event.clientX, event.clientY) ||
         inside(list.current, event.clientX, event.clientY);
-      clearTimeout(timer.current);
+      cancel();
       if (!over) {
-        timer.current = setTimeout(
-          () => setOpen(false),
-          motion.patterns.dropdown.hoverDelay,
-        );
+        timer.current = setTimeout(() => {
+          timer.current = undefined;
+          setOpen(false);
+        }, motion.patterns.dropdown.hoverDelay);
       }
     };
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
-  }, [open]);
+  }, [open, cancel]);
 
   const changeOpen = (next: boolean) => {
-    clearTimeout(timer.current);
+    cancel();
     if (next) openedByHover.current = false;
     setOpen(next);
   };
 
   return (
-    <div className="flex items-center gap-3 justify-self-start">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 justify-self-start">
       <span className="type-body font-medium text-foreground" id={id}>
         {label}
       </span>
@@ -113,17 +121,19 @@ export function Select<Value extends string>({
           data-demo={demo}
           onKeyDown={() => setInput("keyboard")}
           onPointerDown={() => setInput("pointer")}
-          onPointerEnter={(event) => {
-            if (event.pointerType !== "mouse" || open || demo) return;
+          // Moving, not just entering: scrolling the page can bring the box
+          // under a still mouse, and that shouldn't open it.
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse" || open || demo || timer.current) return;
             setInput("pointer");
-            clearTimeout(timer.current);
             timer.current = setTimeout(() => {
+              timer.current = undefined;
               openedByHover.current = true;
               setOpen(true);
             }, motion.patterns.dropdown.hoverDelay);
           }}
           onPointerLeave={() => {
-            if (!open) clearTimeout(timer.current);
+            if (!open) cancel();
           }}
           ref={trigger}
           tabIndex={demo ? -1 : undefined}
@@ -132,7 +142,7 @@ export function Select<Value extends string>({
               visible, so the box is as wide as the longest. */}
           <span className="grid text-left">
             <span className="col-start-1 row-start-1">
-              <RadixSelect.Value />
+              <RadixSelect.Value>{content(value)}</RadixSelect.Value>
             </span>
             {options.map((option) => (
               <span
@@ -140,7 +150,7 @@ export function Select<Value extends string>({
                 className="invisible col-start-1 row-start-1"
                 key={option}
               >
-                {option}
+                {content(option)}
               </span>
             ))}
           </span>
@@ -182,7 +192,7 @@ export function Select<Value extends string>({
                   key={option}
                   value={option}
                 >
-                  <RadixSelect.ItemText>{option}</RadixSelect.ItemText>
+                  <RadixSelect.ItemText>{content(option)}</RadixSelect.ItemText>
                   {/* Same width as the chevron, so the tick sits under it. */}
                   <span className="inline-flex size-icon-small shrink-0 items-center justify-center">
                     <RadixSelect.ItemIndicator className="inline-flex">

@@ -513,12 +513,6 @@ export const opacity = {
    * on it, so it shows a click will do something (Ellie, 15 Dec 2026).
    */
   "tip-rest": 0.8,
-  /**
-   * Watermark labels inside design system tiles (light/dark mode, device
-   * size; Ellie, 15 Dec 2026): the tile's text colour, faded. Tested to
-   * stay AA on every tile background.
-   */
-  watermark: 0.7,
   /** How strong the `tint` colour is over the page (Ellie, 15 Dec 2026). */
   tint: 0.1,
 } as const;

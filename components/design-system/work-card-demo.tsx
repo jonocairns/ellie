@@ -1,5 +1,6 @@
 import { WorkCard, type WorkCardProps } from "@/components/card/work-card";
 import { ExamplePanel } from "@/components/design-system/example-panel";
+import { LayoutPreview } from "@/components/design-system/layout-preview";
 import { StateTable } from "@/components/design-system/state-table";
 
 const states = [
@@ -28,35 +29,37 @@ const sample: Omit<WorkCardProps, "demo"> = {
 const pictureWidth = 320;
 
 /**
- * The work card: every state in the states table, then a live one, real
- * size. The glass shows only over something colourful; on the plain page
- * it reads as the page colour.
+ * The work card: every state in the states table, then the real cards
+ * laid out together, live. The glass shows only over something colourful;
+ * on the plain page it reads as the page colour.
  */
 export function WorkCardDemo() {
   return (
-    <ExamplePanel label="Work card" wide>
-      <StateTable
-        heights={false}
-        label="Work card states"
-        rows={[
-          {
-            name: "Work card",
-            cells: states.map(({ name, demo }) => (
-              <div key={name} style={{ width: pictureWidth }}>
-                <WorkCard {...sample} demo={demo} />
-              </div>
-            )),
-          },
-        ]}
-        // Small enough for all four to fit on desktop.
-        scale={0.55}
-        states={states.map(({ name }) => name)}
+    <div className="grid grid-cols-1 gap-6">
+      <ExamplePanel label="Work card states" wide>
+        <StateTable
+          heights={false}
+          label="Work card states"
+          rows={[
+            {
+              name: "Work card",
+              cells: states.map(({ name, demo }) => (
+                <div key={name} style={{ width: pictureWidth }}>
+                  <WorkCard {...sample} demo={demo} />
+                </div>
+              )),
+            },
+          ]}
+          // Small enough for all four to fit on desktop.
+          scale={0.55}
+          states={states.map(({ name }) => name)}
+        />
+      </ExamplePanel>
+      <LayoutPreview
+        heights={{ desktop: 1360, tablet: 1000, phone: 844 }}
+        label="Work cards"
+        src="/design-system/frames/work-cards"
       />
-      <div className="grid border-border border-t px-6 py-8 tablet:grid-cols-4">
-        <div className="tablet:col-span-2 tablet:col-start-2">
-          <WorkCard {...sample} />
-        </div>
-      </div>
-    </ExamplePanel>
+    </div>
   );
 }

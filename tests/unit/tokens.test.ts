@@ -63,27 +63,6 @@ describe("design tokens", () => {
     }
   }
 
-  // Watermark labels on design system tiles: the tile's text colour,
-  // faded, on the page colour; on the contact band, the band's text
-  // (dark-mode foreground) in both modes.
-  for (const mode of ["light", "dark"] as const) {
-    for (const [on, textMode] of [
-      ["background", mode],
-      ["surface-band", "dark"],
-    ] as const) {
-      it(`${mode}: watermark label on ${on} stays AA`, () => {
-        const label = blend(
-          roleHex("foreground", textMode),
-          roleHex(on, mode),
-          opacity.watermark,
-        );
-        expect(contrastRatio(label, roleHex(on, mode))).toBeGreaterThanOrEqual(
-          contrastMinimums.text,
-        );
-      });
-    }
-  }
-
   for (const mode of ["light", "dark"] as const) {
     it(`${mode}: muted text on the tinted type column stays AA`, () => {
       const column = blend(
