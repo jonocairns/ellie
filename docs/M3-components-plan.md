@@ -88,9 +88,14 @@ built only from tokens.
 
 ## Still open (ask Ellie when relevant)
 
-- **State picker for other demos** (Ellie chose option A for buttons,
-  14 Dec 2026): if she's happy with it, use it for the contact buttons
-  and work card demos too.
+- **Living orange background (Ellie's idea, 15 Dec 2026; later, its own
+  pull request):** a soft, blurred orange glow filling the screen behind
+  every page, fixed while the page scrolls, slowly shifting as if
+  breathing. It would also give the glass tiles something to frost.
+  Needs: the asset or a design for the glow (none in the repo; Jono's old
+  home page had two blurred orange circles that no longer render), a slow
+  looping motion pattern with a reduced-motion version (still), and a
+  contrast check of text over it.
 
 - **Layout grid column tint in dark mode:** the orange tint on the style
   guide's grid drawings reads a bit brown on dark green. Not yet discussed.
@@ -616,7 +621,51 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   goes either side). "About this site" heads the sidebar, and fades in
   beside the X in the phone bar when the menu opens.
 
+### 15 Dec 2026: M3 part 6, testimonial and contact copy
+
+- **Testimonial** (`components/testimonial/testimonial.tsx`; Ellie chose
+  option C from a local playground): the quote first (body-large, main
+  text colour, curly quotes), then name and role (small; name semibold,
+  role muted), on a frosted glass tile like the work card with the `low`
+  shadow. Not a link, so no hover or press states. `TestimonialGrid`:
+  one column on phones, two on tablets, three on desktops, tiles packed
+  top to bottom. Reads the existing testimonials content collection.
+  Under Molecules, light and dark, plus desktop, tablet and phone
+  previews (`/design-system/frames/testimonials`).
+- **Contact buttons: hold to copy** (Ellie, replacing the hold-to-show
+  label): resting the mouse, or holding a finger, for `duration.slow`
+  (600ms) shows the detail with Lucide's copy icon; a click or release
+  after that copies it (LinkedIn copies its address) instead of following
+  the link, and the label says "Copied to clipboard" for the new
+  `motion.linger` (1500ms), then fades. A quicker click or tap follows
+  the link. Keyboard: focus shows the detail, Enter follows the link.
+  Copying works on release because browsers allow it straight after a
+  click, tap or release. Still to check on Ellie's iPhone (the magnifier
+  can cancel a long touch).
+- **Contact details in site settings:** new `contactPhone` field in
+  `keystatic.config.ts` (Ellie approved); real email, phone and LinkedIn
+  in `content/settings/site/index.json`; `getContactDetails()` in
+  `lib/content.ts`. The temporary `lib/contact.ts` is deleted.
+- **State dropdown** (`components/design-system/state-picker.tsx`): the
+  browser's own dropdown in place of the row of tabs (Ellie: cleaner), on
+  the buttons, contact buttons (adds "Copied") and work card demos.
+- **Back to top on phones:** 56px (`action-xlarge`) with a 24px arrow
+  (`iconSize.large`), the same ratio as 46/20, and spacing 8 in from the
+  edges (the larger of that and the gutter, so tablet and desktop are
+  unchanged).
+- **About this site footer:** "Back to portfolio" link at the top (the
+  footer link style, to the last portfolio page); the permission note is
+  replaced by what the site is built with (`footerContent.madeWith`,
+  placeholder wording for Ellie).
+- **Ellie's rule (15 Dec 2026):** if a library or ready-made asset
+  covers something, use it rather than making a custom one, unless it's
+  broken or clearly worse.
+
 ## Content reminders (for the content pass, M5)
+
+- **Testimonials:** the repo has 4 (Alex, Charlotte, Manish, Ning) in
+  May wording; the live site has 8. Migrate all 8 from the live site's
+  desktop version. Fiona's still says "[Department Name]": ask Ellie.
 
 - **House of Travel, "Building reusable design systems":** add a line at
   the end of the section, e.g. "Curious how I approach this? See the

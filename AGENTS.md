@@ -59,6 +59,10 @@ build process than she does. So:
   result. She wants to understand the concepts, not every line.
 - Don't drop file paths, command output or code into the explanation unless
   it helps her decide something; put them in a short technical note in the pull request instead.
+- **Use what exists (Ellie's rule, 15 Dec 2026).** If a library or
+  ready-made asset already covers something (an icon in Lucide, the
+  browser's own dropdown), use it rather than making a custom one,
+  unless it's broken or clearly worse.
 - **Show, don't tell (Ellie's general rule, 3 Dec 2026).** In anything you
   design or build for her, prefer showing over telling wherever it can be
   done elegantly: an icon instead of a word on a button (a play icon, not

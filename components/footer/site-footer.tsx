@@ -1,4 +1,4 @@
-import { FooterLinks } from "@/components/footer/footer-links";
+import { FooterBackLink, FooterLinks } from "@/components/footer/footer-links";
 import { footerContent } from "@/lib/footer";
 
 /**
@@ -8,10 +8,10 @@ import { footerContent } from "@/lib/footer";
  * wraps. Below desktop width there's extra room at the bottom so the
  * back-to-top button never covers the text (on the live site it does).
  *
- * `plain`: inside About this site (Ellie, 14 Dec 2026) it sits beside the
- * sidebar, with no band colour, just a divider above, and no link (the
- * sidebar has "Back to portfolio"), so it doesn't compete with the
- * sidebar.
+ * `plain`: inside About this site (Ellie, 14 and 15 Dec 2026) it sits
+ * beside the sidebar, with no band colour, just a divider above. Its link
+ * is "Back to portfolio", and the permission note gives way to what the
+ * site is built with.
  */
 export function SiteFooter({ plain = false }: { plain?: boolean }) {
   const year = new Date().getFullYear();
@@ -25,12 +25,21 @@ export function SiteFooter({ plain = false }: { plain?: boolean }) {
       }
     >
       <div className="container grid max-w-content justify-items-center gap-3 pt-10 pb-24 text-center desktop:pb-10">
-        {plain ? null : (
-          <nav aria-label="About this site" className="pb-2">
-            <FooterLinks />
-          </nav>
+        <nav
+          aria-label={plain ? "Back to portfolio" : "About this site"}
+          className="pb-2"
+        >
+          {plain ? <FooterBackLink /> : <FooterLinks />}
+        </nav>
+        {plain ? (
+          footerContent.madeWith.map((line) => (
+            <p className="type-x-small" key={line}>
+              {line}
+            </p>
+          ))
+        ) : (
+          <p className="type-x-small">{footerContent.disclaimer}</p>
         )}
-        <p className="type-x-small">{footerContent.disclaimer}</p>
         <p className="type-x-small font-medium">
           © {year} {footerContent.owner}
         </p>

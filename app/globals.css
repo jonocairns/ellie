@@ -403,13 +403,18 @@
   }
 
   /*
-   * Where floating buttons sit: in the bottom-right corner, the page's
-   * gutter in from each edge, clear of a phone's home bar.
+   * Where floating buttons sit: in the bottom-right corner, clear of a
+   * phone's home bar, the page's gutter or spacing 8 in from each edge,
+   * whichever is bigger. On phones the narrow gutter sat it tight in the
+   * corner (Ellie, 15 Dec 2026); tablet and desktop gutters are bigger.
    */
   .float-corner {
     position: fixed;
-    right: var(--layout-gutter);
-    bottom: calc(var(--layout-gutter) + env(safe-area-inset-bottom));
+    right: max(var(--space-8), var(--layout-gutter));
+    bottom: calc(
+      max(var(--space-8), var(--layout-gutter)) +
+      env(safe-area-inset-bottom)
+    );
   }
 
   /*
@@ -488,14 +493,12 @@
      touchscreen laptops report touch as their main pointer. Touch
      screens use a hold instead (contact-buttons.tsx). */
   @media (any-hover: hover) {
-    .group:hover .tooltip {
+    .group:hover .tooltip:not(.tooltip-manual) {
       opacity: 1;
       transition-delay: var(--motion-duration-base);
     }
   }
 
-  /* Buttons whose tooltip shows on a long press: no text selection or
-     phone link menu getting in the way. */
   /* No link preview menu on a long press (it would cover the label).
      The iPhone magnifier is allowed: the label shows underneath it, so
      sliding over the label magnifies it (Ellie, 14 Dec 2026). */
@@ -503,7 +506,9 @@
     -webkit-touch-callout: none;
   }
 
-  /* Touch screens: shown while a finger holds the button (useLongPress). */
+  /* `tooltip-manual` labels (the contact buttons' hold to copy) show
+     only when their code opens them (`data-tooltip-open`), on focus, or
+     in a frozen demo. */
   .group:focus-visible .tooltip,
   .group[data-tooltip-open] .tooltip,
   .group[data-demo] .tooltip {

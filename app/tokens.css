@@ -201,8 +201,10 @@
   --size-nav-drawer: 20rem;
   --size-mode-switch: 2.75rem;
   --size-action-large: 2.875rem;
+  --size-action-xlarge: 3.5rem;
   --icon-size-small: 0.875rem;
   --icon-size-medium: 1.25rem;
+  --icon-size-large: 1.5rem;
   --width-content: 62.25rem;
   --width-page: 100rem;
   --layout-gutter: 1.25rem;
@@ -214,6 +216,7 @@
   --motion-easing-out: cubic-bezier(0, 0, 0.24, 1);
   --motion-easing-in-out: cubic-bezier(0.45, 0, 0.55, 1);
   --motion-stagger: 150ms;
+  --motion-linger: 1500ms;
   --motion-fade-in-duration: 550ms;
   --motion-fade-in-easing: var(--motion-easing-out);
   --motion-flip-up-duration: 886ms;

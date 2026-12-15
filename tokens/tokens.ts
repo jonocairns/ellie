@@ -211,6 +211,12 @@ export const componentSizes = {
    * across, with the 20px (medium) arrow centred.
    */
   "action-large": 46,
+  /**
+   * Back to top on phones (Ellie, 15 Dec 2026: 46px looked too small).
+   * 56px with the 24px (large) arrow: the same arrow-to-button ratio as
+   * 46 and 20 (about 2.3).
+   */
+  "action-xlarge": 56,
 } as const;
 
 /**
@@ -498,11 +504,12 @@ export const modeOpacity = {
 export const iconSize = {
   small: 14,
   /**
-  /**
    * Nav icons (menu, close, light/dark switch, the WORK chevron) and the
-   * back-to-top arrow.
+   * back-to-top arrow from tablet width up.
    */
   medium: 20,
+  /** The back-to-top arrow on phones (Ellie, 15 Dec 2026). */
+  large: 24,
 } as const;
 
 /**
@@ -602,6 +609,11 @@ export const motion = {
     base: 400,
     slow: 600,
   },
+  /**
+   * How long a short message stays before fading, e.g. "Copied to
+   * clipboard" on the contact buttons (Ellie, 15 Dec 2026).
+   */
+  linger: 1500,
   /** Speed curves, as CSS cubic-bezier values. */
   easing: {
     /** Starts quickly, settles gently. Entrances. */

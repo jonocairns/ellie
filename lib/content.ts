@@ -2,6 +2,7 @@ import "server-only";
 
 import { createReader } from "@keystatic/core/reader";
 
+import type { ContactDetails } from "@/components/contact/contact-buttons";
 import keystaticConfig from "@/keystatic.config";
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -14,6 +15,24 @@ export async function getSiteSettings() {
     );
   }
   return settings;
+}
+
+/**
+ * Ellie's email, phone and LinkedIn for the contact buttons, from the
+ * site settings. The LinkedIn handle shown in the label is the last part
+ * of the address.
+ */
+export async function getContactDetails(): Promise<ContactDetails> {
+  const settings = await getSiteSettings();
+  const linkedInUrl = settings.linkedInUrl.trim();
+  return {
+    email: settings.contactEmail.trim(),
+    phone: settings.contactPhone.trim(),
+    linkedIn: {
+      url: linkedInUrl,
+      handle: linkedInUrl.replace(/\/+$/, "").split("/").pop() ?? linkedInUrl,
+    },
+  };
 }
 
 export async function getAboutPage() {
@@ -64,6 +83,15 @@ export async function getCaseStudy(slug: string) {
 
 export async function listCaseStudySlugs() {
   return reader.collections.caseStudies.list();
+}
+
+/** Every testimonial, in the order of their files. */
+export async function getTestimonials() {
+  const slugs = await reader.collections.testimonials.list();
+  const entries = await Promise.all(
+    slugs.map((slug) => reader.collections.testimonials.read(slug)),
+  );
+  return entries.filter(<T>(entry: T | null): entry is T => entry !== null);
 }
 
 export async function getFeaturedTestimonials() {

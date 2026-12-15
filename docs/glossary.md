@@ -139,3 +139,5 @@
 **Clipboard**: the computer's invisible holding spot for whatever you last copied, ready to paste. Like the copy in Ctrl+C / Ctrl+V. A website can only put something there straight after you click or tap, so a page can't fill it without you knowing.
 
 **Site settings**: one content file of site-wide details (your email, LinkedIn link, CV link) that every page reads from, edited in Keystatic. Like the master component in Figma: change it once and every place that uses it updates.
+
+**Screen reader**: software that reads a page aloud (or to a braille display) for people who can't see the screen well. It reads the hidden labels on icon-only buttons, and can announce messages like "Copied to clipboard". Like a narrator describing the page.

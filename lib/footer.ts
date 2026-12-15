@@ -17,6 +17,15 @@ export const footerContent = {
    * 11 Dec 2026); the accessibility statement will become part of it.
    */
   links: [{ label: "About this site", href: aboutSiteHref }],
-  /** Inside About this site: the link at the bottom of its nav. */
+  /** Inside About this site: the header link and the footer link. */
   backToPortfolio: "Back to portfolio",
+  /**
+   * Inside About this site, in place of the permission note (Ellie,
+   * 15 Dec 2026): what the site is built with. Placeholder wording for
+   * Ellie to rewrite; keep it to things the site really uses.
+   */
+  madeWith: [
+    "Designed by me in Figma, built in code with Claude Code.",
+    "Next.js, React and TypeScript. Styled with Tailwind CSS from the design tokens on these pages. Icons from Lucide, plus a few of my own. Fonts: Plus Jakarta Sans and Newsreader. Content edited in Keystatic, hosted on Vercel.",
+  ],
 } as const;

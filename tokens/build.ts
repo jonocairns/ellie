@@ -227,6 +227,7 @@ export function buildTokensCss(): string {
       `cubic-bezier(${v.join(", ")})`,
     ]),
     ["motion-stagger", `${motion.stagger}ms`],
+    ["motion-linger", `${motion.linger}ms`],
     ["motion-fade-in-duration", `${patterns["fade-in"].duration}ms`],
     ["motion-fade-in-easing", easing(patterns["fade-in"].easing)],
     ["motion-flip-up-duration", `${flip.durationMs}ms`],

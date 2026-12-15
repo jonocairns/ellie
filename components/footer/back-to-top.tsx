@@ -16,7 +16,15 @@ type DemoState = "hover" | "focus" | "pressed";
  */
 export function BackToTopButton({ demo }: { demo?: DemoState }) {
   return (
-    <Button asChild demo={demo} floating size="large" variant="action">
+    <Button
+      asChild
+      // Bigger on phones (Ellie, 15 Dec 2026), same arrow-to-button ratio.
+      className="size-action-xlarge [&_svg]:size-icon-large tablet:size-action-large tablet:[&_svg]:size-icon-medium"
+      demo={demo}
+      floating
+      size="large"
+      variant="action"
+    >
       <a aria-label="Back to top" href="#top">
         <ChevronUpIcon />
       </a>

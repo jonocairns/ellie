@@ -4,7 +4,9 @@ import { FooterDemo } from "@/components/design-system/footer-demo";
 import { ModeSwitchDemo } from "@/components/design-system/mode-switch-demo";
 import { NavDemo } from "@/components/design-system/nav-demo";
 import { Section, SubSection } from "@/components/design-system/section";
+import { TestimonialDemo } from "@/components/design-system/testimonial-demo";
 import { WorkCardDemo } from "@/components/design-system/work-card-demo";
+import { getContactDetails, getTestimonials } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -21,7 +23,11 @@ export const metadata = pageMetadata({
   noIndex: true,
 });
 
-export default function ComponentLibraryPage() {
+export default async function ComponentLibraryPage() {
+  const [contactDetails, testimonials] = await Promise.all([
+    getContactDetails(),
+    getTestimonials(),
+  ]);
   return (
     <div className="container pb-12">
       {/* The page name is in the nav (sidebar, or the phone bar), so the
@@ -56,10 +62,10 @@ export default function ComponentLibraryPage() {
       >
         <SubSection
           id="contact-buttons"
-          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. Hover (or hold on a phone) to see the details."
+          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. A click or tap opens the link; rest on one (or hold it on a phone) to see the detail, then click or let go to copy it."
           title="Contact buttons"
         >
-          <ContactDemo />
+          <ContactDemo details={contactDetails} />
         </SubSection>
         <SubSection
           id="work-card"
@@ -67,6 +73,13 @@ export default function ComponentLibraryPage() {
           title="Work card"
         >
           <WorkCardDemo />
+        </SubSection>
+        <SubSection
+          id="testimonial"
+          intro="Kind words from people I've worked with: the quote first, then who said it, on a frosted tile. Not a link, so it doesn't react to hover. Three columns on desktop, two on tablet, one on phone."
+          title="Testimonial"
+        >
+          <TestimonialDemo sample={testimonials[0]} />
         </SubSection>
       </Section>
 

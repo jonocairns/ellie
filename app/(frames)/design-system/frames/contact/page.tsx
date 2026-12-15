@@ -1,11 +1,11 @@
 import { ContactButtons } from "@/components/contact/contact-buttons";
-import { sampleContactDetails } from "@/lib/contact";
+import { getContactDetails } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
  * The contact band on its own, shown inside the tablet and phone previews
- * on /design-system/components. Below desktop width there's no hover
- * label: hold a button (finger or mouse) to see its details. Hidden from
+ * on /design-system/components. Hold a button (finger) or rest on it
+ * (mouse) to see its details, then let go or click to copy them. Hidden from
  * search engines.
  */
 export const metadata = pageMetadata({
@@ -15,13 +15,14 @@ export const metadata = pageMetadata({
   noIndex: true,
 });
 
-export default function ContactFramePage() {
+export default async function ContactFramePage() {
+  const details = await getContactDetails();
   return (
     <main className="grid min-h-screen content-center gap-6 bg-contact-band p-8">
       <p className="dark type-body text-foreground">
-        Hold a button to see its details.
+        Hold a button, then let go to copy.
       </p>
-      <ContactButtons details={sampleContactDetails} />
+      <ContactButtons details={details} />
     </main>
   );
 }

@@ -174,6 +174,11 @@ export default config({
           label: "Contact email",
           validation: { length: { min: 1 } },
         }),
+        contactPhone: fields.text({
+          label: "Contact phone",
+          description:
+            "As it should appear, e.g. +64 21 866629. The call link drops the spaces.",
+        }),
         linkedInUrl: fields.text({
           label: "LinkedIn URL",
         }),

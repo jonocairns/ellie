@@ -1,4 +1,9 @@
+"use client";
+
+import { useState } from "react";
+
 import { WorkCard, type WorkCardProps } from "@/components/card/work-card";
+import { StatePicker } from "@/components/design-system/state-picker";
 
 const modes = ["light", "dark"] as const;
 const states = [
@@ -6,7 +11,7 @@ const states = [
   { name: "Hover", demo: "hover" },
   { name: "Pressed", demo: "pressed" },
   { name: "Focus", demo: "focus" },
-] as const;
+] as const satisfies { name: string; demo: WorkCardProps["demo"] }[];
 
 /** Sample content: the House of Travel case study card. */
 const sample: Omit<WorkCardProps, "demo"> = {
@@ -24,25 +29,32 @@ const sample: Omit<WorkCardProps, "demo"> = {
 };
 
 /**
- * The work card in each state, light and dark. The glass shows only over
+ * The work card, light and dark side by side, with the state dropdown
+ * (Ellie, 15 Dec 2026). Rest is live. The glass shows only over
  * something colourful; on the plain page it reads as the page colour.
  */
 export function WorkCardDemo() {
+  const [state, setState] = useState<(typeof states)[number]["name"]>("Rest");
+  const demo = states.find(({ name }) => name === state)?.demo;
+
   return (
     <div className="grid gap-6">
-      {modes.map((mode) => (
-        <ul
-          className={`${mode} grid gap-8 rounded-large border border-border bg-background p-8 text-foreground tablet:grid-cols-2`}
-          key={mode}
-        >
-          {states.map(({ name, demo }) => (
-            <li className="grid content-start gap-3" key={name}>
-              <span className="type-small text-muted-foreground">{name}</span>
-              <WorkCard {...sample} demo={demo} />
-            </li>
-          ))}
-        </ul>
-      ))}
+      <StatePicker
+        label="Work card state"
+        onChange={setState}
+        states={states.map(({ name }) => name)}
+        value={state}
+      />
+      <div className="grid gap-6 desktop:grid-cols-2">
+        {modes.map((mode) => (
+          <div
+            className={`${mode} rounded-large border border-border bg-background p-8 text-foreground`}
+            key={mode}
+          >
+            <WorkCard {...sample} demo={demo} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
