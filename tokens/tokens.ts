@@ -138,6 +138,11 @@ export const colorRoles = {
    */
   "surface-band": { light: "green-600", dark: "green-750" },
   /**
+   * Washed over the page at the `tint` opacity for a very light green,
+   * e.g. the states table's type column (Ellie, 15 Dec 2026).
+   */
+  tint: { light: "sage-500", dark: "sage-500" },
+  /**
    * Outlined buttons on the band (Ellie, 14 Dec 2026): the lighter orange
    * in light mode, white in dark mode. Filled on hover, with the logo
    * green icon (`band-action-foreground`).
@@ -514,6 +519,8 @@ export const opacity = {
    * stay AA on every tile background.
    */
   watermark: 0.7,
+  /** How strong the `tint` colour is over the page (Ellie, 15 Dec 2026). */
+  tint: 0.1,
 } as const;
 
 /**

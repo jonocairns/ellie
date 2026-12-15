@@ -441,32 +441,8 @@
    * (not on touch screens, where hover doesn't exist). Right-aligned so
    * it never runs off the right edge of the screen.
    */
-  .tooltip {
-    position: absolute;
-    top: calc(100% + var(--space-1));
-    right: 0;
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius-small);
-    background-color: var(--color-tooltip);
-    color: var(--color-tooltip-foreground);
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--motion-duration-fast) var(--motion-easing-in-out);
-  }
-
-  /* Hover labels: any screen with a mouse or trackpad, at any window
-     size, after a short wait (Ellie, 14 Dec 2026). any-hover, not hover:
-     touchscreen laptops report touch as their main pointer. */
-  @media (any-hover: hover) {
-    .group:hover .tooltip {
-      opacity: 1;
-      transition-delay: var(--motion-duration-base);
-    }
-  }
-
   /* No link preview menu or text selection on a long press (they would
-     cover the copy tip). */
+     cover the tip). */
   .hold-for-tip {
     -webkit-touch-callout: none;
     user-select: none;
@@ -477,30 +453,53 @@
     min-width: var(--radix-select-trigger-width);
   }
 
-  /* Labels that show on keyboard focus too, or in a frozen demo (the
-     light/dark switch). */
-  .group:focus-visible .tooltip,
-  .group[data-demo] .tooltip {
-    opacity: 1;
-  }
-
-  /* Hold tips (contact buttons, light/dark switch; Ellie 15 Dec 2026):
-     a clickable label under the control (use-hold-tip.ts). Open when
-     its code says so (`data-open`, after a hover or hold, or in a
-     frozen demo), or while the keyboard is on the control or the tip.
-     Just below after a mouse hover, like a plain label, and a little
-     further after a hold, clear of the finger. Open, it's slightly
-     see-through; with the mouse or keyboard on it (or after its action)
-     it goes solid, its text goes semibold and its icon grows a size, to
-     show a click will do something. */
+  /*
+   * Tips (the tip rule, Ellie 15 Dec 2026; hold-tip.tsx): a small
+   * clickable label that says what an icon-only control does. Open when
+   * its code says so (`data-open`: after a hover or hold, or frozen in a
+   * demo), or while the keyboard is on the control or the tip.
+   * - Just below the control after a mouse hover, a little further after
+   *   a finger hold (clear of the finger). `data-side="top"` puts it
+   *   above instead, for controls near the bottom of the screen.
+   * - Lined up with the control's right edge, or its left
+   *   (`data-align="start"`); the code slides it to stay on screen.
+   * - Open, it's slightly see-through; with the mouse or keyboard on it
+   *   (or after its action) it goes solid, its text goes semibold and
+   *   its icon grows a size, to show a click will do something.
+   */
   .hold-tip {
+    position: absolute;
     top: calc(100% + var(--space-1));
+    right: 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-small);
+    background-color: var(--color-tooltip);
+    color: var(--color-tooltip-foreground);
+    white-space: nowrap;
     cursor: pointer;
+    pointer-events: none;
+    opacity: 0;
     transition-property: opacity, font-weight;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-in-out);
   }
 
   .hold-tip[data-via="touch"] {
     top: calc(100% + var(--space-4));
+  }
+
+  .hold-tip[data-side="top"] {
+    top: auto;
+    bottom: calc(100% + var(--space-1));
+  }
+
+  .hold-tip[data-side="top"][data-via="touch"] {
+    bottom: calc(100% + var(--space-4));
+  }
+
+  .hold-tip[data-align="start"] {
+    right: auto;
+    left: 0;
   }
 
   .hold-tip svg {
@@ -531,12 +530,231 @@
     height: var(--icon-size-small);
   }
 
-  /* Hidden again straight after a click, until the pointer leaves. */
-  /* (:hover so it outranks the hover rule, wherever the build puts it.) */
-  .group[data-quiet] .tooltip,
-  .group[data-quiet]:hover .tooltip {
+  /*
+   * The states table (state-table.tsx; Ellie, 15 Dec 2026). A tinted type
+   * column that stays at the left, and as many states beside it as fit,
+   * never fewer than two. The code measures `--shown` and `--scale`;
+   * these are the usual answers per screen size, so it looks right
+   * straight away.
+   */
+  .state-table-tile {
+    /* Edge to edge on phones, so two states have room. */
+    margin-inline: calc(-1 * var(--layout-gutter));
+  }
+
+  .state-table {
+    --shown: 2;
+    --scale: 0.75;
+    --names: var(--space-24);
+    --fade: var(--space-6);
+    --column: calc((100cqw - var(--names)) / var(--shown));
+    container-type: inline-size;
+    /* Sideways swipes are ours (one state each); up and down scroll the page. */
+    touch-action: pan-y;
+  }
+
+  .state-table-scroller {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-left: var(--names);
+    scrollbar-width: none;
+  }
+
+  /* Snapping is for trackpads; swipes settle by themselves. */
+  @media (hover: hover) {
+    .state-table-scroller {
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  .state-table table,
+  .state-table thead,
+  .state-table tbody {
+    display: block;
+  }
+
+  .state-table table {
+    width: calc(var(--names) + var(--count) * var(--column));
+  }
+
+  .state-table tr {
+    --on: var(--color-background);
+    display: grid;
+    grid-template-columns: var(--names) repeat(var(--count), var(--column));
+    border-bottom: var(--border-thin) solid var(--color-border);
+    background-color: var(--on);
+  }
+
+  .state-table tr[data-band] {
+    --on: var(--color-contact-band);
+  }
+
+  /* The state names: they stay under the site's own bars (on phones, the
+     header and the About this site bar) while the table goes by. */
+  .state-table-heads {
+    position: sticky;
+    top: calc(var(--space-20) + var(--space-16));
+    z-index: 2;
+    display: grid;
+    grid-template-columns: var(--names) minmax(0, 1fr);
+    border-bottom: var(--border-thin) solid var(--color-border);
+    background-color: var(--color-background);
+  }
+
+  .state-table-heads > div {
+    grid-column: 2;
+    overflow: hidden;
+  }
+
+  .state-table-heads > div > div {
+    display: grid;
+    grid-template-columns: repeat(var(--count), var(--column));
+    place-items: center;
+    height: var(--space-12);
+  }
+
+  .state-table tbody td {
+    display: grid;
+    place-items: center;
+    padding-block: var(--space-5);
+    /* Set while a swipe pulls past either end. */
+    transform: translateX(var(--nudge, 0));
+  }
+
+  /* The type column: the states slide behind it. */
+  .state-table tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    padding: 0 var(--space-2) 0 var(--space-3);
+  }
+
+  .state-table tbody tr > :first-child {
+    display: grid;
+    align-content: center;
+    background-color: color-mix(
+      in srgb,
+      var(--color-tint) calc(var(--opacity-tint) * 100%),
+      var(--color-background)
+    );
+    text-align: left;
+  }
+
+  .state-table tbody tr:first-child td {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* A slight fade at the right edge, into the row's own colour, while
+     there's more. */
+  .state-table tr::after {
+    content: "";
+    grid-area: 1 / 1 / 2 / -1;
+    position: sticky;
+    left: calc(100cqw - var(--fade));
+    width: var(--fade);
+    background: linear-gradient(to right, transparent, var(--on));
+    pointer-events: none;
+    transition: opacity var(--motion-duration-base);
+  }
+
+  .state-table[data-end] tr::after {
     opacity: 0;
-    transition: none;
+  }
+
+  /* Smaller than the real thing, so they don't pass for real buttons. */
+  .state-table-picture {
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+    zoom: var(--scale);
+  }
+
+  /* A hint that there's more, in line with the state names. */
+  .state-table-hint {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: var(--space-10);
+    height: var(--space-12);
+    padding-right: var(--space-2);
+    background: linear-gradient(to right, transparent, var(--color-background) 50%);
+    transition-property: opacity, visibility;
+    transition-duration: var(--motion-duration-base);
+  }
+
+  .state-table[data-end] .state-table-hint {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* How far along: a bar along the bottom of the screen while the table
+     is in view. The darker part is what you can see now. */
+  .state-table-track {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    height: var(--space-2);
+    background-color: var(--color-border);
+    pointer-events: none;
+  }
+
+  .state-table-track > span {
+    display: block;
+    width: calc(100% * var(--shown) / var(--count));
+    height: 100%;
+    border-radius: var(--radius-round);
+    background-color: var(--color-muted-foreground);
+  }
+
+  /* Only with every state in view: each type's real height. */
+  .state-table-height {
+    display: none;
+  }
+
+  @screen tablet {
+    .state-table-tile {
+      margin-inline: 0;
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius-large);
+      overflow: clip;
+    }
+
+    .state-table {
+      --shown: 3;
+    }
+
+    .state-table-heads {
+      top: var(--space-20);
+    }
+  }
+
+  /* Every state fits, unless the code found otherwise. */
+  @screen desktop {
+    .state-table:not([data-compact]) {
+      --shown: 5;
+      --names: calc(var(--space-24) + var(--space-16));
+    }
+
+    .state-table:not([data-compact]) tr > :first-child {
+      padding-left: var(--space-8);
+    }
+
+    .state-table:not([data-compact]) .state-table-height {
+      display: block;
+    }
+
+    .state-table:not([data-compact]) .state-table-hint,
+    .state-table:not([data-compact]) .state-table-track,
+    .state-table:not([data-compact]) tr::after {
+      display: none;
+    }
   }
 
   /* The page cross-fade when the switch is flipped. */

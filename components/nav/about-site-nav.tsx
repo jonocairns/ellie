@@ -15,6 +15,7 @@ import { Button } from "@/components/button/button";
 import { NavTab, TabIndicator } from "@/components/nav/nav-tab";
 import { scrollToSection, scrollToTop } from "@/components/nav/scroll-to-section";
 import { useDismiss } from "@/components/nav/use-dismiss";
+import { HoldTip } from "@/components/tip/hold-tip";
 import {
   type AboutSitePage,
   aboutSiteHref,
@@ -296,22 +297,24 @@ function AboutSiteMenu({
             <AboutSiteTitle path={path} />
           </div>
         </div>
-        <Button
-          aria-controls={panelId}
-          aria-expanded={open}
-          aria-label={`${aboutSiteLabel} menu`}
-          className={open ? "text-accent" : "text-foreground"}
-          size="large"
-          variant="quiet"
-          onClick={() => setOpen((value) => !value)}
-          ref={trigger}
-        >
-          {open ? (
-            <X aria-hidden="true" className="size-icon-medium" />
-          ) : (
-            <Menu aria-hidden="true" className="size-icon-medium" />
-          )}
-        </Button>
+        <HoldTip label={open ? "Close menu" : "Open menu"}>
+          <Button
+            aria-controls={panelId}
+            aria-expanded={open}
+            aria-label={`${aboutSiteLabel} menu`}
+            className={open ? "text-accent" : "text-foreground"}
+            size="large"
+            variant="quiet"
+            onClick={() => setOpen((value) => !value)}
+            ref={trigger}
+          >
+            {open ? (
+              <X aria-hidden="true" className="size-icon-medium" />
+            ) : (
+              <Menu aria-hidden="true" className="size-icon-medium" />
+            )}
+          </Button>
+        </HoldTip>
       </div>
 
       {/* Clips the top edge so the menu drops from behind the bar. */}

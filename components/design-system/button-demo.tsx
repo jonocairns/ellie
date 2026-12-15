@@ -1,14 +1,17 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 
 import { Button, type ButtonProps } from "@/components/button/button";
 import { ModePair } from "@/components/design-system/mode-pair";
+import { SiteModeLabel } from "@/components/design-system/site-mode-label";
+import { StateTable, type StateTableRow } from "@/components/design-system/state-table";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
-import { Select } from "@/components/select/select";
+import { ModeSwitch } from "@/components/theme/mode-switch";
+import { HoldTip } from "@/components/tip/hold-tip";
 
 const states = [
   { name: "Rest", props: {} },
@@ -18,104 +21,133 @@ const states = [
   { name: "Disabled", props: { disabled: true } },
 ] as const satisfies { name: string; props: Partial<ButtonProps> }[];
 
-/** One row per variant and size, as used on the site. */
-const examples: {
+type Example = {
   name: string;
   props: Partial<ButtonProps>;
   children: ReactNode;
-  className?: string;
-}[] = [
+  /** What its tip says, when live (the tip rule: icon-only buttons). */
+  tip?: string;
+  /** Sits on the contact band, not the page. */
+  onBand?: boolean;
+};
+
+/** One per button type, as used on the site. */
+const examples: Example[] = [
   { name: "Primary", props: { variant: "primary" }, children: "View CV" },
+  { name: "Secondary", props: { variant: "secondary" }, children: "View CV" },
   {
-    name: "Action, small",
+    name: "Icon",
     props: { variant: "action", size: "small", "aria-label": "Play" },
     children: <PlayIcon />,
+    tip: "Play",
   },
   {
-    name: "Action, large: floating",
+    name: "Floating icon",
     props: {
       variant: "action",
       size: "large",
       floating: true,
-      "aria-label": "Back to top",
+      "aria-label": "Jump to top",
     },
     children: <ChevronUpIcon />,
+    tip: "Jump to top",
   },
   {
-    name: "Action, large: contact",
-    props: { variant: "action", size: "large", "aria-label": "LinkedIn" },
+    name: "Contact",
+    props: { variant: "outline", size: "large", "aria-label": "LinkedIn" },
     children: <LinkedInIcon />,
+    onBand: true,
   },
   {
-    name: "Quiet, small",
+    name: "Quiet, icon after",
     props: { variant: "quiet", size: "small" },
-    className: "type-eyebrow text-eyebrow",
     children: (
       <>
         View case study
-        <ChevronUpIcon className="size-icon-small rotate-90" />
+        <ChevronUpIcon className="rotate-90" />
       </>
     ),
   },
   {
-    // The icon can go either side: before the words for going back.
-    name: "Quiet, small: icon first",
+    name: "Quiet, icon first",
     props: { variant: "quiet", size: "small" },
-    className: "type-x-small font-semibold uppercase text-foreground",
     children: (
       <>
-        <ChevronUpIcon className="size-icon-small -rotate-90 text-accent" />
+        <ChevronUpIcon className="-rotate-90" />
         Back to portfolio
       </>
     ),
   },
   {
-    name: "Quiet, large",
+    name: "Quiet menu",
     props: { variant: "quiet", size: "large", "aria-label": "Menu" },
     children: <Menu aria-hidden="true" />,
+    tip: "Open menu",
+  },
+];
+
+const rows: StateTableRow[] = [
+  ...examples.map(({ name, props, children, onBand }) => ({
+    name,
+    onBand,
+    cells: states.map((state) => (
+      <Button key={state.name} {...props} {...state.props}>
+        {children}
+      </Button>
+    )),
+  })),
+  {
+    name: "Light/dark switch",
+    cells: states.map((state) =>
+      "disabled" in state.props ? null : (
+        <ModeSwitch frozen key={state.name} {...state.props} />
+      ),
+    ),
   },
 ];
 
 /**
- * Every button, one example each, in light and dark mode side by side
- * (Ellie's option A, 14 Dec 2026). A state dropdown above switches them
- * all between rest (live: hover, click and tab to try), hover, pressed,
- * focus and disabled, instead of a wide table of every state.
+ * Every button in every state at a glance (Ellie, 15 Dec 2026): types
+ * down, states across, in one table that follows the site's mode. The
+ * buttons in it are pictures; the live ones underneath are real size,
+ * in light and dark. On smaller screens it moves along one state at a
+ * time (see `StateTable`).
  */
 export function ButtonDemo() {
-  const [state, setState] = useState<(typeof states)[number]["name"]>("Rest");
-  const stateProps = states.find(({ name }) => name === state)?.props ?? {};
-
   return (
-    <div className="grid gap-6">
-      <Select
-        label="Select state"
-        onChange={setState}
-        options={states.map(({ name }) => name)}
-        value={state}
-      />
+    // One column that can't grow, so the table scrolls inside its tile.
+    <div className="grid min-w-0 grid-cols-1 gap-6">
+      <div className="state-table-tile bg-background text-foreground">
+        <StateTable
+          label="Button states"
+          rows={rows}
+          states={states.map(({ name }) => name)}
+        />
+        <div className="flex justify-end px-6 py-2">
+          <SiteModeLabel />
+        </div>
+      </div>
+
+      {/* Live and real size: hover, click and tab to try them. */}
       <ModePair>
         {(mode) => (
           <ul
-            aria-label={`Buttons in ${mode} mode`}
-            className={`${mode} grid content-start gap-6 rounded-large border border-border bg-background p-8 text-foreground tablet:grid-cols-2`}
+            aria-label={`Live buttons in ${mode} mode`}
+            className={`${mode} flex flex-wrap items-center gap-6 rounded-large border border-border bg-background px-8 pt-8 pb-16 text-foreground`}
           >
-            {examples.map((example) => (
-              <li
-                className="grid content-start justify-items-start gap-3"
-                key={example.name}
-              >
-                <span className="type-small text-muted-foreground">{example.name}</span>
-                <Button
-                  className={example.className}
-                  tabIndex={state === "Rest" ? undefined : -1}
-                  {...example.props}
-                  {...stateProps}
-                >
-                  {example.children}
-                </Button>
-              </li>
-            ))}
+            {examples
+              .filter(({ onBand }) => !onBand)
+              .map(({ name, props, children, tip }) => (
+                <li key={name}>
+                  {tip ? (
+                    <HoldTip align="start" label={tip}>
+                      <Button {...props}>{children}</Button>
+                    </HoldTip>
+                  ) : (
+                    <Button {...props}>{children}</Button>
+                  )}
+                </li>
+              ))}
           </ul>
         )}
       </ModePair>

@@ -5,6 +5,7 @@ import { type ReactNode, useState } from "react";
 import { Button } from "@/components/button/button";
 import { PlayIcon } from "@/components/icons/play-icon";
 import { Reveal, type RevealPattern } from "@/components/motion/reveal";
+import { HoldTip } from "@/components/tip/hold-tip";
 
 const patterns: RevealPattern[] = ["fade-in", "flip-up", "slide-down", "slide-in"];
 const staggerCards = ["stagger", "", "", ""];
@@ -26,9 +27,11 @@ function ReplayButton({
 }) {
   return (
     <div data-reveal="fade-in" data-visible={playing ? undefined : ""} inert={playing}>
-      <Button aria-label={`Replay ${label}`} onClick={onClick} variant="action">
-        <PlayIcon />
-      </Button>
+      <HoldTip align="start" label="Replay">
+        <Button aria-label={`Replay ${label}`} onClick={onClick} variant="action">
+          <PlayIcon />
+        </Button>
+      </HoldTip>
     </div>
   );
 }

@@ -76,16 +76,18 @@ export const aboutSiteNavigation: AboutSitePage[] = [
       { label: "Space and layout", id: "space" },
       { label: "Corners and shadows", id: "shape" },
       { label: "Motion", id: "motion" },
+      { label: "Behaviour", id: "behaviour" },
     ],
   },
   {
     label: "Component library",
     href: "/design-system/components",
     sections: [
-      { label: "Atoms", id: "atoms" },
-      { label: "Molecules", id: "molecules" },
-      { label: "Organisms", id: "organisms" },
-      { label: "Templates", id: "templates" },
+      { label: "Buttons", id: "buttons" },
+      { label: "Form fields and dropdowns", id: "forms" },
+      { label: "Cards", id: "cards" },
+      { label: "Navigation", id: "navigation" },
+      { label: "Page templates", id: "templates" },
     ],
   },
 ];

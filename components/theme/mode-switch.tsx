@@ -5,8 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import { useHoldTip } from "@/components/tip/use-hold-tip";
-import { cn } from "@/lib/utils";
+import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
 
 /** Look-only states frozen for /design-system (`data-demo`). */
 type DemoState = "hover" | "focus" | "pressed";
@@ -29,33 +28,33 @@ function waitFor(token: string) {
  * pattern): the knob slides across straight away while its sun fades
  * into a moon (or back), still in the current colours; a beat after it
  * settles, the whole page, knob included, cross-fades to the other mode.
- * The knob shows the mode you're in; hovering with a mouse (or reaching
- * it with the keyboard) shows a small label saying what a click will do.
- * On a touch screen, holding it opens the same words as a hold tip
- * (`useHoldTip`, like the contact buttons' copy tip; Ellie, 15 Dec
- * 2026): let go, then tap the tip to switch. A plain tap switches.
+ * The knob shows the mode you're in; its tip (the tip rule, `HoldTip`)
+ * says what a click will do, with the other mode's icon.
  */
 export function ModeSwitch({
   className,
   demo,
   demoTheme,
+  frozen = false,
+  tipDemo,
+  tipVia,
 }: {
   className?: string;
   demo?: DemoState;
   /** /design-system only: show this mode without changing the page. */
   demoTheme?: Mode;
+  /** /design-system only: a picture of the switch, without its tip. */
+  frozen?: boolean;
+  /** /design-system only: freeze the tip open (the tip rule's demo). */
+  tipDemo?: HoldTipDemo;
+  tipVia?: "mouse" | "touch";
 }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   // While switching, the knob (and its icon) run ahead of the page's colours.
   const [ahead, setAhead] = useState<Mode | null>(null);
-  // After a click the label stays hidden until the pointer or focus leaves.
-  const [quiet, setQuiet] = useState(false);
-  // Ignores clicks mid-switch, and the browser's false "pointer left"
-  // during the cross-fade.
+  // Ignores clicks mid-switch.
   const switching = useRef(false);
-  // Touch only: a mouse gets the hover label inside the button.
-  const tip = useHoldTip({ hover: false });
 
   useEffect(() => {
     setMounted(true);
@@ -71,7 +70,6 @@ export function ModeSwitch({
   async function toggle() {
     if (demoTheme || switching.current) return;
     switching.current = true;
-    setQuiet(true);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!reduceMotion) {
@@ -102,22 +100,21 @@ export function ModeSwitch({
   }
 
   return (
-    <div
-      className={cn("relative inline-flex", className)}
-      {...(demoTheme ? {} : tip.area)}
+    <HoldTip
+      align="end"
+      className={className}
+      demo={tipDemo}
+      disabled={frozen}
+      icon={<TargetIcon aria-hidden="true" />}
+      label={label}
+      via={tipVia}
     >
       <button
         aria-label={label}
-        className="mode-switch hold-for-tip group relative inline-flex h-10 items-center rounded-round"
+        className="mode-switch group relative inline-flex h-10 items-center rounded-round"
         data-dark={position === "dark" || undefined}
         data-demo={demo}
-        data-quiet={quiet || undefined}
-        onBlur={() => setQuiet(false)}
         onClick={toggle}
-        {...(demoTheme ? {} : tip.control)}
-        onPointerLeave={() => {
-          if (!switching.current) setQuiet(false);
-        }}
         type="button"
       >
         {/* The faint track. */}
@@ -135,26 +132,7 @@ export function ModeSwitch({
             strokeWidth={2.75}
           />
         </span>
-        <span aria-hidden="true" className="tooltip type-x-small">
-          {label}
-        </span>
       </button>
-      {demoTheme ? null : (
-        <button
-          aria-hidden="true"
-          className="tooltip hold-tip type-x-small flex items-center gap-2"
-          {...tip.tipProps}
-          onClick={() => {
-            tip.finish(false);
-            void toggle();
-          }}
-          tabIndex={-1}
-          type="button"
-        >
-          {label}
-          <TargetIcon aria-hidden="true" />
-        </button>
-      )}
-    </div>
+    </HoldTip>
   );
 }

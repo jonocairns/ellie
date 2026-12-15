@@ -25,11 +25,11 @@ const screenMargin = spacing["4"];
 let closeOpenTip: (() => void) | undefined;
 
 /**
- * Hold tips (Ellie, 15 Dec 2026): a clickable label under a control,
- * used by the contact buttons (copy) and the light/dark switch (switch).
- * The control itself always does its own job on a click or tap.
+ * The timing behind the tip rule (`HoldTip`; Ellie, 15 Dec 2026): a
+ * clickable label under a control. The control itself always does its
+ * own job on a click or tap.
  *
- * - Mouse (`hover`): resting on the control for `motion.tip.hover` opens
+ * - Mouse: resting on the control for `motion.tip.hover` opens
  *   the tip; once the mouse leaves the control and tip, it waits
  *   `motion.tip.stay` to be clicked before fading.
  * - Finger: holding the control for `motion.tip.hold` opens it; letting
@@ -43,7 +43,12 @@ let closeOpenTip: (() => void) | undefined;
  * Touch events rather than pointer events for fingers: iPhones cancel a
  * pointer when their magnifier starts.
  */
-export function useHoldTip({ hover = true }: { hover?: boolean } = {}) {
+export function useHoldTip({
+  frozenOpen = false,
+}: {
+  /** Shown open by a demo: still kept on screen. */
+  frozenOpen?: boolean;
+} = {}) {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [via, setVia] = useState<"mouse" | "touch">("mouse");
@@ -80,7 +85,7 @@ export function useHoldTip({ hover = true }: { hover?: boolean } = {}) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure when it opens or its text changes.
   useLayoutEffect(() => {
     const element = tip.current;
-    if (!element || !open) return;
+    if (!element || !(open || frozenOpen)) return;
     const box = element.getBoundingClientRect();
     const left = box.left - shiftNow.current;
     const right = box.right - shiftNow.current;
@@ -90,7 +95,7 @@ export function useHoldTip({ hover = true }: { hover?: boolean } = {}) {
     else if (right > width - screenMargin) next = width - screenMargin - right;
     shiftNow.current = next;
     setShift(next);
-  }, [open, done]);
+  }, [open, done, frozenOpen]);
 
   const show = (by: "mouse" | "touch") => {
     clearTimeout(closeTimer.current);
@@ -139,7 +144,7 @@ export function useHoldTip({ hover = true }: { hover?: boolean } = {}) {
         }
       },
       onPointerLeave: (event: PointerEvent) => {
-        if (event.pointerType !== "mouse" || !hover) return;
+        if (event.pointerType !== "mouse") return;
         if (!open) clearTimeout(openTimer.current);
         else if (!done) closeAfter(motion.tip.stay);
       },
@@ -150,7 +155,7 @@ export function useHoldTip({ hover = true }: { hover?: boolean } = {}) {
     /** On the control itself. */
     control: {
       onPointerEnter: (event: PointerEvent) => {
-        if (!hover || event.pointerType !== "mouse" || open) return;
+        if (event.pointerType !== "mouse" || open) return;
         clearTimeout(openTimer.current);
         openTimer.current = setTimeout(() => show("mouse"), motion.tip.hover);
       },

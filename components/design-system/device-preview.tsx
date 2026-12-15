@@ -1,10 +1,10 @@
 "use client";
 
 import { Monitor, Smartphone, Tablet } from "lucide-react";
-import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
-import { ModeLabel, TileLabel } from "@/components/design-system/mode-pair";
+import { TileLabel } from "@/components/design-system/mode-pair";
+import { SiteModeLabel } from "@/components/design-system/site-mode-label";
 import { borderWidth } from "@/tokens/tokens";
 
 const devices = {
@@ -34,10 +34,6 @@ export function DevicePreview({
 }) {
   const { name, icon: Icon } = devices[device];
   const title = `${name} preview, ${width}px`;
-  // The mode is only known in the browser.
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -72,9 +68,7 @@ export function DevicePreview({
           <span className="sr-only">{name}, </span>
           {width}px
         </TileLabel>
-        {mounted && (resolvedTheme === "light" || resolvedTheme === "dark") ? (
-          <ModeLabel mode={resolvedTheme} />
-        ) : null}
+        <SiteModeLabel />
       </figcaption>
     </figure>
   );

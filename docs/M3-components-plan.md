@@ -29,9 +29,11 @@ review notes), before building anything.*
 - **M3 part 6 is done and merged** (pull request #14, 15 Dec 2026):
   testimonial, copy tip on the contact buttons, form dropdown,
   light/dark captions, highlighted eyebrow. See the 15 Dec log.
-- **M3 part 7, in progress** (branch `rebuild/m3-tidy-labels`,
-  15 Dec 2026): review tidy-ups (see the log). Still to come after it:
-  case study section, image group, video.
+- **M3 part 7 is done and merged** (pull request #15, 15 Dec 2026):
+  review tidy-ups. See the 15 Dec log.
+- **M3 part 8, in progress** (branch `rebuild/m3-hold-tips`, 15 Dec
+  2026): the tip rule. Still to come after it: case study section,
+  image group, video.
 
 ## What M3 delivers (PRD section 9)
 
@@ -739,6 +741,75 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   - *Fixed a regression from part 6:* the switch's label hadn't been
     showing on keyboard focus or in its frozen demo states (a CSS rule
     went missing in the copy tip rewrite). Restored.
+
+### 15 Dec 2026: M3 part 8, the tip rule
+
+- **Rule:** controls whose look doesn't say what they do (icons, the
+  logo) get a tip; buttons with words, and menus that open on hover,
+  don't. Ellie agreed the limit.
+- **`HoldTip`** (`components/tip/hold-tip.tsx`, timing in
+  `use-hold-tip.ts`) wraps one control. Clicking the tip clicks the
+  control, unless it has its own job (`onActivate`, the contact buttons'
+  copy). `side="top"` near the bottom of the screen; `align="start"` on
+  the left. Same-job tips are skipped by Tab and hidden from screen
+  readers (the control's aria-label says it already).
+- **Applied to:** logo ("Return to home"), both menu buttons ("Open
+  menu" / "Close menu"), back to top ("Jump to top"), light/dark switch
+  ("Switch to dark mode" + icon), contact buttons, motion replay
+  buttons ("Replay").
+- **Fixes the switch:** its desktop label was a plain hover label that
+  vanished when the mouse moved onto it; it's now a normal tip.
+- **Design system:** frozen component demos no longer show tips; the
+  style guide has a new Behaviour section, "Tips": the rule, examples
+  in light and dark, and phone and tablet previews
+  (`/design-system/frames/tips`).
+
+**Ellie's review, same day (same pull request):**
+
+- **Tip examples** sit on the side of the page they have on the site:
+  across the page on desktop, two stacked sides on tablet, one list on
+  phones. Contact and replay tips now line up left on the site too. No
+  band behind the "Copied to clipboard" example.
+- **Library regrouped** from atoms/molecules/organisms to Buttons, Form
+  fields and dropdowns, Cards, Navigation, Page templates.
+- **Button states table:** types down, states across, in the site's
+  mode, as three-quarter-size pictures that can't be hovered, with each
+  real height. Live, real-size buttons underneath in both modes.
+  Replaces the separate light/dark switch and contact state demos.
+- **New `secondary` button:** outlined, fills on hover, focus and press.
+  Same size and colours as primary; no new tokens.
+- **One quiet style:** small capitals in the text colour with an orange
+  chevron (the Back to portfolio look), so "View case study" on the work
+  card changed to match.
+
+**States table layout (Ellie's design, approved from a prototype after
+several rounds, same pull request):** `components/design-system/state-table.tsx`.
+
+- Types in their own tinted column on the left, which stays put while the
+  states slide behind it. Plain state names on top, fine lines between
+  rows. The same look at every width.
+- The full table shows where every state fits. Otherwise, as many states
+  as fit, never fewer than two, worked out from the longest button, not
+  from set widths. Type names wrap before states get squeezed: there's
+  always at least 16px between two states, and the pictures shrink on
+  narrow phones to keep it.
+- On phones the table runs edge to edge. While there's more to see, the
+  right edge fades slightly, a chevron hints, and a progress bar sits
+  along the bottom of the screen.
+- One swipe (anywhere on the table, short flicks included), chevron tap
+  or arrow key moves exactly one state.
+- New `tint` colour and opacity: the existing `sage-500` at 10%, because
+  the palette has no very light green. Contrast is tested in both modes.
+- Tried and dropped: orange or white labels under the buttons, dark
+  full-width bars, striped rows.
+- **After Ellie tried it on a phone (16 Dec 2026):** swipes worked but
+  felt finicky. Now the table carries on at the finger's speed and eases
+  to a stop; past either end the states give a little and spring back;
+  the state names stay at the top of the screen, under the site's bars,
+  until the whole table has gone by (at every width).
+- **Known, not fixed:** at 320px wide the About this site header is 38px
+  too wide ("Back to portfolio" + logo + switch). For M6's device checks,
+  unless Ellie wants it sooner.
 
 ## Content reminders (for the content pass, M5)
 
