@@ -141,3 +141,7 @@
 **Site settings**: one content file of site-wide details (your email, LinkedIn link, CV link) that every page reads from, edited in Keystatic. Like the master component in Figma: change it once and every place that uses it updates.
 
 **Screen reader**: software that reads a page aloud (or to a braille display) for people who can't see the screen well. It reads the hidden labels on icon-only buttons, and can announce messages like "Copied to clipboard". Like a narrator describing the page.
+
+## Added on 16 Dec 2026 (M3 case study section)
+
+**Prototype**: a working model for trying out an idea before it goes into the real site. The same as a clickable prototype in Figma, but built in code so swipes and taps feel real. Nothing in it reaches the site until you approve it.

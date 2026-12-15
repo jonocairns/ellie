@@ -814,6 +814,43 @@ several rounds, same pull request):** `components/design-system/state-table.tsx`
   too wide ("Back to portfolio" + logo + switch). For M6's device checks,
   unless Ellie wants it sooner.
 
+### 16 Dec 2026: case study section, layouts compared (nothing built yet)
+
+The three live case studies have 11 sections in five layouts:
+
+1. Results, then picture: House of Travel 1 and 2.
+2. Picture, then results: House of Travel 3, Southern Cross 2 to 4, Be
+   Intent 2 and 3.
+3. No picture: Southern Cross 1.
+4. Picture left, everything else right: Be Intent 1.
+5. Text across the top, picture beside results: Be Intent 4.
+
+The order also differs between desktop and phone in some sections.
+
+**Suggested to Ellie, NOT yet approved** (ask before building): one
+section component with two layouts.
+
+- *Stacked* (covers 1, 2, 3): title beside text on desktop, then picture,
+  caption, "What was achieved". Picture and caption optional.
+- *Side by side* (covers 4, 5): picture on the left, the rest on the
+  right, for tall pictures such as phone screens.
+- On phones both use one order: title, text, picture, caption, results.
+- Picture before results, because most sections already do it and people
+  see the work before what it achieved.
+
+**Once approved:** a prototype with Ellie's real content (phone, tablet,
+desktop; light and dark) for approval, then the real component, shown in
+the component library. Map to existing tokens; flag anything missing.
+
+Pictures, on Ellie's PC only (not in git):
+`_build/source-assets/case-study-section/`. `cs-live.png` compares the
+layouts, `cs-plan.png` is the suggestion, the rest are full pages of the
+live case studies at 390, 810 and 1440px (`hot`, `sx`, `bi`), with
+positions and text sizes in `data.json`.
+
+Jono's `components/case-study/shell.tsx` and `artifact-frame.tsx` are
+placeholder designs: replace them, don't build on them.
+
 ## Content reminders (for the content pass, M5)
 
 - **Case study wording differs by screen size on the live site** (found
