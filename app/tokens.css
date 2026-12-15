@@ -30,6 +30,7 @@
   --color-input: #D2C9BC;
   --color-surface-contrast: #122121;
   --color-surface-band: #183E3D;
+  --color-tint: #647C73;
   --color-band-action: #EE8649;
   --color-band-action-foreground: #183E3D;
   --color-ring: #DA5E1B;
@@ -89,6 +90,7 @@
   --color-input: #344B4A;
   --color-surface-contrast: #223433;
   --color-surface-band: #223433;
+  --color-tint: #647C73;
   --color-band-action: #FEFDFB;
   --color-band-action-foreground: #183E3D;
   --color-ring: #EAB475;
@@ -205,6 +207,7 @@
   --opacity-track: 0.16;
   --opacity-tip-rest: 0.8;
   --opacity-watermark: 0.7;
+  --opacity-tint: 0.1;
   --state-layer-hover: rgb(0 0 0 / 0.06);
   --glass-mix: 80%;
   --glass-mix-dense: 94%;

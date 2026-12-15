@@ -782,16 +782,27 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   chevron (the Back to portfolio look), so "View case study" on the work
   card changed to match.
 
-**States table on smaller screens (Ellie's design, approved from a
-prototype, same pull request):** `components/design-system/state-table.tsx`.
+**States table layout (Ellie's design, approved from a prototype after
+several rounds, same pull request):** `components/design-system/state-table.tsx`.
 
+- Types in their own tinted column on the left, which stays put while the
+  states slide behind it. Plain state names on top, fine lines between
+  rows. The same look at every width.
 - The full table shows where every state fits. Otherwise, as many states
-  side by side as fit (never fewer than two), worked out from the longest
-  button, not from set widths.
-- Type names become small highlighted eyebrows that stay under whichever
-  button is on the left. The right edge fades, with a chevron in line
-  with the state names, while there's more.
-- One swipe, chevron tap or arrow key moves exactly one state.
+  as fit, never fewer than two, worked out from the longest button, not
+  from set widths. Type names wrap before states get squeezed: there's
+  always at least 16px between two states, and the pictures shrink on
+  narrow phones to keep it.
+- On phones the table runs edge to edge. While there's more to see, the
+  right edge fades slightly, a chevron hints, and a progress bar sits
+  along the bottom of the screen.
+- One swipe (anywhere on the table, short flicks included), chevron tap
+  or arrow key moves exactly one state.
+- New `tint` colour and opacity: the existing `sage-500` at 10%, because
+  the palette has no very light green. Contrast is tested in both modes.
+- Tried and dropped: orange or white labels under the buttons, dark
+  full-width bars, striped rows.
+- Not yet tried on a real iPhone.
 - **Known, not fixed:** at 320px wide the About this site header is 38px
   too wide ("Back to portfolio" + logo + switch). For M6's device checks,
   unless Ellie wants it sooner.

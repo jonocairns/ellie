@@ -6,13 +6,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Lets the states table's fade ease in and out. */
-@property --edge {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -538,36 +531,41 @@
   }
 
   /*
-   * The states table (state-table.tsx; Ellie, 15 Dec 2026): as many
-   * states side by side as fit, never fewer than two, or the full table
-   * with names on the left. The code measures what fits; these are the
-   * usual answers per screen size, so it looks right straight away.
-   * Until it's full, the right edge fades while there's more to see.
+   * The states table (state-table.tsx; Ellie, 15 Dec 2026). A tinted type
+   * column that stays at the left, and as many states beside it as fit,
+   * never fewer than two. The code measures `--shown` and `--scale`;
+   * these are the usual answers per screen size, so it looks right
+   * straight away.
    */
+  .state-table-tile {
+    /* Edge to edge on phones, so two states have room. */
+    margin-inline: calc(-1 * var(--layout-gutter));
+  }
+
   .state-table {
+    --shown: 2;
+    --scale: 0.75;
+    --names: var(--space-24);
+    --fade: var(--space-6);
+    --column: calc((100cqw - var(--names)) / var(--shown));
     container-type: inline-size;
+    /* Sideways swipes are ours (one state each); up and down scroll the page. */
+    touch-action: pan-y;
   }
 
   .state-table-scroller {
-    --fade: var(--space-16);
-    --shown: 2;
-    --column: calc((100cqw - var(--fade)) / var(--shown));
+    position: relative;
+    overflow-x: auto;
     overscroll-behavior-x: contain;
-    /* Sideways swipes are ours (one state each); up and down scroll the page. */
-    touch-action: pan-y;
-    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--names);
     scrollbar-width: none;
-    --edge: 0;
-    mask-image: linear-gradient(
-      to right,
-      black calc(100% - var(--fade)),
-      color-mix(in srgb, black calc(var(--edge) * 100%), transparent)
-    );
-    transition: --edge var(--motion-duration-base) var(--motion-easing-in-out);
   }
 
-  .state-table-scroller[data-end] {
-    --edge: 1;
+  /* Snapping is for trackpads; swipes settle by themselves. */
+  @media (hover: hover) {
+    .state-table-scroller {
+      scroll-snap-type: x mandatory;
+    }
   }
 
   .state-table table,
@@ -576,142 +574,159 @@
     display: block;
   }
 
-  /* Room after the last state, so it can sit beside the one before it. */
   .state-table table {
-    width: calc(5 * var(--column) + var(--fade));
+    width: calc(var(--names) + var(--count) * var(--column));
   }
 
   .state-table tr {
+    --on: var(--color-background);
     display: grid;
-    grid-template-columns: repeat(5, var(--column));
-    align-items: center;
-    justify-items: center;
-    padding-block: var(--space-4) var(--space-3);
+    grid-template-columns: var(--names) repeat(var(--count), var(--column));
+    border-bottom: var(--border-thin) solid var(--color-border);
+  }
+
+  .state-table tr[data-band] {
+    --on: var(--color-contact-band);
   }
 
   .state-table thead th {
     display: grid;
     place-items: center;
-    width: 100%;
-    height: var(--space-10);
+    height: var(--space-12);
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
 
-  .state-table tr[data-band] {
-    background-color: var(--color-contact-band);
-  }
-
   .state-table tbody td {
-    grid-row: 1;
+    display: grid;
+    place-items: center;
+    padding-block: var(--space-5);
+    background-color: var(--on);
   }
 
-  /* The name runs under the whole row, so its label can stay at the left. */
-  .state-table tbody th {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    font-weight: inherit;
-  }
-
-  .state-table-label {
+  /* The type column: the states slide behind it. */
+  .state-table tr > :first-child {
     position: sticky;
     left: 0;
+    z-index: 1;
+    padding: 0 var(--space-2) 0 var(--space-3);
+    background-color: var(--color-background);
+  }
+
+  .state-table tbody tr > :first-child {
     display: grid;
-    justify-items: center;
-    width: var(--column);
-    padding-top: var(--space-2);
-    text-align: center;
+    align-content: center;
+    background-color: color-mix(
+      in srgb,
+      var(--color-tint) calc(var(--opacity-tint) * 100%),
+      var(--color-background)
+    );
+    text-align: left;
   }
 
-  .state-table-full {
-    display: none;
+  /* A slight fade at the right edge, into the row's own colour, while
+     there's more. */
+  .state-table tr::after {
+    content: "";
+    grid-area: 1 / 1 / 2 / -1;
+    position: sticky;
+    left: calc(100cqw - var(--fade));
+    width: var(--fade);
+    background: linear-gradient(to right, transparent, var(--on));
+    pointer-events: none;
+    transition: opacity var(--motion-duration-base);
   }
 
-  /* Three-quarter size, so they don't pass for real buttons. */
+  .state-table[data-end] tr::after {
+    opacity: 0;
+  }
+
+  /* Smaller than the real thing, so they don't pass for real buttons. */
   .state-table-picture {
     display: flex;
     justify-content: center;
     pointer-events: none;
     user-select: none;
-    zoom: 0.75;
+    zoom: var(--scale);
   }
 
-  /* In line with the state names, just before the fade. */
-  .state-table-next {
-    top: var(--space-4);
-    right: var(--space-16);
+  /* A hint that there's more, in line with the state names. */
+  .state-table-hint {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: var(--space-10);
+    height: var(--space-12);
+    padding-right: var(--space-2);
+    background: linear-gradient(to right, transparent, var(--color-background) 50%);
     transition-property: opacity, visibility;
     transition-duration: var(--motion-duration-base);
   }
 
-  .state-table-scroller[data-end] + .state-table-next {
+  .state-table[data-end] .state-table-hint {
     opacity: 0;
     visibility: hidden;
   }
 
-  /* Small phones: shrink a little more, so the longest button still fits. */
-  .state-table[data-small] .state-table-picture {
-    zoom: 0.6;
+  /* How far along: a bar along the bottom of the screen while the table
+     is in view. The darker part is what you can see now. */
+  .state-table-track {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    height: var(--space-2);
+    background-color: var(--color-border);
+    pointer-events: none;
+  }
+
+  .state-table-track > span {
+    display: block;
+    width: calc(100% * var(--shown) / var(--count));
+    height: 100%;
+    border-radius: var(--radius-round);
+    background-color: var(--color-muted-foreground);
+  }
+
+  /* Only with every state in view: each type's real height. */
+  .state-table-height {
+    display: none;
   }
 
   @screen tablet {
-    .state-table-scroller {
+    .state-table-tile {
+      margin-inline: 0;
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius-large);
+      overflow: clip;
+    }
+
+    .state-table {
       --shown: 3;
     }
   }
 
-  /* The full table, unless the code found it doesn't fit. */
+  /* Every state fits, unless the code found otherwise. */
   @screen desktop {
-    .state-table:not([data-compact]) .state-table-scroller {
-      mask-image: none;
+    .state-table:not([data-compact]) {
+      --shown: 5;
+      --names: calc(var(--space-24) + var(--space-16));
     }
 
-    .state-table:not([data-compact]) table {
-      width: 100%;
-      padding: var(--space-4) var(--space-8) var(--space-8);
+    .state-table:not([data-compact]) tr > :first-child {
+      padding-left: var(--space-8);
     }
 
-    .state-table:not([data-compact]) tr {
-      grid-template-columns: minmax(0, 1fr) repeat(5, minmax(0, 1fr));
-      padding-block: 0;
-    }
-
-    .state-table:not([data-compact]) tr[data-band] {
-      background-color: transparent;
-    }
-
-    .state-table:not([data-compact]) tbody td {
-      display: grid;
-      place-items: center;
-      align-self: stretch;
-      width: 100%;
-      padding-block: var(--space-4);
-    }
-
-    .state-table:not([data-compact]) tr[data-band] td {
-      background-color: var(--color-contact-band);
-    }
-
-    .state-table:not([data-compact]) tr[data-band] td:first-of-type {
-      border-radius: var(--radius-medium) 0 0 var(--radius-medium);
-    }
-
-    .state-table:not([data-compact]) tr[data-band] td:last-of-type {
-      border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
-    }
-
-    .state-table:not([data-compact]) tbody th {
-      grid-row: 1;
-      grid-column: 1;
-      text-align: left;
-    }
-
-    .state-table:not([data-compact]) .state-table-full {
+    .state-table:not([data-compact]) .state-table-height {
       display: block;
     }
 
-    .state-table:not([data-compact]) .state-table-label {
+    .state-table:not([data-compact]) .state-table-hint,
+    .state-table:not([data-compact]) .state-table-track,
+    .state-table:not([data-compact]) tr::after {
       display: none;
     }
   }

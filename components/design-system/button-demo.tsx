@@ -42,7 +42,7 @@ const examples: Example[] = [
     tip: "Play",
   },
   {
-    name: "Icon, floating",
+    name: "Floating icon",
     props: {
       variant: "action",
       size: "large",
@@ -79,7 +79,7 @@ const examples: Example[] = [
     ),
   },
   {
-    name: "Quiet, menu",
+    name: "Quiet menu",
     props: { variant: "quiet", size: "large", "aria-label": "Menu" },
     children: <Menu aria-hidden="true" />,
     tip: "Open menu",
@@ -117,13 +117,13 @@ export function ButtonDemo() {
   return (
     // One column that can't grow, so the table scrolls inside its tile.
     <div className="grid min-w-0 grid-cols-1 gap-6">
-      <div className="min-w-0 rounded-large border border-border bg-background text-foreground">
+      <div className="state-table-tile bg-background text-foreground">
         <StateTable
           label="Button states"
           rows={rows}
           states={states.map(({ name }) => name)}
         />
-        <div className="flex justify-end px-6 pb-2">
+        <div className="flex justify-end px-6 py-2">
           <SiteModeLabel />
         </div>
       </div>

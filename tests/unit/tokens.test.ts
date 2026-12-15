@@ -84,6 +84,19 @@ describe("design tokens", () => {
     }
   }
 
+  for (const mode of ["light", "dark"] as const) {
+    it(`${mode}: muted text on the tinted type column stays AA`, () => {
+      const column = blend(
+        roleHex("tint", mode),
+        roleHex("background", mode),
+        opacity.tint,
+      );
+      expect(
+        contrastRatio(roleHex("muted-foreground", mode), column),
+      ).toBeGreaterThanOrEqual(contrastMinimums.text);
+    });
+  }
+
   it("the favicon (app/icon.svg) uses the brand and accent token colours", () => {
     const icon = readFileSync(path.resolve(__dirname, "../../app/icon.svg"), "utf8");
     for (const mode of ["light", "dark"] as const) {

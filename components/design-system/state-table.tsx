@@ -3,18 +3,15 @@
 import {
   type CSSProperties,
   type KeyboardEvent,
-  type PointerEvent,
   type ReactNode,
+  type RefObject,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
 
-import { Button } from "@/components/button/button";
-import { Eyebrow } from "@/components/eyebrow/eyebrow";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
-import { HoldTip } from "@/components/tip/hold-tip";
 import { spacing } from "@/tokens/tokens";
 
 export type StateTableRow = {
@@ -25,68 +22,136 @@ export type StateTableRow = {
   cells: ReactNode[];
 };
 
+/** The biggest the pictures get, next to the real thing. */
+const pictureScale = 0.75;
+/**
+ * Two states never sit closer than spacing 4 (Ellie, 15 Dec 2026). The
+ * extra step is slack: small text doesn't shrink perfectly evenly.
+ */
+const gap = spacing["4"] + spacing["1"];
+
+/**
+ * How many states fit beside the type column, worked out from the
+ * longest button rather than set screen widths, so it stays right when
+ * buttons are added. If even two don't fit, the pictures shrink.
+ */
+function useFit(count: number) {
+  const table = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<{ shown: number; scale: number }>();
+
+  useEffect(() => {
+    const el = table.current;
+    if (!el) return;
+    const measure = () => {
+      // Computed widths are the real ones, before the pictures' scale.
+      const longest = Math.max(
+        ...Array.from(el.querySelectorAll("td button"), (button) =>
+          Number.parseFloat(getComputedStyle(button).width),
+        ),
+      );
+      const roomy = longest * pictureScale + gap;
+      const width = el.clientWidth;
+      const full = width - spacing["24"] - spacing["16"] >= roomy * count;
+      const space = width - spacing["24"];
+      const shown = full
+        ? count
+        : Math.max(2, Math.min(count - 1, Math.floor(space / roomy)));
+      setFit({
+        shown,
+        scale: full
+          ? pictureScale
+          : Math.min(pictureScale, (space / shown - gap) / longest),
+      });
+    };
+    // Only when the width changes: the pictures' size changes the table's
+    // height, so measuring on every change would go round in circles.
+    let width = 0;
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      measure();
+    });
+    observer.observe(el);
+    let gone = false;
+    document.fonts.ready.then(() => {
+      if (!gone) measure();
+    });
+    return () => {
+      gone = true;
+      observer.disconnect();
+    };
+  }, [count]);
+
+  return { table, fit };
+}
+
 /**
  * Moves the table one state at a time, by swipe, chevron or arrow keys
- * (Ellie, 15 Dec 2026). A swipe follows the finger but never goes past
- * the next state, however long or fast it is.
+ * (Ellie, 15 Dec 2026). A swipe works anywhere across the table and
+ * follows the finger, but never goes past the next state.
  */
-function useSteps() {
+function useSteps(table: RefObject<HTMLDivElement | null>) {
   const scroller = useRef<HTMLElement>(null);
+  const seen = useRef<HTMLSpanElement>(null);
   const [atEnd, setAtEnd] = useState(false);
-  /** Where a move in progress is heading, so quick taps add up. */
+  /** Where a move in progress is heading, so quick swipes add up. */
   const goal = useRef<number | null>(null);
   const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const drag = useRef<{
-    id: number;
-    x: number;
-    from: number;
-    left: number;
-    moved: number;
-  } | null>(null);
+  const dragging = useRef(false);
 
   const column = useCallback(
     () =>
       scroller.current?.querySelector("thead th")?.getBoundingClientRect().width || 1,
     [],
   );
+
   const last = useCallback(() => {
     const el = scroller.current;
     return el ? Math.round((el.scrollWidth - el.clientWidth) / column()) : 0;
   }, [column]);
-  const current = () =>
-    goal.current ?? Math.round((scroller.current?.scrollLeft ?? 0) / column());
+
+  const current = useCallback(
+    () => goal.current ?? Math.round((scroller.current?.scrollLeft ?? 0) / column()),
+    [column],
+  );
 
   const update = useCallback(() => {
     const el = scroller.current;
-    // Half a column of slack: widths are rarely whole pixels.
-    if (el) setAtEnd(el.scrollLeft > (last() - 0.5) * column());
-  }, [column, last]);
+    if (!el) return;
+    // A little slack: widths are rarely whole pixels.
+    setAtEnd(el.scrollLeft > (last() - 0.1) * column());
+    if (seen.current)
+      seen.current.style.transform = `translateX(${(el.scrollLeft / el.scrollWidth) * (table.current?.clientWidth ?? 0)}px)`;
+  }, [column, last, table]);
 
-  const settle = () => {
+  const settle = useCallback(() => {
     goal.current = null;
     scroller.current?.style.removeProperty("scroll-snap-type");
-  };
+  }, []);
 
-  const go = (step: number) => {
-    const el = scroller.current;
-    if (!el) return;
-    goal.current = Math.max(0, Math.min(last(), step));
-    // Snapping would fight the move; it comes back once it settles.
-    el.style.scrollSnapType = "none";
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({
-      left: goal.current * column(),
-      behavior: calm ? "auto" : "smooth",
-    });
-    waitToSettle();
-  };
-
-  const waitToSettle = () => {
+  const waitToSettle = useCallback(() => {
     clearTimeout(idle.current);
     idle.current = setTimeout(() => {
-      if (!drag.current) settle();
+      if (!dragging.current) settle();
     }, 150);
-  };
+  }, [settle]);
+
+  const go = useCallback(
+    (step: number) => {
+      const el = scroller.current;
+      if (!el) return;
+      goal.current = Math.max(0, Math.min(last(), step));
+      // Snapping would fight the move; it comes back once it settles.
+      el.style.scrollSnapType = "none";
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({
+        left: goal.current * column(),
+        behavior: calm ? "auto" : "smooth",
+      });
+      waitToSettle();
+    },
+    [column, last, waitToSettle],
+  );
 
   useEffect(() => {
     const el = scroller.current;
@@ -94,23 +159,97 @@ function useSteps() {
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
+    const inner = el.querySelector("table");
+    if (inner) observer.observe(inner);
     return () => {
       observer.disconnect();
       clearTimeout(idle.current);
     };
   }, [update]);
 
-  const drop = (event: PointerEvent) => {
-    if (event.pointerId !== drag.current?.id) return;
-    const { from, moved } = drag.current;
-    drag.current = null;
-    if (Math.abs(moved) < spacing["2"]) return;
-    // A small nudge springs back to where it was.
-    go(Math.abs(moved) < spacing["6"] ? from : from - Math.sign(moved));
-  };
+  // Added by hand, because React's touchmove can't stop the page
+  // scrolling. The first few pixels decide whether it's a swipe or a page
+  // scroll; after that it can't change its mind, so a thumb's natural arc
+  // doesn't cancel it.
+  useEffect(() => {
+    const area = table.current;
+    const el = scroller.current;
+    if (!area || !el) return;
+    let drag: {
+      x: number;
+      y: number;
+      began: number;
+      from: number;
+      left: number;
+      moved: number;
+      swiping: boolean;
+    } | null = null;
+
+    const start = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      drag =
+        event.touches.length > 1 || last() === 0
+          ? null
+          : {
+              x: touch.clientX,
+              y: touch.clientY,
+              began: event.timeStamp,
+              from: current(),
+              left: el.scrollLeft,
+              moved: 0,
+              swiping: false,
+            };
+    };
+    const move = (event: TouchEvent) => {
+      if (!drag) return;
+      const across = event.touches[0].clientX - drag.x;
+      const down = event.touches[0].clientY - drag.y;
+      if (!drag.swiping) {
+        if (Math.max(Math.abs(across), Math.abs(down)) < spacing["1"]) return;
+        if (Math.abs(across) < Math.abs(down) * 0.8) {
+          drag = null;
+          return;
+        }
+        drag.swiping = true;
+        dragging.current = true;
+        el.style.scrollSnapType = "none";
+      }
+      if (event.cancelable) event.preventDefault();
+      drag.moved = across;
+      const home = drag.from * column();
+      el.scrollLeft = Math.max(
+        home - column(),
+        Math.min(home + column(), drag.left - across),
+      );
+    };
+    const end = (event: TouchEvent) => {
+      const done = drag;
+      drag = null;
+      dragging.current = false;
+      if (!done?.swiping) return;
+      const distance = Math.abs(done.moved);
+      const speed = distance / (event.timeStamp - done.began);
+      // Far enough, or a quick flick; otherwise it springs back.
+      const counts =
+        distance > column() / 6 || (distance > spacing["2"] && speed > 0.25);
+      go(counts ? done.from - Math.sign(done.moved) : done.from);
+    };
+
+    area.addEventListener("touchstart", start, { passive: true });
+    area.addEventListener("touchmove", move, { passive: false });
+    area.addEventListener("touchend", end);
+    area.addEventListener("touchcancel", end);
+    return () => {
+      area.removeEventListener("touchstart", start);
+      area.removeEventListener("touchmove", move);
+      area.removeEventListener("touchend", end);
+      area.removeEventListener("touchcancel", end);
+    };
+  }, [column, current, go, last, table]);
 
   return {
     atEnd,
+    seen,
     next: () => go(current() + 1),
     scrollerProps: {
       ref: scroller,
@@ -125,74 +264,8 @@ function useSteps() {
         event.preventDefault();
         go(current() + step);
       },
-      onPointerDown: (event: PointerEvent) => {
-        if (event.pointerType === "mouse" || !event.isPrimary) return;
-        drag.current = {
-          id: event.pointerId,
-          x: event.clientX,
-          from: current(),
-          left: scroller.current?.scrollLeft ?? 0,
-          moved: 0,
-        };
-      },
-      onPointerMove: (event: PointerEvent) => {
-        const el = scroller.current;
-        if (!el || event.pointerId !== drag.current?.id) return;
-        drag.current.moved = event.clientX - drag.current.x;
-        const { from, left, moved } = drag.current;
-        if (Math.abs(moved) < spacing["2"]) return;
-        el.style.scrollSnapType = "none";
-        el.scrollLeft = Math.max(
-          (from - 1) * column(),
-          Math.min((from + 1) * column(), left - moved),
-        );
-      },
-      onPointerUp: drop,
-      onPointerCancel: drop,
     },
   };
-}
-
-/** The pictures' usual scale; the same as `.state-table-picture`. */
-const pictureScale = 0.75;
-
-/**
- * How many states fit, worked out from the longest button rather than
- * set screen widths, so it stays right when buttons are added.
- */
-function useFit(count: number) {
-  const table = useRef<HTMLDivElement>(null);
-  const [fit, setFit] = useState<{ compact: boolean; small: boolean; shown?: number }>({
-    compact: false,
-    small: false,
-  });
-
-  useEffect(() => {
-    const el = table.current;
-    if (!el) return;
-    const observer = new ResizeObserver(() => {
-      const longest = Math.max(
-        ...Array.from(el.querySelectorAll("td button"), (button) =>
-          Number.parseFloat(getComputedStyle(button).width),
-        ),
-      );
-      const picture = longest * pictureScale;
-      const roomy = picture + spacing["4"];
-      // The fade on the right, or the full table's sides: the same width.
-      const space = el.clientWidth - spacing["16"];
-      const shown = Math.max(2, Math.min(count - 1, Math.floor(space / roomy)));
-      setFit({
-        // The names take about one more column.
-        compact: space / (count + 1) < roomy,
-        small: space / shown < picture,
-        shown,
-      });
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [count]);
-
-  return { table, ...fit };
 }
 
 /** The real height of the row's button, true for the screen you're on. */
@@ -213,22 +286,24 @@ function RealHeight() {
   }, []);
 
   return (
-    <span className="type-small block font-regular text-muted-foreground" ref={label}>
+    <span className="state-table-height type-x-small text-muted-foreground" ref={label}>
       {height ? `${height}px high` : " "}
     </span>
   );
 }
 
+const titleStyle = "type-x-small font-semibold uppercase text-muted-foreground";
+
 /**
  * Types down, states across, as pictures: smaller than the real thing,
- * and they can't be hovered or reached (Ellie, 15 Dec 2026). The layout
- * is `.state-table` in app/globals.css:
+ * and they can't be hovered or reached (Ellie, 15 Dec 2026; she approved
+ * it from a prototype). The layout is `.state-table` in app/globals.css.
  *
- * - Room for every state: an ordinary table, names on the left.
- * - Less room: as many states as fit, never fewer than two. Each name is
- *   an orange label that stays under whichever button is on the left.
- *   The right edge fades and a chevron shows while there's more; a swipe
- *   or a tap on the chevron moves along by one state.
+ * The types sit in a tinted column that stays at the left. With room for
+ * every state it's an ordinary table. With less, as many states show as
+ * fit, never fewer than two: the right edge fades, a chevron hints at
+ * more, and a bar along the bottom shows how far along you are. Type
+ * names wrap before the states get squeezed.
  */
 export function StateTable({
   label,
@@ -240,35 +315,36 @@ export function StateTable({
   states: readonly string[];
   rows: StateTableRow[];
 }) {
-  const { table, compact, small, shown } = useFit(states.length);
-  const { atEnd, next, scrollerProps } = useSteps();
+  const { table, fit } = useFit(states.length);
+  const { atEnd, next, scrollerProps, seen } = useSteps(table);
 
   return (
     <div
       className="state-table relative"
-      data-compact={compact || undefined}
-      data-small={small || undefined}
+      data-compact={(fit && fit.shown < states.length) || undefined}
+      data-end={atEnd || undefined}
       ref={table}
+      style={
+        {
+          "--count": states.length,
+          "--shown": fit?.shown,
+          "--scale": fit?.scale,
+        } as CSSProperties
+      }
     >
       <section
         aria-label={label}
-        className="state-table-scroller relative overflow-x-auto rounded-large"
-        data-end={atEnd || undefined}
+        className="state-table-scroller"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: lets the keyboard move it along.
         tabIndex={0}
-        style={{ "--shown": shown } as CSSProperties}
         {...scrollerProps}
       >
         <table>
           <thead>
             <tr>
-              <td className="state-table-full" />
+              <td />
               {states.map((state) => (
-                <th
-                  className="type-x-small font-semibold uppercase text-muted-foreground"
-                  key={state}
-                  scope="col"
-                >
+                <th className={titleStyle} key={state} scope="col">
                   {state}
                 </th>
               ))}
@@ -278,17 +354,8 @@ export function StateTable({
             {rows.map(({ name, onBand, cells }) => (
               <tr data-band={onBand} key={name}>
                 <th scope="row">
-                  <span className="state-table-full">
-                    <span className="type-small block whitespace-nowrap font-semibold">
-                      {name}
-                    </span>
-                    <RealHeight />
-                  </span>
-                  <span className={`state-table-label ${onBand ? "dark" : ""}`}>
-                    <Eyebrow as="span" highlight size="small">
-                      {name}
-                    </Eyebrow>
-                  </span>
+                  <span className={titleStyle}>{name}</span>
+                  <RealHeight />
                 </th>
                 {cells.map((cell, index) => (
                   <td key={states[index]}>
@@ -311,17 +378,21 @@ export function StateTable({
           </tbody>
         </table>
       </section>
-      <HoldTip className="state-table-next absolute" label="Next state">
-        <Button
-          aria-label="Next state"
-          className="bg-background text-accent"
-          onClick={next}
-          size="large"
-          variant="quiet"
-        >
-          <ChevronUpIcon className="size-icon-small rotate-90" />
-        </Button>
-      </HoldTip>
+      {/* A hint more than a button, so no tip, and hidden from the keyboard
+          and screen readers: arrow keys move the table, and every state is
+          read out. Tapping it still helps anyone who can't swipe. */}
+      <button
+        aria-hidden="true"
+        className="state-table-hint text-muted-foreground"
+        onClick={next}
+        tabIndex={-1}
+        type="button"
+      >
+        <ChevronUpIcon className="size-icon-x-small rotate-90" />
+      </button>
+      <div aria-hidden="true" className="state-table-track">
+        <span ref={seen} />
+      </div>
     </div>
   );
 }
