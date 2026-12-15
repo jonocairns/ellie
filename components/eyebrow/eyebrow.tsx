@@ -13,12 +13,15 @@ import { cn } from "@/lib/utils";
 export function Eyebrow({
   as: Tag = "p",
   highlight = false,
+  size = "medium",
   id,
   className,
   children,
 }: {
   as?: "p" | "h2" | "h3" | "span";
   highlight?: boolean;
+  /** `small` (x-small text) labels things inside a tile, e.g. the states table. */
+  size?: "medium" | "small";
   id?: string;
   className?: string;
   children: ReactNode;
@@ -26,7 +29,7 @@ export function Eyebrow({
   return (
     <Tag
       className={cn(
-        "type-eyebrow",
+        size === "small" ? "type-x-small font-semibold uppercase" : "type-eyebrow",
         highlight
           ? // Bold in dark mode: dark text on a light block looks thinner
             // than light on dark (Ellie, 15 Dec 2026).

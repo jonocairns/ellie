@@ -86,7 +86,8 @@ build process than she does. So:
 - **Component library groups (Ellie, 15 Dec 2026).** By what things are:
   Buttons, Form fields and dropdowns, Cards, Navigation, Page templates.
   Not atoms/molecules/organisms. A new button type or state goes in the
-  one states table (`button-demo.tsx`), not a panel of its own.
+  one states table (`button-demo.tsx`, laid out by `state-table.tsx`),
+  not a panel of its own.
 - **Always paste the pull request link.** Whenever there's a pull request
   for Ellie to review, put its link directly in your message, every time,
   even if you pasted the same link earlier in the conversation.

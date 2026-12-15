@@ -782,6 +782,20 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   chevron (the Back to portfolio look), so "View case study" on the work
   card changed to match.
 
+**States table on smaller screens (Ellie's design, approved from a
+prototype, same pull request):** `components/design-system/state-table.tsx`.
+
+- The full table shows where every state fits. Otherwise, as many states
+  side by side as fit (never fewer than two), worked out from the longest
+  button, not from set widths.
+- Type names become small highlighted eyebrows that stay under whichever
+  button is on the left. The right edge fades, with a chevron in line
+  with the state names, while there's more.
+- One swipe, chevron tap or arrow key moves exactly one state.
+- **Known, not fixed:** at 320px wide the About this site header is 38px
+  too wide ("Back to portfolio" + logo + switch). For M6's device checks,
+  unless Ellie wants it sooner.
+
 ## Content reminders (for the content pass, M5)
 
 - **Testimonial wording:** one version used for now; remind Ellie to
