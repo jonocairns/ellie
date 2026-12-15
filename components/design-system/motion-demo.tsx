@@ -27,7 +27,7 @@ function ReplayButton({
 }) {
   return (
     <div data-reveal="fade-in" data-visible={playing ? undefined : ""} inert={playing}>
-      <HoldTip label="Replay">
+      <HoldTip align="start" label="Replay">
         <Button aria-label={`Replay ${label}`} onClick={onClick} variant="action">
           <PlayIcon />
         </Button>

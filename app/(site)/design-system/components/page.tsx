@@ -1,21 +1,20 @@
 import { ButtonDemo } from "@/components/design-system/button-demo";
 import { ContactDemo } from "@/components/design-system/contact-demo";
 import { FooterDemo } from "@/components/design-system/footer-demo";
-import { ModeSwitchDemo } from "@/components/design-system/mode-switch-demo";
 import { NavDemo } from "@/components/design-system/nav-demo";
 import { Section, SubSection } from "@/components/design-system/section";
 import { SelectDemo } from "@/components/design-system/select-demo";
 import { TestimonialDemo } from "@/components/design-system/testimonial-demo";
 import { WorkCardDemo } from "@/components/design-system/work-card-demo";
-import { getContactDetails, getTestimonials } from "@/lib/content";
+import { getTestimonials } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
  * Component library, the second half of the design system (Ellie, 8 Dec
- * 2026), grouped the Atomic Design way: atoms, molecules, organisms and
- * templates. Each component in every state, light and dark, at phone,
+ * 2026), grouped by what things are (buttons, form fields, cards,
+ * navigation, page templates; Ellie, 15 Dec 2026). Each component in every state, light and dark, at phone,
  * tablet and desktop sizes. Hidden from search engines until launch (M7).
- * Empty groups hold placeholder text until their components are built.
+ * An empty group holds placeholder text until its components are built.
  */
 export const metadata = pageMetadata({
   title: "Component library | Design system | Ellie Earle",
@@ -25,56 +24,41 @@ export const metadata = pageMetadata({
 });
 
 export default async function ComponentLibraryPage() {
-  const [contactDetails, testimonials] = await Promise.all([
-    getContactDetails(),
-    getTestimonials(),
-  ]);
+  const testimonials = await getTestimonials();
   return (
     <div className="container pb-12">
       {/* The page name is in the nav (sidebar, or the phone bar), so the
           visible page starts with its first section (Ellie, 11 Dec 2026). */}
       <h1 className="sr-only">Component library</h1>
 
-      <Section
-        id="atoms"
-        intro="The smallest building blocks, such as buttons, dropdowns and switches. More are coming in this milestone."
-        title="Atoms"
-      >
+      <Section id="buttons" title="Buttons">
         <SubSection
-          id="buttons"
-          intro="Four kinds: primary for actions with words, action for icon-only buttons, quiet for buttons that sit in text or a bar, and outline for the contact buttons (shown under Molecules). Pick a state to see them all in it; at rest, try them."
-          title="Buttons"
+          id="button-types"
+          intro="Primary and secondary have words; secondary is the quieter of a pair. Icon buttons say what they do in a tip. Quiet ones sit in a card or a bar. Every state below is a picture at three-quarter size; the buttons underneath are live and real size."
+          title="Types and states"
         >
           <ButtonDemo />
         </SubSection>
         <SubSection
-          id="mode-switch"
-          intro="Switches between light and dark mode, at the top right of every page. The knob shows the mode you're in; its tip says what a click will do (see the tip rule in the style guide)."
-          title="Light/dark switch"
+          id="contact-buttons"
+          intro="LinkedIn, phone and email on the contact band. A click or tap opens the link; each one's tip shows the detail, and clicking the tip copies it (see the tip rule in the style guide). Live: try them."
+          title="Contact buttons"
         >
-          <ModeSwitchDemo />
+          <ContactDemo />
         </SubSection>
+      </Section>
+
+      <Section id="forms" title="Form fields and dropdowns">
         <SubSection
           id="dropdown"
-          intro="For forms and pickers, like the state pickers on this page: a label, then a small outlined box with the choice in orange. Click to open the list; arrow keys, Enter and Escape work too. The nav's WORK menu is a different thing (under Organisms)."
+          intro="For forms and pickers, like the state pickers on this page: a label, then a small outlined box with the choice in orange. Click to open the list; arrow keys, Enter and Escape work too. The nav's WORK menu is a different thing (under Navigation)."
           title="Dropdown"
         >
           <SelectDemo />
         </SubSection>
       </Section>
 
-      <Section
-        id="molecules"
-        intro="Small groups of atoms that work together, such as a card or a testimonial."
-        title="Molecules"
-      >
-        <SubSection
-          id="contact-buttons"
-          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. A click or tap opens the link; each one's tip shows the detail, and clicking the tip copies it (see the tip rule in the style guide)."
-          title="Contact buttons"
-        >
-          <ContactDemo details={contactDetails} />
-        </SubSection>
+      <Section id="cards" title="Cards">
         <SubSection
           id="work-card"
           intro="One card per case study. The whole card is a link: frosted glass at rest, it lifts on hover, and when pressed it sinks, shrinks a little and shows a faint edge."
@@ -91,15 +75,11 @@ export default async function ComponentLibraryPage() {
         </SubSection>
       </Section>
 
-      <Section
-        id="organisms"
-        intro="Larger parts of a page made from molecules and atoms."
-        title="Organisms"
-      >
+      <Section id="navigation" title="Navigation">
         <SubSection
           id="nav"
           intro="The bar at the top of every page. Every state in light and dark mode, then the real nav at three device widths, pretending you're on the Southern Cross case study."
-          title="Navigation"
+          title="Header"
         >
           <NavDemo />
         </SubSection>
@@ -115,7 +95,7 @@ export default async function ComponentLibraryPage() {
       <Section
         id="templates"
         intro="Placeholder: whole page layouts (home, case study, blog post) filled with sample content. Coming in the next milestone."
-        title="Templates"
+        title="Page templates"
       />
     </div>
   );

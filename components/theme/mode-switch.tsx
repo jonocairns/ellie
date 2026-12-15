@@ -35,6 +35,7 @@ export function ModeSwitch({
   className,
   demo,
   demoTheme,
+  frozen = false,
   tipDemo,
   tipVia,
 }: {
@@ -42,6 +43,8 @@ export function ModeSwitch({
   demo?: DemoState;
   /** /design-system only: show this mode without changing the page. */
   demoTheme?: Mode;
+  /** /design-system only: a picture of the switch, without its tip. */
+  frozen?: boolean;
   /** /design-system only: freeze the tip open (the tip rule's demo). */
   tipDemo?: HoldTipDemo;
   tipVia?: "mouse" | "touch";
@@ -101,7 +104,7 @@ export function ModeSwitch({
       align="end"
       className={className}
       demo={tipDemo}
-      disabled={demoTheme !== undefined && !tipDemo}
+      disabled={frozen}
       icon={<TargetIcon aria-hidden="true" />}
       label={label}
       via={tipVia}

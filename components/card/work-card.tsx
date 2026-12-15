@@ -69,13 +69,13 @@ export function WorkCard({
       {/* The quiet button's look, as plain text: the card is the link. */}
       <Button
         asChild
-        className="type-eyebrow self-end text-eyebrow group-hover:after:opacity-100 group-data-[demo]:after:opacity-100"
+        className="self-end group-hover:after:opacity-100 group-data-[demo]:after:opacity-100"
         size="small"
         variant="quiet"
       >
         <span>
           View case study
-          <ChevronUpIcon className="size-icon-small rotate-90" />
+          <ChevronUpIcon className="rotate-90" />
         </span>
       </Button>
     </Link>

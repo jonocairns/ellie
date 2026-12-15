@@ -5,12 +5,16 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Every button on the site (M3, December 2026). Three variants, all built
+ * Every button on the site (M3, December 2026). Five variants, all built
  * from existing tokens:
  *
  * - `primary`: a button with words, e.g. "View CV". Filled with
  *   `accent-strong` (the darker orange), because light text on the
  *   lighter `action` orange fails contrast (M2 rule).
+ * - `secondary`: a button with words that matters less than the primary
+ *   beside it (Ellie, 15 Dec 2026). The same size and colours as
+ *   `primary`, but outlined: no fill at rest, it fills on hover, focus
+ *   and press, and shrinks a little while pressed, like `outline`.
  * - `action`: an icon-only button filled with `action` (orange in light
  *   mode; white in dark, 80% at rest), e.g. play and back to top. Needs an
  *   aria-label.
@@ -20,9 +24,11 @@ import { cn } from "@/lib/utils";
  *   focus and press, lifts with the `high` shadow and shrinks a little
  *   while pressed (`press` motion pattern). Only for the contact band;
  *   no state layer (the fill is the hover). Needs an aria-label.
- * - `quiet`: no fill; takes the colour of the text around it, e.g.
- *   "View case study" (small; icon after the words) and "Back to
- *   portfolio" (small; icon first), and the nav's round menu buttons (large, spacing 10 square).
+ * - `quiet`: no fill. Small has words and a chevron: small capitals in
+ *   the text colour, orange chevron, whichever side it's on ("View case
+ *   study" after, "Back to portfolio" before; one style for both since
+ *   15 Dec 2026). Large is the nav's round menu button (spacing 10
+ *   square), in the colour of the text around it.
  *
  * Shared behaviour: hover fades in the state layer (6% black over the
  * button's own colour); filled buttons also lift with the `button-hover`
@@ -44,6 +50,16 @@ const buttonVariants = cva(
       variant: {
         primary:
           "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
+        secondary: [
+          "press-shrink press-shrink-slow rounded-medium bg-transparent type-body-large font-semibold text-accent-strong after:hidden",
+          // The outline is drawn inside, so it's exactly the primary's size.
+          "before:pointer-events-none before:absolute before:inset-0 before:rounded-medium before:border-strong before:border-accent-strong",
+          "hover:bg-accent-strong hover:text-accent-strong-foreground hover:shadow-button-hover",
+          "focus-visible:bg-accent-strong focus-visible:text-accent-strong-foreground",
+          "active:bg-accent-strong active:text-accent-strong-foreground active:shadow-pressed",
+          "data-[demo]:bg-accent-strong data-[demo]:text-accent-strong-foreground",
+          "data-[demo=hover]:shadow-button-hover data-[demo=pressed]:shadow-pressed",
+        ],
         action: "action-rest rounded-round bg-action text-action-foreground",
         outline: [
           "press-shrink press-shrink-slow rounded-round border-strong border-contact-button bg-transparent text-contact-button after:hidden",
@@ -69,7 +85,7 @@ const buttonVariants = cva(
       floating: { true: "", false: "" },
     },
     compoundVariants: [
-      { variant: "primary", class: "px-6 py-4" },
+      { variant: ["primary", "secondary"], class: "px-6 py-4" },
       { variant: "action", size: "small", class: "px-4 py-2 [&_svg]:size-icon-small" },
       {
         variant: "action",
@@ -84,7 +100,12 @@ const buttonVariants = cva(
         class:
           "size-action-xlarge [&_svg]:size-icon-large desktop:size-action-large desktop:[&_svg]:size-icon-medium",
       },
-      { variant: "quiet", size: "small", class: "px-3 py-2" },
+      {
+        variant: "quiet",
+        size: "small",
+        class:
+          "px-3 py-2 type-x-small font-semibold uppercase text-foreground [&_svg]:size-icon-small [&_svg]:text-accent",
+      },
       // The nav's menu buttons (phone and tablet, About this site): spacing 10
       // round, icon centred. Was its own NavIconButton until 14 Dec 2026.
       { variant: "quiet", size: "large", class: "size-10 [&_svg]:size-icon-medium" },

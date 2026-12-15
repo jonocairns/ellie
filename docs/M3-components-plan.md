@@ -764,6 +764,24 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   in light and dark, and phone and tablet previews
   (`/design-system/frames/tips`).
 
+**Ellie's review, same day (same pull request):**
+
+- **Tip examples** sit on the side of the page they have on the site:
+  across the page on desktop, two stacked sides on tablet, one list on
+  phones. Contact and replay tips now line up left on the site too. No
+  band behind the "Copied to clipboard" example.
+- **Library regrouped** from atoms/molecules/organisms to Buttons, Form
+  fields and dropdowns, Cards, Navigation, Page templates.
+- **Button states table:** types down, states across, in the site's
+  mode, as three-quarter-size pictures that can't be hovered, with each
+  real height. Live, real-size buttons underneath in both modes.
+  Replaces the separate light/dark switch and contact state demos.
+- **New `secondary` button:** outlined, fills on hover, focus and press.
+  Same size and colours as primary; no new tokens.
+- **One quiet style:** small capitals in the text colour with an orange
+  chevron (the Back to portfolio look), so "View case study" on the work
+  card changed to match.
+
 ## Content reminders (for the content pass, M5)
 
 - **Testimonial wording:** one version used for now; remind Ellie to

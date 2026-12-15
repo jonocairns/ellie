@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/eyebrow/eyebrow";
 
 /**
- * One topic on a design system page (Colour and contrast, Atoms, ...).
+ * One topic on a design system page (Colour and contrast, Buttons, ...).
  * Its title is the page's biggest visible heading, in the heading-1 style
  * (Ellie, 14 Dec 2026); the real page name is a hidden h1, so it stays an
  * h2 underneath. Leave out `intro` when its sub-sections introduce
@@ -43,7 +43,7 @@ export function Section({
 
 /**
  * A topic inside a section (e.g. Colour under Colour and contrast,
- * Navigation under Organisms). Its title is a highlighted eyebrow, and
+ * Header under Navigation). Its title is a highlighted eyebrow, and
  * its intro is body-small (smaller and lighter), a step down from the section's larger
  * intro (Ellie's Figma, 15 Dec 2026).
  */

@@ -13,9 +13,8 @@ import { pageMetadata } from "@/lib/metadata";
 /**
  * The tip rule at a real screen width, shown inside the phone and tablet
  * previews in the style guide: tips frozen open as after a finger hold
- * (a little further below the button), each kept fully on screen. The
- * LinkedIn tip would cross the left edge, so it slides in. Hidden from
- * search engines.
+ * (a little further below the button), each kept fully on screen. Hidden
+ * from search engines.
  */
 export const metadata = pageMetadata({
   title: "Tips preview | Ellie Earle",

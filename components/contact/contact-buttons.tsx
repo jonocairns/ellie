@@ -3,7 +3,7 @@
 import { Copy } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Button, type ButtonProps } from "@/components/button/button";
+import { Button } from "@/components/button/button";
 import { EmailIcon } from "@/components/icons/email-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PhoneIcon } from "@/components/icons/phone-icon";
@@ -15,9 +15,6 @@ export type ContactDetails = {
   phone: string;
   linkedIn: { url: string; handle: string };
 };
-
-/** A button's look, frozen for /design-system. */
-export type ContactDemoState = NonNullable<ButtonProps["demo"]>;
 
 /** Copies text, with the older copy command for browsers without the
  *  clipboard API (or pages not served over https). */
@@ -52,7 +49,6 @@ export function ContactButton({
   detail,
   copyValue = detail,
   icon,
-  demo,
   tipDemo,
   tipVia,
   external,
@@ -63,8 +59,6 @@ export function ContactButton({
   /** What the tip copies, if not the detail (LinkedIn copies its address). */
   copyValue?: string;
   icon: ReactNode;
-  /** Freezes the button's look; no tip (the tip rule has its own demo). */
-  demo?: ContactDemoState;
   /** Freezes the tip open, for the tip rule's demo in the style guide. */
   tipDemo?: HoldTipDemo;
   tipVia?: "mouse" | "touch";
@@ -72,9 +66,10 @@ export function ContactButton({
 }) {
   return (
     <HoldTip
+      // They sit on the left of the page, so their tips line up left.
+      align="start"
       activateLabel={`Copy ${label.toLowerCase()}: ${detail}`}
       demo={tipDemo}
-      disabled={demo !== undefined}
       doneLabel="Copied to clipboard"
       icon={<Copy aria-hidden="true" />}
       label={detail}
@@ -83,14 +78,14 @@ export function ContactButton({
     >
       <Button
         asChild
-        demo={demo ?? (tipDemo ? "hover" : undefined)}
+        demo={tipDemo ? "hover" : undefined}
         size="large"
         variant="outline"
       >
         <a
           aria-label={`${label}: ${detail}`}
           href={href}
-          tabIndex={demo || tipDemo ? -1 : undefined}
+          tabIndex={tipDemo ? -1 : undefined}
           {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
         >
           {icon}
@@ -106,19 +101,11 @@ export function ContactButton({
  * link; resting on one (mouse) or holding it (finger) opens its copy
  * tip, which copies the detail when clicked.
  */
-export function ContactButtons({
-  details,
-  demo,
-}: {
-  details: ContactDetails;
-  /** Freezes a look for /design-system. */
-  demo?: ContactDemoState;
-}) {
+export function ContactButtons({ details }: { details: ContactDetails }) {
   return (
     <div className="flex gap-6">
       <ContactButton
         copyValue={details.linkedIn.url}
-        demo={demo}
         detail={details.linkedIn.handle}
         external
         href={details.linkedIn.url}
@@ -126,14 +113,12 @@ export function ContactButtons({
         label="LinkedIn"
       />
       <ContactButton
-        demo={demo}
         detail={details.phone}
         href={`tel:${details.phone.replace(/\s/g, "")}`}
         icon={<PhoneIcon />}
         label="Phone"
       />
       <ContactButton
-        demo={demo}
         detail={details.email}
         href={`mailto:${details.email}`}
         icon={<EmailIcon />}

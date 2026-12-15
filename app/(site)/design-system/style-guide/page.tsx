@@ -359,7 +359,7 @@ export default async function StyleGuidePage() {
           intro="Every button whose look doesn't say what it does gets a tip that does. Rest on one, hold it, or Tab to it; then click or tap the tip, or the button."
           title="Tips"
         >
-          <TipDemo email={contact.email} />
+          <TipDemo linkedIn={contact.linkedIn} />
         </SubSection>
       </Section>
     </div>

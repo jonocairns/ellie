@@ -81,7 +81,12 @@ build process than she does. So:
   Hover, finger hold or Tab shows it; clicking the tip does the same as
   the control. Buttons with words, and menus that open on hover, don't
   get one. Shown in the style guide under Behaviour, not in each
-  component's states.
+  component's states. Tips line up with the button's left edge on the
+  left of the page (`align="start"`), its right edge on the right.
+- **Component library groups (Ellie, 15 Dec 2026).** By what things are:
+  Buttons, Form fields and dropdowns, Cards, Navigation, Page templates.
+  Not atoms/molecules/organisms. A new button type or state goes in the
+  one states table (`button-demo.tsx`), not a panel of its own.
 - **Always paste the pull request link.** Whenever there's a pull request
   for Ellie to review, put its link directly in your message, every time,
   even if you pasted the same link earlier in the conversation.

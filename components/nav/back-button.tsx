@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/button/button";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { footerContent } from "@/lib/footer";
-import { cn } from "@/lib/utils";
 
 /** Where "Back to portfolio" returns to; set by `rememberPortfolioPage`. */
 const storageKey = "last-portfolio-page";
@@ -41,22 +40,15 @@ export function usePortfolioReturn() {
 /**
  * "Back to portfolio" (Ellie, 14 Dec 2026): the quiet small button with
  * its chevron on the left, at the start of the header throughout About
- * this site. Small capitals in the text colour with an orange chevron
- * (orange words would fail contrast at this size on dark mode). Returns
- * to the last portfolio page you were on, or home.
+ * this site. Returns to the last portfolio page you were on, or home.
  */
 export function BackButton({ className }: { className?: string }) {
   const href = usePortfolioReturn();
 
   return (
-    <Button
-      asChild
-      className={cn("type-x-small font-semibold uppercase text-foreground", className)}
-      size="small"
-      variant="quiet"
-    >
+    <Button asChild className={className} size="small" variant="quiet">
       <Link href={href}>
-        <ChevronUpIcon className="size-icon-small -rotate-90 text-accent" />
+        <ChevronUpIcon className="-rotate-90" />
         {footerContent.backToPortfolio}
       </Link>
     </Button>
