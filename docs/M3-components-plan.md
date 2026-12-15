@@ -892,6 +892,9 @@ review.**
   instead of vanishing, and at the far end a double one, lined up with the
   type names, that goes back to the start. Same on every screen size, with
   tips, and reachable by keyboard.
+- **Fixed:** back to top jumped 15px while the form dropdown was open
+  (Radix hides the scrollbar), and the states table's progress bar stopped
+  short of the right edge at the far end.
 - Ellie OK'd: only the orange topic on phones, and white section names in
   dark mode. Titles are in sentence case.
 - No new tokens. `brand` is now tested at the stricter contrast for text.

@@ -140,9 +140,10 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
     setAtEnd(el.scrollLeft > (last() - 0.1) * column());
     if (heads.current)
       heads.current.style.transform = `translateX(${nudge.current - el.scrollLeft}px)`;
-    const full = el.querySelector("table")?.offsetWidth || 1;
-    if (seen.current)
-      seen.current.style.transform = `translateX(${(el.scrollLeft / full) * el.clientWidth}px)`;
+    // The bar is at its own right end exactly when the table is.
+    const furthest = el.scrollWidth - el.clientWidth;
+    if (seen.current && furthest > 0)
+      seen.current.style.transform = `translateX(${(el.scrollLeft / furthest) * (el.clientWidth - seen.current.offsetWidth)}px)`;
   }, [column, last]);
 
   /** Puts the table at `left`; beyond either end, the states give a little. */

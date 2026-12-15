@@ -451,6 +451,13 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   the page's mode. In a fixed-mode demo pass the panel as `container`
   (see `select-demo.tsx`).
 
+- (16 Dec 2026, M3) Radix Select hides the page's scrollbar while its
+  list is open, so things pinned to the window's edge jumped 15px. One
+  rule in `app/globals.css` (`body[data-scroll-locked]`) keeps the
+  scrollbar; Radix itself is untouched. Playwright hides scrollbars by
+  default, so bugs like this only show with
+  `ignoreDefaultArgs: ["--hide-scrollbars"]`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 - (14 Dec 2026, M3) `cn()` (tailwind-merge) drops the earlier of two

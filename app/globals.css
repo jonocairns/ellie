@@ -454,6 +454,18 @@
   }
 
   /*
+   * While the form dropdown's list is open, Radix hides the page's
+   * scrollbar, so anything pinned to the window's right edge (back to top)
+   * jumped into its space (Ellie, 16 Dec 2026). Keep the scrollbar, and
+   * drop the margin Radix adds to make up for it. `html` is there so this
+   * beats Radix's own rule.
+   */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    overflow: visible !important;
+  }
+
+  /*
    * Tips (the tip rule, Ellie 15 Dec 2026; hold-tip.tsx): a small
    * clickable label that says what an icon-only control does. Open when
    * its code says so (`data-open`: after a hover or hold, or frozen in a
