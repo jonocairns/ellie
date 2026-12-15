@@ -1,6 +1,6 @@
+import { ModePair } from "@/components/design-system/mode-pair";
 import { ModeSwitch } from "@/components/theme/mode-switch";
 
-const modes = ["light", "dark"] as const;
 const states = [
   { name: "Rest", demo: undefined },
   { name: "Hover", demo: "hover" },
@@ -16,11 +16,10 @@ const states = [
  */
 export function ModeSwitchDemo() {
   return (
-    <div className="grid gap-6 desktop:grid-cols-2">
-      {modes.map((mode) => (
+    <ModePair>
+      {(mode) => (
         <ul
           className={`${mode} flex flex-wrap items-start justify-end gap-x-24 gap-y-16 rounded-large border border-border bg-background px-8 pt-8 pb-16 text-foreground`}
-          key={mode}
         >
           {states.map(({ name, demo }) => (
             <li className="grid justify-items-center gap-3" key={name}>
@@ -30,7 +29,7 @@ export function ModeSwitchDemo() {
             </li>
           ))}
         </ul>
-      ))}
-    </div>
+      )}
+    </ModePair>
   );
 }

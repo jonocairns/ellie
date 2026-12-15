@@ -160,6 +160,13 @@ export const componentColors = {
   "nav-indicator": "accent",
   /** The eyebrow text style ("CASE STUDY 02"). */
   eyebrow: "accent-strong",
+  /**
+   * The highlighted eyebrow (Ellie's Figma, 15 Dec 2026): an orange
+   * block, with light text in light mode and dark text in dark mode. Optional for now, on the design system's topic titles;
+   * Ellie decides at the end whether it goes everywhere.
+   */
+  "eyebrow-highlight": "accent-strong",
+  "eyebrow-highlight-foreground": "accent-strong-foreground",
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
@@ -211,6 +218,12 @@ export const componentSizes = {
    * across, with the 20px (medium) arrow centred.
    */
   "action-large": 46,
+  /**
+   * Back to top on phones (Ellie, 15 Dec 2026: 46px looked too small).
+   * 56px with the 24px (large) arrow: the same arrow-to-button ratio as
+   * 46 and 20 (about 2.3).
+   */
+  "action-xlarge": 56,
 } as const;
 
 /**
@@ -317,6 +330,8 @@ export const fontFamilies = {
 } as const;
 
 export const fontWeights = {
+  /** Supporting text that sits under a heading (Ellie, 15 Dec 2026). */
+  light: 300,
   regular: 400,
   medium: 500,
   semibold: 600,
@@ -384,6 +399,18 @@ export const typeScale = {
     lineHeight: 1.5,
     font: "body",
     weight: "regular",
+    tracking: "normal",
+  },
+  /**
+   * Supporting descriptions, a step down from body-large callouts: the
+   * same size on every screen, light weight (Ellie, 15 Dec 2026; the
+   * design system's topic descriptions).
+   */
+  "body-small": {
+    size: { phone: 16, tablet: 16, desktop: 16 },
+    lineHeight: 1.5,
+    font: "body",
+    weight: "light",
     tracking: "normal",
   },
   small: {
@@ -476,6 +503,11 @@ export const opacity = {
   "indicator-hover": 0.5,
   /** The light/dark switch's track (Ellie's design, 11 Dec 2026). */
   track: 0.16,
+  /**
+   * A copy tip waiting to be clicked; full strength while the mouse is
+   * on it, so it shows a click will do something (Ellie, 15 Dec 2026).
+   */
+  "tip-rest": 0.8,
 } as const;
 
 /**
@@ -496,13 +528,16 @@ export const modeOpacity = {
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
+  /** In line with x-small text, e.g. the copy icon in a copy tip. */
+  "x-small": 12,
   small: 14,
   /**
-  /**
    * Nav icons (menu, close, light/dark switch, the WORK chevron) and the
-   * back-to-top arrow.
+   * back-to-top arrow from tablet width up.
    */
   medium: 20,
+  /** The back-to-top arrow on phones (Ellie, 15 Dec 2026). */
+  large: 24,
 } as const;
 
 /**
@@ -602,6 +637,19 @@ export const motion = {
     base: 400,
     slow: 600,
   },
+  /**
+   * How long a short message stays before fading, e.g. "Copied to
+   * clipboard" on the contact buttons (Ellie, 15 Dec 2026).
+   */
+  linger: 1500,
+  /**
+   * Copy tips (Ellie, 15 Dec 2026): the clickable label under a contact
+   * button. `hover` is how long a mouse rests on the button before the
+   * tip shows; `hold` is how long a finger holds it (a little longer, so
+   * a tap never opens it by accident); `stay` is how long the tip waits
+   * to be clicked after the mouse or finger leaves.
+   */
+  tip: { hover: 600, hold: 800, stay: 3000 },
   /** Speed curves, as CSS cubic-bezier values. */
   easing: {
     /** Starts quickly, settles gently. Entrances. */

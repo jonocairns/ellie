@@ -23,7 +23,6 @@ import {
   isCurrentPage,
 } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-import { motion } from "@/tokens/tokens";
 
 /*
  * The About this site navigation (Ellie's design, 11 Dec 2026): a panel in
@@ -31,8 +30,8 @@ import { motion } from "@/tokens/tokens";
  * in dark mode. Its contents use the dark-mode colours in both modes (the
  * `dark` class), so the text is always light on it.
  *
- * Each page (STYLE GUIDE, COMPONENT LIBRARY) is listed; the page you're
- * on also lists its sections under it. The section you're reading is orange and follows you as you
+ * Each page (STYLE GUIDE, COMPONENT LIBRARY) is listed with its sections
+ * under it, always shown (Ellie, 15 Dec 2026). The section you're reading is orange and follows you as you
  * scroll; the page you're on has the main nav's orange line. Every item
  * stays on one line.
  * - Tablet and desktop: a sidebar beside the page that stays in view.
@@ -145,21 +144,15 @@ function PageGroup({
       <NavTab className="whitespace-nowrap" current={here} href={page.href} page={here}>
         {page.label}
       </NavTab>
-      {/* Only the page you're on lists its sections (Ellie, 14 Dec 2026).
-          Moving to another page, its list opens and the old one closes
-          (dropdown motion pattern). */}
+      {/* Every page lists its sections, all the time (Ellie, 15 Dec
+          2026). Section links on the page you're on scroll there. */}
       {page.sections.length > 0 ? (
-        <div className="expand-rows" data-open={here || undefined} inert={!here}>
-          {/* The spacing sits inside, so a closed list takes no room. */}
-          <div>
-            <div className="pt-2 pb-1">
-              <SectionLinks
-                current={here ? current : undefined}
-                onSelect={onSelect}
-                page={page}
-              />
-            </div>
-          </div>
+        <div className="pt-2 pb-1">
+          <SectionLinks
+            current={here ? current : undefined}
+            onSelect={here ? onSelect : undefined}
+            page={page}
+          />
         </div>
       ) : null}
     </div>
@@ -238,15 +231,13 @@ function AboutSiteMenu({
   const close = useCallback(() => setOpen(false), []);
   useDismiss({ open, close, container, trigger });
 
-  // After following a link to another page (not on first load, so a
-  // preview can start open), the menu stays open while the new page's
-  // sections open and the old ones close, then closes (Ellie, 14 Dec 2026).
+  // Following a link to another page closes the menu (not on first
+  // load, so a preview can start open).
   const lastPath = useRef(path);
   useEffect(() => {
     if (lastPath.current === path) return;
     lastPath.current = path;
-    const timer = setTimeout(() => setOpen(false), motion.patterns.dropdown.duration);
-    return () => clearTimeout(timer);
+    setOpen(false);
   }, [path]);
 
   // A section on this page: the menu closes, and the page scrolls there
@@ -332,8 +323,8 @@ function AboutSiteMenu({
           id={panelId}
           inert={!open}
         >
-          {/* The pages in the same fixed order as the sidebar, the page
-              you're on listing its sections (Ellie, 14 Dec 2026). */}
+          {/* The pages and their sections, in the same order as the
+              sidebar. */}
           <div className="dark container grid gap-6 pb-6">
             {aboutSiteNavigation.map((item) => (
               <div

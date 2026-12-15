@@ -8,12 +8,6 @@ import { Reveal, type RevealPattern } from "@/components/motion/reveal";
 
 const patterns: RevealPattern[] = ["fade-in", "flip-up", "slide-down", "slide-in"];
 const staggerCards = ["stagger", "", "", ""];
-const menuItems = [
-  "House of Travel",
-  "Southern Cross",
-  "Be Intent",
-  "Other Design Work",
-];
 
 /**
  * Play button that replays a demo (a small action button). Hidden while
@@ -52,38 +46,7 @@ function Tile({ label, children }: { label: string; children?: ReactNode }) {
   );
 }
 
-/** Mock WORK menu showing the dropdown pattern. The real nav comes in M3. */
-function DropdownDemo() {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="grid justify-items-start gap-4 rounded-medium border border-border bg-surface p-6 shadow-medium">
-      <p className="type-heading-3">dropdown</p>
-      <div className="grid justify-items-start">
-        <button
-          aria-expanded={open}
-          className="type-body relative z-10 rounded-round bg-surface px-4 py-2 font-semibold uppercase tracking-wide text-foreground"
-          onClick={() => setOpen((current) => !current)}
-          type="button"
-        >
-          Work {open ? "▴" : "▾"}
-        </button>
-        <ul
-          className="mt-2 grid gap-1 rounded-medium bg-surface-raised p-3 shadow-high"
-          data-dropdown=""
-          data-open={open ? "" : undefined}
-        >
-          {menuItems.map((item) => (
-            <li className="type-body rounded-small px-3 py-2" key={item}>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-/** Replayable demos of every entrance pattern, the stagger and the dropdown. */
+/** Replayable demos of every entrance pattern, and the stagger. */
 export function MotionDemo() {
   const [replays, setReplays] = useState<Record<string, number>>({});
   // Everything starts "playing": it animates in when scrolled into view.
@@ -145,8 +108,6 @@ export function MotionDemo() {
           );
         })}
       </div>
-
-      <DropdownDemo />
     </div>
   );
 }

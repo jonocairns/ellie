@@ -23,12 +23,12 @@ review notes), before building anything.*
   one Button component (primary, action, quiet), pressed shadows,
   dark-mode page and shadow tweaks, the quiet hover pill, the LinkedIn
   icon, and the About this site sidebar regrouped. See the 14 Dec log.
-- **M3 part 5, in progress** (branch `rebuild/m3-contact-cards`,
-  14 Dec 2026): email and phone icons and the contact buttons (Ellie is
-  trialling an outlined button that fades to filled on hover, in a
-  preview before any token changes), folding the nav's icon button into
-  the shared quiet button, then work/case study cards. After that:
-  testimonial, case study section, image group, video.
+- **M3 part 5 is done and merged** (pull request #13, 14 Dec 2026):
+  contact buttons (outline variant), work card, border and press tokens,
+  the nav's icon button folded into the shared button. See the 14 Dec log.
+- **M3 part 6, in progress** (branch `rebuild/m3-testimonial`,
+  15 Dec 2026): the testimonial component. Still to come after it:
+  case study section, image group, video.
 
 ## What M3 delivers (PRD section 9)
 
@@ -88,9 +88,14 @@ built only from tokens.
 
 ## Still open (ask Ellie when relevant)
 
-- **State picker for other demos** (Ellie chose option A for buttons,
-  14 Dec 2026): if she's happy with it, use it for the contact buttons
-  and work card demos too.
+- **Living orange background (Ellie's idea, 15 Dec 2026; later, its own
+  pull request):** a soft, blurred orange glow filling the screen behind
+  every page, fixed while the page scrolls, slowly shifting as if
+  breathing. It would also give the glass tiles something to frost.
+  Needs: the asset or a design for the glow (none in the repo; Jono's old
+  home page had two blurred orange circles that no longer render), a slow
+  looping motion pattern with a reduced-motion version (still), and a
+  contrast check of text over it.
 
 - **Layout grid column tint in dark mode:** the orange tint on the style
   guide's grid drawings reads a bit brown on dark green. Not yet discussed.
@@ -616,7 +621,90 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   goes either side). "About this site" heads the sidebar, and fades in
   beside the X in the phone bar when the menu opens.
 
+### 15 Dec 2026: M3 part 6, testimonial and contact copy
+
+- **Testimonial** (`components/testimonial/testimonial.tsx`; Ellie chose
+  option C from a local playground): the quote first (body-large, main
+  text colour, curly quotes), then name and role (small; name semibold,
+  role muted), on a frosted glass tile like the work card with the `low`
+  shadow. Not a link, so no hover or press states. `TestimonialGrid`:
+  one column on phones, two on tablets, three on desktops, tiles packed
+  top to bottom. Reads the existing testimonials content collection.
+  Under Molecules, light and dark, plus desktop, tablet and phone
+  previews (`/design-system/frames/testimonials`).
+- **Contact buttons: hold to copy** (Ellie, replacing the hold-to-show
+  label): resting the mouse, or holding a finger, for `duration.slow`
+  (600ms) shows the detail with Lucide's copy icon; a click or release
+  after that copies it (LinkedIn copies its address) instead of following
+  the link, and the label says "Copied to clipboard" for the new
+  `motion.linger` (1500ms), then fades. A quicker click or tap follows
+  the link. Keyboard: focus shows the detail, Enter follows the link.
+  Copying works on release because browsers allow it straight after a
+  click, tap or release. Still to check on Ellie's iPhone (the magnifier
+  can cancel a long touch).
+- **Contact details in site settings:** new `contactPhone` field in
+  `keystatic.config.ts` (Ellie approved); real email, phone and LinkedIn
+  in `content/settings/site/index.json`; `getContactDetails()` in
+  `lib/content.ts`. The temporary `lib/contact.ts` is deleted.
+- **State dropdown** (`components/design-system/state-picker.tsx`): the
+  browser's own dropdown in place of the row of tabs (Ellie: cleaner), on
+  the buttons, contact buttons (adds "Copied") and work card demos.
+- **Back to top on phones:** 56px (`action-xlarge`) with a 24px arrow
+  (`iconSize.large`), the same ratio as 46/20, and spacing 8 in from the
+  edges (the larger of that and the gutter, so tablet and desktop are
+  unchanged).
+- **About this site footer:** "Back to portfolio" link at the top (the
+  footer link style, to the last portfolio page); the permission note is
+  replaced by what the site is built with (`footerContent.madeWith`,
+  placeholder wording for Ellie).
+- **Ellie's rule (15 Dec 2026):** if a library or ready-made asset
+  covers something, use it rather than making a custom one, unless it's
+  broken or clearly worse.
+- **Second round (Ellie's review, 15 Dec 2026):**
+  - *Copy tip* replaces hold to copy. The button always follows its
+    link. Resting the mouse (`motion.tip.hover`, 600ms) or holding a
+    finger (`motion.tip.hold`, 800ms) opens a tip under it with the
+    detail and a smaller copy icon (`iconSize.x-small`, 12px). The tip
+    is its own button: clicking or tapping it copies, then it says
+    "Copied to clipboard" for `motion.linger`. After the mouse or finger
+    leaves, it stays `motion.tip.stay` (3000ms) to be clicked. Keyboard:
+    Tab to the button shows it, Tab again reaches it, Enter copies,
+    Escape closes. Open, the tip is 80% solid (`opacity.tip-rest`); with
+    the mouse or keyboard on it, it goes solid, semibold, and the copy
+    icon grows from x-small to small. Only one tip is open at a time
+    (opening one fades out the other), with mouse or touch. Contact demo
+    has a "Tip hover" state. Ellie may make this a pattern for other buttons;
+    tokens to revisit with her once she's tried it.
+  - *Form dropdown* (`components/select/select.tsx`, Radix Select) from
+    her Figma: visible label, small outlined box, choice in orange. In
+    the component library under Atoms, and used as the state picker on
+    every demo (`state-picker.tsx` deleted). The mock WORK menu in the
+    style guide's motion section is gone; the `dropdown` motion pattern
+    stays (the nav uses it) and is labelled as the nav menus' pattern.
+  - *Light/dark captions*: every light and dark pair uses
+    `components/design-system/mode-pair.tsx`, captioned with a sun or
+    moon and "Light mode" / "Dark mode" under each.
+  - *Text sizes and eyebrow* (her Figma): section intros body-large,
+    sub-section intros the new `body-small` step (16px on every screen,
+    new `light` weight 300; Ellie chose this over 14px). New `Eyebrow`
+    component with an optional `highlight` style (an orange block:
+    `accent-strong` with its foreground, so light text in light mode and
+    dark text in dark mode; new `eyebrow-highlight` colour tokens), used on the design system's
+    topic titles; both styles shown in the style guide. Ellie decides at
+    the end whether the highlight goes everywhere.
+  - *About this site nav*: every page lists its sections all the time
+    (no opening and closing animation; `expand-rows` removed).
+  - *Background idea*: Ellie is happy for a fresh take on the blurred
+    orange background, ideally live vector shapes (very light on the
+    computer), not a looping video.
+
 ## Content reminders (for the content pass, M5)
+
+- **Testimonial wording:** one version used for now; remind Ellie to
+  check them all in the content pass (15 Dec 2026).
+- **Testimonials:** the repo has 4 (Alex, Charlotte, Manish, Ning) in
+  May wording; the live site has 8. Migrate all 8 from the live site's
+  desktop version. Fiona's still says "[Department Name]": ask Ellie.
 
 - **House of Travel, "Building reusable design systems":** add a line at
   the end of the section, e.g. "Curious how I approach this? See the

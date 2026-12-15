@@ -286,39 +286,6 @@
   }
 
   /*
-   * Expanding list (dropdown motion pattern, Ellie 14 Dec 2026): a list
-   * that opens and closes in place, pushing what's below it, e.g. a
-   * page's sections in the About this site nav. Add data-open when it's
-   * open. Opening, it grows at once and fades in from fade-start;
-   * closing, it fades quickly while it shrinks.
-   */
-  .expand-rows {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition-property: grid-template-rows, opacity;
-    transition-duration:
-      var(--motion-dropdown-duration),
-      calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
-    transition-timing-function: var(--motion-dropdown-easing);
-  }
-
-  .expand-rows > * {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .expand-rows[data-open] {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    transition-duration:
-      var(--motion-dropdown-duration),
-      calc(var(--motion-dropdown-duration) * (1 - var(--motion-dropdown-fade-start)));
-    transition-delay:
-      0s, calc(var(--motion-dropdown-duration) * var(--motion-dropdown-fade-start));
-  }
-
-  /*
    * Swap in place, in time with the phone menu drawer (Ellie, 14 Dec
    * 2026): two things stacked in one spot (e.g. the About this site bar's
    * title and "Back to portfolio"). data-shown on the one to show; the
@@ -403,13 +370,18 @@
   }
 
   /*
-   * Where floating buttons sit: in the bottom-right corner, the page's
-   * gutter in from each edge, clear of a phone's home bar.
+   * Where floating buttons sit: in the bottom-right corner, clear of a
+   * phone's home bar, the page's gutter or spacing 8 in from each edge,
+   * whichever is bigger. On phones the narrow gutter sat it tight in the
+   * corner (Ellie, 15 Dec 2026); tablet and desktop gutters are bigger.
    */
   .float-corner {
     position: fixed;
-    right: var(--layout-gutter);
-    bottom: calc(var(--layout-gutter) + env(safe-area-inset-bottom));
+    right: max(var(--space-8), var(--layout-gutter));
+    bottom: calc(
+      max(var(--space-8), var(--layout-gutter)) +
+      env(safe-area-inset-bottom)
+    );
   }
 
   /*
@@ -485,8 +457,7 @@
 
   /* Hover labels: any screen with a mouse or trackpad, at any window
      size, after a short wait (Ellie, 14 Dec 2026). any-hover, not hover:
-     touchscreen laptops report touch as their main pointer. Touch
-     screens use a hold instead (contact-buttons.tsx). */
+     touchscreen laptops report touch as their main pointer. */
   @media (any-hover: hover) {
     .group:hover .tooltip {
       opacity: 1;
@@ -494,25 +465,56 @@
     }
   }
 
-  /* Buttons whose tooltip shows on a long press: no text selection or
-     phone link menu getting in the way. */
-  /* No link preview menu on a long press (it would cover the label).
-     The iPhone magnifier is allowed: the label shows underneath it, so
-     sliding over the label magnifies it (Ellie, 14 Dec 2026). */
-  .hold-for-tooltip {
+  /* No link preview menu or text selection on a long press (they would
+     cover the copy tip). */
+  .hold-for-tip {
     -webkit-touch-callout: none;
+    user-select: none;
   }
 
-  /* Touch screens: shown while a finger holds the button (useLongPress). */
-  .group:focus-visible .tooltip,
-  .group[data-tooltip-open] .tooltip,
-  .group[data-demo] .tooltip {
+  /* The form dropdown's list is at least as wide as its box. */
+  .select-content {
+    min-width: var(--radix-select-trigger-width);
+  }
+
+  /* Copy tips (the contact buttons, Ellie 15 Dec 2026): a clickable
+     label under the button. Open when its code says so (`data-open`,
+     after a hover or hold, or in a frozen demo), or while the keyboard
+     is on the button or the tip. Open, it's slightly see-through; with
+     the mouse or keyboard on it (or after copying) it goes solid, its
+     text goes semibold and the copy icon grows a size, to show a click
+     will copy (Ellie, 15 Dec 2026). */
+  .copy-tip {
+    cursor: pointer;
+    transition-property: opacity, font-weight;
+  }
+
+  .copy-tip svg {
+    width: var(--icon-size-x-small);
+    height: var(--icon-size-x-small);
+    transition-property: width, height;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-in-out);
+  }
+
+  .copy-tip[data-open],
+  .copy-tip-area:has(:focus-visible) .copy-tip {
+    opacity: var(--opacity-tip-rest);
+    pointer-events: auto;
+  }
+
+  .copy-tip[data-open]:hover,
+  .copy-tip:focus-visible,
+  .copy-tip[data-open][data-active] {
     opacity: 1;
+    font-weight: var(--font-weight-semibold);
   }
 
-  /* Frozen demos with several buttons show one label only. */
-  .group[data-demo][data-tooltip-hidden] .tooltip {
-    opacity: 0;
+  .copy-tip[data-open]:hover svg,
+  .copy-tip:focus-visible svg,
+  .copy-tip[data-open][data-active] svg {
+    width: var(--icon-size-small);
+    height: var(--icon-size-small);
   }
 
   /* Hidden again straight after a click, until the pointer leaves. */

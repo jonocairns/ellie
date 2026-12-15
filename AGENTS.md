@@ -11,13 +11,11 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (14 Dec 2026): M2 done; M3 parts 1 to 4 merged
-(part 4, buttons, pressed state, dark-mode tweaks and sidebar
-regrouping, is pull request #12). Now on `rebuild/m3-contact-cards`:
-email and phone contact buttons (an outlined style being trialled),
-folding the nav's icon button into the shared button, then cards. Still
-to come in M3 after that: testimonial, case study section, image group,
-video.**
+**Current status (15 Dec 2026): M2 done; M3 parts 1 to 5 merged
+(part 5, contact buttons, work card and nav button tidy-up, is pull
+request #13). Now on `rebuild/m3-testimonial`: the testimonial
+component. Still to come in M3: testimonial, case study section, image
+group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
@@ -61,6 +59,10 @@ build process than she does. So:
   result. She wants to understand the concepts, not every line.
 - Don't drop file paths, command output or code into the explanation unless
   it helps her decide something; put them in a short technical note in the pull request instead.
+- **Use what exists (Ellie's rule, 15 Dec 2026).** If a library or
+  ready-made asset already covers something (an icon in Lucide, the
+  browser's own dropdown), use it rather than making a custom one,
+  unless it's broken or clearly worse.
 - **Show, don't tell (Ellie's general rule, 3 Dec 2026).** In anything you
   design or build for her, prefer showing over telling wherever it can be
   done elegantly: an icon instead of a word on a button (a play icon, not
@@ -407,6 +409,11 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   BEGIN marker line (an HTML comment). Never quote that marker in full
   anywhere in this file: `next dev` finds the first copy, so a quoted
   marker in a note made it delete the real one (14 Dec 2026).
+
+- (15 Dec 2026, M3) The form dropdown's list (Radix Select) opens at
+  the end of the page, outside any light/dark demo panel, so it takes
+  the page's mode. In a fixed-mode demo pass the panel as `container`
+  (see `select-demo.tsx`).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

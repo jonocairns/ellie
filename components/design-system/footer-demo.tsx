@@ -1,7 +1,7 @@
 import { DevicePreview } from "@/components/design-system/device-preview";
+import { ModePair } from "@/components/design-system/mode-pair";
 import { BackToTopButton } from "@/components/footer/back-to-top";
 
-const modes = ["light", "dark"] as const;
 const states = [
   { name: "Rest", demo: undefined },
   { name: "Hover", demo: "hover" },
@@ -18,11 +18,10 @@ const frame = "/design-system/frames/footer";
 export function FooterDemo() {
   return (
     <div className="grid gap-6">
-      <div className="grid gap-6 desktop:grid-cols-2">
-        {modes.map((mode) => (
+      <ModePair>
+        {(mode) => (
           <ul
             className={`${mode} flex flex-wrap items-start gap-10 rounded-large border border-border bg-background p-8 text-foreground`}
-            key={mode}
           >
             {states.map(({ name, demo }) => (
               <li className="grid justify-items-center gap-3" key={name}>
@@ -31,8 +30,8 @@ export function FooterDemo() {
               </li>
             ))}
           </ul>
-        ))}
-      </div>
+        )}
+      </ModePair>
 
       <DevicePreview height={480} name="Desktop" src={frame} width={1440} />
       <div className="layout-grid gap-y-6">

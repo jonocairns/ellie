@@ -133,3 +133,11 @@
 **Sticky**: something that scrolls with the page until it reaches an edge, then stays put. Like a frozen header row in a spreadsheet: the rows scroll under it, it stays in view. The About this site sidebar is sticky.
 
 **Opacity**: how solid something is, from 0% (invisible) to 100% (fully solid). Like the opacity slider on a layer in Figma. The dark-mode back-to-top button is 90% at rest, so a little of the page shows through.
+
+## Added on 15 Dec 2026 (M3 testimonial)
+
+**Clipboard**: the computer's invisible holding spot for whatever you last copied, ready to paste. Like the copy in Ctrl+C / Ctrl+V. A website can only put something there straight after you click or tap, so a page can't fill it without you knowing.
+
+**Site settings**: one content file of site-wide details (your email, LinkedIn link, CV link) that every page reads from, edited in Keystatic. Like the master component in Figma: change it once and every place that uses it updates.
+
+**Screen reader**: software that reads a page aloud (or to a braille display) for people who can't see the screen well. It reads the hidden labels on icon-only buttons, and can announce messages like "Copied to clipboard". Like a narrator describing the page.

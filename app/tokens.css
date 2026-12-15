@@ -35,6 +35,8 @@
   --color-ring: #DA5E1B;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);
+  --color-eyebrow-highlight: var(--color-accent-strong);
+  --color-eyebrow-highlight-foreground: var(--color-accent-strong-foreground);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
   --color-footer: var(--color-surface-subtle);
@@ -92,6 +94,8 @@
   --color-ring: #EAB475;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);
+  --color-eyebrow-highlight: var(--color-accent-strong);
+  --color-eyebrow-highlight-foreground: var(--color-accent-strong-foreground);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
   --color-footer: var(--color-surface-subtle);
@@ -118,6 +122,7 @@
 :root {
   --font-title: "Newsreader Variable", Georgia, serif;
   --font-body: "Plus Jakarta Sans Variable", Arial, sans-serif;
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -131,6 +136,7 @@
   --type-heading-3-size: 1.25rem;
   --type-body-large-size: 1.125rem;
   --type-body-size: 1rem;
+  --type-body-small-size: 1rem;
   --type-small-size: 0.875rem;
   --type-x-small-size: 0.75rem;
   --type-eyebrow-size: 0.875rem;
@@ -158,6 +164,10 @@
   --type-body-font: var(--font-body);
   --type-body-weight: var(--font-weight-regular);
   --type-body-tracking: var(--tracking-normal);
+  --type-body-small-line-height: 1.5;
+  --type-body-small-font: var(--font-body);
+  --type-body-small-weight: var(--font-weight-light);
+  --type-body-small-tracking: var(--tracking-normal);
   --type-small-line-height: 1.5;
   --type-small-font: var(--font-body);
   --type-small-weight: var(--font-weight-regular);
@@ -193,6 +203,7 @@
   --opacity-disabled: 0.16;
   --opacity-indicator-hover: 0.5;
   --opacity-track: 0.16;
+  --opacity-tip-rest: 0.8;
   --state-layer-hover: rgb(0 0 0 / 0.06);
   --glass-mix: 80%;
   --glass-mix-dense: 94%;
@@ -201,8 +212,11 @@
   --size-nav-drawer: 20rem;
   --size-mode-switch: 2.75rem;
   --size-action-large: 2.875rem;
+  --size-action-xlarge: 3.5rem;
+  --icon-size-x-small: 0.75rem;
   --icon-size-small: 0.875rem;
   --icon-size-medium: 1.25rem;
+  --icon-size-large: 1.5rem;
   --width-content: 62.25rem;
   --width-page: 100rem;
   --layout-gutter: 1.25rem;
@@ -214,6 +228,7 @@
   --motion-easing-out: cubic-bezier(0, 0, 0.24, 1);
   --motion-easing-in-out: cubic-bezier(0.45, 0, 0.55, 1);
   --motion-stagger: 150ms;
+  --motion-linger: 1500ms;
   --motion-fade-in-duration: 550ms;
   --motion-fade-in-easing: var(--motion-easing-out);
   --motion-flip-up-duration: 886ms;
@@ -253,6 +268,7 @@
     --type-heading-3-size: 1.375rem;
     --type-body-large-size: 1.25rem;
     --type-body-size: 1.125rem;
+    --type-body-small-size: 1rem;
     --type-small-size: 0.875rem;
     --type-x-small-size: 0.75rem;
     --type-eyebrow-size: 0.875rem;
@@ -270,6 +286,7 @@
     --type-heading-3-size: 1.5rem;
     --type-body-large-size: 1.25rem;
     --type-body-size: 1.125rem;
+    --type-body-small-size: 1rem;
     --type-small-size: 0.875rem;
     --type-x-small-size: 0.75rem;
     --type-eyebrow-size: 1rem;

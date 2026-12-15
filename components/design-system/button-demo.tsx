@@ -4,12 +4,11 @@ import { Menu } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
 import { Button, type ButtonProps } from "@/components/button/button";
+import { ModePair } from "@/components/design-system/mode-pair";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
-import { TabIndicator, tabClass } from "@/components/nav/nav-tab";
-
-const modes = ["light", "dark"] as const;
+import { Select } from "@/components/select/select";
 
 const states = [
   { name: "Rest", props: {} },
@@ -79,7 +78,7 @@ const examples: {
 
 /**
  * Every button, one example each, in light and dark mode side by side
- * (Ellie's option A, 14 Dec 2026). A state picker above switches them
+ * (Ellie's option A, 14 Dec 2026). A state dropdown above switches them
  * all between rest (live: hover, click and tab to try), hover, pressed,
  * focus and disabled, instead of a wide table of every state.
  */
@@ -89,28 +88,17 @@ export function ButtonDemo() {
 
   return (
     <div className="grid gap-6">
-      <fieldset className="flex flex-wrap gap-x-6 gap-y-2">
-        <legend className="sr-only">Button state</legend>
-        {states.map(({ name }) => (
-          <button
-            aria-pressed={name === state}
-            className={tabClass}
-            data-current={name === state ? "" : undefined}
-            key={name}
-            onClick={() => setState(name)}
-            type="button"
-          >
-            <TabIndicator />
-            {name}
-          </button>
-        ))}
-      </fieldset>
-      <div className="grid gap-6 desktop:grid-cols-2">
-        {modes.map((mode) => (
+      <Select
+        label="Select state"
+        onChange={setState}
+        options={states.map(({ name }) => name)}
+        value={state}
+      />
+      <ModePair>
+        {(mode) => (
           <ul
             aria-label={`Buttons in ${mode} mode`}
             className={`${mode} grid content-start gap-6 rounded-large border border-border bg-background p-8 text-foreground tablet:grid-cols-2`}
-            key={mode}
           >
             {examples.map((example) => (
               <li
@@ -129,8 +117,8 @@ export function ButtonDemo() {
               </li>
             ))}
           </ul>
-        ))}
-      </div>
+        )}
+      </ModePair>
     </div>
   );
 }
