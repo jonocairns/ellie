@@ -719,6 +719,25 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   tablet, monitor) and width bottom left, the mode it's showing bottom
   right.
 
+- **Second round (Ellie, 15 Dec 2026):**
+  - *Dropdown:* tick on the right, x-small, centred under the chevron;
+    the box is as wide as the longest option (all options stacked
+    invisibly in it) and the list matches it. The highlighted option has
+    a tint with a mouse and the standard focus ring with the keyboard
+    (no fine outline). With a mouse it opens on hover after the nav's
+    `hoverDelay` and closes when the mouse is off the box and list.
+  - *Device previews* are never wider than their device (plus border).
+  - *Light/dark switch tiles* are left-aligned.
+  - *Hold tips* (`components/tip/use-hold-tip.ts`) shared by the contact
+    buttons and the light/dark switch: one open at a time, slid sideways
+    to stay 16px (spacing 4) inside the screen, spacing 2 below the
+    control after a hover and spacing 8 after a hold (clear of the
+    finger). The switch on touch: hold, let go, tap "Switch to dark
+    mode" (with the moon) to switch; a plain tap still switches.
+  - *Fixed a regression from part 6:* the switch's label hadn't been
+    showing on keyboard focus or in its frozen demo states (a CSS rule
+    went missing in the copy tip rewrite). Restored.
+
 ## Content reminders (for the content pass, M5)
 
 - **Testimonial wording:** one version used for now; remind Ellie to

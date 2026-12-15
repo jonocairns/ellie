@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { useHoldTip } from "@/components/tip/use-hold-tip";
 import { cn } from "@/lib/utils";
 
 /** Look-only states frozen for /design-system (`data-demo`). */
@@ -28,8 +29,11 @@ function waitFor(token: string) {
  * pattern): the knob slides across straight away while its sun fades
  * into a moon (or back), still in the current colours; a beat after it
  * settles, the whole page, knob included, cross-fades to the other mode.
- * The knob shows the mode you're in; hovering with a mouse (or reaching it with the keyboard) shows a small
- * label saying what a click will do.
+ * The knob shows the mode you're in; hovering with a mouse (or reaching
+ * it with the keyboard) shows a small label saying what a click will do.
+ * On a touch screen, holding it opens the same words as a hold tip
+ * (`useHoldTip`, like the contact buttons' copy tip; Ellie, 15 Dec
+ * 2026): let go, then tap the tip to switch. A plain tap switches.
  */
 export function ModeSwitch({
   className,
@@ -50,6 +54,8 @@ export function ModeSwitch({
   // Ignores clicks mid-switch, and the browser's false "pointer left"
   // during the cross-fade.
   const switching = useRef(false);
+  // Touch only: a mouse gets the hover label inside the button.
+  const tip = useHoldTip({ hover: false });
 
   useEffect(() => {
     setMounted(true);
@@ -60,6 +66,7 @@ export function ModeSwitch({
   const target: Mode = mode === "dark" ? "light" : "dark";
   const position = ahead ?? mode;
   const label = `Switch to ${target} mode`;
+  const TargetIcon = target === "dark" ? Moon : Sun;
 
   async function toggle() {
     if (demoTheme || switching.current) return;
@@ -95,40 +102,59 @@ export function ModeSwitch({
   }
 
   return (
-    <button
-      aria-label={label}
-      className={cn(
-        "mode-switch group relative inline-flex h-10 items-center rounded-round",
-        className,
-      )}
-      data-dark={position === "dark" || undefined}
-      data-demo={demo}
-      data-quiet={quiet || undefined}
-      onBlur={() => setQuiet(false)}
-      onClick={toggle}
-      onPointerLeave={() => {
-        if (!switching.current) setQuiet(false);
-      }}
-      type="button"
+    <div
+      className={cn("relative inline-flex", className)}
+      {...(demoTheme ? {} : tip.area)}
     >
-      {/* The faint track. */}
-      <span className="block h-4 w-mode-switch rounded-round bg-mode-switch-track opacity-track" />
-      {/* The knob: right with a sun in light mode, left with a moon in dark. */}
-      <span className="mode-switch-thumb state-layer absolute top-2 left-0 grid size-6 place-items-center rounded-round bg-mode-switch-thumb text-mode-switch-thumb-foreground">
-        <Sun
+      <button
+        aria-label={label}
+        className="mode-switch hold-for-tip group relative inline-flex h-10 items-center rounded-round"
+        data-dark={position === "dark" || undefined}
+        data-demo={demo}
+        data-quiet={quiet || undefined}
+        onBlur={() => setQuiet(false)}
+        onClick={toggle}
+        {...(demoTheme ? {} : tip.control)}
+        onPointerLeave={() => {
+          if (!switching.current) setQuiet(false);
+        }}
+        type="button"
+      >
+        {/* The faint track. */}
+        <span className="block h-4 w-mode-switch rounded-round bg-mode-switch-track opacity-track" />
+        {/* The knob: right with a sun in light mode, left with a moon in dark. */}
+        <span className="mode-switch-thumb state-layer absolute top-2 left-0 grid size-6 place-items-center rounded-round bg-mode-switch-thumb text-mode-switch-thumb-foreground">
+          <Sun
+            aria-hidden="true"
+            className="mode-switch-sun col-start-1 row-start-1 size-icon-small"
+            strokeWidth={2.75}
+          />
+          <Moon
+            aria-hidden="true"
+            className="mode-switch-moon col-start-1 row-start-1 size-icon-small"
+            strokeWidth={2.75}
+          />
+        </span>
+        <span aria-hidden="true" className="tooltip type-x-small">
+          {label}
+        </span>
+      </button>
+      {demoTheme ? null : (
+        <button
           aria-hidden="true"
-          className="mode-switch-sun col-start-1 row-start-1 size-icon-small"
-          strokeWidth={2.75}
-        />
-        <Moon
-          aria-hidden="true"
-          className="mode-switch-moon col-start-1 row-start-1 size-icon-small"
-          strokeWidth={2.75}
-        />
-      </span>
-      <span aria-hidden="true" className="tooltip type-x-small">
-        {label}
-      </span>
-    </button>
+          className="tooltip hold-tip type-x-small flex items-center gap-2"
+          {...tip.tipProps}
+          onClick={() => {
+            tip.finish(false);
+            void toggle();
+          }}
+          tabIndex={-1}
+          type="button"
+        >
+          {label}
+          <TargetIcon aria-hidden="true" />
+        </button>
+      )}
+    </div>
   );
 }

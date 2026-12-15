@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
 import { ModeLabel, TileLabel } from "@/components/design-system/mode-pair";
+import { borderWidth } from "@/tokens/tokens";
 
 const devices = {
   phone: { name: "Phone", icon: Smartphone },
@@ -51,7 +52,12 @@ export function DevicePreview({
   }, [width]);
 
   return (
-    <figure className="overflow-hidden rounded-medium border border-border bg-background shadow-low">
+    // Never wider than the device itself (plus its border; Ellie, 15 Dec
+    // 2026): a phone preview stays phone-sized on a wide screen.
+    <figure
+      className="overflow-hidden rounded-medium border border-border bg-background shadow-low"
+      style={{ maxWidth: width + 2 * borderWidth.thin }}
+    >
       <div ref={box} style={{ height: height * scale }}>
         <iframe
           className="origin-top-left bg-background"

@@ -2,26 +2,40 @@
 
 import * as RadixSelect from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
-
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { motion } from "@/tokens/tokens";
 
 /** Look-only states frozen for /design-system. */
 export type SelectDemoState = "hover" | "focus";
 
+/** Is the point inside the element's box? */
+function inside(element: Element | null, x: number, y: number) {
+  if (!element) return false;
+  const box = element.getBoundingClientRect();
+  return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+}
+
 /**
  * Form dropdown (Ellie's Figma, 15 Dec 2026): a visible label, then a
- * small outlined box with the chosen option and a chevron. Clicking
- * opens a list of options underneath. Built on Radix Select, so it
- * works with a keyboard (arrows, Enter, Escape, typing a letter) and a
- * screen reader without custom code. For forms and pickers, not the
- * nav: the nav's WORK menu is its own component.
+ * small outlined box with the chosen option and a chevron. It opens a
+ * list underneath, the tick on the chosen option lined up under the
+ * chevron. Built on Radix Select, so it works with a keyboard (arrows,
+ * Enter, Escape, typing a letter) and a screen reader without custom
+ * code. For forms and pickers, not the nav: the nav's WORK menu is its
+ * own component.
  *
- * Focus ring for the keyboard only (Ellie, 15 Dec 2026): after choosing
- * with a mouse or finger, Radix puts focus back on the box, which some
- * browsers treat as keyboard focus. So a pointer choice hides the ring
- * until the next key press.
+ * - The box is as wide as the longest option, so it doesn't change
+ *   width as the choice changes, and the list is the box's width.
+ * - With a mouse, resting on the box opens the list (after the nav's
+ *   `hoverDelay`), and moving away from both closes it; clicking works
+ *   too. Fingers tap to open.
+ * - Focus rings for the keyboard only: the highlighted option has the
+ *   usual focus ring when moved to with arrow keys, and just a tint
+ *   with a mouse. After a mouse or finger choice, the box has no ring
+ *   until a key is pressed (browsers would otherwise show one, as
+ *   Radix puts focus back on it).
  */
 export function Select<Value extends string>({
   label,
@@ -43,37 +57,93 @@ export function Select<Value extends string>({
   container?: HTMLElement | null;
 }) {
   const id = useId();
-  const [byPointer, setByPointer] = useState(false);
-  const open = useRef(false);
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState<"pointer" | "keyboard">("pointer");
+  const openedByHover = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Opened by resting the mouse: closes once the mouse is off the box
+  // and the list for the hover delay.
+  useEffect(() => {
+    if (!open || !openedByHover.current) return;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const over =
+        inside(trigger.current, event.clientX, event.clientY) ||
+        inside(list.current, event.clientX, event.clientY);
+      clearTimeout(timer.current);
+      if (!over) {
+        timer.current = setTimeout(
+          () => setOpen(false),
+          motion.patterns.dropdown.hoverDelay,
+        );
+      }
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [open]);
+
+  const changeOpen = (next: boolean) => {
+    clearTimeout(timer.current);
+    if (next) openedByHover.current = false;
+    setOpen(next);
+  };
+
   return (
     <div className="flex items-center gap-3 justify-self-start">
       <span className="type-body font-medium text-foreground" id={id}>
         {label}
       </span>
       <RadixSelect.Root
-        onOpenChange={(next) => {
-          open.current = next;
-        }}
+        onOpenChange={changeOpen}
         onValueChange={(next) => onChange(next as Value)}
+        open={open}
         value={value}
       >
         <RadixSelect.Trigger
           aria-labelledby={id}
           className={cn(
             "type-body state-layer state-layer-quiet inline-flex items-center gap-3 rounded-small border border-input px-3 py-1 font-semibold text-accent-strong",
-            byPointer && "focus-visible:ring-0 focus-visible:ring-offset-0",
+            input === "pointer" && "focus-visible:ring-0 focus-visible:ring-offset-0",
           )}
           data-demo={demo}
-          // Leaving the box (not into its own list) or a key press: back
-          // to normal, so the ring shows when the keyboard returns.
-          onBlur={() => {
-            if (!open.current) setByPointer(false);
+          onKeyDown={() => setInput("keyboard")}
+          onPointerDown={() => setInput("pointer")}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "mouse" || open || demo) return;
+            setInput("pointer");
+            clearTimeout(timer.current);
+            timer.current = setTimeout(() => {
+              openedByHover.current = true;
+              setOpen(true);
+            }, motion.patterns.dropdown.hoverDelay);
           }}
-          onKeyDown={() => setByPointer(false)}
-          onPointerDown={() => setByPointer(true)}
+          onPointerLeave={() => {
+            if (!open) clearTimeout(timer.current);
+          }}
+          ref={trigger}
           tabIndex={demo ? -1 : undefined}
         >
-          <RadixSelect.Value />
+          {/* Every option stacked in one spot, only the chosen one
+              visible, so the box is as wide as the longest. */}
+          <span className="grid">
+            <span className="col-start-1 row-start-1">
+              <RadixSelect.Value />
+            </span>
+            {options.map((option) => (
+              <span
+                aria-hidden="true"
+                className="invisible col-start-1 row-start-1"
+                key={option}
+              >
+                {option}
+              </span>
+            ))}
+          </span>
           <RadixSelect.Icon>
             <ChevronDown
               aria-hidden="true"
@@ -84,20 +154,41 @@ export function Select<Value extends string>({
         <RadixSelect.Portal container={container}>
           <RadixSelect.Content
             className="select-content z-50 rounded-small border border-border bg-popover p-1 text-popover-foreground shadow-medium"
+            onCloseAutoFocus={(event) => {
+              // Closing after a hover: leave focus where it was.
+              if (openedByHover.current) event.preventDefault();
+            }}
+            onKeyDown={() => setInput("keyboard")}
+            onPointerDownOutside={(event) => {
+              // A click on the box while hover-opened keeps it open.
+              const { clientX, clientY } = event.detail.originalEvent;
+              if (inside(trigger.current, clientX, clientY)) event.preventDefault();
+            }}
+            onPointerMove={() => setInput("pointer")}
             position="popper"
+            ref={list}
             sideOffset={4}
           >
             <RadixSelect.Viewport>
               {options.map((option) => (
                 <RadixSelect.Item
-                  className="type-body relative flex cursor-pointer select-none items-center gap-3 rounded-small py-1 pr-3 pl-9 outline-none focus-visible:ring-0 data-[highlighted]:bg-muted data-[state=checked]:font-semibold"
+                  className={cn(
+                    "type-body flex cursor-pointer select-none items-center justify-between gap-3 rounded-small px-2 py-1 outline-none",
+                    "data-[highlighted]:bg-muted data-[state=checked]:font-semibold",
+                    input === "keyboard"
+                      ? "data-[highlighted]:ring-2 data-[highlighted]:ring-ring data-[highlighted]:ring-offset-2 data-[highlighted]:ring-offset-popover"
+                      : "focus-visible:ring-0 focus-visible:ring-offset-0",
+                  )}
                   key={option}
                   value={option}
                 >
-                  <RadixSelect.ItemIndicator className="absolute left-2 inline-flex">
-                    <Check aria-hidden="true" className="size-icon-small" />
-                  </RadixSelect.ItemIndicator>
                   <RadixSelect.ItemText>{option}</RadixSelect.ItemText>
+                  {/* Same width as the chevron, so the tick sits under it. */}
+                  <span className="inline-flex size-icon-small shrink-0 items-center justify-center">
+                    <RadixSelect.ItemIndicator className="inline-flex">
+                      <Check aria-hidden="true" className="size-icon-x-small" />
+                    </RadixSelect.ItemIndicator>
+                  </span>
                 </RadixSelect.Item>
               ))}
             </RadixSelect.Viewport>

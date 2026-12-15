@@ -49,7 +49,7 @@ export default async function ComponentLibraryPage() {
         </SubSection>
         <SubSection
           id="mode-switch"
-          intro="Switches between light and dark mode, at the top right of every page. The knob shows the mode you're in; hovering or tabbing to it shows what a click will do."
+          intro="Switches between light and dark mode, at the top right of every page. The knob shows the mode you're in; hovering or tabbing to it shows what a click will do. On a touch screen, hold it, let go, then tap the tip to switch."
           title="Light/dark switch"
         >
           <ModeSwitchDemo />
