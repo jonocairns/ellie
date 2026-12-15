@@ -44,7 +44,7 @@ export function Section({
 /**
  * A topic inside a section (e.g. Colour under Colour and contrast,
  * Navigation under Organisms). Its title is a highlighted eyebrow, and
- * its intro is small text, a clear step down from the section's larger
+ * its intro is body-small (smaller and lighter), a step down from the section's larger
  * intro (Ellie's Figma, 15 Dec 2026).
  */
 export function SubSection({
@@ -64,7 +64,7 @@ export function SubSection({
         <Eyebrow as="h3" highlight id={id}>
           {title}
         </Eyebrow>
-        <p className="type-small text-muted-foreground">{intro}</p>
+        <p className="type-body-small text-muted-foreground">{intro}</p>
       </div>
       {children}
     </section>

@@ -681,9 +681,11 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
     `components/design-system/mode-pair.tsx`, captioned with a sun or
     moon and "Light mode" / "Dark mode" under each.
   - *Text sizes and eyebrow* (her Figma): section intros body-large,
-    sub-section intros small. New `Eyebrow` component with an optional
-    `highlight` style (dark text on an orange block, new
-    `eyebrow-highlight` colour tokens), used on the design system's
+    sub-section intros the new `body-small` step (16px on every screen,
+    new `light` weight 300; Ellie chose this over 14px). New `Eyebrow`
+    component with an optional `highlight` style (an orange block:
+    `accent-strong` with its foreground, so light text in light mode and
+    dark text in dark mode; new `eyebrow-highlight` colour tokens), used on the design system's
     topic titles; both styles shown in the style guide. Ellie decides at
     the end whether the highlight goes everywhere.
   - *About this site nav*: every page lists its sections all the time

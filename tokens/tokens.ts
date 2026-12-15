@@ -161,12 +161,12 @@ export const componentColors = {
   /** The eyebrow text style ("CASE STUDY 02"). */
   eyebrow: "accent-strong",
   /**
-   * The highlighted eyebrow (Ellie's Figma, 15 Dec 2026): dark text on an
-   * orange block. Optional for now, on the design system's topic titles;
+   * The highlighted eyebrow (Ellie's Figma, 15 Dec 2026): an orange
+   * block, with light text in light mode and dark text in dark mode. Optional for now, on the design system's topic titles;
    * Ellie decides at the end whether it goes everywhere.
    */
-  "eyebrow-highlight": "accent",
-  "eyebrow-highlight-foreground": "accent-foreground",
+  "eyebrow-highlight": "accent-strong",
+  "eyebrow-highlight-foreground": "accent-strong-foreground",
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
@@ -330,6 +330,8 @@ export const fontFamilies = {
 } as const;
 
 export const fontWeights = {
+  /** Supporting text that sits under a heading (Ellie, 15 Dec 2026). */
+  light: 300,
   regular: 400,
   medium: 500,
   semibold: 600,
@@ -397,6 +399,18 @@ export const typeScale = {
     lineHeight: 1.5,
     font: "body",
     weight: "regular",
+    tracking: "normal",
+  },
+  /**
+   * Supporting descriptions, a step down from body-large callouts: the
+   * same size on every screen, light weight (Ellie, 15 Dec 2026; the
+   * design system's topic descriptions).
+   */
+  "body-small": {
+    size: { phone: 16, tablet: 16, desktop: 16 },
+    lineHeight: 1.5,
+    font: "body",
+    weight: "light",
     tracking: "normal",
   },
   small: {

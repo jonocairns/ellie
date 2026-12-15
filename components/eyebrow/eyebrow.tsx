@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
  * type step). Two styles, both kept until Ellie decides once the whole
  * site is together (15 Dec 2026):
  * - plain: orange text.
- * - highlight: dark text on an orange block (her Figma).
+ * - highlight: an orange block, light text in light mode and dark text
+ *   in dark mode (her Figma).
  */
 export function Eyebrow({
   as: Tag = "p",
