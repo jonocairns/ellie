@@ -8,11 +8,11 @@ import {
   type ContactDetails,
 } from "@/components/contact/contact-buttons";
 import { DevicePreview } from "@/components/design-system/device-preview";
-import { StatePicker } from "@/components/design-system/state-picker";
+import { ModePair } from "@/components/design-system/mode-pair";
+import { Select } from "@/components/select/select";
 
 const frame = "/design-system/frames/contact";
 
-const modes = ["light", "dark"] as const;
 const states = [
   { name: "Rest", demo: undefined },
   { name: "Hover", demo: "hover" },
@@ -33,22 +33,19 @@ export function ContactDemo({ details }: { details: ContactDetails }) {
 
   return (
     <div className="grid gap-6">
-      <StatePicker
-        label="Contact button state"
+      <Select
+        label="Select state"
         onChange={setState}
-        states={states.map(({ name }) => name)}
+        options={states.map(({ name }) => name)}
         value={state}
       />
-      <div className="grid gap-6 desktop:grid-cols-2">
-        {modes.map((mode) => (
-          <div
-            className={`${mode} rounded-large bg-contact-band px-8 pt-8 pb-16`}
-            key={mode}
-          >
+      <ModePair>
+        {(mode) => (
+          <div className={`${mode} rounded-large bg-contact-band px-8 pt-8 pb-16`}>
             <ContactButtons demo={demo} details={details} />
           </div>
-        ))}
-      </div>
+        )}
+      </ModePair>
       <div className="layout-grid gap-y-6">
         <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">
           <DevicePreview height={320} name="Tablet" src={frame} width={1000} />

@@ -660,9 +660,42 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
 - **Ellie's rule (15 Dec 2026):** if a library or ready-made asset
   covers something, use it rather than making a custom one, unless it's
   broken or clearly worse.
+- **Second round (Ellie's review, 15 Dec 2026):**
+  - *Copy tip* replaces hold to copy. The button always follows its
+    link. Resting the mouse (`motion.tip.hover`, 600ms) or holding a
+    finger (`motion.tip.hold`, 800ms) opens a tip under it with the
+    detail and a smaller copy icon (`iconSize.x-small`, 12px). The tip
+    is its own button: clicking or tapping it copies, then it says
+    "Copied to clipboard" for `motion.linger`. After the mouse or finger
+    leaves, it stays `motion.tip.stay` (3000ms) to be clicked. Keyboard:
+    Tab to the button shows it, Tab again reaches it, Enter copies,
+    Escape closes. Ellie may make this a pattern for other buttons;
+    tokens to revisit with her once she's tried it.
+  - *Form dropdown* (`components/select/select.tsx`, Radix Select) from
+    her Figma: visible label, small outlined box, choice in orange. In
+    the component library under Atoms, and used as the state picker on
+    every demo (`state-picker.tsx` deleted). The mock WORK menu in the
+    style guide's motion section is gone; the `dropdown` motion pattern
+    stays (the nav uses it) and is labelled as the nav menus' pattern.
+  - *Light/dark captions*: every light and dark pair uses
+    `components/design-system/mode-pair.tsx`, captioned with a sun or
+    moon and "Light mode" / "Dark mode" under each.
+  - *Text sizes and eyebrow* (her Figma): section intros body-large,
+    sub-section intros small. New `Eyebrow` component with an optional
+    `highlight` style (dark text on an orange block, new
+    `eyebrow-highlight` colour tokens), used on the design system's
+    topic titles; both styles shown in the style guide. Ellie decides at
+    the end whether the highlight goes everywhere.
+  - *About this site nav*: every page lists its sections all the time
+    (no opening and closing animation; `expand-rows` removed).
+  - *Background idea*: Ellie is happy for a fresh take on the blurred
+    orange background, ideally live vector shapes (very light on the
+    computer), not a looping video.
 
 ## Content reminders (for the content pass, M5)
 
+- **Testimonial wording:** one version used for now; remind Ellie to
+  check them all in the content pass (15 Dec 2026).
 - **Testimonials:** the repo has 4 (Alex, Charlotte, Manish, Ning) in
   May wording; the live site has 8. Migrate all 8 from the live site's
   desktop version. Fiona's still says "[Department Name]": ask Ellie.

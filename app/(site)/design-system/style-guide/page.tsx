@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import { LayoutGridDemo } from "@/components/design-system/layout-grid-demo";
+import { ModePair, modes } from "@/components/design-system/mode-pair";
 import { MotionDemo } from "@/components/design-system/motion-demo";
 import { Section, SubSection } from "@/components/design-system/section";
+import { Eyebrow } from "@/components/eyebrow/eyebrow";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
 import {
@@ -30,7 +32,6 @@ export const metadata = pageMetadata({
   noIndex: true,
 });
 
-const modes = ["light", "dark"] as const;
 const roles = Object.keys(colorRoles) as ColorRole[];
 
 function fontName(key: keyof typeof fontFamilies) {
@@ -80,15 +81,11 @@ export default function StyleGuidePage() {
           intro="Role colours, named by their job. Each role points at a different paint tin in light and dark mode."
           title="Colour"
         >
-          <div className="grid gap-6 desktop:grid-cols-2">
-            {modes.map((mode) => (
+          <ModePair>
+            {(mode) => (
               <div
                 className={`${mode} rounded-large border border-border bg-background p-6 text-foreground`}
-                key={mode}
               >
-                <p className="type-heading-3 pb-4">
-                  {mode === "light" ? "Light mode" : "Dark mode"}
-                </p>
                 <ul className="grid gap-3 tablet:grid-cols-2">
                   {roles.map((role) => (
                     <li className="flex items-center gap-3" key={role}>
@@ -107,8 +104,8 @@ export default function StyleGuidePage() {
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
+            )}
+          </ModePair>
         </SubSection>
 
         <SubSection
@@ -188,14 +185,25 @@ export default function StyleGuidePage() {
         <div className="grid gap-8">
           {Object.entries(typeScale).map(([step, spec]) => (
             <div className="grid gap-2 border-border border-b pb-6" key={step}>
-              <p className={`type-${step}`}>
-                Making disconnected systems feel connected
-              </p>
+              {step === "eyebrow" ? (
+                // Both eyebrow styles, until Ellie picks one (15 Dec 2026).
+                <div className="flex flex-wrap items-center gap-6">
+                  <Eyebrow>Case study 02</Eyebrow>
+                  <Eyebrow highlight>Case study 02</Eyebrow>
+                </div>
+              ) : (
+                <p className={`type-${step}`}>
+                  Making disconnected systems feel connected
+                </p>
+              )}
               <p className="type-small text-muted-foreground">
                 <span className="font-semibold text-foreground">type-{step}</span> ·{" "}
                 {fontName(spec.font)} {spec.weight} · phone {spec.size.phone}px · tablet{" "}
                 {spec.size.tablet}px · desktop {spec.size.desktop}px · line height{" "}
                 {spec.lineHeight} · letter spacing {spec.tracking}
+                {step === "eyebrow"
+                  ? " · plain, or highlighted on an orange block"
+                  : ""}
               </p>
             </div>
           ))}
@@ -270,11 +278,10 @@ export default function StyleGuidePage() {
           intro="Three heights above the page, plus the hover and pressed shadows for clickable things. In dark mode, raised surfaces are also a little lighter, so they lift off the page by colour as well as shadow."
           title="Shadows"
         >
-          <div className="grid gap-6 desktop:grid-cols-2">
-            {modes.map((mode) => (
+          <ModePair>
+            {(mode) => (
               <div
                 className={`${mode} grid gap-6 rounded-large bg-background p-8 tablet:grid-cols-3`}
-                key={mode}
               >
                 {Object.keys(shadows).map((key) => (
                   <div
@@ -286,8 +293,8 @@ export default function StyleGuidePage() {
                   </div>
                 ))}
               </div>
-            ))}
-          </div>
+            )}
+          </ModePair>
         </SubSection>
       </Section>
 
@@ -329,7 +336,7 @@ export default function StyleGuidePage() {
             {patterns["slide-in"].duration}ms, ease-{patterns["slide-in"].easing}, from{" "}
             {patterns["slide-in"].distance}px to the side
           </dd>
-          <dt className="font-semibold">dropdown</dt>
+          <dt className="font-semibold">dropdown (nav menus: try WORK in the nav)</dt>
           <dd>
             {patterns.dropdown.duration}ms, ease-{patterns.dropdown.easing}, drops{" "}
             {patterns.dropdown.distance}px; fade starts{" "}

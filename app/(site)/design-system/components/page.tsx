@@ -4,6 +4,7 @@ import { FooterDemo } from "@/components/design-system/footer-demo";
 import { ModeSwitchDemo } from "@/components/design-system/mode-switch-demo";
 import { NavDemo } from "@/components/design-system/nav-demo";
 import { Section, SubSection } from "@/components/design-system/section";
+import { SelectDemo } from "@/components/design-system/select-demo";
 import { TestimonialDemo } from "@/components/design-system/testimonial-demo";
 import { WorkCardDemo } from "@/components/design-system/work-card-demo";
 import { getContactDetails, getTestimonials } from "@/lib/content";
@@ -36,7 +37,7 @@ export default async function ComponentLibraryPage() {
 
       <Section
         id="atoms"
-        intro="The smallest building blocks, such as buttons, links and icons. More are coming in this milestone."
+        intro="The smallest building blocks, such as buttons, dropdowns and switches. More are coming in this milestone."
         title="Atoms"
       >
         <SubSection
@@ -53,6 +54,13 @@ export default async function ComponentLibraryPage() {
         >
           <ModeSwitchDemo />
         </SubSection>
+        <SubSection
+          id="dropdown"
+          intro="For forms and pickers, like the state pickers on this page: a label, then a small outlined box with the choice in orange. Click to open the list; arrow keys, Enter and Escape work too. The nav's WORK menu is a different thing (under Organisms)."
+          title="Dropdown"
+        >
+          <SelectDemo />
+        </SubSection>
       </Section>
 
       <Section
@@ -62,7 +70,7 @@ export default async function ComponentLibraryPage() {
       >
         <SubSection
           id="contact-buttons"
-          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. A click or tap opens the link; rest on one (or hold it on a phone) to see the detail, then click or let go to copy it."
+          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. A click or tap opens the link. Rest on one (or hold it on a phone) and a tip with the detail appears underneath; it stays a few seconds, and clicking it copies the detail."
           title="Contact buttons"
         >
           <ContactDemo details={contactDetails} />

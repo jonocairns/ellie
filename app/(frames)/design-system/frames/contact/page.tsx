@@ -20,7 +20,7 @@ export default async function ContactFramePage() {
   return (
     <main className="grid min-h-screen content-center gap-6 bg-contact-band p-8">
       <p className="dark type-body text-foreground">
-        Hold a button, then let go to copy.
+        Hold a button, then tap the tip to copy.
       </p>
       <ContactButtons details={details} />
     </main>

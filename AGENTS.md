@@ -410,6 +410,11 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   anywhere in this file: `next dev` finds the first copy, so a quoted
   marker in a note made it delete the real one (14 Dec 2026).
 
+- (15 Dec 2026, M3) The form dropdown's list (Radix Select) opens at
+  the end of the page, outside any light/dark demo panel, so it takes
+  the page's mode. In a fixed-mode demo pass the panel as `container`
+  (see `select-demo.tsx`).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 - (14 Dec 2026, M3) `cn()` (tailwind-merge) drops the earlier of two

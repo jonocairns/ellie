@@ -2,6 +2,7 @@
 
 import { Copy } from "lucide-react";
 import {
+  type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
@@ -28,7 +29,8 @@ export type ContactDetails = {
  *  message after a copy. */
 export type ContactDemoState = NonNullable<ButtonProps["demo"]> | "copied";
 
-/** How far a finger can drift during a hold, in px (a browser default). */
+/** How far a finger can drift before a hold counts as a scroll, in px
+ *  (a browser default). */
 const touchSlop = 10;
 
 /** Copies text, with the older copy command for browsers without the
@@ -52,108 +54,117 @@ async function copyText(text: string) {
 }
 
 /**
- * Hold to copy (Ellie, 15 Dec 2026). Resting a mouse on the button, or
- * holding a finger on it, for the slow duration shows the detail
- * with a copy icon. Clicking or letting go after that copies the detail
- * instead of following the link, and the label says "Copied to
- * clipboard" for the linger time before fading. A quicker click or
- * tap follows the link as usual. Keyboard: focus shows the detail and
- * Enter follows the link.
+ * The copy tip (Ellie, 15 Dec 2026). The button itself always follows
+ * its link. Resting a mouse on it (`motion.tip.hover`) or holding a
+ * finger on it (`motion.tip.hold`) opens a tip underneath with the
+ * detail and a copy icon. The tip is its own button: clicking or tapping
+ * it copies, and it then says "Copied to clipboard" for the linger time.
+ * Once the mouse or finger leaves, the tip waits `motion.tip.stay` to be
+ * clicked before fading. Keyboard: Tab to the button shows the tip, Tab
+ * again reaches it, Enter copies.
  *
  * Touch events rather than pointer events for fingers: iPhones cancel a
- * pointer when their magnifier starts. Copying happens on release
- * because browsers only allow it straight after a click, tap or release.
+ * pointer when their magnifier starts.
  */
-function useHoldToCopy(copyValue: string) {
-  const [shown, setShown] = useState(false);
-  const [message, setMessage] = useState<"detail" | "copied">("detail");
-  const ready = useRef(false);
-  const handled = useRef(false);
-  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const lingerTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+function useCopyTip(copyValue: string) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const openedByHold = useRef(false);
+  const openTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const start = useRef({ x: 0, y: 0 });
 
   useEffect(
     () => () => {
-      clearTimeout(holdTimer.current);
-      clearTimeout(lingerTimer.current);
+      clearTimeout(openTimer.current);
+      clearTimeout(closeTimer.current);
     },
     [],
   );
 
-  const startHold = () => {
-    clearTimeout(holdTimer.current);
-    handled.current = false;
-    holdTimer.current = setTimeout(() => {
-      clearTimeout(lingerTimer.current);
-      ready.current = true;
-      setMessage("detail");
-      setShown(true);
-    }, motion.duration.slow);
+  const show = () => {
+    clearTimeout(closeTimer.current);
+    setCopied(false);
+    setOpen(true);
   };
-
-  const hide = () => {
-    clearTimeout(holdTimer.current);
-    ready.current = false;
-    setShown(false);
+  const openAfter = (delay: number) => {
+    clearTimeout(openTimer.current);
+    openTimer.current = setTimeout(show, delay);
+  };
+  const closeAfter = (delay: number) => {
+    clearTimeout(openTimer.current);
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpen(false), delay);
+  };
+  const close = () => {
+    clearTimeout(openTimer.current);
+    clearTimeout(closeTimer.current);
+    setOpen(false);
   };
 
   const copy = async () => {
-    ready.current = false;
-    handled.current = true;
     if (!(await copyText(copyValue))) return;
-    setMessage("copied");
-    setShown(true);
-    clearTimeout(lingerTimer.current);
-    lingerTimer.current = setTimeout(() => setShown(false), motion.linger);
+    setCopied(true);
+    setOpen(true);
+    closeAfter(motion.linger);
   };
 
   return {
-    shown,
-    message,
-    // Copy icon only while a release would copy.
-    readyToCopy: shown && message === "detail",
-    handlers: {
+    open,
+    copied,
+    copy,
+    /** On the wrapper round the button and its tip. */
+    area: {
       onPointerEnter: (event: PointerEvent) => {
-        if (event.pointerType === "mouse") startHold();
+        // Back on the button or tip in time: the tip stays.
+        if (event.pointerType === "mouse" && open && !copied) {
+          clearTimeout(closeTimer.current);
+        }
       },
       onPointerLeave: (event: PointerEvent) => {
-        // "Copied" stays for its linger time; the detail goes with the mouse.
-        if (event.pointerType === "mouse" && ready.current) hide();
-        else clearTimeout(holdTimer.current);
+        if (event.pointerType !== "mouse") return;
+        if (!open) clearTimeout(openTimer.current);
+        else if (!copied) closeAfter(motion.tip.stay);
+      },
+      onKeyDown: (event: KeyboardEvent) => {
+        if (event.key === "Escape") close();
+      },
+    },
+    /** On the button (the link). */
+    button: {
+      onPointerEnter: (event: PointerEvent) => {
+        if (event.pointerType === "mouse" && !open) openAfter(motion.tip.hover);
       },
       onTouchStart: (event: TouchEvent) => {
         const touch = event.touches[0];
         start.current = { x: touch.clientX, y: touch.clientY };
-        startHold();
+        openedByHold.current = false;
+        clearTimeout(openTimer.current);
+        openTimer.current = setTimeout(() => {
+          openedByHold.current = true;
+          show();
+        }, motion.tip.hold);
       },
-      // Moving the finger (scrolling) isn't a hold.
+      // Moving the finger before the tip opens is a scroll, not a hold.
       onTouchMove: (event: TouchEvent) => {
+        if (openedByHold.current) return;
         const touch = event.touches[0];
         const moved = Math.hypot(
           touch.clientX - start.current.x,
           touch.clientY - start.current.y,
         );
-        if (moved > touchSlop) clearTimeout(holdTimer.current);
+        if (moved > touchSlop) clearTimeout(openTimer.current);
       },
       onTouchEnd: (event: TouchEvent) => {
-        clearTimeout(holdTimer.current);
-        if (!ready.current) return;
-        // After a hold: copy, and no tap (the link isn't followed).
+        clearTimeout(openTimer.current);
+        if (!openedByHold.current) return;
+        // After a hold, letting go (wherever the finger is) leaves the
+        // tip open to tap, and doesn't follow the link.
         if (event.cancelable) event.preventDefault();
-        void copy();
+        closeAfter(motion.tip.stay);
       },
-      // No "copy link" menu on a long press: the label is what it shows.
+      // No "copy link" menu on a long press: the tip does that job.
       onContextMenu: (event: MouseEvent) => event.preventDefault(),
-      onClick: (event: MouseEvent) => {
-        if (handled.current) {
-          event.preventDefault();
-          handled.current = false;
-        } else if (ready.current) {
-          event.preventDefault();
-          void copy();
-        }
-      },
     },
   };
 }
@@ -165,69 +176,75 @@ function ContactButton({
   copyValue = detail,
   icon,
   demo,
-  demoTooltip = true,
+  demoTip = true,
   external,
 }: {
   href: string;
   label: string;
   detail: string;
-  /** What a hold copies, if not the detail (LinkedIn copies its address). */
+  /** What the tip copies, if not the detail (LinkedIn copies its address). */
   copyValue?: string;
   icon: ReactNode;
   demo?: ContactDemoState;
-  /** In a frozen demo, whether this button's label shows. */
-  demoTooltip?: boolean;
+  /** In a frozen demo, whether this button's tip shows. */
+  demoTip?: boolean;
   external?: boolean;
 }) {
-  const { shown, message, readyToCopy, handlers } = useHoldToCopy(copyValue);
-  const showCopied = demo ? demo === "copied" : message === "copied";
-  const showCopyIcon = demo ? demo === "hover" || demo === "pressed" : readyToCopy;
+  const tip = useCopyTip(copyValue);
+  const open = demo ? demo !== "pressed" && demoTip : tip.open;
+  const copied = demo ? demo === "copied" : tip.copied;
 
   return (
-    <Button
-      asChild
-      className="hold-for-tooltip group relative"
-      demo={demo === "copied" ? "hover" : demo}
-      size="large"
-      variant="outline"
-    >
-      <a
-        aria-label={`${label}: ${detail}`}
-        data-tooltip-hidden={demo && !demoTooltip ? true : undefined}
-        data-tooltip-open={shown || undefined}
-        tabIndex={demo ? -1 : undefined}
-        href={href}
-        {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
-        {...handlers}
+    <div className="copy-tip-area relative" {...(demo ? {} : tip.area)}>
+      <Button
+        asChild
+        className="hold-for-tip"
+        demo={demo === "copied" ? "hover" : demo}
+        size="large"
+        variant="outline"
       >
-        {icon}
-        <span
-          aria-hidden="true"
-          className="tooltip tooltip-manual type-x-small flex items-center gap-2"
+        <a
+          aria-label={`${label}: ${detail}`}
+          href={href}
+          tabIndex={demo ? -1 : undefined}
+          {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
+          {...(demo ? {} : tip.button)}
         >
-          {showCopied ? (
-            "Copied to clipboard"
-          ) : (
-            <>
-              {detail}
-              {showCopyIcon && <Copy className="size-icon-small" />}
-            </>
-          )}
-        </span>
-        {/* Screen readers hear the copy too. */}
-        <span className="sr-only" role="status">
-          {!demo && message === "copied" && shown ? "Copied to clipboard" : ""}
-        </span>
-      </a>
-    </Button>
+          {icon}
+        </a>
+      </Button>
+      <button
+        aria-label={
+          copied ? "Copied to clipboard" : `Copy ${label.toLowerCase()}: ${detail}`
+        }
+        className="tooltip copy-tip type-x-small flex items-center gap-2"
+        data-open={open || undefined}
+        onClick={() => void tip.copy()}
+        tabIndex={demo ? -1 : undefined}
+        type="button"
+      >
+        {copied ? (
+          "Copied to clipboard"
+        ) : (
+          <>
+            {detail}
+            <Copy aria-hidden="true" className="size-icon-x-small" />
+          </>
+        )}
+      </button>
+      {/* Screen readers hear the copy too. */}
+      <span className="sr-only" role="status">
+        {!demo && tip.copied && tip.open ? "Copied to clipboard" : ""}
+      </span>
+    </div>
   );
 }
 
 /**
  * LinkedIn, phone and email as outlined buttons, for the contact band
  * (`bg-contact-band`; Ellie, 14 Dec 2026). A click or tap follows the
- * link; resting on one (mouse) or holding it (finger) shows its detail
- * with a copy icon, and then a click or release copies it.
+ * link; resting on one (mouse) or holding it (finger) opens a copy tip
+ * underneath, which copies the detail when clicked.
  */
 export function ContactButtons({
   details,
@@ -239,11 +256,11 @@ export function ContactButtons({
 }) {
   return (
     <div className="flex gap-6">
-      {/* Frozen demos show one label (the email's), so they don't overlap. */}
+      {/* Frozen demos show one tip (the email's), so they don't overlap. */}
       <ContactButton
-        demo={demo}
-        demoTooltip={false}
         copyValue={details.linkedIn.url}
+        demo={demo}
+        demoTip={false}
         detail={details.linkedIn.handle}
         external
         href={details.linkedIn.url}
@@ -252,7 +269,7 @@ export function ContactButtons({
       />
       <ContactButton
         demo={demo}
-        demoTooltip={false}
+        demoTip={false}
         detail={details.phone}
         href={`tel:${details.phone.replace(/\s/g, "")}`}
         icon={<PhoneIcon />}

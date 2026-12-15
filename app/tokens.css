@@ -35,6 +35,8 @@
   --color-ring: #DA5E1B;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);
+  --color-eyebrow-highlight: var(--color-accent);
+  --color-eyebrow-highlight-foreground: var(--color-accent-foreground);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
   --color-footer: var(--color-surface-subtle);
@@ -92,6 +94,8 @@
   --color-ring: #EAB475;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);
+  --color-eyebrow-highlight: var(--color-accent);
+  --color-eyebrow-highlight-foreground: var(--color-accent-foreground);
   --color-logo: var(--color-brand);
   --color-logo-accent: var(--color-accent);
   --color-footer: var(--color-surface-subtle);
@@ -202,6 +206,7 @@
   --size-mode-switch: 2.75rem;
   --size-action-large: 2.875rem;
   --size-action-xlarge: 3.5rem;
+  --icon-size-x-small: 0.75rem;
   --icon-size-small: 0.875rem;
   --icon-size-medium: 1.25rem;
   --icon-size-large: 1.5rem;

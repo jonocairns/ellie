@@ -4,12 +4,11 @@ import { Menu } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
 import { Button, type ButtonProps } from "@/components/button/button";
-import { StatePicker } from "@/components/design-system/state-picker";
+import { ModePair } from "@/components/design-system/mode-pair";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
-
-const modes = ["light", "dark"] as const;
+import { Select } from "@/components/select/select";
 
 const states = [
   { name: "Rest", props: {} },
@@ -89,18 +88,17 @@ export function ButtonDemo() {
 
   return (
     <div className="grid gap-6">
-      <StatePicker
-        label="Button state"
+      <Select
+        label="Select state"
         onChange={setState}
-        states={states.map(({ name }) => name)}
+        options={states.map(({ name }) => name)}
         value={state}
       />
-      <div className="grid gap-6 desktop:grid-cols-2">
-        {modes.map((mode) => (
+      <ModePair>
+        {(mode) => (
           <ul
             aria-label={`Buttons in ${mode} mode`}
             className={`${mode} grid content-start gap-6 rounded-large border border-border bg-background p-8 text-foreground tablet:grid-cols-2`}
-            key={mode}
           >
             {examples.map((example) => (
               <li
@@ -119,8 +117,8 @@ export function ButtonDemo() {
               </li>
             ))}
           </ul>
-        ))}
-      </div>
+        )}
+      </ModePair>
     </div>
   );
 }

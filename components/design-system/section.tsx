@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { Eyebrow } from "@/components/eyebrow/eyebrow";
+
 /**
  * One topic on a design system page (Colour and contrast, Atoms, ...).
  * Its title is the page's biggest visible heading, in the heading-1 style
@@ -30,7 +32,9 @@ export function Section({
         <h2 className="type-heading-1" id={`${id}-title`}>
           {title}
         </h2>
-        {intro ? <p className="type-body text-muted-foreground">{intro}</p> : null}
+        {intro ? (
+          <p className="type-body-large text-muted-foreground">{intro}</p>
+        ) : null}
       </div>
       {children}
     </section>
@@ -39,8 +43,9 @@ export function Section({
 
 /**
  * A topic inside a section (e.g. Colour under Colour and contrast,
- * Navigation under Organisms). Its title is orange capitals in the
- * eyebrow style (Ellie, 14 Dec 2026).
+ * Navigation under Organisms). Its title is a highlighted eyebrow, and
+ * its intro is small text, a clear step down from the section's larger
+ * intro (Ellie's Figma, 15 Dec 2026).
  */
 export function SubSection({
   id,
@@ -56,10 +61,10 @@ export function SubSection({
   return (
     <section aria-labelledby={id} className="grid gap-6 pt-6">
       <div className="grid max-w-content gap-2">
-        <h3 className="type-eyebrow text-eyebrow" id={id}>
+        <Eyebrow as="h3" highlight id={id}>
           {title}
-        </h3>
-        <p className="type-body text-muted-foreground">{intro}</p>
+        </Eyebrow>
+        <p className="type-small text-muted-foreground">{intro}</p>
       </div>
       {children}
     </section>

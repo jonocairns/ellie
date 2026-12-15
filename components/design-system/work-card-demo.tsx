@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 import { WorkCard, type WorkCardProps } from "@/components/card/work-card";
-import { StatePicker } from "@/components/design-system/state-picker";
+import { ModePair } from "@/components/design-system/mode-pair";
+import { Select } from "@/components/select/select";
 
-const modes = ["light", "dark"] as const;
 const states = [
   { name: "Rest", demo: undefined },
   { name: "Hover", demo: "hover" },
@@ -39,22 +39,21 @@ export function WorkCardDemo() {
 
   return (
     <div className="grid gap-6">
-      <StatePicker
-        label="Work card state"
+      <Select
+        label="Select state"
         onChange={setState}
-        states={states.map(({ name }) => name)}
+        options={states.map(({ name }) => name)}
         value={state}
       />
-      <div className="grid gap-6 desktop:grid-cols-2">
-        {modes.map((mode) => (
+      <ModePair>
+        {(mode) => (
           <div
             className={`${mode} rounded-large border border-border bg-background p-8 text-foreground`}
-            key={mode}
           >
             <WorkCard {...sample} demo={demo} />
           </div>
-        ))}
-      </div>
+        )}
+      </ModePair>
     </div>
   );
 }

@@ -1,9 +1,9 @@
 import { DevicePreview } from "@/components/design-system/device-preview";
+import { ModePair } from "@/components/design-system/mode-pair";
 import { NavTab } from "@/components/nav/nav-tab";
 import { WorkMenuPanel } from "@/components/nav/work-menu";
 import type { NavGroup } from "@/lib/navigation";
 
-const modes = ["light", "dark"] as const;
 const frame = "/design-system/frames/nav?path=/work/southern-cross";
 
 /** Menu items that name the state they're frozen in. */
@@ -25,11 +25,10 @@ const stateGroup: NavGroup = {
 export function NavDemo() {
   return (
     <div className="grid gap-6">
-      <div className="grid gap-6 desktop:grid-cols-2">
-        {modes.map((mode) => (
+      <ModePair>
+        {(mode) => (
           <div
             className={`${mode} flex flex-wrap items-start justify-between gap-8 rounded-large border border-border bg-background p-8 text-foreground`}
-            key={mode}
           >
             <ul className="grid gap-2">
               <li>
@@ -57,8 +56,8 @@ export function NavDemo() {
               path="/design-system/components#nav-current"
             />
           </div>
-        ))}
-      </div>
+        )}
+      </ModePair>
 
       <DevicePreview
         height={440}

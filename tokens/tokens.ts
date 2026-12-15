@@ -160,6 +160,13 @@ export const componentColors = {
   "nav-indicator": "accent",
   /** The eyebrow text style ("CASE STUDY 02"). */
   eyebrow: "accent-strong",
+  /**
+   * The highlighted eyebrow (Ellie's Figma, 15 Dec 2026): dark text on an
+   * orange block. Optional for now, on the design system's topic titles;
+   * Ellie decides at the end whether it goes everywhere.
+   */
+  "eyebrow-highlight": "accent",
+  "eyebrow-highlight-foreground": "accent-foreground",
   /** The logo (Ellie's files, 4 Dec 2026): "ellie" in brand, "earle" orange. */
   logo: "brand",
   "logo-accent": "accent",
@@ -502,6 +509,8 @@ export const modeOpacity = {
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
+  /** In line with x-small text, e.g. the copy icon in a copy tip. */
+  "x-small": 12,
   small: 14,
   /**
    * Nav icons (menu, close, light/dark switch, the WORK chevron) and the
@@ -614,6 +623,14 @@ export const motion = {
    * clipboard" on the contact buttons (Ellie, 15 Dec 2026).
    */
   linger: 1500,
+  /**
+   * Copy tips (Ellie, 15 Dec 2026): the clickable label under a contact
+   * button. `hover` is how long a mouse rests on the button before the
+   * tip shows; `hold` is how long a finger holds it (a little longer, so
+   * a tap never opens it by accident); `stay` is how long the tip waits
+   * to be clicked after the mouse or finger leaves.
+   */
+  tip: { hover: 600, hold: 800, stay: 3000 },
   /** Speed curves, as CSS cubic-bezier values. */
   easing: {
     /** Starts quickly, settles gently. Entrances. */
