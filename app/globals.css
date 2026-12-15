@@ -477,19 +477,33 @@
     min-width: var(--radix-select-trigger-width);
   }
 
-  /* Copy tips (the contact buttons, Ellie 15 Dec 2026): a clickable
-     label under the button. Open when its code says so (`data-open`,
-     after a hover or hold, or in a frozen demo), or while the keyboard
-     is on the button or the tip. Open, it's slightly see-through; with
-     the mouse or keyboard on it (or after copying) it goes solid, its
-     text goes semibold and the copy icon grows a size, to show a click
-     will copy (Ellie, 15 Dec 2026). */
-  .copy-tip {
+  /* Labels that show on keyboard focus too, or in a frozen demo (the
+     light/dark switch). */
+  .group:focus-visible .tooltip,
+  .group[data-demo] .tooltip {
+    opacity: 1;
+  }
+
+  /* Hold tips (contact buttons, light/dark switch; Ellie 15 Dec 2026):
+     a clickable label under the control (use-hold-tip.ts). Open when
+     its code says so (`data-open`, after a hover or hold, or in a
+     frozen demo), or while the keyboard is on the control or the tip.
+     Just below after a mouse hover, like a plain label, and a little
+     further after a hold, clear of the finger. Open, it's slightly
+     see-through; with the mouse or keyboard on it (or after its action)
+     it goes solid, its text goes semibold and its icon grows a size, to
+     show a click will do something. */
+  .hold-tip {
+    top: calc(100% + var(--space-1));
     cursor: pointer;
     transition-property: opacity, font-weight;
   }
 
-  .copy-tip svg {
+  .hold-tip[data-via="touch"] {
+    top: calc(100% + var(--space-4));
+  }
+
+  .hold-tip svg {
     width: var(--icon-size-x-small);
     height: var(--icon-size-x-small);
     transition-property: width, height;
@@ -497,22 +511,22 @@
     transition-timing-function: var(--motion-easing-in-out);
   }
 
-  .copy-tip[data-open],
-  .copy-tip-area:has(:focus-visible) .copy-tip {
+  .hold-tip[data-open],
+  .hold-tip-area:has(:focus-visible) .hold-tip {
     opacity: var(--opacity-tip-rest);
     pointer-events: auto;
   }
 
-  .copy-tip[data-open]:hover,
-  .copy-tip:focus-visible,
-  .copy-tip[data-open][data-active] {
+  .hold-tip[data-open]:hover,
+  .hold-tip:focus-visible,
+  .hold-tip[data-open][data-active] {
     opacity: 1;
     font-weight: var(--font-weight-semibold);
   }
 
-  .copy-tip[data-open]:hover svg,
-  .copy-tip:focus-visible svg,
-  .copy-tip[data-open][data-active] svg {
+  .hold-tip[data-open]:hover svg,
+  .hold-tip:focus-visible svg,
+  .hold-tip[data-open][data-active] svg {
     width: var(--icon-size-small);
     height: var(--icon-size-small);
   }

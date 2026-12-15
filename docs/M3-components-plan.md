@@ -26,8 +26,11 @@ review notes), before building anything.*
 - **M3 part 5 is done and merged** (pull request #13, 14 Dec 2026):
   contact buttons (outline variant), work card, border and press tokens,
   the nav's icon button folded into the shared button. See the 14 Dec log.
-- **M3 part 6, in progress** (branch `rebuild/m3-testimonial`,
-  15 Dec 2026): the testimonial component. Still to come after it:
+- **M3 part 6 is done and merged** (pull request #14, 15 Dec 2026):
+  testimonial, copy tip on the contact buttons, form dropdown,
+  light/dark captions, highlighted eyebrow. See the 15 Dec log.
+- **M3 part 7, in progress** (branch `rebuild/m3-tidy-labels`,
+  15 Dec 2026): review tidy-ups (see the log). Still to come after it:
   case study section, image group, video.
 
 ## What M3 delivers (PRD section 9)
@@ -697,6 +700,45 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   - *Background idea*: Ellie is happy for a fresh take on the blurred
     orange background, ideally live vector shapes (very light on the
     computer), not a looping video.
+
+### 15 Dec 2026: M3 part 7, review tidy-ups
+
+- **Dropdown:** text up to body size (label, box and list), box padding
+  spacing 3. The focus ring shows for the keyboard only: after a
+  choice with a mouse or finger, Radix puts focus back on the box and
+  browsers treat that as keyboard focus, so the ring is hidden until a
+  key is pressed or focus leaves.
+- **Contact buttons:** 56px (`action-xlarge`) with 24px icons below
+  desktop width, the phone back-to-top size; 46px on desktop.
+- **Highlighted eyebrow:** bold in dark mode (dark text on a light block
+  looked thinner than light on dark).
+- **Tile labels as watermarks:** light/dark labels sit inside each tile,
+  bottom right, in the tile's text colour at the new `opacity.watermark`
+  (70%), tested AA on the page colour and the contact band. Device
+  previews have a strip inside the tile: device icon (Lucide phone,
+  tablet, monitor) and width bottom left, the mode it's showing bottom
+  right.
+
+- **Second round (Ellie, 15 Dec 2026):**
+  - *Dropdown:* tick on the right, x-small, centred under the chevron;
+    the box is as wide as the longest option (all options stacked
+    invisibly in it) and the list matches it. The highlighted option has
+    a tint with a mouse and the standard focus ring with the keyboard
+    (no fine outline). With a mouse it opens on hover after the nav's
+    `hoverDelay` and closes when the mouse is off the box and list.
+  - *Device previews* are never wider than their device (plus border).
+  - *Light/dark switch tiles:* the four states in a centred 2 × 2 grid,
+    so each label has room on its left. Dropdown value text left-aligned
+    with the options (buttons centre text by default).
+  - *Hold tips* (`components/tip/use-hold-tip.ts`) shared by the contact
+    buttons and the light/dark switch: one open at a time, slid sideways
+    to stay 16px (spacing 4) inside the screen, spacing 1 below the
+    control after a hover and spacing 4 after a hold (clear of the
+    finger; Ellie found spacing 8 too far). The switch on touch: hold, let go, tap "Switch to dark
+    mode" (with the moon) to switch; a plain tap still switches.
+  - *Fixed a regression from part 6:* the switch's label hadn't been
+    showing on keyboard focus or in its frozen demo states (a CSS rule
+    went missing in the copy tip rewrite). Restored.
 
 ## Content reminders (for the content pass, M5)
 

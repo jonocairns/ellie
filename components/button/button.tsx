@@ -79,7 +79,10 @@ const buttonVariants = cva(
       {
         variant: "outline",
         size: "large",
-        class: "size-action-large [&_svg]:size-icon-medium",
+        // Bigger for fingers below desktop width: the phone back-to-top
+        // size (Ellie, 15 Dec 2026).
+        class:
+          "size-action-xlarge [&_svg]:size-icon-large desktop:size-action-large desktop:[&_svg]:size-icon-medium",
       },
       { variant: "quiet", size: "small", class: "px-3 py-2" },
       // The nav's menu buttons (phone and tablet, About this site): spacing 10
