@@ -802,7 +802,11 @@ several rounds, same pull request):** `components/design-system/state-table.tsx`
   the palette has no very light green. Contrast is tested in both modes.
 - Tried and dropped: orange or white labels under the buttons, dark
   full-width bars, striped rows.
-- Not yet tried on a real iPhone.
+- **After Ellie tried it on a phone (16 Dec 2026):** swipes worked but
+  felt finicky. Now the table carries on at the finger's speed and eases
+  to a stop; past either end the states give a little and spring back;
+  the state names stay at the top of the screen, under the site's bars,
+  until the whole table has gone by (at every width).
 - **Known, not fixed:** at 320px wide the About this site header is 38px
   too wide ("Back to portfolio" + logo + switch). For M6's device checks,
   unless Ellie wants it sooner.

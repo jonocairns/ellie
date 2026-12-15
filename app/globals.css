@@ -583,25 +583,43 @@
     display: grid;
     grid-template-columns: var(--names) repeat(var(--count), var(--column));
     border-bottom: var(--border-thin) solid var(--color-border);
+    background-color: var(--on);
   }
 
   .state-table tr[data-band] {
     --on: var(--color-contact-band);
   }
 
-  .state-table thead th {
+  /* The state names: they stay under the site's own bars (on phones, the
+     header and the About this site bar) while the table goes by. */
+  .state-table-heads {
+    position: sticky;
+    top: calc(var(--space-20) + var(--space-16));
+    z-index: 2;
     display: grid;
+    grid-template-columns: var(--names) minmax(0, 1fr);
+    border-bottom: var(--border-thin) solid var(--color-border);
+    background-color: var(--color-background);
+  }
+
+  .state-table-heads > div {
+    grid-column: 2;
+    overflow: hidden;
+  }
+
+  .state-table-heads > div > div {
+    display: grid;
+    grid-template-columns: repeat(var(--count), var(--column));
     place-items: center;
     height: var(--space-12);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   .state-table tbody td {
     display: grid;
     place-items: center;
     padding-block: var(--space-5);
-    background-color: var(--on);
+    /* Set while a swipe pulls past either end. */
+    transform: translateX(var(--nudge, 0));
   }
 
   /* The type column: the states slide behind it. */
@@ -610,7 +628,6 @@
     left: 0;
     z-index: 1;
     padding: 0 var(--space-2) 0 var(--space-3);
-    background-color: var(--color-background);
   }
 
   .state-table tbody tr > :first-child {
@@ -622,6 +639,11 @@
       var(--color-background)
     );
     text-align: left;
+  }
+
+  .state-table tbody tr:first-child td {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   /* A slight fade at the right edge, into the row's own colour, while
@@ -706,6 +728,10 @@
 
     .state-table {
       --shown: 3;
+    }
+
+    .state-table-heads {
+      top: var(--space-20);
     }
   }
 

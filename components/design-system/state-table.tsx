@@ -12,7 +12,7 @@ import {
 } from "react";
 
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
-import { spacing } from "@/tokens/tokens";
+import { motion, spacing } from "@/tokens/tokens";
 
 export type StateTableRow = {
   name: string;
@@ -85,29 +85,44 @@ function useFit(count: number) {
   return { table, fit };
 }
 
+/** A state's share of the way that counts as a swipe, however slow. */
+const farEnough = 1 / 6;
+/** The speed, in px per ms, that counts as a flick, however short. */
+const flickSpeed = 0.25;
+/** The furthest the states give when there's nothing more to show. */
+const maxNudge = spacing["12"];
+
+/** Gives less and less the further it's pulled, like elastic. */
+const stretch = (pull: number) =>
+  (Math.sign(pull) * maxNudge * Math.abs(pull)) / (Math.abs(pull) + 2 * maxNudge);
+
 /**
  * Moves the table one state at a time, by swipe, chevron or arrow keys
- * (Ellie, 15 Dec 2026). A swipe works anywhere across the table and
- * follows the finger, but never goes past the next state.
+ * (Ellie, 15 and 16 Dec 2026). A swipe works anywhere across the table
+ * and follows the finger, but never goes past the next state. On letting
+ * go, the table carries on at the finger's speed and eases to a stop. At
+ * either end the states give a little and spring back: there's no more.
  */
 function useSteps(table: RefObject<HTMLDivElement | null>) {
   const scroller = useRef<HTMLElement>(null);
+  const heads = useRef<HTMLDivElement>(null);
   const seen = useRef<HTMLSpanElement>(null);
   const [atEnd, setAtEnd] = useState(false);
   /** Where a move in progress is heading, so quick swipes add up. */
   const goal = useRef<number | null>(null);
-  const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const dragging = useRef(false);
+  const frame = useRef(0);
+  const nudge = useRef(0);
 
   const column = useCallback(
     () =>
-      scroller.current?.querySelector("thead th")?.getBoundingClientRect().width || 1,
+      scroller.current?.querySelector("tbody td")?.getBoundingClientRect().width || 1,
     [],
   );
 
   const last = useCallback(() => {
     const el = scroller.current;
-    return el ? Math.round((el.scrollWidth - el.clientWidth) / column()) : 0;
+    const full = el?.querySelector("table")?.offsetWidth ?? 0;
+    return el ? Math.round((full - el.clientWidth) / column()) : 0;
   }, [column]);
 
   const current = useCallback(
@@ -115,42 +130,81 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
     [column],
   );
 
+  /** Keeps the state names and the progress bar in step with the table. */
   const update = useCallback(() => {
     const el = scroller.current;
     if (!el) return;
     // A little slack: widths are rarely whole pixels.
     setAtEnd(el.scrollLeft > (last() - 0.1) * column());
+    if (heads.current)
+      heads.current.style.transform = `translateX(${nudge.current - el.scrollLeft}px)`;
+    const full = el.querySelector("table")?.offsetWidth || 1;
     if (seen.current)
-      seen.current.style.transform = `translateX(${(el.scrollLeft / el.scrollWidth) * (table.current?.clientWidth ?? 0)}px)`;
-  }, [column, last, table]);
+      seen.current.style.transform = `translateX(${(el.scrollLeft / full) * el.clientWidth}px)`;
+  }, [column, last]);
 
-  const settle = useCallback(() => {
-    goal.current = null;
-    scroller.current?.style.removeProperty("scroll-snap-type");
-  }, []);
-
-  const waitToSettle = useCallback(() => {
-    clearTimeout(idle.current);
-    idle.current = setTimeout(() => {
-      if (!dragging.current) settle();
-    }, 150);
-  }, [settle]);
-
-  const go = useCallback(
-    (step: number) => {
+  /** Puts the table at `left`; beyond either end, the states give a little. */
+  const place = useCallback(
+    (left: number, give: number) => {
       const el = scroller.current;
       if (!el) return;
+      el.scrollLeft = left;
+      nudge.current = give;
+      table.current?.style.setProperty("--nudge", `${give}px`);
+      update();
+    },
+    [table, update],
+  );
+
+  const stop = useCallback(() => {
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+  }, []);
+
+  const settle = useCallback(() => {
+    stop();
+    goal.current = null;
+    scroller.current?.style.removeProperty("scroll-snap-type");
+  }, [stop]);
+
+  /** Glides to a state, starting at `speed` (px per ms, onwards is positive). */
+  const go = useCallback(
+    (step: number, speed = 0) => {
+      const el = scroller.current;
+      if (!el) return;
+      stop();
       goal.current = Math.max(0, Math.min(last(), step));
+      const target = goal.current * column();
       // Snapping would fight the move; it comes back once it settles.
       el.style.scrollSnapType = "none";
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollTo({
-        left: goal.current * column(),
-        behavior: calm ? "auto" : "smooth",
-      });
-      waitToSettle();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        place(target, 0);
+        settle();
+        return;
+      }
+      // A spring with no bounce: the one curve that can start at any speed
+      // and still ease to a stop. Within a pixel by the end of `slow`.
+      const distance = el.scrollLeft - nudge.current - target;
+      const pace = 8 / motion.duration.slow;
+      const toward = Math.max(0, Math.min(pace, -speed / (distance || 1)));
+      const extra = distance * (pace - toward);
+      let began: number | undefined;
+      const tick = (now: number) => {
+        began ??= now;
+        const time = now - began;
+        if (time >= motion.duration.slow) {
+          place(target, 0);
+          settle();
+          return;
+        }
+        const at = target + (distance + extra * time) * Math.exp(-pace * time);
+        const inside = Math.max(0, Math.min(last() * column(), at));
+        place(inside, inside - at);
+        frame.current = requestAnimationFrame(tick);
+      };
+      frame.current = requestAnimationFrame(tick);
     },
-    [column, last, waitToSettle],
+    [column, last, place, settle, stop],
   );
 
   useEffect(() => {
@@ -163,9 +217,9 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
     if (inner) observer.observe(inner);
     return () => {
       observer.disconnect();
-      clearTimeout(idle.current);
+      stop();
     };
-  }, [update]);
+  }, [stop, update]);
 
   // Added by hand, because React's touchmove can't stop the page
   // scrolling. The first few pixels decide whether it's a swipe or a page
@@ -178,11 +232,12 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
     let drag: {
       x: number;
       y: number;
-      began: number;
       from: number;
       left: number;
       moved: number;
       swiping: boolean;
+      /** The last moment's movement, for the speed on letting go. */
+      trail: { x: number; time: number }[];
     } | null = null;
 
     const start = (event: TouchEvent) => {
@@ -193,46 +248,67 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
           : {
               x: touch.clientX,
               y: touch.clientY,
-              began: event.timeStamp,
               from: current(),
-              left: el.scrollLeft,
+              left: 0,
               moved: 0,
               swiping: false,
+              trail: [],
             };
     };
     const move = (event: TouchEvent) => {
       if (!drag) return;
-      const across = event.touches[0].clientX - drag.x;
-      const down = event.touches[0].clientY - drag.y;
+      const { clientX, clientY } = event.touches[0];
       if (!drag.swiping) {
+        const across = clientX - drag.x;
+        const down = clientY - drag.y;
         if (Math.max(Math.abs(across), Math.abs(down)) < spacing["1"]) return;
         if (Math.abs(across) < Math.abs(down) * 0.8) {
           drag = null;
           return;
         }
+        // Take over from wherever it is now, so nothing jumps.
+        stop();
+        goal.current = drag.from;
         drag.swiping = true;
-        dragging.current = true;
+        drag.x = clientX - Math.sign(across);
+        drag.left = el.scrollLeft;
         el.style.scrollSnapType = "none";
       }
       if (event.cancelable) event.preventDefault();
-      drag.moved = across;
+      drag.moved = clientX - drag.x;
+      drag.trail = [
+        ...drag.trail.filter(({ time }) => event.timeStamp - time < 80),
+        { x: clientX, time: event.timeStamp },
+      ];
       const home = drag.from * column();
-      el.scrollLeft = Math.max(
+      const wanted = Math.max(
         home - column(),
-        Math.min(home + column(), drag.left - across),
+        Math.min(home + column(), drag.left - drag.moved),
       );
+      const inside = Math.max(0, Math.min(last() * column(), wanted));
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      place(inside, calm ? 0 : stretch(inside - wanted));
     };
     const end = (event: TouchEvent) => {
       const done = drag;
       drag = null;
-      dragging.current = false;
       if (!done?.swiping) return;
-      const distance = Math.abs(done.moved);
-      const speed = distance / (event.timeStamp - done.began);
-      // Far enough, or a quick flick; otherwise it springs back.
-      const counts =
-        distance > column() / 6 || (distance > spacing["2"] && speed > 0.25);
-      go(counts ? done.from - Math.sign(done.moved) : done.from);
+      const first = done.trail[0];
+      const latest = done.trail[done.trail.length - 1];
+      // Holding still before letting go means no speed.
+      const speed =
+        latest.time > first.time && event.timeStamp - latest.time < 80
+          ? (latest.x - first.x) / (latest.time - first.time)
+          : 0;
+      const flick = Math.abs(speed) > flickSpeed;
+      // A flick decides by itself, even back the way it came; without one,
+      // it has to have gone far enough.
+      const way =
+        flick || Math.abs(done.moved) > column() * farEnough
+          ? Math.sign(flick ? speed : done.moved)
+          : 0;
+      const back = way !== 0 && way !== Math.sign(done.moved);
+      go(back ? done.from : done.from - way, -speed);
     };
 
     area.addEventListener("touchstart", start, { passive: true });
@@ -245,18 +321,16 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
       area.removeEventListener("touchend", end);
       area.removeEventListener("touchcancel", end);
     };
-  }, [column, current, go, last, table]);
+  }, [column, current, go, last, place, stop, table]);
 
   return {
     atEnd,
+    heads,
     seen,
     next: () => go(current() + 1),
     scrollerProps: {
       ref: scroller,
-      onScroll: () => {
-        update();
-        waitToSettle();
-      },
+      onScroll: update,
       onWheel: settle,
       onKeyDown: (event: KeyboardEvent) => {
         const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -303,7 +377,8 @@ const titleStyle = "type-x-small font-semibold uppercase text-muted-foreground";
  * every state it's an ordinary table. With less, as many states show as
  * fit, never fewer than two: the right edge fades, a chevron hints at
  * more, and a bar along the bottom shows how far along you are. Type
- * names wrap before the states get squeezed.
+ * names wrap before the states get squeezed. The state names stay at the
+ * top of the screen until the whole table has gone by.
  */
 export function StateTable({
   label,
@@ -316,7 +391,7 @@ export function StateTable({
   rows: StateTableRow[];
 }) {
   const { table, fit } = useFit(states.length);
-  const { atEnd, next, scrollerProps, seen } = useSteps(table);
+  const { atEnd, heads, next, scrollerProps, seen } = useSteps(table);
 
   return (
     <div
@@ -332,6 +407,31 @@ export function StateTable({
         } as CSSProperties
       }
     >
+      {/* The state names you see stay at the top of the screen, so they sit
+          outside the part that moves sideways. Screen readers use the
+          table's own headings, below. */}
+      <div aria-hidden="true" className="state-table-heads">
+        <div>
+          <div ref={heads}>
+            {states.map((state) => (
+              <span className={titleStyle} key={state}>
+                {state}
+              </span>
+            ))}
+          </div>
+        </div>
+        {/* A hint more than a button, so no tip, and hidden from the keyboard
+            and screen readers: arrow keys move the table, and every state is
+            read out. Tapping it still helps anyone who can't swipe. */}
+        <button
+          className="state-table-hint text-muted-foreground"
+          onClick={next}
+          tabIndex={-1}
+          type="button"
+        >
+          <ChevronUpIcon className="size-icon-x-small rotate-90" />
+        </button>
+      </div>
       <section
         aria-label={label}
         className="state-table-scroller"
@@ -340,11 +440,11 @@ export function StateTable({
         {...scrollerProps}
       >
         <table>
-          <thead>
+          <thead className="sr-only">
             <tr>
               <td />
               {states.map((state) => (
-                <th className={titleStyle} key={state} scope="col">
+                <th key={state} scope="col">
                   {state}
                 </th>
               ))}
@@ -378,18 +478,6 @@ export function StateTable({
           </tbody>
         </table>
       </section>
-      {/* A hint more than a button, so no tip, and hidden from the keyboard
-          and screen readers: arrow keys move the table, and every state is
-          read out. Tapping it still helps anyone who can't swipe. */}
-      <button
-        aria-hidden="true"
-        className="state-table-hint text-muted-foreground"
-        onClick={next}
-        tabIndex={-1}
-        type="button"
-      >
-        <ChevronUpIcon className="size-icon-x-small rotate-90" />
-      </button>
       <div aria-hidden="true" className="state-table-track">
         <span ref={seen} />
       </div>
