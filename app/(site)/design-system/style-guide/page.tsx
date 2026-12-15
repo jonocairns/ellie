@@ -3,7 +3,9 @@ import { LayoutGridDemo } from "@/components/design-system/layout-grid-demo";
 import { ModePair, modes } from "@/components/design-system/mode-pair";
 import { MotionDemo } from "@/components/design-system/motion-demo";
 import { Section, SubSection } from "@/components/design-system/section";
+import { TipDemo } from "@/components/design-system/tip-demo";
 import { Eyebrow } from "@/components/eyebrow/eyebrow";
+import { getContactDetails } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
 import {
@@ -65,7 +67,8 @@ function BreakpointList() {
   );
 }
 
-export default function StyleGuidePage() {
+export default async function StyleGuidePage() {
+  const contact = await getContactDetails();
   const { patterns } = motion;
   const flip = springCurve(patterns["flip-up"].spring);
 
@@ -344,6 +347,20 @@ export default function StyleGuidePage() {
           </dd>
         </dl>
         <MotionDemo />
+      </Section>
+
+      <Section
+        id="behaviour"
+        intro="Rules for how things respond, so the same kind of thing always behaves the same way."
+        title="Behaviour"
+      >
+        <SubSection
+          id="tips"
+          intro="Every button whose look doesn't say what it does gets a tip that does. Rest on one, hold it, or Tab to it; then click or tap the tip, or the button."
+          title="Tips"
+        >
+          <TipDemo email={contact.email} />
+        </SubSection>
       </Section>
     </div>
   );

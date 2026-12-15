@@ -15,6 +15,7 @@ import { Button } from "@/components/button/button";
 import { NavTab } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
 import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
+import { HoldTip } from "@/components/tip/hold-tip";
 import { isCurrentPage, isGroup, isInSection, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -93,22 +94,24 @@ export function MobileMenu({
 
   return (
     <div className="desktop:hidden" ref={container}>
-      <Button
-        aria-controls={panelId}
-        aria-expanded={open}
-        aria-label="Menu"
-        className={open ? "text-accent" : "text-foreground"}
-        size="large"
-        variant="quiet"
-        onClick={() => setOpen((value) => !value)}
-        ref={trigger}
-      >
-        {open ? (
-          <X aria-hidden="true" className="size-icon-medium" />
-        ) : (
-          <Menu aria-hidden="true" className="size-icon-medium" />
-        )}
-      </Button>
+      <HoldTip align="start" label={open ? "Close menu" : "Open menu"}>
+        <Button
+          aria-controls={panelId}
+          aria-expanded={open}
+          aria-label="Menu"
+          className={open ? "text-accent" : "text-foreground"}
+          size="large"
+          variant="quiet"
+          onClick={() => setOpen((value) => !value)}
+          ref={trigger}
+        >
+          {open ? (
+            <X aria-hidden="true" className="size-icon-medium" />
+          ) : (
+            <Menu aria-hidden="true" className="size-icon-medium" />
+          )}
+        </Button>
+      </HoldTip>
 
       {/* Under the bar, down to the bottom of the screen; clips the top
           edge so the phone drawer slides out from behind the bar. */}

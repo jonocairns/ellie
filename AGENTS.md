@@ -11,10 +11,10 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (15 Dec 2026): M2 done; M3 parts 1 to 6 merged
-(part 6, testimonial, copy tip and form dropdown, is pull request #14).
-Now on `rebuild/m3-tidy-labels`: review tidy-ups. Still to come in M3:
-case study section, image group, video.**
+**Current status (15 Dec 2026): M2 done; M3 parts 1 to 7 merged
+(part 7, review tidy-ups, is pull request #15). Now on
+`rebuild/m3-hold-tips`: the tip rule. Still to come in M3: case study
+section, image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
@@ -75,6 +75,13 @@ build process than she does. So:
   restate the obvious. This rule is for the site's designs only: in
   conversation, it's fine (and helpful) to repeat things or explain them
   more than one way.
+- **The tip rule (Ellie, 15 Dec 2026).** Every control whose look
+  doesn't say what it does (icon-only buttons, the logo) gets a tip that
+  does, e.g. "Open menu": wrap it in `HoldTip` (`components/tip/`).
+  Hover, finger hold or Tab shows it; clicking the tip does the same as
+  the control. Buttons with words, and menus that open on hover, don't
+  get one. Shown in the style guide under Behaviour, not in each
+  component's states.
 - **Always paste the pull request link.** Whenever there's a pull request
   for Ellie to review, put its link directly in your message, every time,
   even if you pasted the same link earlier in the conversation.

@@ -76,6 +76,7 @@ export const aboutSiteNavigation: AboutSitePage[] = [
       { label: "Space and layout", id: "space" },
       { label: "Corners and shadows", id: "shape" },
       { label: "Motion", id: "motion" },
+      { label: "Behaviour", id: "behaviour" },
     ],
   },
   {

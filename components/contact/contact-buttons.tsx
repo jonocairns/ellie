@@ -7,7 +7,7 @@ import { Button, type ButtonProps } from "@/components/button/button";
 import { EmailIcon } from "@/components/icons/email-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PhoneIcon } from "@/components/icons/phone-icon";
-import { useHoldTip } from "@/components/tip/use-hold-tip";
+import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
 
 export type ContactDetails = {
   email: string;
@@ -16,12 +16,8 @@ export type ContactDetails = {
   linkedIn: { url: string; handle: string };
 };
 
-/** A button's look, frozen for /design-system. "tip-hover" shows the
- *  tip with the mouse on it; "copied" the message after a copy. */
-export type ContactDemoState =
-  | NonNullable<ButtonProps["demo"]>
-  | "tip-hover"
-  | "copied";
+/** A button's look, frozen for /design-system. */
+export type ContactDemoState = NonNullable<ButtonProps["demo"]>;
 
 /** Copies text, with the older copy command for browsers without the
  *  clipboard API (or pages not served over https). */
@@ -44,19 +40,21 @@ async function copyText(text: string) {
 }
 
 /**
- * The copy tip (Ellie, 15 Dec 2026): a hold tip (`useHoldTip`) with the
- * detail and a copy icon. Clicking or tapping it copies, and it then
- * says "Copied to clipboard" for the linger time. Keyboard: Tab to the
- * button shows the tip, Tab again reaches it, Enter copies.
+ * One contact button with its copy tip (the tip rule, `HoldTip`): the
+ * button follows its link; its tip shows the detail with a copy icon,
+ * and clicking or tapping the tip copies it ("Copied to clipboard" for
+ * the linger time). Keyboard: Tab to the button shows the tip, Tab again
+ * reaches it, Enter copies.
  */
-function ContactButton({
+export function ContactButton({
   href,
   label,
   detail,
   copyValue = detail,
   icon,
   demo,
-  demoTip = true,
+  tipDemo,
+  tipVia,
   external,
 }: {
   href: string;
@@ -65,73 +63,48 @@ function ContactButton({
   /** What the tip copies, if not the detail (LinkedIn copies its address). */
   copyValue?: string;
   icon: ReactNode;
+  /** Freezes the button's look; no tip (the tip rule has its own demo). */
   demo?: ContactDemoState;
-  /** In a frozen demo, whether this button's tip shows. */
-  demoTip?: boolean;
+  /** Freezes the tip open, for the tip rule's demo in the style guide. */
+  tipDemo?: HoldTipDemo;
+  tipVia?: "mouse" | "touch";
   external?: boolean;
 }) {
-  const tip = useHoldTip();
-  const open = demo ? demo !== "pressed" && demoTip : tip.open;
-  const copied = demo ? demo === "copied" : tip.done;
-  // Solid and bold: the mouse is on it (frozen demo) or it just copied.
-  const active = demo ? demo === "tip-hover" || demo === "copied" : tip.done;
-  const copy = async () => {
-    if (await copyText(copyValue)) tip.finish(true);
-  };
-
   return (
-    <div className="hold-tip-area relative" {...(demo ? {} : tip.area)}>
+    <HoldTip
+      activateLabel={`Copy ${label.toLowerCase()}: ${detail}`}
+      demo={tipDemo}
+      disabled={demo !== undefined}
+      doneLabel="Copied to clipboard"
+      icon={<Copy aria-hidden="true" />}
+      label={detail}
+      onActivate={() => copyText(copyValue)}
+      via={tipVia}
+    >
       <Button
         asChild
-        className="hold-for-tip"
-        demo={demo === "copied" || demo === "tip-hover" ? "hover" : demo}
+        demo={demo ?? (tipDemo ? "hover" : undefined)}
         size="large"
         variant="outline"
       >
         <a
           aria-label={`${label}: ${detail}`}
           href={href}
-          tabIndex={demo ? -1 : undefined}
+          tabIndex={demo || tipDemo ? -1 : undefined}
           {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
-          {...(demo ? {} : tip.control)}
         >
           {icon}
         </a>
       </Button>
-      <button
-        aria-label={
-          copied ? "Copied to clipboard" : `Copy ${label.toLowerCase()}: ${detail}`
-        }
-        className="tooltip hold-tip type-x-small flex items-center gap-2"
-        data-active={active || undefined}
-        {...tip.tipProps}
-        data-open={open || undefined}
-        onClick={() => void copy()}
-        tabIndex={demo ? -1 : undefined}
-        type="button"
-      >
-        {copied ? (
-          "Copied to clipboard"
-        ) : (
-          <>
-            {detail}
-            <Copy aria-hidden="true" />
-          </>
-        )}
-      </button>
-      {/* Screen readers hear the copy too. */}
-      <span className="sr-only" role="status">
-        {!demo && tip.done && tip.open ? "Copied to clipboard" : ""}
-      </span>
-    </div>
+    </HoldTip>
   );
 }
 
 /**
  * LinkedIn, phone and email as outlined buttons, for the contact band
  * (`bg-contact-band`; Ellie, 14 Dec 2026). A click or tap follows the
- * link; resting on one (mouse) or holding it (finger) opens a copy tip
- * underneath, which copies the detail when clicked.
+ * link; resting on one (mouse) or holding it (finger) opens its copy
+ * tip, which copies the detail when clicked.
  */
 export function ContactButtons({
   details,
@@ -143,11 +116,9 @@ export function ContactButtons({
 }) {
   return (
     <div className="flex gap-6">
-      {/* Frozen demos show one tip (the email's), so they don't overlap. */}
       <ContactButton
         copyValue={details.linkedIn.url}
         demo={demo}
-        demoTip={false}
         detail={details.linkedIn.handle}
         external
         href={details.linkedIn.url}
@@ -156,7 +127,6 @@ export function ContactButtons({
       />
       <ContactButton
         demo={demo}
-        demoTip={false}
         detail={details.phone}
         href={`tel:${details.phone.replace(/\s/g, "")}`}
         icon={<PhoneIcon />}

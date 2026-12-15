@@ -49,7 +49,7 @@ export default async function ComponentLibraryPage() {
         </SubSection>
         <SubSection
           id="mode-switch"
-          intro="Switches between light and dark mode, at the top right of every page. The knob shows the mode you're in; hovering or tabbing to it shows what a click will do. On a touch screen, hold it, let go, then tap the tip to switch."
+          intro="Switches between light and dark mode, at the top right of every page. The knob shows the mode you're in; its tip says what a click will do (see the tip rule in the style guide)."
           title="Light/dark switch"
         >
           <ModeSwitchDemo />
@@ -70,7 +70,7 @@ export default async function ComponentLibraryPage() {
       >
         <SubSection
           id="contact-buttons"
-          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. A click or tap opens the link. Rest on one (or hold it on a phone) and a tip with the detail appears underneath; it stays a few seconds, and clicking it copies the detail."
+          intro="LinkedIn, phone and email on the contact band. Outlined at rest, they fill on hover, lift, and shrink a little when pressed. A click or tap opens the link; each one's tip shows the detail, and clicking the tip copies it (see the tip rule in the style guide)."
           title="Contact buttons"
         >
           <ContactDemo details={contactDetails} />

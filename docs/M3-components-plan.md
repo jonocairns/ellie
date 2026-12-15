@@ -29,9 +29,11 @@ review notes), before building anything.*
 - **M3 part 6 is done and merged** (pull request #14, 15 Dec 2026):
   testimonial, copy tip on the contact buttons, form dropdown,
   light/dark captions, highlighted eyebrow. See the 15 Dec log.
-- **M3 part 7, in progress** (branch `rebuild/m3-tidy-labels`,
-  15 Dec 2026): review tidy-ups (see the log). Still to come after it:
-  case study section, image group, video.
+- **M3 part 7 is done and merged** (pull request #15, 15 Dec 2026):
+  review tidy-ups. See the 15 Dec log.
+- **M3 part 8, in progress** (branch `rebuild/m3-hold-tips`, 15 Dec
+  2026): the tip rule. Still to come after it: case study section,
+  image group, video.
 
 ## What M3 delivers (PRD section 9)
 
@@ -739,6 +741,28 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   - *Fixed a regression from part 6:* the switch's label hadn't been
     showing on keyboard focus or in its frozen demo states (a CSS rule
     went missing in the copy tip rewrite). Restored.
+
+### 15 Dec 2026: M3 part 8, the tip rule
+
+- **Rule:** controls whose look doesn't say what they do (icons, the
+  logo) get a tip; buttons with words, and menus that open on hover,
+  don't. Ellie agreed the limit.
+- **`HoldTip`** (`components/tip/hold-tip.tsx`, timing in
+  `use-hold-tip.ts`) wraps one control. Clicking the tip clicks the
+  control, unless it has its own job (`onActivate`, the contact buttons'
+  copy). `side="top"` near the bottom of the screen; `align="start"` on
+  the left. Same-job tips are skipped by Tab and hidden from screen
+  readers (the control's aria-label says it already).
+- **Applied to:** logo ("Return to home"), both menu buttons ("Open
+  menu" / "Close menu"), back to top ("Jump to top"), light/dark switch
+  ("Switch to dark mode" + icon), contact buttons, motion replay
+  buttons ("Replay").
+- **Fixes the switch:** its desktop label was a plain hover label that
+  vanished when the mouse moved onto it; it's now a normal tip.
+- **Design system:** frozen component demos no longer show tips; the
+  style guide has a new Behaviour section, "Tips": the rule, examples
+  in light and dark, and phone and tablet previews
+  (`/design-system/frames/tips`).
 
 ## Content reminders (for the content pass, M5)
 

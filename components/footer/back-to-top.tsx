@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/button/button";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
+import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
 
 /** Look-only states frozen for /design-system (`data-demo`). */
 type DemoState = "hover" | "focus" | "pressed";
@@ -14,21 +15,39 @@ type DemoState = "hover" | "focus" | "pressed";
  * visitor has asked for less motion) and keyboard focus moves back to the
  * top too.
  */
-export function BackToTopButton({ demo }: { demo?: DemoState }) {
+export function BackToTopButton({
+  demo,
+  tipDemo,
+  tipVia,
+}: {
+  demo?: DemoState;
+  /** Freezes the tip open, for the tip rule's demo in the style guide. */
+  tipDemo?: HoldTipDemo;
+  tipVia?: "mouse" | "touch";
+}) {
   return (
-    <Button
-      asChild
-      // Bigger on phones (Ellie, 15 Dec 2026), same arrow-to-button ratio.
-      className="size-action-xlarge [&_svg]:size-icon-large tablet:size-action-large tablet:[&_svg]:size-icon-medium"
-      demo={demo}
-      floating
-      size="large"
-      variant="action"
+    // Its tip opens above: it sits at the bottom of the screen.
+    <HoldTip
+      demo={tipDemo}
+      disabled={demo !== undefined}
+      label="Jump to top"
+      side="top"
+      via={tipVia}
     >
-      <a aria-label="Back to top" href="#top">
-        <ChevronUpIcon />
-      </a>
-    </Button>
+      <Button
+        asChild
+        // Bigger on phones (Ellie, 15 Dec 2026), same arrow-to-button ratio.
+        className="size-action-xlarge [&_svg]:size-icon-large tablet:size-action-large tablet:[&_svg]:size-icon-medium"
+        demo={demo}
+        floating
+        size="large"
+        variant="action"
+      >
+        <a aria-label="Jump to top" href="#top" tabIndex={tipDemo ? -1 : undefined}>
+          <ChevronUpIcon />
+        </a>
+      </Button>
+    </HoldTip>
   );
 }
 

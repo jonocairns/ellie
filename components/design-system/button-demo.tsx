@@ -37,7 +37,7 @@ const examples: {
       variant: "action",
       size: "large",
       floating: true,
-      "aria-label": "Back to top",
+      "aria-label": "Jump to top",
     },
     children: <ChevronUpIcon />,
   },

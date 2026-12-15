@@ -441,32 +441,8 @@
    * (not on touch screens, where hover doesn't exist). Right-aligned so
    * it never runs off the right edge of the screen.
    */
-  .tooltip {
-    position: absolute;
-    top: calc(100% + var(--space-1));
-    right: 0;
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius-small);
-    background-color: var(--color-tooltip);
-    color: var(--color-tooltip-foreground);
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--motion-duration-fast) var(--motion-easing-in-out);
-  }
-
-  /* Hover labels: any screen with a mouse or trackpad, at any window
-     size, after a short wait (Ellie, 14 Dec 2026). any-hover, not hover:
-     touchscreen laptops report touch as their main pointer. */
-  @media (any-hover: hover) {
-    .group:hover .tooltip {
-      opacity: 1;
-      transition-delay: var(--motion-duration-base);
-    }
-  }
-
   /* No link preview menu or text selection on a long press (they would
-     cover the copy tip). */
+     cover the tip). */
   .hold-for-tip {
     -webkit-touch-callout: none;
     user-select: none;
@@ -477,30 +453,53 @@
     min-width: var(--radix-select-trigger-width);
   }
 
-  /* Labels that show on keyboard focus too, or in a frozen demo (the
-     light/dark switch). */
-  .group:focus-visible .tooltip,
-  .group[data-demo] .tooltip {
-    opacity: 1;
-  }
-
-  /* Hold tips (contact buttons, light/dark switch; Ellie 15 Dec 2026):
-     a clickable label under the control (use-hold-tip.ts). Open when
-     its code says so (`data-open`, after a hover or hold, or in a
-     frozen demo), or while the keyboard is on the control or the tip.
-     Just below after a mouse hover, like a plain label, and a little
-     further after a hold, clear of the finger. Open, it's slightly
-     see-through; with the mouse or keyboard on it (or after its action)
-     it goes solid, its text goes semibold and its icon grows a size, to
-     show a click will do something. */
+  /*
+   * Tips (the tip rule, Ellie 15 Dec 2026; hold-tip.tsx): a small
+   * clickable label that says what an icon-only control does. Open when
+   * its code says so (`data-open`: after a hover or hold, or frozen in a
+   * demo), or while the keyboard is on the control or the tip.
+   * - Just below the control after a mouse hover, a little further after
+   *   a finger hold (clear of the finger). `data-side="top"` puts it
+   *   above instead, for controls near the bottom of the screen.
+   * - Lined up with the control's right edge, or its left
+   *   (`data-align="start"`); the code slides it to stay on screen.
+   * - Open, it's slightly see-through; with the mouse or keyboard on it
+   *   (or after its action) it goes solid, its text goes semibold and
+   *   its icon grows a size, to show a click will do something.
+   */
   .hold-tip {
+    position: absolute;
     top: calc(100% + var(--space-1));
+    right: 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-small);
+    background-color: var(--color-tooltip);
+    color: var(--color-tooltip-foreground);
+    white-space: nowrap;
     cursor: pointer;
+    pointer-events: none;
+    opacity: 0;
     transition-property: opacity, font-weight;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-in-out);
   }
 
   .hold-tip[data-via="touch"] {
     top: calc(100% + var(--space-4));
+  }
+
+  .hold-tip[data-side="top"] {
+    top: auto;
+    bottom: calc(100% + var(--space-1));
+  }
+
+  .hold-tip[data-side="top"][data-via="touch"] {
+    bottom: calc(100% + var(--space-4));
+  }
+
+  .hold-tip[data-align="start"] {
+    right: auto;
+    left: 0;
   }
 
   .hold-tip svg {
@@ -529,14 +528,6 @@
   .hold-tip[data-open][data-active] svg {
     width: var(--icon-size-small);
     height: var(--icon-size-small);
-  }
-
-  /* Hidden again straight after a click, until the pointer leaves. */
-  /* (:hover so it outranks the hover rule, wherever the build puts it.) */
-  .group[data-quiet] .tooltip,
-  .group[data-quiet]:hover .tooltip {
-    opacity: 0;
-    transition: none;
   }
 
   /* The page cross-fade when the switch is flipped. */
