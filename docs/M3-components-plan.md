@@ -727,12 +727,14 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
     (no fine outline). With a mouse it opens on hover after the nav's
     `hoverDelay` and closes when the mouse is off the box and list.
   - *Device previews* are never wider than their device (plus border).
-  - *Light/dark switch tiles* are left-aligned.
+  - *Light/dark switch tiles:* the four states in a centred 2 × 2 grid,
+    so each label has room on its left. Dropdown value text left-aligned
+    with the options (buttons centre text by default).
   - *Hold tips* (`components/tip/use-hold-tip.ts`) shared by the contact
     buttons and the light/dark switch: one open at a time, slid sideways
-    to stay 16px (spacing 4) inside the screen, spacing 2 below the
-    control after a hover and spacing 8 after a hold (clear of the
-    finger). The switch on touch: hold, let go, tap "Switch to dark
+    to stay 16px (spacing 4) inside the screen, spacing 1 below the
+    control after a hover and spacing 4 after a hold (clear of the
+    finger; Ellie found spacing 8 too far). The switch on touch: hold, let go, tap "Switch to dark
     mode" (with the moon) to switch; a plain tap still switches.
   - *Fixed a regression from part 6:* the switch's label hadn't been
     showing on keyboard focus or in its frozen demo states (a CSS rule

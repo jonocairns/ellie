@@ -488,19 +488,19 @@
      a clickable label under the control (use-hold-tip.ts). Open when
      its code says so (`data-open`, after a hover or hold, or in a
      frozen demo), or while the keyboard is on the control or the tip.
-     A little further below after a mouse hover than a plain label, and
-     well below after a hold, clear of the finger. Open, it's slightly
+     Just below after a mouse hover, like a plain label, and a little
+     further after a hold, clear of the finger. Open, it's slightly
      see-through; with the mouse or keyboard on it (or after its action)
      it goes solid, its text goes semibold and its icon grows a size, to
      show a click will do something. */
   .hold-tip {
-    top: calc(100% + var(--space-2));
+    top: calc(100% + var(--space-1));
     cursor: pointer;
     transition-property: opacity, font-weight;
   }
 
   .hold-tip[data-via="touch"] {
-    top: calc(100% + var(--space-8));
+    top: calc(100% + var(--space-4));
   }
 
   .hold-tip svg {

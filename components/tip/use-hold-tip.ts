@@ -37,7 +37,7 @@ let closeOpenTip: (() => void) | undefined;
  *   `motion.tip.stay` to tap, and doesn't trigger the control.
  * - Only one tip is open at a time, across the page.
  * - The tip slides sideways if needed to stay fully on screen, and sits
- *   further below the control after a hold (`via` is "touch") so it
+ *   a little further below the control after a hold (`via` is "touch") so it
  *   shows clear of the finger.
  *
  * Touch events rather than pointer events for fingers: iPhones cancel a

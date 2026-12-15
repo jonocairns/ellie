@@ -19,7 +19,7 @@ export function ModeSwitchDemo() {
     <ModePair>
       {(mode) => (
         <ul
-          className={`${mode} flex flex-wrap items-start gap-x-24 gap-y-16 rounded-large border border-border bg-background px-8 pt-8 pb-16 text-foreground`}
+          className={`${mode} grid grid-cols-2 items-start justify-items-center gap-x-16 gap-y-12 rounded-large border border-border bg-background px-8 pt-8 pb-16 text-foreground`}
         >
           {states.map(({ name, demo }) => (
             <li className="grid justify-items-center gap-3" key={name}>

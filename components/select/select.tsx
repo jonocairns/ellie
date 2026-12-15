@@ -130,7 +130,7 @@ export function Select<Value extends string>({
         >
           {/* Every option stacked in one spot, only the chosen one
               visible, so the box is as wide as the longest. */}
-          <span className="grid">
+          <span className="grid text-left">
             <span className="col-start-1 row-start-1">
               <RadixSelect.Value />
             </span>
