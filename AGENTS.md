@@ -11,10 +11,10 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (15 Dec 2026): M2 done; M3 parts 1 to 7 merged
-(part 7, review tidy-ups, is pull request #15). Now on
-`rebuild/m3-hold-tips`: the tip rule. Still to come in M3: case study
-section, image group, video.**
+**Current status (16 Dec 2026): M2 done; M3 parts 1 to 8 merged
+(part 8, the tip rule and button states table, is pull request #16). Now
+on `rebuild/m3-case-study-section`: the case study section. Still to
+come in M3: image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 

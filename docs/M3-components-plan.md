@@ -31,9 +31,12 @@ review notes), before building anything.*
   light/dark captions, highlighted eyebrow. See the 15 Dec log.
 - **M3 part 7 is done and merged** (pull request #15, 15 Dec 2026):
   review tidy-ups. See the 15 Dec log.
-- **M3 part 8, in progress** (branch `rebuild/m3-hold-tips`, 15 Dec
-  2026): the tip rule. Still to come after it: case study section,
-  image group, video.
+- **M3 part 8 is done and merged** (pull request #16, 16 Dec 2026): the
+  tip rule, button states table, secondary button, library groups. See
+  the 15 Dec log.
+- **M3 part 9, in progress** (branch `rebuild/m3-case-study-section`,
+  16 Dec 2026): case study section. Still to come after it: image group,
+  video.
 
 ## What M3 delivers (PRD section 9)
 
@@ -813,6 +816,10 @@ several rounds, same pull request):** `components/design-system/state-table.tsx`
 
 ## Content reminders (for the content pass, M5)
 
+- **Case study wording differs by screen size on the live site** (found
+  16 Dec 2026): Southern Cross "Procedure Checker" and House of Travel
+  "Tripbuilder Checkout API" say different things on phones and desktop.
+  Ask Ellie which version is right.
 - **Testimonial wording:** one version used for now; remind Ellie to
   check them all in the content pass (15 Dec 2026).
 - **Testimonials:** the repo has 4 (Alex, Charlotte, Manish, Ning) in
