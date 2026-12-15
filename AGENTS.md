@@ -458,8 +458,6 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   default, so bugs like this only show with
   `ignoreDefaultArgs: ["--hide-scrollbars"]`.
 
-<!-- BEGIN:nextjs-agent-rules -->
-
 - (14 Dec 2026, M3) `cn()` (tailwind-merge) drops the earlier of two
   classes it thinks clash, and it doesn't know our token names: it read
   `border-strong` (a width) as a colour and silently dropped it beside
@@ -467,6 +465,8 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   it knows the opacities too since 16 Dec 2026;
   add any new token-named class group there if a class mysteriously
   vanishes.
+
+<!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 
