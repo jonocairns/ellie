@@ -25,9 +25,16 @@ export type ContactDetails = {
   linkedIn: { url: string; handle: string };
 };
 
-/** A button's look, frozen for /design-system. "copied" shows the
- *  message after a copy. */
-export type ContactDemoState = NonNullable<ButtonProps["demo"]> | "copied";
+/** A button's look, frozen for /design-system. "tip-hover" shows the
+ *  tip with the mouse on it; "copied" the message after a copy. */
+export type ContactDemoState =
+  | NonNullable<ButtonProps["demo"]>
+  | "tip-hover"
+  | "copied";
+
+/** Closes the tip that's open, if any: only one shows at a time, so
+ *  opening another fades this one out as the new one fades in. */
+let closeOpenTip: (() => void) | undefined;
 
 /** How far a finger can drift before a hold counts as a scroll, in px
  *  (a browser default). */
@@ -74,16 +81,29 @@ function useCopyTip(copyValue: string) {
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const start = useRef({ x: 0, y: 0 });
 
+  // The same function for the tip's whole life, so it can be compared.
+  const closeThis = useRef(() => {
+    clearTimeout(openTimer.current);
+    clearTimeout(closeTimer.current);
+    setOpen(false);
+  });
+  const claim = () => {
+    if (closeOpenTip && closeOpenTip !== closeThis.current) closeOpenTip();
+    closeOpenTip = closeThis.current;
+  };
+
   useEffect(
     () => () => {
       clearTimeout(openTimer.current);
       clearTimeout(closeTimer.current);
+      if (closeOpenTip === closeThis.current) closeOpenTip = undefined;
     },
     [],
   );
 
   const show = () => {
     clearTimeout(closeTimer.current);
+    claim();
     setCopied(false);
     setOpen(true);
   };
@@ -96,14 +116,11 @@ function useCopyTip(copyValue: string) {
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpen(false), delay);
   };
-  const close = () => {
-    clearTimeout(openTimer.current);
-    clearTimeout(closeTimer.current);
-    setOpen(false);
-  };
+  const close = closeThis.current;
 
   const copy = async () => {
     if (!(await copyText(copyValue))) return;
+    claim();
     setCopied(true);
     setOpen(true);
     closeAfter(motion.linger);
@@ -193,13 +210,15 @@ function ContactButton({
   const tip = useCopyTip(copyValue);
   const open = demo ? demo !== "pressed" && demoTip : tip.open;
   const copied = demo ? demo === "copied" : tip.copied;
+  // Solid and bold: the mouse is on it (frozen demo) or it just copied.
+  const active = demo ? demo === "tip-hover" || demo === "copied" : tip.copied;
 
   return (
     <div className="copy-tip-area relative" {...(demo ? {} : tip.area)}>
       <Button
         asChild
         className="hold-for-tip"
-        demo={demo === "copied" ? "hover" : demo}
+        demo={demo === "copied" || demo === "tip-hover" ? "hover" : demo}
         size="large"
         variant="outline"
       >
@@ -218,6 +237,7 @@ function ContactButton({
           copied ? "Copied to clipboard" : `Copy ${label.toLowerCase()}: ${detail}`
         }
         className="tooltip copy-tip type-x-small flex items-center gap-2"
+        data-active={active || undefined}
         data-open={open || undefined}
         onClick={() => void tip.copy()}
         tabIndex={demo ? -1 : undefined}
@@ -228,7 +248,7 @@ function ContactButton({
         ) : (
           <>
             {detail}
-            <Copy aria-hidden="true" className="size-icon-x-small" />
+            <Copy aria-hidden="true" />
           </>
         )}
       </button>

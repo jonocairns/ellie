@@ -480,15 +480,41 @@
   /* Copy tips (the contact buttons, Ellie 15 Dec 2026): a clickable
      label under the button. Open when its code says so (`data-open`,
      after a hover or hold, or in a frozen demo), or while the keyboard
-     is on the button or the tip. */
+     is on the button or the tip. Open, it's slightly see-through; with
+     the mouse or keyboard on it (or after copying) it goes solid, its
+     text goes semibold and the copy icon grows a size, to show a click
+     will copy (Ellie, 15 Dec 2026). */
   .copy-tip {
     cursor: pointer;
+    transition-property: opacity, font-weight;
+  }
+
+  .copy-tip svg {
+    width: var(--icon-size-x-small);
+    height: var(--icon-size-x-small);
+    transition-property: width, height;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-in-out);
   }
 
   .copy-tip[data-open],
   .copy-tip-area:has(:focus-visible) .copy-tip {
-    opacity: 1;
+    opacity: var(--opacity-tip-rest);
     pointer-events: auto;
+  }
+
+  .copy-tip[data-open]:hover,
+  .copy-tip:focus-visible,
+  .copy-tip[data-open][data-active] {
+    opacity: 1;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .copy-tip[data-open]:hover svg,
+  .copy-tip:focus-visible svg,
+  .copy-tip[data-open][data-active] svg {
+    width: var(--icon-size-small);
+    height: var(--icon-size-small);
   }
 
   /* Hidden again straight after a click, until the pointer leaves. */

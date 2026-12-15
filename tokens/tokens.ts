@@ -503,6 +503,11 @@ export const opacity = {
   "indicator-hover": 0.5,
   /** The light/dark switch's track (Ellie's design, 11 Dec 2026). */
   track: 0.16,
+  /**
+   * A copy tip waiting to be clicked; full strength while the mouse is
+   * on it, so it shows a click will do something (Ellie, 15 Dec 2026).
+   */
+  "tip-rest": 0.8,
 } as const;
 
 /**

@@ -18,6 +18,7 @@ const states = [
   { name: "Hover", demo: "hover" },
   { name: "Pressed", demo: "pressed" },
   { name: "Focus", demo: "focus" },
+  { name: "Tip hover", demo: "tip-hover" },
   { name: "Copied", demo: "copied" },
 ] as const satisfies { name: string; demo: ContactDemoState | undefined }[];
 

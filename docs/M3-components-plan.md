@@ -669,7 +669,11 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
     "Copied to clipboard" for `motion.linger`. After the mouse or finger
     leaves, it stays `motion.tip.stay` (3000ms) to be clicked. Keyboard:
     Tab to the button shows it, Tab again reaches it, Enter copies,
-    Escape closes. Ellie may make this a pattern for other buttons;
+    Escape closes. Open, the tip is 80% solid (`opacity.tip-rest`); with
+    the mouse or keyboard on it, it goes solid, semibold, and the copy
+    icon grows from x-small to small. Only one tip is open at a time
+    (opening one fades out the other), with mouse or touch. Contact demo
+    has a "Tip hover" state. Ellie may make this a pattern for other buttons;
     tokens to revisit with her once she's tried it.
   - *Form dropdown* (`components/select/select.tsx`, Radix Select) from
     her Figma: visible label, small outlined box, choice in orange. In

@@ -203,6 +203,7 @@
   --opacity-disabled: 0.16;
   --opacity-indicator-hover: 0.5;
   --opacity-track: 0.16;
+  --opacity-tip-rest: 0.8;
   --state-layer-hover: rgb(0 0 0 / 0.06);
   --glass-mix: 80%;
   --glass-mix-dense: 94%;
