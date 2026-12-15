@@ -631,12 +631,12 @@
     background-color: var(--color-background);
   }
 
-  .state-table-heads > div {
+  .state-table-heads > div[aria-hidden] {
     grid-column: 2;
     overflow: hidden;
   }
 
-  .state-table-heads > div > div {
+  .state-table-heads > div[aria-hidden] > div {
     display: grid;
     grid-template-columns: repeat(var(--count), var(--column));
     place-items: center;
@@ -705,26 +705,32 @@
     flex-shrink: 0;
   }
 
-  /* A hint that there's more, in line with the state names. */
-  .state-table-hint {
+  /* The chevrons, in line with the state names: next at the right edge,
+     back over the line beside the type column, and back to start (only
+     at the far end) lined up with the type names. */
+  .state-table-step {
     position: absolute;
     top: 0;
-    right: 0;
-    z-index: 2;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    width: var(--space-10);
     height: var(--space-12);
-    padding-right: var(--space-2);
-    background: linear-gradient(to right, transparent, var(--color-background) 50%);
-    transition-property: opacity, visibility;
-    transition-duration: var(--motion-duration-base);
   }
 
-  .state-table[data-end] .state-table-hint {
-    opacity: 0;
-    visibility: hidden;
+  .state-table-step[data-to="next"] {
+    right: var(--space-1);
+  }
+
+  .state-table-step[data-to="back"] {
+    left: calc(var(--names) - var(--space-4));
+  }
+
+  .state-table-step[data-to="start"] {
+    left: var(--space-2);
+  }
+
+  /* State names slide behind the chevrons. */
+  .state-table-step .hold-for-tip {
+    background-color: var(--color-background);
   }
 
   /* How far along: a bar along the bottom of the screen while the table
@@ -746,8 +752,8 @@
     background-color: var(--color-muted-foreground);
   }
 
-  /* Every state is in view already: nothing to hint at. */
-  .state-table[data-all] .state-table-hint,
+  /* Every state is in view already: nowhere to go. */
+  .state-table[data-all] .state-table-step,
   .state-table[data-all] .state-table-track,
   .state-table[data-all] tr::after {
     display: none;
@@ -787,7 +793,7 @@
       display: block;
     }
 
-    .state-table:not([data-compact]) .state-table-hint,
+    .state-table:not([data-compact]) .state-table-step,
     .state-table:not([data-compact]) .state-table-track,
     .state-table:not([data-compact]) tr::after {
       display: none;

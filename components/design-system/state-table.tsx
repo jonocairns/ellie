@@ -11,7 +11,9 @@ import {
   useState,
 } from "react";
 
+import { Button } from "@/components/button/button";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
+import { HoldTip } from "@/components/tip/hold-tip";
 import { motion, spacing } from "@/tokens/tokens";
 
 export type StateTableRow = {
@@ -105,6 +107,7 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
   const scroller = useRef<HTMLElement>(null);
   const heads = useRef<HTMLDivElement>(null);
   const seen = useRef<HTMLSpanElement>(null);
+  const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
   /** Where a move in progress is heading, so quick swipes add up. */
   const goal = useRef<number | null>(null);
@@ -133,6 +136,7 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
     const el = scroller.current;
     if (!el) return;
     // A little slack: widths are rarely whole pixels.
+    setAtStart(el.scrollLeft < 0.1 * column());
     setAtEnd(el.scrollLeft > (last() - 0.1) * column());
     if (heads.current)
       heads.current.style.transform = `translateX(${nudge.current - el.scrollLeft}px)`;
@@ -322,10 +326,17 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
   }, [column, current, go, last, place, stop, table]);
 
   return {
+    atStart,
     atEnd,
     heads,
     seen,
     next: () => go(current() + 1),
+    back: () => go(current() - 1),
+    toStart: () => {
+      go(0);
+      // Its button is about to go: keep the keyboard's place in the table.
+      scroller.current?.focus({ preventScroll: true });
+    },
     scrollerProps: {
       ref: scroller,
       onScroll: update,
@@ -366,6 +377,46 @@ function RealHeight() {
   );
 }
 
+/**
+ * A chevron in the row of state names (Ellie, 16 Dec 2026). With nowhere
+ * to go it greys out but stays, so there's always a visible way along.
+ */
+function Step({
+  to,
+  label,
+  disabled = false,
+  onClick,
+  children,
+}: {
+  to: "next" | "back" | "start";
+  label: string;
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="state-table-step" data-to={to}>
+      <HoldTip
+        align={to === "next" ? "end" : "start"}
+        disabled={disabled}
+        label={label}
+      >
+        <Button
+          aria-disabled={disabled || undefined}
+          aria-label={label}
+          // Grey rather than the usual 16%: this thin, that would vanish.
+          className="size-8 gap-0 text-muted-foreground aria-disabled:text-border aria-disabled:opacity-100 [&_svg]:size-icon-small"
+          onClick={onClick}
+          size="large"
+          variant="quiet"
+        >
+          {children}
+        </Button>
+      </HoldTip>
+    </div>
+  );
+}
+
 const titleStyle = "type-x-small font-semibold uppercase text-muted-foreground";
 
 /**
@@ -375,8 +426,9 @@ const titleStyle = "type-x-small font-semibold uppercase text-muted-foreground";
  *
  * The types sit in a tinted column that stays at the left. With room for
  * every state it's an ordinary table. With less, as many states show as
- * fit, never fewer than two: the right edge fades, a chevron hints at
- * more, and a bar along the bottom shows how far along you are. Type
+ * fit, never fewer than two: the right edge fades and a bar along the
+ * bottom shows how far along you are. Chevrons beside the state names
+ * step along and back; at the far end a double one goes back to the start. Type
  * names wrap before the states get squeezed. The state names stay at the
  * top of the screen until the whole table has gone by.
  */
@@ -397,7 +449,8 @@ export function StateTable({
   heights?: boolean;
 }) {
   const { table, fit } = useFit(states.length, scale);
-  const { atEnd, heads, next, scrollerProps, seen } = useSteps(table);
+  const { atStart, atEnd, heads, next, back, toStart, scrollerProps, seen } =
+    useSteps(table);
 
   return (
     <div className="state-table-clip">
@@ -418,8 +471,8 @@ export function StateTable({
         {/* The state names you see stay at the top of the screen, so they sit
           outside the part that moves sideways. Screen readers use the
           table's own headings, below. */}
-        <div aria-hidden="true" className="state-table-heads">
-          <div>
+        <div className="state-table-heads">
+          <div aria-hidden="true">
             <div ref={heads}>
               {states.map((state) => (
                 <span className={titleStyle} key={state}>
@@ -428,17 +481,18 @@ export function StateTable({
               ))}
             </div>
           </div>
-          {/* A hint more than a button, so no tip, and hidden from the keyboard
-            and screen readers: arrow keys move the table, and every state is
-            read out. Tapping it still helps anyone who can't swipe. */}
-          <button
-            className="state-table-hint text-muted-foreground"
-            onClick={next}
-            tabIndex={-1}
-            type="button"
-          >
-            <ChevronUpIcon className="size-icon-x-small rotate-90" />
-          </button>
+          {atEnd && !atStart ? (
+            <Step label="Back to start" onClick={toStart} to="start">
+              <ChevronUpIcon className="-rotate-90" />
+              <ChevronUpIcon className="-ml-1 -rotate-90" />
+            </Step>
+          ) : null}
+          <Step disabled={atStart} label="Previous state" onClick={back} to="back">
+            <ChevronUpIcon className="-rotate-90" />
+          </Step>
+          <Step disabled={atEnd} label="Next state" onClick={next} to="next">
+            <ChevronUpIcon className="rotate-90" />
+          </Step>
         </div>
         <section
           aria-label={label}

@@ -76,7 +76,7 @@ export default async function StyleGuidePage() {
 
   return (
     <div className="container pb-12">
-      <PageTitle>Style Guide</PageTitle>
+      <PageTitle>Style guide</PageTitle>
 
       <Section id="colour" title="Colour and contrast">
         <SubSection

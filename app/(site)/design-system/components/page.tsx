@@ -26,13 +26,13 @@ export const metadata = pageMetadata({
 export default function ComponentLibraryPage() {
   return (
     <div className="container pb-12">
-      <PageTitle>Component Library</PageTitle>
+      <PageTitle>Component library</PageTitle>
 
       <Section id="buttons" title="Buttons">
         <SubSection
           id="button-types"
           section="Buttons"
-          intro="Primary and secondary have words; secondary is the quieter of a pair. Icon buttons say what they do in a tip. Quiet ones sit in a card or a bar. Every state below is a picture at three-quarter size; the buttons underneath are live and real size."
+          intro="Primary and secondary have words; secondary is the quieter of a pair. Icon buttons say what they do in a tip. Quiet ones sit in a card or a bar. The table shows every state; the buttons under it are live and real size."
           title="Types and states"
         >
           <ButtonDemo />
@@ -40,7 +40,7 @@ export default function ComponentLibraryPage() {
         <SubSection
           id="contact-buttons"
           section="Buttons"
-          intro="LinkedIn, phone and email on the contact band. A click or tap opens the link; each one's tip shows the detail, and clicking the tip copies it (see the tip rule in the style guide). Live: try them."
+          intro="LinkedIn, phone and email on the contact band. A click or tap opens the link; each one's tip shows the detail, and clicking the tip copies it (see the tip rule in the style guide)."
           title="Contact buttons"
         >
           <ContactDemo />
@@ -81,7 +81,7 @@ export default function ComponentLibraryPage() {
         <SubSection
           id="nav"
           section="Navigation"
-          intro="The bar at the top of every page. Every state, then the real nav, pretending you're on the Southern Cross case study."
+          intro="The bar at the top of every page. Every state, then the real nav, with a case study page open."
           title="Header"
         >
           <NavDemo />
@@ -89,7 +89,7 @@ export default function ComponentLibraryPage() {
         <SubSection
           id="footer"
           section="Navigation"
-          intro="The band at the bottom of every page, and the button that floats in the corner once you've scrolled a screen down. The button's states are in the buttons table, as Floating icon. The example opens at the bottom of a page: scroll up inside it to watch the button sink away, and click it to jump to the top."
+          intro="The band at the bottom of every page, and the button that floats in the corner once you've scrolled a screen down. The example opens at the bottom of a page: scroll up inside it to watch the button sink away, and click it to jump to the top."
           title="Footer and back to top"
         >
           <FooterDemo />

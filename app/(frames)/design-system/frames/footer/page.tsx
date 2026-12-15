@@ -22,28 +22,17 @@ export default function FooterFramePage() {
     <div className="flex min-h-screen flex-col" id="top">
       <ScrollToEnd />
       <main className="container grid max-w-content flex-1 content-start gap-4 py-12">
-        <h1 className="type-heading-1">Southern Cross Health Insurance</h1>
+        <h1 className="type-heading-1">Page heading</h1>
         <p className="type-body-large text-muted-foreground">
-          I worked across four teams in the customer enablement space, My Southern
-          Cross. Here I designed and maintained complex end-to-end user journeys which
-          allowed policyholders to easily view, understand and manage their cover and
-          claims.
+          Intro text: the top of the page, where the button takes you.
         </p>
         {/* Room to scroll, so the button has a reason to appear. */}
         <div className="h-screen" />
         <div className="h-screen" />
-        <h2 className="type-heading-2">What was achieved</h2>
-        <ul className="type-body grid list-disc gap-2 pl-6 text-muted-foreground">
-          <li>Improved speed-to-answer and call completion outcomes.</li>
-          <li>
-            Callback functionality connected through Addons and other internal systems
-            integrations.
-          </li>
-          <li>
-            Help choices were designed as part of the member journey, not as a detached
-            support page.
-          </li>
-        </ul>
+        <h2 className="type-heading-2">Section heading</h2>
+        <p className="type-body text-muted-foreground">
+          Body text: the last thing on the page before the footer.
+        </p>
       </main>
       <SiteFooter />
       <BackToTop />

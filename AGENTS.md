@@ -99,6 +99,15 @@ build process than she does. So:
   whose layout changes with the screen has one example, not three:
   `LayoutPreview` opens in the layout of the visitor's own screen, with a
   "Select layout width" dropdown for the others.
+- **Examples use descriptors, not real content (Ellie, 16 Dec 2026).**
+  Text in component library examples says what it is: "Button text",
+  "Label", "Option 1", "Company name", "Quote text". Shared stand-ins are
+  in `components/design-system/samples.ts`. Exception: things whose
+  content is the component (the site's own header, footer and contact
+  buttons, and tips).
+- **Never a dead end (Ellie, 16 Dec 2026).** Anything that moves sideways
+  has visible controls both ways; one with nowhere to go greys out but
+  stays.
 - **Design system headings (Ellie, 16 Dec 2026).** The page's name
   (`PageTitle`) lines up with "About this site"; every topic is headed
   "SECTION / TOPIC" (`SubSection`). On phones the bar under the header
@@ -448,6 +457,7 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   classes it thinks clash, and it doesn't know our token names: it read
   `border-strong` (a width) as a colour and silently dropped it beside
   `border-contact-button`. `lib/utils.ts` now tells it the border widths;
+  it knows the opacities too since 16 Dec 2026;
   add any new token-named class group there if a class mysteriously
   vanishes.
 

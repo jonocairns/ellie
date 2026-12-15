@@ -867,7 +867,7 @@ review.**
   every panel along. Device previews follow their own panel
   (`frame-mode.tsx`). Style guide too. The contrast table still shows both
   modes, because comparing them is its job.
-- **Page headings:** "Component Library" / "Style Guide" on the same line
+- **Page headings:** "Component library" / "Style guide" on the same line
   as "About this site"; each topic headed "BUTTONS / TYPES AND STATES"
   (green, then the orange block); the big section titles are gone. Green
   can't be read on the dark green page, so it's the logo's white in dark
@@ -878,13 +878,22 @@ review.**
   layout width" dropdown (device icon plus the breakpoint range) for the
   others (`layout-preview.tsx`). States still sit side by side, because
   comparing them is the point; layouts don't need comparing.
-- **New work card layout example**, with the three case studies from the
-  content files (sample pictures): two across on desktop, one below.
+- **New work card layout example**: two across on desktop, one below.
 - **Dropdown:** options can have icons. It no longer opens by itself when
   the page scrolls it under a still mouse.
 - The `watermark` opacity token is gone (nothing used it any more). The
   style guide's layout grid drawings still show all three sizes together:
   they explain the columns by comparing them.
+- **Descriptors instead of real content in the examples** (Ellie's third
+  round): "Button text", "Label" / "Option 1", "Company name", "Quote
+  text", a picture placeholder. `components/design-system/samples.ts`.
+- **States table controls:** the old chevron vanished at the far right,
+  leaving mouse users stuck. Now there's a chevron each way that greys out
+  instead of vanishing, and at the far end a double one, lined up with the
+  type names, that goes back to the start. Same on every screen size, with
+  tips, and reachable by keyboard.
+- Ellie OK'd: only the orange topic on phones, and white section names in
+  dark mode. Titles are in sentence case.
 - No new tokens. `brand` is now tested at the stricter contrast for text.
 
 ## Content reminders (for the content pass, M5)

@@ -23,7 +23,7 @@ const rows: StateTableRow[] = [
         href="/work"
         key={state.name}
       >
-        Work
+        Tab text
       </NavTab>
     )),
   },
@@ -34,7 +34,7 @@ const rows: StateTableRow[] = [
         demo={"demo" in state ? state.demo : undefined}
         href="/work/southern-cross"
         key={state.name}
-        label="Southern Cross"
+        label="Item text"
         page={"current" in state}
       />
     )),

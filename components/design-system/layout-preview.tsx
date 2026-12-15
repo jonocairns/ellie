@@ -9,8 +9,8 @@ import { Select } from "@/components/select/select";
 import { type Mode, useLocalMode } from "@/components/theme/local-mode";
 import { breakpoints } from "@/tokens/tokens";
 
-export const layouts = ["desktop", "tablet", "phone"] as const;
-export type Layout = (typeof layouts)[number];
+const layouts = ["desktop", "tablet", "phone"] as const;
+type Layout = (typeof layouts)[number];
 
 /** The screen width each layout is drawn at, in px: a typical device. */
 const drawnWidth: Record<Layout, number> = { desktop: 1440, tablet: 1000, phone: 390 };
@@ -24,7 +24,7 @@ const option = (icon: ReactNode, name: string, range: string) => (
 );
 
 /** Each layout's device icon and the screen widths it covers. */
-export const layoutOptions: Record<Layout, ReactNode> = {
+const layoutOptions: Record<Layout, ReactNode> = {
   desktop: option(
     <Monitor aria-hidden="true" />,
     "Desktop",

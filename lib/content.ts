@@ -85,15 +85,6 @@ export async function listCaseStudySlugs() {
   return reader.collections.caseStudies.list();
 }
 
-/** Every testimonial, in the order of their files. */
-export async function getTestimonials() {
-  const slugs = await reader.collections.testimonials.list();
-  const entries = await Promise.all(
-    slugs.map((slug) => reader.collections.testimonials.read(slug)),
-  );
-  return entries.filter(<T>(entry: T | null): entry is T => entry !== null);
-}
-
 export async function getFeaturedTestimonials() {
   const slugs = await reader.collections.testimonials.list();
   const entries = await Promise.all(

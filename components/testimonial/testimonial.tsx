@@ -41,7 +41,7 @@ export function TestimonialGrid({
   return (
     <ul className="columns-1 gap-x-6 tablet:columns-2 desktop:columns-3">
       {testimonials.map((testimonial) => (
-        <li className="mb-6 break-inside-avoid" key={testimonial.name}>
+        <li className="mb-6 break-inside-avoid" key={testimonial.quote}>
           <Testimonial {...testimonial} />
         </li>
       ))}

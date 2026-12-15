@@ -32,8 +32,8 @@ type Example = {
 
 /** One per button type, as used on the site. */
 const examples: Example[] = [
-  { name: "Primary", props: { variant: "primary" }, children: "View CV" },
-  { name: "Secondary", props: { variant: "secondary" }, children: "View CV" },
+  { name: "Primary", props: { variant: "primary" }, children: "Button text" },
+  { name: "Secondary", props: { variant: "secondary" }, children: "Button text" },
   {
     name: "Icon",
     props: { variant: "action", size: "small", "aria-label": "Play" },
@@ -62,7 +62,7 @@ const examples: Example[] = [
     props: { variant: "quiet", size: "small" },
     children: (
       <>
-        View case study
+        Button text
         <ChevronUpIcon className="rotate-90" />
       </>
     ),
@@ -73,7 +73,7 @@ const examples: Example[] = [
     children: (
       <>
         <ChevronUpIcon className="-rotate-90" />
-        Back to portfolio
+        Button text
       </>
     ),
   },
