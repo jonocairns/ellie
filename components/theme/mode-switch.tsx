@@ -5,12 +5,11 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { type Mode, useLocalMode } from "@/components/theme/local-mode";
 import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
 
 /** Look-only states frozen for /design-system (`data-demo`). */
 type DemoState = "hover" | "focus" | "pressed";
-
-type Mode = "light" | "dark";
 
 /** Waits for a motion token's duration (e.g. `mode-switch-duration`). */
 function waitFor(token: string) {
@@ -30,25 +29,29 @@ function waitFor(token: string) {
  * settles, the whole page, knob included, cross-fades to the other mode.
  * The knob shows the mode you're in; its tip (the tip rule, `HoldTip`)
  * says what a click will do, with the other mode's icon.
+ *
+ * Inside a part of the page with its own mode (`LocalModeContext`, the
+ * design system's example panels) it flips that part only.
  */
 export function ModeSwitch({
   className,
   demo,
-  demoTheme,
   frozen = false,
   tipDemo,
+  tipSide,
   tipVia,
 }: {
   className?: string;
   demo?: DemoState;
-  /** /design-system only: show this mode without changing the page. */
-  demoTheme?: Mode;
   /** /design-system only: a picture of the switch, without its tip. */
   frozen?: boolean;
   /** /design-system only: freeze the tip open (the tip rule's demo). */
   tipDemo?: HoldTipDemo;
+  /** Above, when the switch is near the bottom of something. */
+  tipSide?: "bottom" | "top";
   tipVia?: "mouse" | "touch";
 }) {
+  const local = useLocalMode();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   // While switching, the knob (and its icon) run ahead of the page's colours.
@@ -61,14 +64,14 @@ export function ModeSwitch({
   }, []);
 
   const mode: Mode =
-    demoTheme ?? (mounted && resolvedTheme === "dark" ? "dark" : "light");
+    local?.mode ?? (mounted && resolvedTheme === "dark" ? "dark" : "light");
   const target: Mode = mode === "dark" ? "light" : "dark";
   const position = ahead ?? mode;
   const label = `Switch to ${target} mode`;
   const TargetIcon = target === "dark" ? Moon : Sun;
 
   async function toggle() {
-    if (demoTheme || switching.current) return;
+    if (tipDemo || switching.current) return;
     switching.current = true;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -84,12 +87,16 @@ export function ModeSwitch({
     // the cross-fade captures them; next-themes remembers the choice.
     const apply = () =>
       flushSync(() => {
+        setAhead(null);
+        if (local) {
+          local.setMode(target);
+          return;
+        }
         const root = document.documentElement;
         root.classList.remove(mode);
         root.classList.add(target);
         root.style.colorScheme = target;
         setTheme(target);
-        setAhead(null);
       });
     if (!document.startViewTransition || reduceMotion) {
       apply();
@@ -107,6 +114,7 @@ export function ModeSwitch({
       disabled={frozen}
       icon={<TargetIcon aria-hidden="true" />}
       label={label}
+      side={tipSide}
       via={tipVia}
     >
       <button

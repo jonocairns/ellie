@@ -4,8 +4,7 @@ import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Button, type ButtonProps } from "@/components/button/button";
-import { ModePair } from "@/components/design-system/mode-pair";
-import { SiteModeLabel } from "@/components/design-system/site-mode-label";
+import { ExamplePanel } from "@/components/design-system/example-panel";
 import { StateTable, type StateTableRow } from "@/components/design-system/state-table";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
@@ -108,49 +107,37 @@ const rows: StateTableRow[] = [
 
 /**
  * Every button in every state at a glance (Ellie, 15 Dec 2026): types
- * down, states across, in one table that follows the site's mode. The
- * buttons in it are pictures; the live ones underneath are real size,
- * in light and dark. On smaller screens it moves along one state at a
- * time (see `StateTable`).
+ * down, states across. The buttons in the table are pictures; the live
+ * ones underneath are real size. On smaller screens it moves along one
+ * state at a time (see `StateTable`).
  */
 export function ButtonDemo() {
   return (
-    // One column that can't grow, so the table scrolls inside its tile.
-    <div className="grid min-w-0 grid-cols-1 gap-6">
-      <div className="state-table-tile bg-background text-foreground">
-        <StateTable
-          label="Button states"
-          rows={rows}
-          states={states.map(({ name }) => name)}
-        />
-        <div className="flex justify-end px-6 py-2">
-          <SiteModeLabel />
-        </div>
-      </div>
-
+    <ExamplePanel label="Buttons" wide>
+      <StateTable
+        label="Button states"
+        rows={rows}
+        states={states.map(({ name }) => name)}
+      />
       {/* Live and real size: hover, click and tab to try them. */}
-      <ModePair>
-        {(mode) => (
-          <ul
-            aria-label={`Live buttons in ${mode} mode`}
-            className={`${mode} flex flex-wrap items-center gap-6 rounded-large border border-border bg-background px-8 pt-8 pb-16 text-foreground`}
-          >
-            {examples
-              .filter(({ onBand }) => !onBand)
-              .map(({ name, props, children, tip }) => (
-                <li key={name}>
-                  {tip ? (
-                    <HoldTip align="start" label={tip}>
-                      <Button {...props}>{children}</Button>
-                    </HoldTip>
-                  ) : (
-                    <Button {...props}>{children}</Button>
-                  )}
-                </li>
-              ))}
-          </ul>
-        )}
-      </ModePair>
-    </div>
+      <ul
+        aria-label="Live buttons"
+        className="flex flex-wrap items-center gap-6 border-border border-t px-6 py-8 tablet:px-8"
+      >
+        {examples
+          .filter(({ onBand }) => !onBand)
+          .map(({ name, props, children, tip }) => (
+            <li key={name}>
+              {tip ? (
+                <HoldTip align="start" label={tip}>
+                  <Button {...props}>{children}</Button>
+                </HoldTip>
+              ) : (
+                <Button {...props}>{children}</Button>
+              )}
+            </li>
+          ))}
+      </ul>
+    </ExamplePanel>
   );
 }

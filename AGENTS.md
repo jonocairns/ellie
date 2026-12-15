@@ -11,11 +11,12 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (16 Dec 2026): M2 done; M3 parts 1 to 8 merged
-(part 8, the tip rule and button states table, is pull request #16). Now
-on `rebuild/m3-case-study-section`: the case study section (layouts
-compared, two suggested, waiting for Ellie's OK; see the plan's 16 Dec
-log). Still to come in M3: image group, video.**
+**Current status (16 Dec 2026): M2 done; M3 parts 1 to 8 merged. Part 9
+(component library housekeeping: states tables, panel switches, page
+headings) is on `rebuild/m3-case-study-section`, waiting for Ellie's
+review. Next: the case study section (layouts compared, two suggested,
+waiting for Ellie's OK; see the plan's 16 Dec log). Still to come in M3:
+image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
@@ -89,6 +90,16 @@ build process than she does. So:
   Not atoms/molecules/organisms. A new button type or state goes in the
   one states table (`button-demo.tsx`, laid out by `state-table.tsx`),
   not a panel of its own.
+- **Every example works the same way (Ellie, 16 Dec 2026).** Anything
+  with states shows them side by side in the states table
+  (`state-table.tsx`), never behind a dropdown, and never fewer than two
+  at once. Every example sits in an `ExamplePanel`, which has its own
+  light/dark switch; don't lay light and dark out side by side (the
+  contrast table is the one exception: comparing is its job).
+- **Design system headings (Ellie, 16 Dec 2026).** The page's name
+  (`PageTitle`) lines up with "About this site"; every topic is headed
+  "SECTION / TOPIC" (`SubSection`). On phones the bar under the header
+  names the page and section, so only the topic shows.
 - **Always paste the pull request link.** Whenever there's a pull request
   for Ellie to review, put its link directly in your message, every time,
   even if you pasted the same link earlier in the conversation.

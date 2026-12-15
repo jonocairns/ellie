@@ -10,7 +10,7 @@ import {
   type ContactDetails,
 } from "@/components/contact/contact-buttons";
 import { DevicePreview } from "@/components/design-system/device-preview";
-import { ModePair } from "@/components/design-system/mode-pair";
+import { ExamplePanel } from "@/components/design-system/example-panel";
 import { BackToTopButton } from "@/components/footer/back-to-top";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
@@ -104,13 +104,13 @@ function MenuExample({
 /**
  * The tip rule in the style guide (Ellie, 15 Dec 2026): the rule in
  * short, then real controls with their tips frozen open, each on the side
- * of the page it has on the site, in light and dark; then phone and
+ * of the page it has on the site, then phone and
  * tablet previews as after a finger hold.
  */
 export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) {
   const seconds = (ms: number) => `${ms / 1000}s`;
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
         <dt className="font-semibold">Which buttons</dt>
         <dd>
@@ -136,75 +136,69 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
         </dd>
       </dl>
 
-      <ModePair className="desktop:grid-cols-1">
-        {(mode) => (
-          <div
-            className={`${mode} grid gap-8 rounded-large border border-border bg-background px-8 pt-8 pb-16 text-foreground`}
-          >
-            <PageRow
-              left={
-                <>
-                  <MenuExample align="start" />
-                  <MenuExample align="start" open />
-                </>
-              }
-              right={
-                <>
-                  <Example align="end" tip="Return to home">
-                    <HoldTip demo="open" label="Return to home">
-                      <span aria-hidden="true" className="flex h-10 items-center">
-                        <Logo className="h-4" />
-                      </span>
-                    </HoldTip>
-                  </Example>
-                  <Example
-                    align="end"
-                    caption="Mouse on the tip"
-                    tip="Switch to light mode"
-                  >
-                    <ModeSwitch demoTheme={mode} tipDemo="hover" />
-                  </Example>
-                </>
-              }
-            />
-            <PageRow
-              left={
-                <>
-                  <Example
-                    align="start"
-                    caption="After a click on the tip"
-                    tip="Copied to clipboard"
-                  >
-                    <ContactButton
-                      detail={linkedIn.handle}
-                      href={linkedIn.url}
-                      icon={<LinkedInIcon />}
-                      label="LinkedIn"
-                      tipDemo="done"
-                    />
-                  </Example>
-                  <Example align="start" tip="Replay">
-                    <HoldTip align="start" demo="open" label="Replay">
-                      <Button aria-label="Replay" tabIndex={-1} variant="action">
-                        <PlayIcon />
-                      </Button>
-                    </HoldTip>
-                  </Example>
-                </>
-              }
-              right={
-                <>
-                  <MenuExample align="end" />
-                  <MenuExample align="end" open />
-                  <Example above align="end" tip="Jump to top">
-                    <BackToTopButton tipDemo="open" />
-                  </Example>
-                </>
-              }
-            />
-          </div>
-        )}
-      </ModePair>
+      <ExamplePanel className="grid gap-8 p-8" label="Tips">
+        <PageRow
+          left={
+            <>
+              <MenuExample align="start" />
+              <MenuExample align="start" open />
+            </>
+          }
+          right={
+            <>
+              <Example align="end" tip="Return to home">
+                <HoldTip demo="open" label="Return to home">
+                  <span aria-hidden="true" className="flex h-10 items-center">
+                    <Logo className="h-4" />
+                  </span>
+                </HoldTip>
+              </Example>
+              <Example
+                align="end"
+                caption="Mouse on the tip"
+                tip="Switch to light mode"
+              >
+                <ModeSwitch tipDemo="hover" />
+              </Example>
+            </>
+          }
+        />
+        <PageRow
+          left={
+            <>
+              <Example
+                align="start"
+                caption="After a click on the tip"
+                tip="Copied to clipboard"
+              >
+                <ContactButton
+                  detail={linkedIn.handle}
+                  href={linkedIn.url}
+                  icon={<LinkedInIcon />}
+                  label="LinkedIn"
+                  tipDemo="done"
+                />
+              </Example>
+              <Example align="start" tip="Replay">
+                <HoldTip align="start" demo="open" label="Replay">
+                  <Button aria-label="Replay" tabIndex={-1} variant="action">
+                    <PlayIcon />
+                  </Button>
+                </HoldTip>
+              </Example>
+            </>
+          }
+          right={
+            <>
+              <MenuExample align="end" />
+              <MenuExample align="end" open />
+              <Example above align="end" tip="Jump to top">
+                <BackToTopButton tipDemo="open" />
+              </Example>
+            </>
+          }
+        />
+      </ExamplePanel>
 
       <div className="layout-grid gap-y-6">
         <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">

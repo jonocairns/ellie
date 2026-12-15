@@ -22,8 +22,6 @@ export type StateTableRow = {
   cells: ReactNode[];
 };
 
-/** The biggest the pictures get, next to the real thing. */
-const pictureScale = 0.75;
 /**
  * Two states never sit closer than spacing 4 (Ellie, 15 Dec 2026). The
  * extra step is slack: small text doesn't shrink perfectly evenly.
@@ -32,10 +30,10 @@ const gap = spacing["4"] + spacing["1"];
 
 /**
  * How many states fit beside the type column, worked out from the
- * longest button rather than set screen widths, so it stays right when
- * buttons are added. If even two don't fit, the pictures shrink.
+ * widest picture rather than set screen widths, so it stays right when
+ * types are added. If even two don't fit, the pictures shrink.
  */
-function useFit(count: number) {
+function useFit(count: number, pictureScale: number) {
   const table = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<{ shown: number; scale: number }>();
 
@@ -45,8 +43,8 @@ function useFit(count: number) {
     const measure = () => {
       // Computed widths are the real ones, before the pictures' scale.
       const longest = Math.max(
-        ...Array.from(el.querySelectorAll("td button"), (button) =>
-          Number.parseFloat(getComputedStyle(button).width),
+        ...Array.from(el.querySelectorAll(".state-table-picture > *"), (picture) =>
+          Number.parseFloat(getComputedStyle(picture).width),
         ),
       );
       const roomy = longest * pictureScale + gap;
@@ -80,7 +78,7 @@ function useFit(count: number) {
       gone = true;
       observer.disconnect();
     };
-  }, [count]);
+  }, [count, pictureScale]);
 
   return { table, fit };
 }
@@ -342,17 +340,19 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
   };
 }
 
-/** The real height of the row's button, true for the screen you're on. */
+/** The real height of the row's component, true for the screen you're on. */
 function RealHeight() {
   const label = useRef<HTMLSpanElement>(null);
   const [height, setHeight] = useState<number>();
 
   useEffect(() => {
     const measure = () => {
-      const button = label.current?.closest("tr")?.querySelector("td button");
+      const picture = label.current
+        ?.closest("tr")
+        ?.querySelector(".state-table-picture > *");
       // The computed height is the real one, before the picture's scale.
-      if (button)
-        setHeight(Math.round(Number.parseFloat(getComputedStyle(button).height)));
+      if (picture)
+        setHeight(Math.round(Number.parseFloat(getComputedStyle(picture).height)));
     };
     measure();
     window.addEventListener("resize", measure);
@@ -384,102 +384,111 @@ export function StateTable({
   label,
   states,
   rows,
+  scale = 0.75,
+  heights = true,
 }: {
   /** What it shows, for screen readers, e.g. "Button states". */
   label: string;
   states: readonly string[];
   rows: StateTableRow[];
+  /** The biggest the pictures get, next to the real thing. */
+  scale?: number;
+  /** Each type's real height; not for things that grow with their content. */
+  heights?: boolean;
 }) {
-  const { table, fit } = useFit(states.length);
+  const { table, fit } = useFit(states.length, scale);
   const { atEnd, heads, next, scrollerProps, seen } = useSteps(table);
 
   return (
-    <div
-      className="state-table relative"
-      data-compact={(fit && fit.shown < states.length) || undefined}
-      data-end={atEnd || undefined}
-      ref={table}
-      style={
-        {
-          "--count": states.length,
-          "--shown": fit?.shown,
-          "--scale": fit?.scale,
-        } as CSSProperties
-      }
-    >
-      {/* The state names you see stay at the top of the screen, so they sit
+    <div className="state-table-clip">
+      <div
+        className="state-table relative"
+        data-all={(fit && fit.shown === states.length) || undefined}
+        data-compact={(fit && fit.shown < states.length) || undefined}
+        data-end={atEnd || undefined}
+        ref={table}
+        style={
+          {
+            "--count": states.length,
+            "--shown": fit?.shown,
+            "--scale": fit?.scale ?? scale,
+          } as CSSProperties
+        }
+      >
+        {/* The state names you see stay at the top of the screen, so they sit
           outside the part that moves sideways. Screen readers use the
           table's own headings, below. */}
-      <div aria-hidden="true" className="state-table-heads">
-        <div>
-          <div ref={heads}>
-            {states.map((state) => (
-              <span className={titleStyle} key={state}>
-                {state}
-              </span>
-            ))}
+        <div aria-hidden="true" className="state-table-heads">
+          <div>
+            <div ref={heads}>
+              {states.map((state) => (
+                <span className={titleStyle} key={state}>
+                  {state}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-        {/* A hint more than a button, so no tip, and hidden from the keyboard
+          {/* A hint more than a button, so no tip, and hidden from the keyboard
             and screen readers: arrow keys move the table, and every state is
             read out. Tapping it still helps anyone who can't swipe. */}
-        <button
-          className="state-table-hint text-muted-foreground"
-          onClick={next}
-          tabIndex={-1}
-          type="button"
+          <button
+            className="state-table-hint text-muted-foreground"
+            onClick={next}
+            tabIndex={-1}
+            type="button"
+          >
+            <ChevronUpIcon className="size-icon-x-small rotate-90" />
+          </button>
+        </div>
+        <section
+          aria-label={label}
+          className="state-table-scroller"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: lets the keyboard move it along.
+          tabIndex={0}
+          {...scrollerProps}
         >
-          <ChevronUpIcon className="size-icon-x-small rotate-90" />
-        </button>
-      </div>
-      <section
-        aria-label={label}
-        className="state-table-scroller"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: lets the keyboard move it along.
-        tabIndex={0}
-        {...scrollerProps}
-      >
-        <table>
-          <thead className="sr-only">
-            <tr>
-              <td />
-              {states.map((state) => (
-                <th key={state} scope="col">
-                  {state}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ name, onBand, cells }) => (
-              <tr data-band={onBand} key={name}>
-                <th scope="row">
-                  <span className={titleStyle}>{name}</span>
-                  <RealHeight />
-                </th>
-                {cells.map((cell, index) => (
-                  <td key={states[index]}>
-                    {cell ? (
-                      <div className="state-table-picture" inert>
-                        {cell}
-                      </div>
-                    ) : (
-                      <span className="type-small text-muted-foreground">
-                        <span aria-hidden="true">–</span>
-                        <span className="sr-only">
-                          Never {states[index].toLowerCase()}
-                        </span>
-                      </span>
-                    )}
-                  </td>
+          <table>
+            <thead className="sr-only">
+              <tr>
+                <td />
+                {states.map((state) => (
+                  <th key={state} scope="col">
+                    {state}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-      <div aria-hidden="true" className="state-table-track">
-        <span ref={seen} />
+            </thead>
+            <tbody>
+              {rows.map(({ name, onBand, cells }) => (
+                <tr data-band={onBand} key={name}>
+                  <th scope="row">
+                    <span className={titleStyle}>{name}</span>
+                    {heights ? <RealHeight /> : null}
+                  </th>
+                  {cells.map((cell, index) => (
+                    <td key={states[index]}>
+                      {cell ? (
+                        <div className="state-table-picture" inert>
+                          {cell}
+                        </div>
+                      ) : (
+                        <span className="type-small text-muted-foreground">
+                          <span aria-hidden="true">–</span>
+                          <span className="sr-only">
+                            Never {states[index].toLowerCase()}
+                          </span>
+                        </span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+        <div aria-hidden="true" className="state-table-track">
+          <span ref={seen} />
+        </div>
       </div>
     </div>
   );

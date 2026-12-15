@@ -1,5 +1,5 @@
 import { DevicePreview } from "@/components/design-system/device-preview";
-import { ModePair } from "@/components/design-system/mode-pair";
+import { ExamplePanel } from "@/components/design-system/example-panel";
 import {
   Testimonial,
   type TestimonialProps,
@@ -8,23 +8,17 @@ import {
 const frame = "/design-system/frames/testimonials";
 
 /**
- * One testimonial, light and dark side by side, then the set from the
+ * One testimonial, then the set from the
  * content files at desktop, tablet and phone width (three, two and one
- * columns). No state picker: a testimonial isn't clickable, so it only
+ * columns). No states table: a testimonial isn't clickable, so it only
  * has its resting look.
  */
 export function TestimonialDemo({ sample }: { sample: TestimonialProps }) {
   return (
-    <div className="grid gap-6">
-      <ModePair>
-        {(mode) => (
-          <div
-            className={`${mode} rounded-large border border-border bg-background p-8 text-foreground`}
-          >
-            <Testimonial {...sample} />
-          </div>
-        )}
-      </ModePair>
+    <div className="grid grid-cols-1 gap-6">
+      <ExamplePanel className="p-8" label="Testimonial">
+        <Testimonial {...sample} />
+      </ExamplePanel>
       <DevicePreview height={640} device="desktop" src={frame} width={1440} />
       <div className="layout-grid gap-y-6">
         <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">

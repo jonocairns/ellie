@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import { ModePair } from "@/components/design-system/mode-pair";
+import { ExamplePanel } from "@/components/design-system/example-panel";
+import { StateTable } from "@/components/design-system/state-table";
 import { Select, type SelectDemoState } from "@/components/select/select";
 
 const states = [
@@ -13,44 +14,40 @@ const states = [
 
 const sizes = ["Phone", "Tablet", "Desktop"] as const;
 
-/** A dropdown in each mode. Rest is live: click it to open the list. */
-function Example({ mode, demo }: { mode: string; demo?: SelectDemoState }) {
+/**
+ * The form dropdown: every state in the states table, then a live one,
+ * real size: click it to open the list.
+ */
+export function SelectDemo() {
   const [size, setSize] = useState<(typeof sizes)[number]>("Phone");
   // The list opens inside the panel, so it takes the panel's mode.
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
+  const props = {
+    label: "Screen size",
+    onChange: setSize,
+    options: sizes,
+    value: size,
+  };
   return (
-    <div
-      className={`${mode} grid rounded-large border border-border bg-background p-8 text-foreground`}
-      ref={setPanel}
-    >
-      <Select
-        container={panel}
-        demo={demo}
-        label="Screen size"
-        onChange={setSize}
-        options={sizes}
-        value={size}
+    <ExamplePanel label="Dropdown" wide>
+      <StateTable
+        label="Dropdown states"
+        rows={[
+          {
+            name: "Dropdown",
+            cells: states.map(({ name, demo }) => (
+              <Select key={name} {...props} demo={demo} value="Phone" />
+            )),
+          },
+        ]}
+        states={states.map(({ name }) => name)}
       />
-    </div>
-  );
-}
-
-/**
- * The form dropdown, light and dark side by side, with the state
- * dropdown above (Ellie's Figma, 15 Dec 2026).
- */
-export function SelectDemo() {
-  const [state, setState] = useState<(typeof states)[number]["name"]>("Rest");
-  const demo = states.find(({ name }) => name === state)?.demo;
-  return (
-    <div className="grid gap-6">
-      <Select
-        label="Select state"
-        onChange={setState}
-        options={states.map(({ name }) => name)}
-        value={state}
-      />
-      <ModePair>{(mode) => <Example demo={demo} mode={mode} />}</ModePair>
-    </div>
+      <div
+        className="relative grid border-border border-t px-6 py-8 tablet:px-8"
+        ref={setPanel}
+      >
+        <Select {...props} container={panel} />
+      </div>
+    </ExamplePanel>
   );
 }

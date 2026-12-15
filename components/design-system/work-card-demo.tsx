@@ -1,10 +1,6 @@
-"use client";
-
-import { useState } from "react";
-
 import { WorkCard, type WorkCardProps } from "@/components/card/work-card";
-import { ModePair } from "@/components/design-system/mode-pair";
-import { Select } from "@/components/select/select";
+import { ExamplePanel } from "@/components/design-system/example-panel";
+import { StateTable } from "@/components/design-system/state-table";
 
 const states = [
   { name: "Rest", demo: undefined },
@@ -28,32 +24,39 @@ const sample: Omit<WorkCardProps, "demo"> = {
     "Establishing UX practice from scratch, building three design systems, and shipping the Tripbuilder checkout flow for travel consultants.",
 };
 
+/** The card's real width in the table's pictures, in px. */
+const pictureWidth = 320;
+
 /**
- * The work card, light and dark side by side, with the state dropdown
- * (Ellie, 15 Dec 2026). Rest is live. The glass shows only over
- * something colourful; on the plain page it reads as the page colour.
+ * The work card: every state in the states table, then a live one, real
+ * size. The glass shows only over something colourful; on the plain page
+ * it reads as the page colour.
  */
 export function WorkCardDemo() {
-  const [state, setState] = useState<(typeof states)[number]["name"]>("Rest");
-  const demo = states.find(({ name }) => name === state)?.demo;
-
   return (
-    <div className="grid gap-6">
-      <Select
-        label="Select state"
-        onChange={setState}
-        options={states.map(({ name }) => name)}
-        value={state}
+    <ExamplePanel label="Work card" wide>
+      <StateTable
+        heights={false}
+        label="Work card states"
+        rows={[
+          {
+            name: "Work card",
+            cells: states.map(({ name, demo }) => (
+              <div key={name} style={{ width: pictureWidth }}>
+                <WorkCard {...sample} demo={demo} />
+              </div>
+            )),
+          },
+        ]}
+        // Small enough for all four to fit on desktop.
+        scale={0.55}
+        states={states.map(({ name }) => name)}
       />
-      <ModePair>
-        {(mode) => (
-          <div
-            className={`${mode} rounded-large border border-border bg-background p-8 text-foreground`}
-          >
-            <WorkCard {...sample} demo={demo} />
-          </div>
-        )}
-      </ModePair>
-    </div>
+      <div className="grid border-border border-t px-6 py-8 tablet:grid-cols-4">
+        <div className="tablet:col-span-2 tablet:col-start-2">
+          <WorkCard {...sample} />
+        </div>
+      </div>
+    </ExamplePanel>
   );
 }

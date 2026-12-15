@@ -530,6 +530,31 @@
     height: var(--icon-size-small);
   }
 
+  /* Bigger words on a line sized for smaller ones (PageTitle). */
+  .on-smaller-line {
+    line-height: 0;
+  }
+
+  /* An example in the design system (example-panel.tsx). With the states
+     table in it, it runs edge to edge on phones, so two states have room. */
+  .example-panel {
+    border-radius: var(--radius-large);
+  }
+
+  .example-panel[data-wide] {
+    margin-inline: calc(-1 * var(--layout-gutter));
+    border-inline-width: 0;
+    border-radius: 0;
+  }
+
+  @screen tablet {
+    .example-panel[data-wide] {
+      margin-inline: 0;
+      border-inline-width: var(--border-thin);
+      border-radius: var(--radius-large);
+    }
+  }
+
   /*
    * The states table (state-table.tsx; Ellie, 15 Dec 2026). A tinted type
    * column that stays at the left, and as many states beside it as fit,
@@ -537,9 +562,8 @@
    * these are the usual answers per screen size, so it looks right
    * straight away.
    */
-  .state-table-tile {
-    /* Edge to edge on phones, so two states have room. */
-    margin-inline: calc(-1 * var(--layout-gutter));
+  .state-table-clip {
+    overflow: clip;
   }
 
   .state-table {
@@ -584,6 +608,11 @@
     grid-template-columns: var(--names) repeat(var(--count), var(--column));
     border-bottom: var(--border-thin) solid var(--color-border);
     background-color: var(--on);
+  }
+
+  /* What comes after the table draws its own line. */
+  .state-table tbody tr:last-child {
+    border-bottom: 0;
   }
 
   .state-table tr[data-band] {
@@ -672,6 +701,10 @@
     zoom: var(--scale);
   }
 
+  .state-table-picture > * {
+    flex-shrink: 0;
+  }
+
   /* A hint that there's more, in line with the state names. */
   .state-table-hint {
     position: absolute;
@@ -713,17 +746,21 @@
     background-color: var(--color-muted-foreground);
   }
 
+  /* Every state is in view already: nothing to hint at. */
+  .state-table[data-all] .state-table-hint,
+  .state-table[data-all] .state-table-track,
+  .state-table[data-all] tr::after {
+    display: none;
+  }
+
   /* Only with every state in view: each type's real height. */
   .state-table-height {
     display: none;
   }
 
   @screen tablet {
-    .state-table-tile {
-      margin-inline: 0;
-      border: var(--border-thin) solid var(--color-border);
-      border-radius: var(--radius-large);
-      overflow: clip;
+    .state-table-clip {
+      border-radius: var(--radius-large) var(--radius-large) 0 0;
     }
 
     .state-table {
@@ -738,7 +775,7 @@
   /* Every state fits, unless the code found otherwise. */
   @screen desktop {
     .state-table:not([data-compact]) {
-      --shown: 5;
+      --shown: var(--count);
       --names: calc(var(--space-24) + var(--space-16));
     }
 

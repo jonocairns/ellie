@@ -267,7 +267,7 @@ export const contrastPairs: ReadonlyArray<{
   { text: "accent", on: "surface", minimum: "large-text" },
   { text: "accent-foreground", on: "accent", minimum: "text" },
   { text: "ring", on: "background", minimum: "ui" },
-  { text: "brand", on: "background", minimum: "ui" },
+  { text: "brand", on: "background", minimum: "text" },
   { text: "action-foreground", on: "action", minimum: "ui" },
   /** The light/dark switch: its icon on the knob, and the knob on the page. */
   { text: "action", on: "background", minimum: "ui" },

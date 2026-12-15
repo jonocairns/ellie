@@ -851,6 +851,29 @@ positions and text sizes in `data.json`.
 Jono's `components/case-study/shell.tsx` and `artifact-frame.tsx` are
 placeholder designs: replace them, don't build on them.
 
+### 16 Dec 2026: component library housekeeping (M3 part 9)
+
+Asked for by Ellie before the case study section. **Waiting for her
+review.**
+
+- **One states table everywhere:** the dropdown, work card and nav now use
+  the buttons' states table; the state dropdowns are gone. At least two
+  states always show. The live, real-size example sits under the table in
+  the same panel. Back to top's states were already in the buttons table
+  (Floating icon), so the footer no longer repeats them.
+- **Light/dark switch in every example panel** (`example-panel.tsx`), where
+  the "Light mode" watermark was, instead of two copies of everything. It
+  flips that panel only; the header's switch sets the page and brings
+  every panel along. Device previews follow their own panel
+  (`frame-mode.tsx`). Style guide too. The contrast table still shows both
+  modes, because comparing them is its job.
+- **Page headings:** "Component Library" / "Style Guide" on the same line
+  as "About this site"; each topic headed "BUTTONS / TYPES AND STATES"
+  (green, then the orange block); the big section titles are gone. Green
+  can't be read on the dark green page, so it's the logo's white in dark
+  mode (`brand`). Phones: only the orange topic, as the bar names the rest.
+- No new tokens. `brand` is now tested at the stricter contrast for text.
+
 ## Content reminders (for the content pass, M5)
 
 - **Case study wording differs by screen size on the live site** (found
