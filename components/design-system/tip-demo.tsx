@@ -76,12 +76,7 @@ function Picture({
   children: ReactNode;
 }) {
   const pointer = state.pointer ? (
-    <StatePointer
-      // The end of a tip is always clear.
-      align={state.pointer.on === "tip" ? "start" : align}
-      beside={state.control === "hover"}
-      kind={state.pointer.kind}
-    />
+    <StatePointer beside={state.control === "hover"} kind={state.pointer.kind} />
   ) : null;
   // A tip sits further away after a hold, clear of the finger.
   const gap = via === "touch" ? "h-4" : "h-1";

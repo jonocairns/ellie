@@ -65,6 +65,9 @@ export const primitives = {
   /** Lightened a hair from #E45353 (14 Dec 2026) to stay AA on the lighter dark-mode page. */
   "red-400": "#E65A5A",
   "red-600": "#CA2121",
+  /** Only for marks laid over examples, never the site itself (Ellie, 16 Dec 2026). */
+  "pink-400": "#FF3DA5",
+  "pink-600": "#E6007E",
 } as const;
 
 export type Primitive = keyof typeof primitives;
@@ -149,6 +152,12 @@ export const colorRoles = {
    */
   "band-action": { light: "orange-400", dark: "cream-50" },
   "band-action-foreground": { light: "green-600", dark: "green-600" },
+  /**
+   * The fingerprint over design system examples, showing a finger on the
+   * screen (Ellie, 16 Dec 2026). Deliberately unlike every other colour,
+   * so it can't pass for part of the design. Never use it on the site.
+   */
+  "press-marker": { light: "pink-600", dark: "pink-400" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;

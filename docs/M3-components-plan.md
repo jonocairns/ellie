@@ -906,13 +906,13 @@ review.**
   above the box (it reads Radix's answer, it doesn't predict it).
 - **Pointers in the states tables** (Ellie, 16 Dec): an arrow cursor on
   hover, a hand (Ellie's classic pixel shapes) on pressed or clicked, a fingerprint for a finger,
-  just off to one side so the thing still shows. `state-pointer.tsx`, shapes in
+  a little off-centre so you can tell what's under it. `state-pointer.tsx`, shapes in
   `public/assets/pointers.svg`; `StateTable` adds them by the column's
   name. The cursors have big, sharp pixels and the same colours in both
   modes, so they can't be taken for the site's own icons. The
   fingerprint is drawn from Ellie's second example, on a shaded circle
-  that shows the press. It's hot pink (lighter on dark), off the palette on
-  purpose: not a token, and not for the site itself.
+  that shows the press. It's hot pink (`press-marker`, lighter in dark mode)
+  with white lines, on purpose unlike anything on the site: never use it there.
 - **Behaviour / Tips** is one example: the layout dropdown sets the states
   table too (`states` on `LayoutPreview`). Desktop has hover, focus and tip
   hover; tablet and phone have tap and hold instead.

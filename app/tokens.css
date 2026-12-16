@@ -33,6 +33,7 @@
   --color-tint: #647C73;
   --color-band-action: #EE8649;
   --color-band-action-foreground: #183E3D;
+  --color-press-marker: #E6007E;
   --color-ring: #DA5E1B;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);
@@ -93,6 +94,7 @@
   --color-tint: #647C73;
   --color-band-action: #FEFDFB;
   --color-band-action-foreground: #183E3D;
+  --color-press-marker: #FF3DA5;
   --color-ring: #EAB475;
   --color-nav-indicator: var(--color-accent);
   --color-eyebrow: var(--color-accent-strong);

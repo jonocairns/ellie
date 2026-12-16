@@ -43,13 +43,15 @@ export default async function TipsFramePage({
           </HoldTip>
           <StatePointer beside kind={pointer} />
         </span>
-        <span aria-hidden="true">
-          <Logo className="h-4 desktop:h-6" />
-        </span>
-        <span className="relative inline-flex">
-          <ModeSwitch tipDemo="open" tipVia={via} />
-          <StatePointer align="end" beside kind={pointer} />
-        </span>
+        <div className="flex items-center gap-6">
+          <span aria-hidden="true">
+            <Logo className="h-4 desktop:h-6" />
+          </span>
+          <span className="relative inline-flex">
+            <ModeSwitch tipDemo="open" tipVia={via} />
+            <StatePointer beside kind={pointer} />
+          </span>
+        </div>
       </div>
       <div className="mt-24 bg-contact-band py-12 pb-20">
         <div className="container">
@@ -70,7 +72,7 @@ export default async function TipsFramePage({
       <div className="float-corner">
         <span className="relative inline-flex">
           <BackToTopButton tipDemo="open" tipVia={via} />
-          <StatePointer align="end" beside kind={pointer} />
+          <StatePointer beside kind={pointer} />
         </span>
       </div>
     </main>

@@ -753,25 +753,16 @@
     left: 92%;
   }
 
-  /* A finger, as big as it would really be. It only touches the
-     edge, so you can see what it's on. Pink on purpose: nothing on the
-     site is, so it can't pass for part of it (Ellie, 16 Dec 2026). */
+  /* A finger, as big as it would really be: on the thing, but a little
+     off-centre, so you can tell what it is and where the finger is
+     (Ellie, 16 Dec 2026). White lines on a see-through pink circle, so
+     it shows on light, dark and orange alike. */
   .state-pointer[data-kind="finger"] {
-    top: 50%;
-    left: calc(100% + var(--space-4));
+    top: 64%;
+    left: 78%;
     width: calc(var(--space-12) + var(--space-2));
     translate: -50% -50%;
-    color: deeppink;
-  }
-
-  /* A lighter pink on dark: dark mode, and the band in both modes. */
-  .dark .state-pointer[data-kind="finger"],
-  :is([data-band], .bg-contact-band) .state-pointer[data-kind="finger"] {
-    color: hotpink;
-  }
-
-  .state-pointer[data-kind="finger"][data-align="end"] {
-    left: calc(-1 * var(--space-4));
+    color: var(--color-press-marker);
   }
 
   /* The chevrons, in line with the state names: next at the right edge,
