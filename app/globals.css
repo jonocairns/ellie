@@ -730,16 +730,21 @@
   /* How you'd get this state (state-pointer.tsx): an arrow hovering, a
      hand clicking or a finger on the screen, the same in light and dark, so it
      doesn't pass for part of the thing it's on. The same size whatever
-     the pictures' scale, in whole pixels, so the cursors stay sharp. */
+     the pictures' scale. The top left corner is the cursor's tip. */
   .state-pointer {
     position: absolute;
     z-index: 1;
     top: 56%;
     left: 84%;
-    width: calc(3 * var(--space-3) / var(--scale, 1));
-    aspect-ratio: 12 / 13;
+    width: calc(var(--space-10) / var(--scale, 1));
+    aspect-ratio: 1;
     overflow: visible;
-    shape-rendering: crispEdges;
+  }
+
+  /* The hand leans the other way, so it starts further out. */
+  .state-pointer[data-kind="click"] {
+    top: 44%;
+    left: 96%;
   }
 
   /* Beside the thing, clear of a tip underneath it. */
@@ -754,9 +759,7 @@
     top: 50%;
     left: calc(100% + var(--space-4));
     width: calc(var(--space-12) + var(--space-2));
-    aspect-ratio: 1;
     translate: -50% -50%;
-    shape-rendering: auto;
   }
 
   .state-pointer[data-kind="finger"][data-align="end"] {

@@ -905,7 +905,7 @@ review.**
   opens; the chevron points down, and flips up while the list is open
   above the box (it reads Radix's answer, it doesn't predict it).
 - **Pointers in the states tables** (Ellie, 16 Dec): an arrow cursor on
-  hover, a tilted hand on pressed or clicked, a fingerprint for a finger,
+  hover, a hand (Ellie's classic pixel shapes) tilted right on pressed or clicked, a fingerprint for a finger,
   just off to one side so the thing still shows. `state-pointer.tsx`, shapes in
   `public/assets/pointers.svg`; `StateTable` adds them by the column's
   name. The cursors have big, sharp pixels and the same colours in both
