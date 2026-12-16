@@ -5,7 +5,9 @@ import { NavDemo } from "@/components/design-system/nav-demo";
 import { PageTitle, Section, SubSection } from "@/components/design-system/section";
 import { SelectDemo } from "@/components/design-system/select-demo";
 import { TestimonialDemo } from "@/components/design-system/testimonial-demo";
+import { TooltipRules } from "@/components/design-system/tooltip-rules";
 import { WorkCardDemo } from "@/components/design-system/work-card-demo";
+import { getContactDetails } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -23,7 +25,8 @@ export const metadata = pageMetadata({
   noIndex: true,
 });
 
-export default function ComponentLibraryPage() {
+export default async function ComponentLibraryPage() {
+  const contact = await getContactDetails();
   return (
     <div className="container pb-12">
       <PageTitle>Component library</PageTitle>
@@ -32,15 +35,23 @@ export default function ComponentLibraryPage() {
         <SubSection
           id="button-types"
           section="Buttons"
-          intro="Primary and secondary have words; secondary is the quieter of a pair. Icon buttons say what they do in a tip. Quiet ones sit in a card or a bar. The table shows every state; the buttons under it are live and real size."
+          intro="Primary and secondary have words; secondary is the quieter of a pair. Icon buttons say what they do in a tooltip. Quiet ones sit in a card or a bar. Desktop shows the states for a mouse, tablet and phone the ones for a finger."
           title="Types and states"
         >
-          <ButtonDemo />
+          <ButtonDemo handle={contact.linkedIn.handle} />
+        </SubSection>
+        <SubSection
+          id="tooltips"
+          section="Buttons"
+          intro="Every button whose look doesn't say what it does gets a tooltip that does. Rest on one, hold it, or Tab to it; then click or tap the tooltip, or the button."
+          title="Tooltips"
+        >
+          <TooltipRules />
         </SubSection>
         <SubSection
           id="contact-buttons"
           section="Buttons"
-          intro="LinkedIn, phone and email on the contact band. A click or tap opens the link; each one's tip shows the detail, and clicking the tip copies it (see the tip rule in the style guide)."
+          intro="LinkedIn, phone and email on the contact band. A click or tap opens the link; each one's tooltip shows the detail, and clicking the tooltip copies it."
           title="Contact buttons"
         >
           <ContactDemo />

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { type Mode, useLocalMode } from "@/components/theme/local-mode";
-import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
+import { Tooltip, type TooltipDemo } from "@/components/tooltip/tooltip";
 
 /** Look-only states frozen for /design-system (`data-demo`). */
 type DemoState = "hover" | "focus" | "pressed";
@@ -27,7 +27,7 @@ function waitFor(token: string) {
  * pattern): the knob slides across straight away while its sun fades
  * into a moon (or back), still in the current colours; a beat after it
  * settles, the whole page, knob included, cross-fades to the other mode.
- * The knob shows the mode you're in; its tip (the tip rule, `HoldTip`)
+ * The knob shows the mode you're in; its tooltip (the tooltip rule, `Tooltip`)
  * says what a click will do, with the other mode's icon.
  *
  * Inside a part of the page with its own mode (`LocalModeContext`, the
@@ -37,19 +37,19 @@ export function ModeSwitch({
   className,
   demo,
   frozen = false,
-  tipDemo,
-  tipSide,
-  tipVia,
+  tooltipDemo,
+  tooltipSide,
+  tooltipVia,
 }: {
   className?: string;
   demo?: DemoState;
-  /** /design-system only: a picture of the switch, without its tip. */
+  /** /design-system only: a picture of the switch, without its tooltip. */
   frozen?: boolean;
-  /** /design-system only: freeze the tip open (the tip rule's demo). */
-  tipDemo?: HoldTipDemo;
+  /** /design-system only: freeze the tooltip open (the tooltip rule's demo). */
+  tooltipDemo?: TooltipDemo;
   /** Above, when the switch is near the bottom of something. */
-  tipSide?: "bottom" | "top";
-  tipVia?: "mouse" | "touch";
+  tooltipSide?: "bottom" | "top";
+  tooltipVia?: "mouse" | "touch";
 }) {
   const local = useLocalMode();
   const { resolvedTheme, setTheme } = useTheme();
@@ -71,7 +71,7 @@ export function ModeSwitch({
   const TargetIcon = target === "dark" ? Moon : Sun;
 
   async function toggle() {
-    if (tipDemo || switching.current) return;
+    if (tooltipDemo || switching.current) return;
     switching.current = true;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -107,15 +107,15 @@ export function ModeSwitch({
   }
 
   return (
-    <HoldTip
+    <Tooltip
       align="end"
       className={className}
-      demo={tipDemo}
+      demo={tooltipDemo}
       disabled={frozen}
       icon={<TargetIcon aria-hidden="true" />}
       label={label}
-      side={tipSide}
-      via={tipVia}
+      side={tooltipSide}
+      via={tooltipVia}
     >
       <button
         aria-label={label}
@@ -141,6 +141,6 @@ export function ModeSwitch({
           />
         </span>
       </button>
-    </HoldTip>
+    </Tooltip>
   );
 }

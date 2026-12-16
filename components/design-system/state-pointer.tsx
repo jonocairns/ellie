@@ -1,4 +1,5 @@
-const shapes = { hover: "arrow", click: "hand", hold: "hold", tap: "tap" } as const;
+/** Their shapes in pointers.svg; a hold is a cutout, drawn in CSS. */
+const shapes = { hover: "arrow", click: "hand", hold: undefined, tap: "tap" } as const;
 
 /**
  * On a picture in the states table: how you'd get that state (Ellie, 16
@@ -26,9 +27,11 @@ export function StatePointer({
       data-kind={kind}
       data-on-item={onItem || undefined}
     >
-      <svg aria-hidden="true">
-        <use href={`/assets/pointers.svg#${shapes[kind]}`} />
-      </svg>
+      {shapes[kind] ? (
+        <svg aria-hidden="true">
+          <use href={`/assets/pointers.svg#${shapes[kind]}`} />
+        </svg>
+      ) : null}
     </span>
   );
 }

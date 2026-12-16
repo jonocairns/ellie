@@ -59,7 +59,7 @@ export function ExamplePanel({
       >
         <div className={className}>{children}</div>
         <div className="flex justify-end border-border border-t px-6 py-1">
-          <ModeSwitch tipSide="top" />
+          <ModeSwitch tooltipSide="top" />
         </div>
       </figure>
     </LocalModeContext>

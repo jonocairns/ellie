@@ -158,7 +158,7 @@ export const colorRoles = {
    * so it can't pass for part of the design. Never use it on the site.
    */
   "press-marker": { light: "pink-600", dark: "pink-400" },
-  /** The outlined one for a quick tap: brighter, as it's mostly on tips. */
+  /** The outlined one for a quick tap: brighter, as it's mostly on tooltips. */
   "press-marker-outline": { light: "pink-400", dark: "pink-400" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
@@ -520,10 +520,10 @@ export const opacity = {
   /** The light/dark switch's track (Ellie's design, 11 Dec 2026). */
   track: 0.16,
   /**
-   * A copy tip waiting to be clicked; full strength while the mouse is
+   * A copy tooltip waiting to be clicked; full strength while the mouse is
    * on it, so it shows a click will do something (Ellie, 15 Dec 2026).
    */
-  "tip-rest": 0.8,
+  "tooltip-rest": 0.8,
   /** How strong the `tint` colour is over the page (Ellie, 15 Dec 2026). */
   tint: 0.1,
 } as const;
@@ -546,7 +546,7 @@ export const modeOpacity = {
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
-  /** In line with x-small text, e.g. the copy icon in a copy tip. */
+  /** In line with x-small text, e.g. the copy icon in a copy tooltip. */
   "x-small": 12,
   small: 14,
   /**
@@ -661,13 +661,13 @@ export const motion = {
    */
   linger: 1500,
   /**
-   * Copy tips (Ellie, 15 Dec 2026): the clickable label under a contact
+   * Copy tooltips (Ellie, 15 Dec 2026): the clickable label under a contact
    * button. `hover` is how long a mouse rests on the button before the
-   * tip shows; `hold` is how long a finger holds it (a little longer, so
-   * a tap never opens it by accident); `stay` is how long the tip waits
+   * tooltip shows; `hold` is how long a finger holds it (a little longer, so
+   * a tap never opens it by accident); `stay` is how long the tooltip waits
    * to be clicked after the mouse or finger leaves.
    */
-  tip: { hover: 600, hold: 800, stay: 3000 },
+  tooltip: { hover: 600, hold: 800, stay: 3000 },
   /** Speed curves, as CSS cubic-bezier values. */
   easing: {
     /** Starts quickly, settles gently. Entrances. */

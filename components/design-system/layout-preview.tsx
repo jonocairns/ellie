@@ -10,7 +10,7 @@ import { type Mode, useLocalMode } from "@/components/theme/local-mode";
 import { breakpoints } from "@/tokens/tokens";
 
 const layouts = ["desktop", "tablet", "phone"] as const;
-type Layout = (typeof layouts)[number];
+export type Layout = (typeof layouts)[number];
 
 /** The screen width each layout is drawn at, in px: a typical device. */
 const drawnWidth: Record<Layout, number> = { desktop: 1440, tablet: 1000, phone: 390 };
@@ -121,27 +121,18 @@ function Frame({
 }
 
 /**
- * One layout example for a component that changes with the screen (Ellie,
- * 16 Dec 2026): it opens in the layout of the screen you're on, and a
- * dropdown shows the others. Until you choose, it follows the window. The
- * example is a real page at a real device width, so it's live: you can
- * hover, click and tab inside it.
+ * An example panel with a "Select layout width" dropdown (Ellie, 16 Dec
+ * 2026). It opens in the layout of the screen you're on and, until you
+ * choose, follows the window. The layout isn't known on the server.
  */
-export function LayoutPreview({
+export function LayoutPanel({
   label,
-  src,
-  heights,
-  states,
+  children,
 }: {
   /** What it shows, for screen readers, e.g. "Testimonials". */
   label: string;
-  /** The page to show, or one per layout (e.g. with a menu open). */
-  src: string | Record<Layout, string>;
-  /** Device height in px for each layout, before scaling. */
-  heights: Record<Layout, number>;
-  /** A states table above it, when the states depend on the layout (a
-   *  mouse on desktop, a finger on the others). */
-  states?: (layout: Layout) => ReactNode;
+  /** Also told whether it's the layout of the screen you're on. */
+  children: (layout: Layout | undefined, isScreen: boolean) => ReactNode;
 }) {
   const screen = useScreenLayout();
   const [chosen, setChosen] = useState<Layout>();
@@ -164,19 +155,42 @@ export function LayoutPreview({
           value={layout ?? "desktop"}
         />
       </div>
-      {states ? (
-        <div className="border-border border-b">{states(layout ?? "desktop")}</div>
-      ) : null}
-      {layout ? (
-        <Frame
-          height={heights[layout]}
-          // A fresh page each time, so a menu or scroll position starts right.
-          key={layout}
-          src={typeof src === "string" ? src : src[layout]}
-          title={`${label}, ${layout} layout`}
-          width={drawnWidth[layout]}
-        />
-      ) : null}
+      {children(layout, layout === screen)}
     </ExamplePanel>
+  );
+}
+
+/**
+ * One layout example for a component that changes with the screen (Ellie,
+ * 16 Dec 2026), in a `LayoutPanel`. The example is a real page at a real
+ * device width, so it's live: you can hover, click and tab inside it.
+ */
+export function LayoutPreview({
+  label,
+  src,
+  heights,
+}: {
+  /** What it shows, for screen readers, e.g. "Testimonials". */
+  label: string;
+  /** The page to show, or one per layout (e.g. with a menu open). */
+  src: string | Record<Layout, string>;
+  /** Device height in px for each layout, before scaling. */
+  heights: Record<Layout, number>;
+}) {
+  return (
+    <LayoutPanel label={label}>
+      {(layout) =>
+        layout ? (
+          <Frame
+            height={heights[layout]}
+            // A fresh page each time, so a menu or scroll position starts right.
+            key={layout}
+            src={typeof src === "string" ? src : src[layout]}
+            title={`${label}, ${layout} layout`}
+            width={drawnWidth[layout]}
+          />
+        ) : null
+      }
+    </LayoutPanel>
   );
 }

@@ -9,9 +9,7 @@ import {
   Section,
   SubSection,
 } from "@/components/design-system/section";
-import { TipDemo } from "@/components/design-system/tip-demo";
 import { Eyebrow } from "@/components/eyebrow/eyebrow";
-import { getContactDetails } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { contrastMinimums, contrastRatio, roleHex, springCurve } from "@/tokens/build";
 import {
@@ -80,8 +78,7 @@ function BreakpointList() {
   );
 }
 
-export default async function StyleGuidePage() {
-  const contact = await getContactDetails();
+export default function StyleGuidePage() {
   const { patterns } = motion;
   const flip = springCurve(patterns["flip-up"].spring);
 
@@ -357,17 +354,6 @@ export default async function StyleGuidePage() {
           ]}
         />
         <MotionDemo />
-      </Section>
-
-      <Section id="behaviour" title="Behaviour">
-        <SubSection
-          id="tips"
-          section="Behaviour"
-          intro="Rules for how things respond, so the same kind of thing always behaves the same way. Every button whose look doesn't say what it does gets a tip that does. Rest on one, hold it, or Tab to it; then click or tap the tip, or the button."
-          title="Tips"
-        >
-          <TipDemo linkedIn={contact.linkedIn} />
-        </SubSection>
       </Section>
     </div>
   );

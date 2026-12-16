@@ -77,14 +77,18 @@ build process than she does. So:
   restate the obvious. This rule is for the site's designs only: in
   conversation, it's fine (and helpful) to repeat things or explain them
   more than one way.
-- **The tip rule (Ellie, 15 Dec 2026).** Every control whose look
-  doesn't say what it does (icon-only buttons, the logo) gets a tip that
-  does, e.g. "Open menu": wrap it in `HoldTip` (`components/tip/`).
-  Hover, finger hold or Tab shows it; clicking the tip does the same as
+- **The tooltip rule (Ellie, 15 Dec 2026).** Every control whose look
+  doesn't say what it does (icon-only buttons, the logo) gets a tooltip that
+  does, e.g. "Open menu": wrap it in `Tooltip` (`components/tooltip/`).
+  Hover, finger hold or Tab shows it; clicking the tooltip does the same as
   the control. Buttons with words, and menus that open on hover, don't
-  get one. Shown in the style guide under Behaviour, not in each
-  component's states. Tips line up with the button's left edge on the
+  get one. Every state is in the buttons table, with the rules under it
+  (Buttons / Tooltips). Say "tooltip", never "tip" (16 Dec 2026). Tooltips line up with the button's left edge on the
   left of the page (`align="start"`), its right edge on the right.
+- **Patterns sit with their component (Ellie, 16 Dec 2026).** Rules for
+  how something behaves go beside the component they're about, not in a
+  separate behaviour or pattern section. No live copies under a states
+  table that already shows every state.
 - **Component library groups (Ellie, 15 Dec 2026).** By what things are:
   Buttons, Form fields and dropdowns, Cards, Navigation, Page templates.
   Not atoms/molecules/organisms. A new button type or state goes in the
@@ -100,15 +104,15 @@ build process than she does. So:
   fingers are a fingerprint. They're overlays, never like the site's
   icons. With a layout dropdown, show only that device's states (no hover
   on tablet or phone). Anything
-  whose layout changes with the screen has one example, not three:
-  `LayoutPreview` opens in the layout of the visitor's own screen, with a
+  whose layout or states change with the screen has one example, not three:
+  `LayoutPreview` (a page) or `LayoutPanel` (anything else) opens in the layout of the visitor's own screen, with a
   "Select layout width" dropdown for the others.
 - **Examples use descriptors, not real content (Ellie, 16 Dec 2026).**
   Text in component library examples says what it is: "Button text",
   "Label", "Option 1", "Company name", "Quote text". Shared stand-ins are
   in `components/design-system/samples.ts`. Exception: things whose
   content is the component (the site's own header, footer and contact
-  buttons, and tips).
+  buttons, and tooltips).
 - **Never a dead end (Ellie, 16 Dec 2026).** Anything that moves sideways
   has visible controls both ways; one with nowhere to go greys out but
   stays.

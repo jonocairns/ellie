@@ -442,8 +442,8 @@
    * it never runs off the right edge of the screen.
    */
   /* No link preview menu or text selection on a long press (they would
-     cover the tip). */
-  .hold-for-tip {
+     cover the tooltip). */
+  .tooltip-control {
     -webkit-touch-callout: none;
     user-select: none;
   }
@@ -466,10 +466,10 @@
   }
 
   /*
-   * Tips (the tip rule, Ellie 15 Dec 2026; hold-tip.tsx): a small
+   * Tooltips (the tooltip rule, Ellie 15 Dec 2026; tooltip.tsx): a small
    * clickable label that says what an icon-only control does. Open when
    * its code says so (`data-open`: after a hover or hold, or frozen in a
-   * demo), or while the keyboard is on the control or the tip.
+   * demo), or while the keyboard is on the control or the tooltip.
    * - Just below the control after a mouse hover, a little further after
    *   a finger hold (clear of the finger). `data-side="top"` puts it
    *   above instead, for controls near the bottom of the screen.
@@ -479,7 +479,7 @@
    *   (or after its action) it goes solid, its text goes semibold and
    *   its icon grows a size, to show a click will do something.
    */
-  .hold-tip {
+  .tooltip {
     position: absolute;
     top: calc(100% + var(--space-1));
     right: 0;
@@ -496,25 +496,25 @@
     transition-timing-function: var(--motion-easing-in-out);
   }
 
-  .hold-tip[data-via="touch"] {
+  .tooltip[data-via="touch"] {
     top: calc(100% + var(--space-4));
   }
 
-  .hold-tip[data-side="top"] {
+  .tooltip[data-side="top"] {
     top: auto;
     bottom: calc(100% + var(--space-1));
   }
 
-  .hold-tip[data-side="top"][data-via="touch"] {
+  .tooltip[data-side="top"][data-via="touch"] {
     bottom: calc(100% + var(--space-4));
   }
 
-  .hold-tip[data-align="start"] {
+  .tooltip[data-align="start"] {
     right: auto;
     left: 0;
   }
 
-  .hold-tip svg {
+  .tooltip svg {
     width: var(--icon-size-x-small);
     height: var(--icon-size-x-small);
     transition-property: width, height;
@@ -522,28 +522,28 @@
     transition-timing-function: var(--motion-easing-in-out);
   }
 
-  .hold-tip[data-open],
-  .hold-tip-area:has(:focus-visible) .hold-tip {
-    opacity: var(--opacity-tip-rest);
+  .tooltip[data-open],
+  .tooltip-area:has(:focus-visible) .tooltip {
+    opacity: var(--opacity-tooltip-rest);
     pointer-events: auto;
   }
 
-  .hold-tip[data-open]:hover,
-  .hold-tip:focus-visible,
-  .hold-tip[data-open][data-active] {
+  .tooltip[data-open]:hover,
+  .tooltip:focus-visible,
+  .tooltip[data-open][data-active] {
     opacity: 1;
     font-weight: var(--font-weight-semibold);
   }
 
-  .hold-tip[data-open]:hover svg,
-  .hold-tip:focus-visible svg,
-  .hold-tip[data-open][data-active] svg {
+  .tooltip[data-open]:hover svg,
+  .tooltip:focus-visible svg,
+  .tooltip[data-open][data-active] svg {
     width: var(--icon-size-small);
     height: var(--icon-size-small);
   }
 
   /* "Copied to clipboard": the copy icon is as bold as the words. */
-  .hold-tip[data-done] svg {
+  .tooltip[data-done] svg {
     stroke-width: 3;
   }
 
@@ -660,6 +660,12 @@
     height: var(--space-12);
   }
 
+  /* Long names wrap, clear of the chevrons. */
+  .state-table-heads > div[aria-hidden] span {
+    padding-inline: var(--space-8);
+    text-align: center;
+  }
+
   .state-table tbody td {
     display: grid;
     place-items: center;
@@ -731,7 +737,7 @@
      hand clicking or a finger on the screen, right on the thing as in real
      life (the rest state beside it shows what's underneath). The cursors
      are the size of a real one, whatever the pictures' scale, and the same
-     in light and dark. The top left corner is the cursor's tip. */
+     in light and dark. The top left corner is the cursor's point. */
   .state-pointer {
     position: absolute;
     z-index: 1;
@@ -764,8 +770,7 @@
   }
 
   /* Holding: a pink circle with the fingerprint cut out of it, so the thing
-     underneath shows through the lines, slightly in shadow (Ellie, 16 Dec
-     2026). The pink is lightly frosted, the cutout isn't. */
+     underneath shows through the lines (Ellie, 16 Dec 2026). The pink is lightly frosted, the cutout isn't. */
   .state-pointer[data-kind="hold"]::before {
     content: "";
     position: absolute;
@@ -801,7 +806,7 @@
   }
 
   /* State names slide behind the chevrons. */
-  .state-table-step .hold-for-tip {
+  .state-table-step .tooltip-control {
     background-color: var(--color-background);
   }
 
@@ -831,7 +836,7 @@
     display: none;
   }
 
-  /* Only with every state in view: each type's real height. */
+  /* Each type's real height: no room on phones. */
   .state-table-height {
     display: none;
   }
@@ -861,7 +866,7 @@
       padding-left: var(--space-8);
     }
 
-    .state-table:not([data-compact]) .state-table-height {
+    .state-table-height {
       display: block;
     }
 

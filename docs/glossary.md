@@ -145,3 +145,7 @@
 ## Added on 16 Dec 2026 (M3 case study section)
 
 **Prototype**: a working model for trying out an idea before it goes into the real site. The same as a clickable prototype in Figma, but built in code so swipes and taps feel real. Nothing in it reaches the site until you approve it.
+
+**Tooltip**: a small label that appears beside a button to say what it does, e.g. "Open menu". Like the name that pops up when you rest on a tool in Figma's toolbar. Ours can be clicked too.
+
+**Pattern library**: the rules for how components are used and behave, e.g. "every icon button gets a tooltip". If components are the ingredients, patterns are the recipes. Ours sit beside the component they're about.

@@ -15,7 +15,7 @@ import { Button } from "@/components/button/button";
 import { NavTab, TabIndicator } from "@/components/nav/nav-tab";
 import { scrollToSection, scrollToTop } from "@/components/nav/scroll-to-section";
 import { useDismiss } from "@/components/nav/use-dismiss";
-import { HoldTip } from "@/components/tip/hold-tip";
+import { Tooltip } from "@/components/tooltip/tooltip";
 import {
   type AboutSitePage,
   aboutSiteHref,
@@ -297,7 +297,7 @@ function AboutSiteMenu({
             <AboutSiteTitle path={path} />
           </div>
         </div>
-        <HoldTip label={open ? "Close menu" : "Open menu"}>
+        <Tooltip label={open ? "Close menu" : "Open menu"}>
           <Button
             aria-controls={panelId}
             aria-expanded={open}
@@ -314,7 +314,7 @@ function AboutSiteMenu({
               <Menu aria-hidden="true" className="size-icon-medium" />
             )}
           </Button>
-        </HoldTip>
+        </Tooltip>
       </div>
 
       {/* Clips the top edge so the menu drops from behind the bar. */}

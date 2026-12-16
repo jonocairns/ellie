@@ -27,12 +27,12 @@ review notes), before building anything.*
   contact buttons (outline variant), work card, border and press tokens,
   the nav's icon button folded into the shared button. See the 14 Dec log.
 - **M3 part 6 is done and merged** (pull request #14, 15 Dec 2026):
-  testimonial, copy tip on the contact buttons, form dropdown,
+  testimonial, copy tooltip on the contact buttons, form dropdown,
   light/dark captions, highlighted eyebrow. See the 15 Dec log.
 - **M3 part 7 is done and merged** (pull request #15, 15 Dec 2026):
   review tidy-ups. See the 15 Dec log.
 - **M3 part 8 is done and merged** (pull request #16, 16 Dec 2026): the
-  tip rule, button states table, secondary button, library groups. See
+  tooltip rule, button states table, secondary button, library groups. See
   the 15 Dec log.
 - **M3 part 9, in progress** (branch `rebuild/m3-case-study-section`,
   16 Dec 2026): case study section. Still to come after it: image group,
@@ -669,19 +669,19 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   covers something, use it rather than making a custom one, unless it's
   broken or clearly worse.
 - **Second round (Ellie's review, 15 Dec 2026):**
-  - *Copy tip* replaces hold to copy. The button always follows its
-    link. Resting the mouse (`motion.tip.hover`, 600ms) or holding a
-    finger (`motion.tip.hold`, 800ms) opens a tip under it with the
-    detail and a smaller copy icon (`iconSize.x-small`, 12px). The tip
+  - *Copy tooltip* replaces hold to copy. The button always follows its
+    link. Resting the mouse (`motion.tooltip.hover`, 600ms) or holding a
+    finger (`motion.tooltip.hold`, 800ms) opens a tooltip under it with the
+    detail and a smaller copy icon (`iconSize.x-small`, 12px). The tooltip
     is its own button: clicking or tapping it copies, then it says
     "Copied to clipboard" for `motion.linger`. After the mouse or finger
-    leaves, it stays `motion.tip.stay` (3000ms) to be clicked. Keyboard:
+    leaves, it stays `motion.tooltip.stay` (3000ms) to be clicked. Keyboard:
     Tab to the button shows it, Tab again reaches it, Enter copies,
-    Escape closes. Open, the tip is 80% solid (`opacity.tip-rest`); with
+    Escape closes. Open, the tooltip is 80% solid (`opacity.tooltip-rest`); with
     the mouse or keyboard on it, it goes solid, semibold, and the copy
-    icon grows from x-small to small. Only one tip is open at a time
+    icon grows from x-small to small. Only one tooltip is open at a time
     (opening one fades out the other), with mouse or touch. Contact demo
-    has a "Tip hover" state. Ellie may make this a pattern for other buttons;
+    has a "Tooltip hover" state. Ellie may make this a pattern for other buttons;
     tokens to revisit with her once she's tried it.
   - *Form dropdown* (`components/select/select.tsx`, Radix Select) from
     her Figma: visible label, small outlined box, choice in orange. In
@@ -735,7 +735,7 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   - *Light/dark switch tiles:* the four states in a centred 2 × 2 grid,
     so each label has room on its left. Dropdown value text left-aligned
     with the options (buttons centre text by default).
-  - *Hold tips* (`components/tip/use-hold-tip.ts`) shared by the contact
+  - *Hold tooltips* (`components/tooltip/use-tooltip.ts`) shared by the contact
     buttons and the light/dark switch: one open at a time, slid sideways
     to stay 16px (spacing 4) inside the screen, spacing 1 below the
     control after a hover and spacing 4 after a hold (clear of the
@@ -743,35 +743,35 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
     mode" (with the moon) to switch; a plain tap still switches.
   - *Fixed a regression from part 6:* the switch's label hadn't been
     showing on keyboard focus or in its frozen demo states (a CSS rule
-    went missing in the copy tip rewrite). Restored.
+    went missing in the copy tooltip rewrite). Restored.
 
-### 15 Dec 2026: M3 part 8, the tip rule
+### 15 Dec 2026: M3 part 8, the tooltip rule
 
 - **Rule:** controls whose look doesn't say what they do (icons, the
-  logo) get a tip; buttons with words, and menus that open on hover,
+  logo) get a tooltip; buttons with words, and menus that open on hover,
   don't. Ellie agreed the limit.
-- **`HoldTip`** (`components/tip/hold-tip.tsx`, timing in
-  `use-hold-tip.ts`) wraps one control. Clicking the tip clicks the
+- **`Tooltip`** (`components/tooltip/tooltip.tsx`, timing in
+  `use-tooltip.ts`) wraps one control. Clicking the tooltip clicks the
   control, unless it has its own job (`onActivate`, the contact buttons'
   copy). `side="top"` near the bottom of the screen; `align="start"` on
-  the left. Same-job tips are skipped by Tab and hidden from screen
+  the left. Same-job tooltips are skipped by Tab and hidden from screen
   readers (the control's aria-label says it already).
 - **Applied to:** logo ("Return to home"), both menu buttons ("Open
   menu" / "Close menu"), back to top ("Jump to top"), light/dark switch
   ("Switch to dark mode" + icon), contact buttons, motion replay
   buttons ("Replay").
 - **Fixes the switch:** its desktop label was a plain hover label that
-  vanished when the mouse moved onto it; it's now a normal tip.
-- **Design system:** frozen component demos no longer show tips; the
-  style guide has a new Behaviour section, "Tips": the rule, examples
+  vanished when the mouse moved onto it; it's now a normal tooltip.
+- **Design system:** frozen component demos no longer show tooltips; the
+  style guide has a new Behaviour section, "Tooltips": the rule, examples
   in light and dark, and phone and tablet previews
-  (`/design-system/frames/tips`).
+  (`/design-system/frames/tooltips`).
 
 **Ellie's review, same day (same pull request):**
 
-- **Tip examples** sit on the side of the page they have on the site:
+- **Tooltip examples** sit on the side of the page they have on the site:
   across the page on desktop, two stacked sides on tablet, one list on
-  phones. Contact and replay tips now line up left on the site too. No
+  phones. Contact and replay tooltips now line up left on the site too. No
   band behind the "Copied to clipboard" example.
 - **Library regrouped** from atoms/molecules/organisms to Buttons, Form
   fields and dropdowns, Cards, Navigation, Page templates.
@@ -873,7 +873,7 @@ review.**
   can't be read on the dark green page, so it's the logo's white in dark
   mode (`brand`). Phones: only the orange topic, as the bar names the rest.
 - **One layout example, not three (Ellie's second idea, same day):** the
-  contact buttons, work cards, testimonials, header, footer and tips each
+  contact buttons, work cards, testimonials, header, footer and tooltips each
   show one layout, opening in the one for your screen, with a "Select
   layout width" dropdown (device icon plus the breakpoint range) for the
   others (`layout-preview.tsx`). States still sit side by side, because
@@ -891,7 +891,7 @@ review.**
   leaving mouse users stuck. Now there's a chevron each way that greys out
   instead of vanishing, and at the far end a double one, lined up with the
   type names, that goes back to the start. Same on every screen size, with
-  tips, and reachable by keyboard.
+  tooltips, and reachable by keyboard.
 - **Fixed:** back to top jumped 15px while the form dropdown was open
   (Radix hides the scrollbar), and the states table's progress bar stopped
   short of the right edge at the far end.
@@ -915,13 +915,18 @@ review.**
   lightly frosted circle (`pointer-cutout.svg`), so the thing underneath
   shows through the lines; for a quick tap it's a pink outline. It's
   unlike anything on the site on purpose: never use it there.
-- **Behaviour / Tips** is one example: the layout dropdown sets the states
-  table too (`states` on `LayoutPreview`). Desktop has hover, focus and tip
-  hover; tablet and phone have tap and hold, then tip tap.
-  "Copied" has no finger: the message shows once it lifts.
-- **Copy tips** start with the copy icon, and keep it, bold, for "Copied to
-  clipboard" (`iconFirst` on `HoldTip`).
-- **Fact lists** (motion, breakpoints, tips) share `FactList`: 16px, names
+- **Tooltips folded into Buttons** (Ellie, 16 Dec): a pattern belongs with
+  its component, so the style guide's Behaviour section and its example
+  page are gone. The buttons table has every state, tooltips included, and
+  the rules are under it. Its layout dropdown sets the states: desktop has
+  rest, hover, pressed, focus, tooltip hover, feedback message, disabled;
+  tablet and phone have rest, tapped, tapped & held, tooltip tapped,
+  feedback message, disabled. The live buttons under the table are gone
+  too. "Tip" is now "tooltip" everywhere, code included (older entries in
+  this log were renamed with it).
+- **Copy tooltips** start with the copy icon, and keep it, bold, for "Copied to
+  clipboard" (`iconFirst` on `Tooltip`).
+- **Fact lists** (motion, breakpoints, tooltips) share `FactList`: 16px, names
   in bold, descriptions light and muted like the body text around them.
 - Ellie OK'd: only the orange topic on phones, and white section names in
   dark mode. Titles are in sentence case.

@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/button/button";
 import { StatePointer } from "@/components/design-system/state-pointer";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
-import { HoldTip } from "@/components/tip/hold-tip";
+import { Tooltip } from "@/components/tooltip/tooltip";
 import { motion, spacing } from "@/tokens/tokens";
 
 export type StateTableRow = {
@@ -362,9 +362,11 @@ function RealHeight() {
 
   useEffect(() => {
     const measure = () => {
-      const picture = label.current
-        ?.closest("tr")
-        ?.querySelector(".state-table-picture > *");
+      const row = label.current?.closest("tr");
+      // A button with a tooltip marks the part to measure.
+      const picture =
+        row?.querySelector("[data-real-height]") ??
+        row?.querySelector(".state-table-picture > *");
       // The computed height is the real one, before the picture's scale.
       if (picture)
         setHeight(Math.round(Number.parseFloat(getComputedStyle(picture).height)));
@@ -400,7 +402,7 @@ function Step({
 }) {
   return (
     <div className="state-table-step" data-to={to}>
-      <HoldTip
+      <Tooltip
         align={to === "next" ? "end" : "start"}
         disabled={disabled}
         label={label}
@@ -416,7 +418,7 @@ function Step({
         >
           {children}
         </Button>
-      </HoldTip>
+      </Tooltip>
     </div>
   );
 }
