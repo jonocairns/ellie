@@ -20,6 +20,8 @@ export type StateTableRow = {
   name: string;
   /** Sits on the contact band, not the page. */
   onBand?: boolean;
+  /** Lines the pictures up at the top, for ones of different heights. */
+  top?: boolean;
   /** One picture per state, or null if this type never has it. */
   cells: ReactNode[];
 };
@@ -514,8 +516,8 @@ export function StateTable({
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ name, onBand, cells }) => (
-                <tr data-band={onBand} key={name}>
+              {rows.map(({ name, onBand, top, cells }) => (
+                <tr data-band={onBand} data-top={top} key={name}>
                   <th scope="row">
                     <span className={titleStyle}>{name}</span>
                     {heights ? <RealHeight /> : null}

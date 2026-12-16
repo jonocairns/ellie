@@ -895,6 +895,14 @@ review.**
 - **Fixed:** back to top jumped 15px while the form dropdown was open
   (Radix hides the scrollbar), and the states table's progress bar stopped
   short of the right edge at the far end.
+- **Form dropdown** (Ellie, 16 Dec): text in the box and list is 14px
+  (was 18px on desktop, 16px on phones); unselected options are light, the
+  chosen one stays semibold. The states table also shows the list:
+  selected, item hover, item focus, opens up. Those are still pictures
+  drawn with the real list's styles (`demo` in `select.tsx`), so they
+  can't open off screen. Fixed: the focus ring was cut off at the list's
+  sides. Radix picks up or down from the room on screen; the chevron
+  doesn't predict it (suggested to Ellie: flip it while open, like WORK).
 - Ellie OK'd: only the orange topic on phones, and white section names in
   dark mode. Titles are in sentence case.
 - No new tokens. `brand` is now tested at the stricter contrast for text.

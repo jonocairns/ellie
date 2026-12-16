@@ -663,6 +663,10 @@
     transform: translateX(var(--nudge, 0));
   }
 
+  .state-table tr[data-top] td {
+    align-items: start;
+  }
+
   /* The type column: the states slide behind it. */
   .state-table tr > :first-child {
     position: sticky;

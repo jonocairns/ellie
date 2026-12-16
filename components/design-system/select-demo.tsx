@@ -11,13 +11,17 @@ const states = [
   { name: "Rest", demo: undefined },
   { name: "Hover", demo: "hover" },
   { name: "Focus", demo: "focus" },
+  { name: "Selected", demo: "open" },
+  { name: "Item hover", demo: "option-hover" },
+  { name: "Item focus", demo: "option-focus" },
+  { name: "Opens up", demo: "open-up" },
 ] as const satisfies { name: string; demo: SelectDemoState | undefined }[];
 
 const options = ["Option 1", "Option 2", "Option 3"] as const;
 type Option = (typeof options)[number];
 
 const withIcon = (option: Option) => (
-  <span className="inline-flex items-center gap-2 whitespace-nowrap">
+  <span className="flex items-center gap-2 whitespace-nowrap">
     <Shapes aria-hidden="true" className="size-icon-small" />
     {option}
   </span>
@@ -46,12 +50,14 @@ export function SelectDemo() {
         rows={[
           {
             name: "Words",
+            top: true,
             cells: states.map(({ name, demo }) => (
               <Select key={name} {...words} demo={demo} value="Option 1" />
             )),
           },
           {
             name: "Icons and words",
+            top: true,
             cells: states.map(({ name, demo }) => (
               <Select key={name} {...icons} demo={demo} value="Option 1" />
             )),

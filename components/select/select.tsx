@@ -7,8 +7,31 @@ import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 
 import { cn } from "@/lib/utils";
 import { motion } from "@/tokens/tokens";
 
-/** Look-only states frozen for /design-system. */
-export type SelectDemoState = "hover" | "focus";
+/**
+ * Look-only states frozen for /design-system: the box's own, then the
+ * list's, drawn as a still picture under the box ("open-up": above it).
+ */
+export type SelectDemoState =
+  | "hover"
+  | "focus"
+  | "open"
+  | "open-up"
+  | "option-hover"
+  | "option-focus";
+
+/** The list and its options, shared by the real list and the still one. */
+const listStyle =
+  "rounded-small border border-border bg-popover text-popover-foreground shadow-medium";
+const optionStyle = (input: "pointer" | "keyboard") =>
+  cn(
+    "type-small flex cursor-pointer select-none items-center justify-between gap-3 rounded-small px-2 py-2 font-light outline-none",
+    "data-[highlighted]:bg-muted data-[state=checked]:font-semibold",
+    input === "keyboard"
+      ? "data-[highlighted]:ring-2 data-[highlighted]:ring-ring data-[highlighted]:ring-offset-2 data-[highlighted]:ring-offset-popover"
+      : "focus-visible:ring-0 focus-visible:ring-offset-0",
+  );
+/** Same width as the chevron, so the tick sits under it. */
+const tickStyle = "inline-flex size-icon-small shrink-0 items-center justify-center";
 
 /** Is the point inside the element's box? */
 function inside(element: Element | null, x: number, y: number) {
@@ -31,6 +54,8 @@ function inside(element: Element | null, x: number, y: number) {
  * - With a mouse, resting on the box opens the list (after the nav's
  *   `hoverDelay`), and moving away from both closes it; clicking works
  *   too. Fingers tap to open.
+ * - Inside the box and the list the text is small and light; the
+ *   chosen option is semibold (Ellie, 16 Dec 2026).
  * - Focus rings for the keyboard only: the highlighted option has the
  *   usual focus ring when moved to with arrow keys, and just a tint
  *   with a mouse. After a mouse or finger choice, the box has no ring
@@ -95,6 +120,8 @@ export function Select<Value extends string>({
     return () => window.removeEventListener("pointermove", onMove);
   }, [open, cancel]);
 
+  const stillList = demo !== undefined && demo !== "hover" && demo !== "focus";
+
   const changeOpen = (next: boolean) => {
     cancel();
     if (next) openedByHover.current = false;
@@ -102,8 +129,19 @@ export function Select<Value extends string>({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 justify-self-start">
-      <span className="type-body font-medium text-foreground" id={id}>
+    <div
+      className={cn(
+        "items-center gap-x-3 gap-y-1 justify-self-start",
+        stillList ? "grid" : "flex flex-wrap",
+      )}
+    >
+      <span
+        className={cn(
+          "type-body font-medium text-foreground",
+          demo === "open-up" && "row-start-2",
+        )}
+        id={id}
+      >
         {label}
       </span>
       <RadixSelect.Root
@@ -115,10 +153,11 @@ export function Select<Value extends string>({
         <RadixSelect.Trigger
           aria-labelledby={id}
           className={cn(
-            "type-body state-layer state-layer-quiet inline-flex items-center gap-3 rounded-small border border-input px-3 py-1 font-semibold text-accent-strong",
+            "type-small state-layer state-layer-quiet inline-flex items-center justify-between gap-3 rounded-small border border-input px-3 py-2 font-semibold text-accent-strong",
             input === "pointer" && "focus-visible:ring-0 focus-visible:ring-offset-0",
+            demo === "open-up" && "col-start-2 row-start-2",
           )}
-          data-demo={demo}
+          data-demo={stillList ? undefined : demo}
           onKeyDown={() => setInput("keyboard")}
           onPointerDown={() => setInput("pointer")}
           // Moving, not just entering: scrolling the page can bring the box
@@ -163,7 +202,7 @@ export function Select<Value extends string>({
         </RadixSelect.Trigger>
         <RadixSelect.Portal container={container}>
           <RadixSelect.Content
-            className="select-content z-50 rounded-small border border-border bg-popover p-1 text-popover-foreground shadow-medium"
+            className={cn("select-content z-50", listStyle)}
             onCloseAutoFocus={(event) => {
               // Closing after a hover: leave focus where it was.
               if (openedByHover.current) event.preventDefault();
@@ -179,22 +218,16 @@ export function Select<Value extends string>({
             ref={list}
             sideOffset={4}
           >
-            <RadixSelect.Viewport>
+            {/* The padding is in here so the focus ring isn't cut off. */}
+            <RadixSelect.Viewport className="p-1">
               {options.map((option) => (
                 <RadixSelect.Item
-                  className={cn(
-                    "type-body flex cursor-pointer select-none items-center justify-between gap-3 rounded-small px-2 py-1 outline-none",
-                    "data-[highlighted]:bg-muted data-[state=checked]:font-semibold",
-                    input === "keyboard"
-                      ? "data-[highlighted]:ring-2 data-[highlighted]:ring-ring data-[highlighted]:ring-offset-2 data-[highlighted]:ring-offset-popover"
-                      : "focus-visible:ring-0 focus-visible:ring-offset-0",
-                  )}
+                  className={optionStyle(input)}
                   key={option}
                   value={option}
                 >
                   <RadixSelect.ItemText>{content(option)}</RadixSelect.ItemText>
-                  {/* Same width as the chevron, so the tick sits under it. */}
-                  <span className="inline-flex size-icon-small shrink-0 items-center justify-center">
+                  <span className={tickStyle}>
                     <RadixSelect.ItemIndicator className="inline-flex">
                       <Check aria-hidden="true" className="size-icon-x-small" />
                     </RadixSelect.ItemIndicator>
@@ -205,6 +238,33 @@ export function Select<Value extends string>({
           </RadixSelect.Content>
         </RadixSelect.Portal>
       </RadixSelect.Root>
+      {stillList && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "col-start-2 p-1",
+            demo === "open-up" ? "row-start-1" : "row-start-2",
+            listStyle,
+          )}
+        >
+          {options.map((option, index) => (
+            <div
+              className={optionStyle(demo === "option-focus" ? "keyboard" : "pointer")}
+              // The second option, so it's never the chosen one too.
+              data-highlighted={
+                (index === 1 && demo.startsWith("option-")) || undefined
+              }
+              data-state={option === value ? "checked" : "unchecked"}
+              key={option}
+            >
+              {content(option)}
+              <span className={tickStyle}>
+                {option === value && <Check className="size-icon-x-small" />}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
