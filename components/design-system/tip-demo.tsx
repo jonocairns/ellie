@@ -1,52 +1,71 @@
-"use client";
-
-import { Menu, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { Copy, Menu } from "lucide-react";
+import type { ReactElement, ReactNode } from "react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/button/button";
-import {
-  ContactButton,
-  type ContactDetails,
-} from "@/components/contact/contact-buttons";
+import type { ContactDetails } from "@/components/contact/contact-buttons";
 import { ExamplePanel } from "@/components/design-system/example-panel";
 import { LayoutPreview } from "@/components/design-system/layout-preview";
-import { BackToTopButton } from "@/components/footer/back-to-top";
+import { FactList } from "@/components/design-system/section";
+import { StateTable, type StateTableRow } from "@/components/design-system/state-table";
+import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
+import { HandIcon } from "@/components/icons/hand-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
-import { PlayIcon } from "@/components/icons/play-icon";
 import { ModeSwitch } from "@/components/theme/mode-switch";
-import { HoldTip } from "@/components/tip/hold-tip";
+import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
 import { cn } from "@/lib/utils";
 import { motion } from "@/tokens/tokens";
 
-const frame = "/design-system/frames/tips";
+type State = {
+  name: string;
+  /** How the control itself looks. */
+  control?: "hover" | "focus";
+  /** How its tip looks; none at rest. */
+  tip?: HoldTipDemo;
+  via?: "touch";
+  /** What the hand is on. */
+  hand?: "control" | "tip";
+};
+
+const states: State[] = [
+  { name: "Rest" },
+  { name: "Hover", control: "hover", tip: "open", hand: "control" },
+  { name: "Focus", control: "focus", tip: "open" },
+  { name: "Tap and hold", tip: "open", via: "touch" },
+  { name: "Tip hover", tip: "hover", hand: "tip" },
+  // Only tips with a job of their own have this one.
+  { name: "Copied", tip: "done", hand: "tip" },
+];
 
 /**
- * One control with its tip frozen open. Tips float, so an invisible copy
- * of the words holds their space: neighbours can never overlap.
+ * One control with its tip. Tips float, so an invisible copy of the words
+ * holds their space: every picture in a row is the same size.
  */
-function Example({
-  align,
+function Picture({
+  state,
   tip,
+  align,
   above = false,
-  caption,
   children,
 }: {
+  state: State;
+  /** The longest thing the tip says here. */
+  tip: ReactNode;
   /** The side of the page it's on. */
   align: "start" | "end";
-  /** The longest thing the tip says here. */
-  tip: string;
   above?: boolean;
-  /** Only when the tip isn't simply open. */
-  caption?: string;
   children: ReactNode;
 }) {
+  const hand = <HandIcon className="state-hand" tap={state.tip === "done"} />;
   const space = (
-    <span
-      aria-hidden="true"
-      className="type-x-small invisible whitespace-nowrap px-5 py-2 font-semibold"
-    >
-      {tip}
+    <span className={cn("relative", above ? "pb-4" : "pt-4")}>
+      <span
+        aria-hidden="true"
+        className="type-x-small invisible flex items-center gap-2 whitespace-nowrap px-2 py-1 font-semibold"
+      >
+        {tip}
+      </span>
+      {state.hand === "tip" ? hand : null}
     </span>
   );
   return (
@@ -56,154 +75,190 @@ function Example({
         align === "end" ? "justify-items-end" : "justify-items-start",
       )}
     >
-      {caption ? (
-        <span className="type-small pb-2 text-muted-foreground">{caption}</span>
-      ) : null}
       {above ? space : null}
-      {children}
+      <span className="relative inline-flex">
+        {children}
+        {state.hand === "control" ? hand : null}
+      </span>
       {above ? null : space}
     </div>
   );
 }
 
-/** A row across the page: controls from its left side, then its right.
- *  On tablet each side stacks; on phones it's one list, each control
- *  still on its own side. */
-function PageRow({ left, right }: { left: ReactNode; right: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-6 tablet:flex-row tablet:justify-between desktop:items-end">
-      <div className="flex flex-col items-start gap-6 desktop:flex-row desktop:items-end">
-        {left}
-      </div>
-      <div className="flex flex-col items-end gap-6 desktop:flex-row">{right}</div>
-    </div>
-  );
-}
-
-/** A menu button with its tip, as in the site's nav bars. */
-function MenuExample({
-  open = false,
-  align,
+/** A control in every state, with the same tip throughout. */
+function row({
+  name,
+  label,
+  align = "start",
+  above,
+  onBand,
+  icon,
+  doneLabel,
+  control,
 }: {
-  open?: boolean;
-  align: "start" | "end";
-}) {
-  const label = open ? "Close menu" : "Open menu";
-  const Icon = open ? X : Menu;
-  return (
-    <Example align={align} tip={label}>
-      <HoldTip align={align} demo="open" label={label}>
-        <Button aria-label="Menu" size="large" tabIndex={-1} variant="quiet">
-          <Icon aria-hidden="true" />
-        </Button>
-      </HoldTip>
-    </Example>
-  );
+  name: string;
+  label: string;
+  align?: "start" | "end";
+  above?: boolean;
+  onBand?: boolean;
+  icon?: ReactNode;
+  doneLabel?: string;
+  control: (demo: State["control"]) => ReactElement;
+}): StateTableRow {
+  return {
+    name,
+    onBand,
+    cells: states.map((state) =>
+      state.tip === "done" && !doneLabel ? null : (
+        <Picture
+          above={above}
+          align={align}
+          key={state.name}
+          state={state}
+          tip={doneLabel ?? label}
+        >
+          <HoldTip
+            align={align}
+            demo={state.tip}
+            disabled={!state.tip}
+            doneLabel={doneLabel}
+            icon={icon}
+            label={label}
+            side={above ? "top" : "bottom"}
+            via={state.via}
+          >
+            {control(state.control)}
+          </HoldTip>
+        </Picture>
+      ),
+    ),
+  };
 }
 
 /**
- * The tip rule in the style guide (Ellie, 15 Dec 2026): the rule in
- * short, then real controls with their tips frozen open, each on the side
- * of the page it has on the site, then phone and
- * tablet previews as after a finger hold.
+ * The tip rule in the style guide (Ellie, 15 and 16 Dec 2026): the rule in
+ * short, every kind of control with its tip in the states table, then the
+ * tips on a real page at each screen width.
  */
 export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) {
   const seconds = (ms: number) => `${ms / 1000}s`;
+  const rows: StateTableRow[] = [
+    row({
+      name: "Quiet menu",
+      label: "Open menu",
+      control: (demo) => (
+        <Button aria-label="Menu" demo={demo} size="large" variant="quiet">
+          <Menu aria-hidden="true" />
+        </Button>
+      ),
+    }),
+    row({
+      name: "Logo",
+      label: "Return to home",
+      align: "end",
+      control: (demo) => (
+        <span className="flex h-10 items-center rounded-small" data-demo={demo}>
+          <Logo className="h-4" />
+        </span>
+      ),
+    }),
+    {
+      name: "Light/dark switch",
+      cells: states.map((state) =>
+        state.tip === "done" ? null : (
+          <Picture
+            align="end"
+            key={state.name}
+            state={state}
+            tip={
+              <>
+                Switch to light mode
+                <span className="size-icon-small" />
+              </>
+            }
+          >
+            <ModeSwitch
+              demo={state.control}
+              frozen={!state.tip}
+              tipDemo={state.tip}
+              tipVia={state.via}
+            />
+          </Picture>
+        ),
+      ),
+    },
+    row({
+      name: "Contact",
+      label: linkedIn.handle,
+      icon: <Copy aria-hidden="true" />,
+      doneLabel: "Copied to clipboard",
+      onBand: true,
+      control: (demo) => (
+        <Button aria-label="LinkedIn" demo={demo} size="large" variant="outline">
+          <LinkedInIcon />
+        </Button>
+      ),
+    }),
+    row({
+      name: "Floating icon",
+      label: "Jump to top",
+      align: "end",
+      above: true,
+      control: (demo) => (
+        <Button
+          aria-label="Jump to top"
+          demo={demo}
+          floating
+          size="large"
+          variant="action"
+        >
+          <ChevronUpIcon />
+        </Button>
+      ),
+    }),
+  ];
+
   return (
     <div className="grid grid-cols-1 gap-6">
-      <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
-        <dt className="font-semibold">Which buttons</dt>
-        <dd>
-          Ones whose look doesn't say what they do: icons, and the logo. Not buttons
-          with words, or menus that already open on hover.
-        </dd>
-        <dt className="font-semibold">Opens</dt>
-        <dd>
-          Mouse resting {seconds(motion.tip.hover)}, finger holding{" "}
-          {seconds(motion.tip.hold)}, or the Tab key
-        </dd>
-        <dt className="font-semibold">Acts</dt>
-        <dd>Click or tap the tip; the button itself always works straight away</dd>
-        <dt className="font-semibold">Stays</dt>
-        <dd>
-          {seconds(motion.tip.stay)} after you move away; one at a time, always fully on
-          screen
-        </dd>
-        <dt className="font-semibold">Lines up</dt>
-        <dd>
-          With the button's left edge on the left of the page, its right edge on the
-          right
-        </dd>
-      </dl>
+      <FactList
+        facts={[
+          [
+            "Which buttons",
+            "Ones whose look doesn't say what they do: icons, and the logo. Not buttons with words, or menus that already open on hover.",
+          ],
+          [
+            "Opens",
+            `Mouse resting ${seconds(motion.tip.hover)}, finger holding ${seconds(motion.tip.hold)}, or the Tab key`,
+          ],
+          [
+            "Acts",
+            "Click or tap the tip; the button itself always works straight away",
+          ],
+          [
+            "Stays",
+            `${seconds(motion.tip.stay)} after you move away; one at a time, always fully on screen`,
+          ],
+          [
+            "Lines up",
+            "With the button's left edge on the left of the page, its right edge on the right",
+          ],
+        ]}
+      />
 
-      <ExamplePanel className="grid gap-8 p-8" label="Tips">
-        <PageRow
-          left={
-            <>
-              <MenuExample align="start" />
-              <MenuExample align="start" open />
-            </>
-          }
-          right={
-            <>
-              <Example align="end" tip="Return to home">
-                <HoldTip demo="open" label="Return to home">
-                  <span aria-hidden="true" className="flex h-10 items-center">
-                    <Logo className="h-4" />
-                  </span>
-                </HoldTip>
-              </Example>
-              <Example
-                align="end"
-                caption="Mouse on the tip"
-                tip="Switch to light mode"
-              >
-                <ModeSwitch tipDemo="hover" />
-              </Example>
-            </>
-          }
-        />
-        <PageRow
-          left={
-            <>
-              <Example
-                align="start"
-                caption="After a click on the tip"
-                tip="Copied to clipboard"
-              >
-                <ContactButton
-                  detail={linkedIn.handle}
-                  href={linkedIn.url}
-                  icon={<LinkedInIcon />}
-                  label="LinkedIn"
-                  tipDemo="done"
-                />
-              </Example>
-              <Example align="start" tip="Replay">
-                <HoldTip align="start" demo="open" label="Replay">
-                  <Button aria-label="Replay" tabIndex={-1} variant="action">
-                    <PlayIcon />
-                  </Button>
-                </HoldTip>
-              </Example>
-            </>
-          }
-          right={
-            <>
-              <MenuExample align="end" />
-              <MenuExample align="end" open />
-              <Example above align="end" tip="Jump to top">
-                <BackToTopButton tipDemo="open" />
-              </Example>
-            </>
-          }
+      <ExamplePanel label="Tips" wide>
+        <StateTable
+          hands={false}
+          heights={false}
+          label="Tip states"
+          rows={rows}
+          states={states.map(({ name }) => name)}
         />
       </ExamplePanel>
 
       <LayoutPreview
         heights={{ desktop: 480, tablet: 480, phone: 480 }}
         label="Tips"
-        src={frame}
+        src="/design-system/frames/tips"
       />
     </div>
   );

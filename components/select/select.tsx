@@ -56,6 +56,8 @@ function inside(element: Element | null, x: number, y: number) {
  *   too. Fingers tap to open.
  * - Inside the box and the list the text is small and light; the
  *   chosen option is semibold (Ellie, 16 Dec 2026).
+ * - The chevron points down, and flips up while the list is open above
+ *   the box (Ellie, 16 Dec 2026).
  * - Focus rings for the keyboard only: the highlighted option has the
  *   usual focus ring when moved to with arrow keys, and just a tint
  *   with a mouse. After a mouse or finger choice, the box has no ring
@@ -92,6 +94,23 @@ export function Select<Value extends string>({
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const [opensUp, setOpensUp] = useState(demo === "open-up");
+
+  // Radix opens the list above the box when there's no room below, and
+  // says which on the list. The chevron points the same way.
+  const watchList = useCallback((element: HTMLDivElement | null) => {
+    list.current = element;
+    if (!element) return;
+    const read = () => setOpensUp(element.dataset.side === "top");
+    const observer = new MutationObserver(read);
+    observer.observe(element, { attributeFilter: ["data-side"] });
+    read();
+    return () => {
+      observer.disconnect();
+      list.current = null;
+      setOpensUp(false);
+    };
+  }, []);
 
   const cancel = useCallback(() => {
     clearTimeout(timer.current);
@@ -196,7 +215,10 @@ export function Select<Value extends string>({
           <RadixSelect.Icon>
             <ChevronDown
               aria-hidden="true"
-              className="size-icon-small text-foreground"
+              className={cn(
+                "size-icon-small text-foreground transition-transform duration-fast ease-out",
+                opensUp && "rotate-180",
+              )}
             />
           </RadixSelect.Icon>
         </RadixSelect.Trigger>
@@ -215,7 +237,7 @@ export function Select<Value extends string>({
             }}
             onPointerMove={() => setInput("pointer")}
             position="popper"
-            ref={list}
+            ref={watchList}
             sideOffset={4}
           >
             {/* The padding is in here so the focus ring isn't cut off. */}

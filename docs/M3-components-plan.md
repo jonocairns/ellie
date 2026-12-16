@@ -901,8 +901,16 @@ review.**
   selected, item hover, item focus, opens up. Those are still pictures
   drawn with the real list's styles (`demo` in `select.tsx`), so they
   can't open off screen. Fixed: the focus ring was cut off at the list's
-  sides. Radix picks up or down from the room on screen; the chevron
-  doesn't predict it (suggested to Ellie: flip it while open, like WORK).
+  sides. Radix picks up or down from the room on screen when it
+  opens; the chevron points down, and flips up while the list is open
+  above the box (it reads Radix's answer, it doesn't predict it).
+- **A hand in the states tables** (Ellie, 16 Dec): every "... hover" column
+  shows a hand on the thing, "Pressed" a hand with tap lines
+  (`components/icons/hand-icon.tsx`; `StateTable` adds it by the column's
+  name). Tap and hold: icon options shown to Ellie, waiting for her pick.
+- **Behaviour / Tips** is a states table too, above its layout example.
+- **Fact lists** (motion, breakpoints, tips) share `FactList`: 16px, names
+  in bold, descriptions light and muted like the body text around them.
 - Ellie OK'd: only the orange topic on phones, and white section names in
   dark mode. Titles are in sentence case.
 - No new tokens. `brand` is now tested at the stricter contrast for text.

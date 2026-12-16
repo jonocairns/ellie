@@ -710,6 +710,7 @@
 
   /* Smaller than the real thing, so they don't pass for real buttons. */
   .state-table-picture {
+    position: relative;
     display: flex;
     justify-content: center;
     pointer-events: none;
@@ -719,6 +720,22 @@
 
   .state-table-picture > * {
     flex-shrink: 0;
+  }
+
+  /* The hand (hand-icon.tsx): its fingertip is on the lower right of what
+     it's hovering. The same size whatever the pictures' scale. */
+  .state-hand {
+    position: absolute;
+    z-index: 1;
+    top: 70%;
+    left: 88%;
+    width: calc(var(--icon-size-large) / var(--scale, 1));
+    translate: -40% -35%;
+  }
+
+  /* A little lower, so its lines stay off the words. */
+  .state-hand[data-tap] {
+    top: 88%;
   }
 
   /* The chevrons, in line with the state names: next at the right edge,

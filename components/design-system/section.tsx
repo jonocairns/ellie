@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { Eyebrow } from "@/components/eyebrow/eyebrow";
 
@@ -113,6 +113,24 @@ export function SubSection({
       </div>
       {children}
     </section>
+  );
+}
+
+/**
+ * What things are or do, as name and description: names in bold, the
+ * descriptions in the same style as the text around them (Ellie, 16 Dec
+ * 2026).
+ */
+export function FactList({ facts }: { facts: [name: string, what: ReactNode][] }) {
+  return (
+    <dl className="type-body-small grid max-w-content gap-x-6 gap-y-2 tablet:grid-cols-2">
+      {facts.map(([name, what]) => (
+        <Fragment key={name}>
+          <dt className="font-semibold text-foreground">{name}</dt>
+          <dd className="pb-2 text-muted-foreground tablet:pb-0">{what}</dd>
+        </Fragment>
+      ))}
+    </dl>
   );
 }
 

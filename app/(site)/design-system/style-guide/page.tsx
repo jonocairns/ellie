@@ -3,7 +3,12 @@ import { ColourDemo } from "@/components/design-system/colour-demo";
 import { ExamplePanel } from "@/components/design-system/example-panel";
 import { LayoutGridDemo } from "@/components/design-system/layout-grid-demo";
 import { MotionDemo } from "@/components/design-system/motion-demo";
-import { PageTitle, Section, SubSection } from "@/components/design-system/section";
+import {
+  FactList,
+  PageTitle,
+  Section,
+  SubSection,
+} from "@/components/design-system/section";
 import { TipDemo } from "@/components/design-system/tip-demo";
 import { Eyebrow } from "@/components/eyebrow/eyebrow";
 import { getContactDetails } from "@/lib/content";
@@ -45,27 +50,33 @@ function fontName(key: keyof typeof fontFamilies) {
 /** Where each layout starts, and the widest content and page. */
 function BreakpointList() {
   return (
-    <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
-      <dt className="font-semibold">Phone</dt>
-      <dd>
-        up to {breakpoints.tablet - 1}px · gutter {layoutGrid.gutter.phone}px ·{" "}
-        {layoutGrid.columns.phone} columns
-      </dd>
-      <dt className="font-semibold">Tablet</dt>
-      <dd>
-        {breakpoints.tablet}px and up · gutter {layoutGrid.gutter.tablet}px ·{" "}
-        {layoutGrid.columns.tablet} columns
-      </dd>
-      <dt className="font-semibold">Desktop</dt>
-      <dd>
-        {breakpoints.desktop}px and up · gutter {layoutGrid.gutter.desktop}px ·{" "}
-        {layoutGrid.columns.desktop} columns
-      </dd>
-      <dt className="font-semibold">Content column</dt>
-      <dd>up to {widths.content}px wide</dd>
-      <dt className="font-semibold">Whole page</dt>
-      <dd>up to {widths.page}px wide</dd>
-    </dl>
+    <FactList
+      facts={[
+        [
+          "Phone",
+          <>
+            up to {breakpoints.tablet - 1}px · gutter {layoutGrid.gutter.phone}px ·{" "}
+            {layoutGrid.columns.phone} columns
+          </>,
+        ],
+        [
+          "Tablet",
+          <>
+            {breakpoints.tablet}px and up · gutter {layoutGrid.gutter.tablet}px ·{" "}
+            {layoutGrid.columns.tablet} columns
+          </>,
+        ],
+        [
+          "Desktop",
+          <>
+            {breakpoints.desktop}px and up · gutter {layoutGrid.gutter.desktop}px ·{" "}
+            {layoutGrid.columns.desktop} columns
+          </>,
+        ],
+        ["Content column", <>up to {widths.content}px wide</>],
+        ["Whole page", <>up to {widths.page}px wide</>],
+      ]}
+    />
   );
 }
 
@@ -289,46 +300,62 @@ export default async function StyleGuidePage() {
         intro="Named animations, each with its own settings, so every animation of the same kind moves the same way. With reduced motion switched on in your device settings, each one becomes a quick fade."
         title="Motion"
       >
-        <dl className="type-body grid max-w-content gap-2 tablet:grid-cols-2">
-          <dt className="font-semibold">General durations (hovers)</dt>
-          <dd>
-            fast {motion.duration.fast}ms · base {motion.duration.base}ms · slow{" "}
-            {motion.duration.slow}ms
-          </dd>
-          <dt className="font-semibold">Easing</dt>
-          <dd>
-            out ({motion.easing.out.join(", ")}) · in-out (
-            {motion.easing["in-out"].join(", ")})
-          </dd>
-          <dt className="font-semibold">Stagger</dt>
-          <dd>{motion.stagger}ms between items</dd>
-          <dt className="font-semibold">fade-in</dt>
-          <dd>
-            {patterns["fade-in"].duration}ms, ease-{patterns["fade-in"].easing}
-          </dd>
-          <dt className="font-semibold">flip-up</dt>
-          <dd>
-            spring settling in about {patterns["flip-up"].spring.duration * 1000}ms,
-            bounce {patterns["flip-up"].spring.bounce} (runs {flip.durationMs}ms in
-            total) · tilt {patterns["flip-up"].angle}° around its middle
-          </dd>
-          <dt className="font-semibold">slide-down</dt>
-          <dd>
-            {patterns["slide-down"].duration}ms, ease-{patterns["slide-down"].easing},
-            from {patterns["slide-down"].distance}px above
-          </dd>
-          <dt className="font-semibold">slide-in</dt>
-          <dd>
-            {patterns["slide-in"].duration}ms, ease-{patterns["slide-in"].easing}, from{" "}
-            {patterns["slide-in"].distance}px to the side
-          </dd>
-          <dt className="font-semibold">dropdown (nav menus: try WORK in the nav)</dt>
-          <dd>
-            {patterns.dropdown.duration}ms, ease-{patterns.dropdown.easing}, drops{" "}
-            {patterns.dropdown.distance}px; fade starts{" "}
-            {patterns.dropdown.fadeStart * 100}% of the way through
-          </dd>
-        </dl>
+        <FactList
+          facts={[
+            [
+              "General durations (hovers)",
+              <>
+                fast {motion.duration.fast}ms · base {motion.duration.base}ms · slow{" "}
+                {motion.duration.slow}ms
+              </>,
+            ],
+            [
+              "Easing",
+              <>
+                out ({motion.easing.out.join(", ")}) · in-out (
+                {motion.easing["in-out"].join(", ")})
+              </>,
+            ],
+            ["Stagger", <>{motion.stagger}ms between items</>],
+            [
+              "fade-in",
+              <>
+                {patterns["fade-in"].duration}ms, ease-{patterns["fade-in"].easing}
+              </>,
+            ],
+            [
+              "flip-up",
+              <>
+                spring settling in about {patterns["flip-up"].spring.duration * 1000}ms,
+                bounce {patterns["flip-up"].spring.bounce} (runs {flip.durationMs}ms in
+                total) · tilt {patterns["flip-up"].angle}° around its middle
+              </>,
+            ],
+            [
+              "slide-down",
+              <>
+                {patterns["slide-down"].duration}ms, ease-
+                {patterns["slide-down"].easing}, from {patterns["slide-down"].distance}
+                px above
+              </>,
+            ],
+            [
+              "slide-in",
+              <>
+                {patterns["slide-in"].duration}ms, ease-{patterns["slide-in"].easing},
+                from {patterns["slide-in"].distance}px to the side
+              </>,
+            ],
+            [
+              "dropdown (nav menus: try WORK in the nav)",
+              <>
+                {patterns.dropdown.duration}ms, ease-{patterns.dropdown.easing}, drops{" "}
+                {patterns.dropdown.distance}px; fade starts{" "}
+                {patterns.dropdown.fadeStart * 100}% of the way through
+              </>,
+            ],
+          ]}
+        />
         <MotionDemo />
       </Section>
 

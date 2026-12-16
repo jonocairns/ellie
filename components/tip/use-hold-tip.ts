@@ -86,6 +86,8 @@ export function useHoldTip({
   useLayoutEffect(() => {
     const element = tip.current;
     if (!element || !(open || frozenOpen)) return;
+    // A picture in the states table: it can be off screen, and that's fine.
+    if (element.closest("[inert]")) return;
     const box = element.getBoundingClientRect();
     const left = box.left - shiftNow.current;
     const right = box.right - shiftNow.current;
