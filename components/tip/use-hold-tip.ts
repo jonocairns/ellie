@@ -34,7 +34,8 @@ let closeOpenTip: (() => void) | undefined;
  *   `motion.tip.stay` to be clicked before fading.
  * - Finger: holding the control for `motion.tip.hold` opens it; letting
  *   go, wherever the finger has slid, leaves it open for
- *   `motion.tip.stay` to tap, and doesn't trigger the control.
+ *   `motion.tip.stay` to tap, and doesn't trigger the control. It
+ *   doesn't fade while a finger is on it.
  * - Only one tip is open at a time, across the page.
  * - The tip slides sideways if needed to stay fully on screen, and sits
  *   a little further below the control after a hold (`via` is "touch") so it
@@ -51,6 +52,8 @@ export function useHoldTip({
 } = {}) {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
+  /** A finger is on the tip. Phones don't reliably say so in CSS. */
+  const [pressed, setPressed] = useState(false);
   const [via, setVia] = useState<"mouse" | "touch">("mouse");
   const [shift, setShift] = useState(0);
   const shiftNow = useRef(0);
@@ -129,6 +132,7 @@ export function useHoldTip({
   return {
     open,
     done,
+    pressed,
     finish,
     /** Props for the tip button. */
     tipProps: {
@@ -136,6 +140,21 @@ export function useHoldTip({
       "data-open": open || undefined,
       "data-via": via,
       style: shift ? { translate: `${shift}px 0` } : undefined,
+      // A finger on the tip: it waits, and the tap lands on letting go.
+      onPointerDown: (event: PointerEvent) => {
+        if (event.pointerType === "mouse") return;
+        clearTimeout(closeTimer.current);
+        setPressed(true);
+      },
+      onPointerUp: (event: PointerEvent) => {
+        if (event.pointerType === "mouse") return;
+        setPressed(false);
+        closeAfter(motion.tip.stay);
+      },
+      onPointerCancel: () => {
+        setPressed(false);
+        closeAfter(motion.tip.stay);
+      },
     },
     /** On a wrapper round the control and its tip. */
     area: {

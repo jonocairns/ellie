@@ -912,10 +912,12 @@ review.**
   modes, so they can't be taken for the site's own icons. The
   fingerprint is drawn from Ellie's second example, on a shaded circle
   that shows the press. It's hot pink (`press-marker`, lighter in dark mode)
-  with white lines, on purpose unlike anything on the site: never use it there.
+  with white lines for a hold, and a pink outline
+  for a quick tap, on purpose unlike anything on the site: never use it there.
 - **Behaviour / Tips** is one example: the layout dropdown sets the states
   table too (`states` on `LayoutPreview`). Desktop has hover, focus and tip
-  hover; tablet and phone have tap and hold instead.
+  hover; tablet and phone have tap and hold, then tip tap.
+  "Copied" has no finger: the message shows once it lifts.
 - **Copy tips** start with the copy icon, and keep it, bold, for "Copied to
   clipboard" (`iconFirst` on `HoldTip`).
 - **Fact lists** (motion, breakpoints, tips) share `FactList`: 16px, names

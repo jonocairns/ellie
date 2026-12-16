@@ -158,6 +158,8 @@ export const colorRoles = {
    * so it can't pass for part of the design. Never use it on the site.
    */
   "press-marker": { light: "pink-600", dark: "pink-400" },
+  /** The outlined one for a quick tap: brighter, as it's mostly on tips. */
+  "press-marker-outline": { light: "pink-400", dark: "pink-400" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;

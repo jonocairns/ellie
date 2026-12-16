@@ -28,7 +28,7 @@ type State = {
   /** How its tip looks; none at rest. */
   tip?: HoldTipDemo;
   /** The cursor or finger, and what it's on. */
-  pointer?: { kind: "hover" | "click" | "finger"; on: "control" | "tip" };
+  pointer?: { kind: "hover" | "click" | "hold" | "tap"; on: "control" | "tip" };
 };
 
 const mouseStates: State[] = [
@@ -48,8 +48,10 @@ const mouseStates: State[] = [
 /** Tablets and phones: nothing hovers. */
 const fingerStates: State[] = [
   { name: "Rest" },
-  { name: "Tap and hold", tip: "open", pointer: { kind: "finger", on: "control" } },
-  { name: "Copied", tip: "done", pointer: { kind: "finger", on: "tip" } },
+  { name: "Tap and hold", tip: "open", pointer: { kind: "hold", on: "control" } },
+  { name: "Tip tap", tip: "hover", pointer: { kind: "tap", on: "tip" } },
+  // The message only shows once the finger lifts.
+  { name: "Copied", tip: "done" },
 ];
 
 const statesFor = { mouse: mouseStates, touch: fingerStates };

@@ -475,7 +475,7 @@
    *   above instead, for controls near the bottom of the screen.
    * - Lined up with the control's right edge, or its left
    *   (`data-align="start"`); the code slides it to stay on screen.
-   * - Open, it's slightly see-through; with the mouse or keyboard on it
+   * - Open, it's slightly see-through; with the mouse, keyboard or a finger on it
    *   (or after its action) it goes solid, its text goes semibold and
    *   its icon grows a size, to show a click will do something.
    */
@@ -755,14 +755,19 @@
 
   /* A finger, as big as it would really be: on the thing, but a little
      off-centre, so you can tell what it is and where the finger is
-     (Ellie, 16 Dec 2026). White lines on a see-through pink circle, so
-     it shows on light, dark and orange alike. */
-  .state-pointer[data-kind="finger"] {
+     (Ellie, 16 Dec 2026). Holding: white lines on a see-through pink
+     circle, so it shows on light, dark and orange alike. A quick tap:
+     just a pink outline and lines. */
+  .state-pointer:is([data-kind="hold"], [data-kind="tap"]) {
     top: 64%;
     left: 78%;
     width: calc(var(--space-12) + var(--space-2));
     translate: -50% -50%;
     color: var(--color-press-marker);
+  }
+
+  .state-pointer[data-kind="tap"] {
+    color: var(--color-press-marker-outline);
   }
 
   /* The chevrons, in line with the state names: next at the right edge,

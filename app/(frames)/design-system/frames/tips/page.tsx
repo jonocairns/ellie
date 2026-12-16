@@ -30,7 +30,7 @@ export default async function TipsFramePage({
   searchParams: Promise<{ via?: string }>;
 }) {
   const via = (await searchParams).via === "mouse" ? "mouse" : "touch";
-  const pointer = via === "mouse" ? "hover" : "finger";
+  const pointer = via === "mouse" ? "hover" : "hold";
   const details = await getContactDetails();
   return (
     <main className="relative grid min-h-screen content-start bg-background text-foreground">

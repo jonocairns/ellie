@@ -109,7 +109,7 @@ export function HoldTip({
           aria-label={ownJob ? (done ? doneLabel : activateLabel) : undefined}
           className="hold-tip type-x-small flex items-center gap-2"
           {...tip.tipProps}
-          data-active={(demo ? demo !== "open" : tip.done) || undefined}
+          data-active={(demo ? demo !== "open" : tip.done || tip.pressed) || undefined}
           data-align={align}
           data-done={done || undefined}
           data-open={(demo ? true : tip.open) || undefined}

@@ -1,9 +1,9 @@
-const shapes = { hover: "arrow", click: "hand", finger: "finger" } as const;
+const shapes = { hover: "arrow", click: "hand", hold: "hold", tap: "tap" } as const;
 
 /**
  * On a picture in the states table: how you'd get that state (Ellie, 16
  * Dec 2026). An arrow cursor for hover, a hand for a click, and a
- * pink fingerprint for a finger. Not how a real cursor works, but clearer
+ * pink fingerprint for a finger: filled for a hold, outlined for a tap. Not how a real cursor works, but clearer
  * in a still picture. They look unlike the site's own icons, so
  * they're clearly not part of the component.
  *
