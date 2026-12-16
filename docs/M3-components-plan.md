@@ -905,16 +905,18 @@ review.**
   opens; the chevron points down, and flips up while the list is open
   above the box (it reads Radix's answer, it doesn't predict it).
 - **Pointers in the states tables** (Ellie, 16 Dec): a hand (Ellie's
-  classic pixel shape) on hover and pressed (the arrow went the same day), a fingerprint for a finger,
+  classic pixel shape) on hover and pressed (the arrow went the same day), pink for a finger,
   right on the thing, the cursors at real cursor size. `state-pointer.tsx`, shapes in
   `public/assets/pointers.svg`; `StateTable` adds them by the column's
   name. The cursors have big, sharp pixels and the same colours in both
   modes, so they can't be taken for the site's own icons. The
   fingerprint is drawn from Ellie's second example, in hot pink
-  (`press-marker`, lighter in dark mode). For a hold it's cut out of a
-  lightly frosted circle (`pointer-cutout.svg`), so the thing underneath
-  shows through the lines; for a quick tap it's a pink outline. It's
-  unlike anything on the site on purpose: never use it there.
+  (`press-marker`, lighter in dark mode), mirrored and leaning left like a
+  right thumb. It's only for a hold: cut out of a lightly frosted circle
+  (`pointer-cutout.svg`), so the thing underneath shows through the lines.
+  A quick tap is a smaller, see-through pink circle with an outline, so
+  small icons stay visible. They're unlike anything on the site on
+  purpose: never use them there.
 - **Tooltips folded into Buttons** (Ellie, 16 Dec): a pattern belongs with
   its component, so the style guide's Behaviour section and its example
   page are gone. The buttons table has every state, tooltips included, and
@@ -937,10 +939,10 @@ review.**
   to match its words. Focus and disabled stay semibold. All from existing
   tokens (`button-words`, `button-secondary` in `app/globals.css`).
 - **Icon table order** (Ellie, 16 Dec): rest, hovered, tooltip hovered,
-  tooltip pressed, button pressed, button focused, disabled; for fingers
-  rest, tapped, tapped & held, tooltip tapped, disabled. "Feedback
-  message" went: a tooltip with a message shows it under tooltip pressed
-  or tapped, with no hand or fingerprint.
+  tooltip pressed, feedback text, button pressed, button focused,
+  disabled; for fingers rest, tapped, tapped & held, tooltip tapped,
+  feedback text, disabled. Feedback text has no hand or finger on it, and
+  says "No feedback text" for tooltips without a message.
 - **Next session** (Ellie, 16 Dec): she has ideas about the page hierarchy
   and is going off the dropdown under WORK. Hear those before showing the
   case study section pictures.

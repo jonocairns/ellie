@@ -108,7 +108,8 @@ build process than she does. So:
   light/dark switch; don't lay light and dark out side by side (the
   contrast table is the one exception: comparing is its job). The table puts
   a hand cursor on "Hover" and "Pressed" columns (no arrow);
-  fingers are a fingerprint. They're overlays, never like the site's
+  a tap is a small see-through pink circle, a hold a bigger one with a
+  fingerprint. They're overlays, never like the site's
   icons. With a layout dropdown, show only that device's states (no hover
   on tablet or phone). Anything
   whose layout or states change with the screen has one example, not three:

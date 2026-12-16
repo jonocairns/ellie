@@ -1,21 +1,18 @@
-/** Their shapes in pointers.svg; a hold is a cutout, drawn in CSS. */
-const shapes = { hand: "hand", hold: undefined, tap: "tap" } as const;
-
 /**
  * On a picture in the states table: how you'd get that state (Ellie, 16
  * Dec 2026). A hand for a mouse, hovering or pressing, as in real life (the
- * thing itself shows which). A pink fingerprint for a finger: cut out of a
- * circle for a hold, outlined for a tap. They look unlike the site's own
+ * thing itself shows which). Pink for a finger: a small see-through circle for
+ * a tap, a bigger one with a fingerprint cut out of it for a hold. They look unlike the site's own
  * icons, so they're clearly not part of the component.
  *
- * Drawn from one file rather than as images, so the pixels stay sharp at
- * any size. The look is `.state-pointer` in app/globals.css.
+ * The hand is drawn from a file rather than as an image, so its pixels
+ * stay sharp at any size; the finger marks are drawn in CSS. The look is `.state-pointer` in app/globals.css.
  */
 export function StatePointer({
   kind,
   onItem = false,
 }: {
-  kind: keyof typeof shapes;
+  kind: "hand" | "hold" | "tap";
   /** On the second item of an open list, not the middle of the picture. */
   onItem?: boolean;
 }) {
@@ -26,9 +23,9 @@ export function StatePointer({
       data-kind={kind}
       data-on-item={onItem || undefined}
     >
-      {shapes[kind] ? (
+      {kind === "hand" ? (
         <svg aria-hidden="true">
-          <use href={`/assets/pointers.svg#${shapes[kind]}`} />
+          <use href="/assets/pointers.svg#hand" />
         </svg>
       ) : null}
     </span>

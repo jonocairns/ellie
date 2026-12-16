@@ -23,7 +23,8 @@ export type StateTableRow = {
   onBand?: boolean;
   /** Lines the pictures up at the top, for ones of different heights. */
   top?: boolean;
-  /** One picture per state, or null if this type never has it. */
+  /** One picture per state, a few words if there's
+   *  nothing to show, or null if this type never has it. */
   cells: ReactNode[];
 };
 
@@ -536,7 +537,11 @@ export function StateTable({
                   </th>
                   {cells.map((cell, index) => (
                     <td key={states[index]}>
-                      {cell ? (
+                      {typeof cell === "string" ? (
+                        <span className="type-x-small text-muted-foreground">
+                          {cell}
+                        </span>
+                      ) : cell ? (
                         <div className="state-table-picture" inert>
                           {cell}
                           {pointers ? <Pointer state={states[index]} /> : null}

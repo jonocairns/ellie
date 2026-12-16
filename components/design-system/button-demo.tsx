@@ -53,6 +53,7 @@ const mouseIconStates: State[] = [
     tooltip: "pressed",
     pointer: { kind: "hand", on: "tooltip" },
   },
+  { name: "Feedback text", tooltip: "done" },
   {
     name: "Button pressed",
     button: "pressed",
@@ -83,14 +84,12 @@ const fingerIconStates: State[] = [
     tooltip: "pressed",
     pointer: { kind: "tap", on: "tooltip" },
   },
+  { name: "Feedback text", tooltip: "done" },
   { name: "Disabled", button: "disabled" },
 ];
 
-/** A pressed tooltip with a message shows that instead, with nothing on top. */
-const withMessage = (state: State): State =>
-  state.tooltip === "pressed"
-    ? { ...state, tooltip: "done", pointer: undefined }
-    : state;
+/** In the feedback column, for a tooltip with no message of its own. */
+const noFeedback = "No feedback text";
 
 type Example = {
   name: string;
@@ -301,8 +300,8 @@ function ButtonStates({
   const rows = examples.map(({ name, button: draw, tooltip, alwaysOn, onBand }) => ({
     name,
     onBand,
-    cells: states.map((plain) => {
-      const state = tooltip?.message ? withMessage(plain) : plain;
+    cells: states.map((state) => {
+      if (state.tooltip === "done" && !tooltip?.message) return noFeedback;
       if (state.button === "disabled" && alwaysOn) return null;
       const control = draw(state.button, layout);
       return (
@@ -348,7 +347,9 @@ function ButtonStates({
       name: "Light/dark switch",
       onBand: undefined,
       cells: states.map((state) =>
-        state.button === "disabled" ? null : (
+        state.button === "disabled" ? null : state.tooltip === "done" ? (
+          noFeedback
+        ) : (
           <Picture
             align="end"
             key={state.name}
