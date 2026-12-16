@@ -910,10 +910,11 @@ review.**
   `public/assets/pointers.svg`; `StateTable` adds them by the column's
   name. The cursors have big, sharp pixels and the same colours in both
   modes, so they can't be taken for the site's own icons. The
-  fingerprint is drawn from Ellie's second example, on a shaded circle
-  that shows the press. It's hot pink (`press-marker`, lighter in dark mode)
-  with white lines and a light frost for a hold, and a pink outline
-  for a quick tap, on purpose unlike anything on the site: never use it there.
+  fingerprint is drawn from Ellie's second example, in hot pink
+  (`press-marker`, lighter in dark mode). For a hold it's cut out of a
+  lightly frosted circle (`pointer-cutout.svg`), so the thing underneath
+  shows through the lines; for a quick tap it's a pink outline. It's
+  unlike anything on the site on purpose: never use it there.
 - **Behaviour / Tips** is one example: the layout dropdown sets the states
   table too (`states` on `LayoutPreview`). Desktop has hover, focus and tip
   hover; tablet and phone have tap and hold, then tip tap.
