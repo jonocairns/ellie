@@ -911,7 +911,8 @@ review.**
   name. The cursors have big, sharp pixels and the same colours in both
   modes, so they can't be taken for the site's own icons. The
   fingerprint is drawn from Ellie's second example, on a shaded circle
-  that shows the press.
+  that shows the press. It's hot pink (lighter on dark), off the palette on
+  purpose: not a token, and not for the site itself.
 - **Behaviour / Tips** is one example: the layout dropdown sets the states
   table too (`states` on `LayoutPreview`). Desktop has hover, focus and tip
   hover; tablet and phone have tap and hold instead.

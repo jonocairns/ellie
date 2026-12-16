@@ -754,19 +754,20 @@
   }
 
   /* A finger, as big as it would really be. It only touches the
-     edge, so you can see what it's on (Ellie, 16 Dec 2026). */
+     edge, so you can see what it's on. Pink on purpose: nothing on the
+     site is, so it can't pass for part of it (Ellie, 16 Dec 2026). */
   .state-pointer[data-kind="finger"] {
     top: 50%;
     left: calc(100% + var(--space-4));
     width: calc(var(--space-12) + var(--space-2));
     translate: -50% -50%;
-    color: var(--color-foreground);
+    color: deeppink;
   }
 
-  /* The band is dark in both modes. White like the cursors, which aren't
-     in the site's palette either. */
+  /* A lighter pink on dark: dark mode, and the band in both modes. */
+  .dark .state-pointer[data-kind="finger"],
   :is([data-band], .bg-contact-band) .state-pointer[data-kind="finger"] {
-    color: white;
+    color: hotpink;
   }
 
   .state-pointer[data-kind="finger"][data-align="end"] {
