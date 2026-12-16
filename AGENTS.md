@@ -96,7 +96,8 @@ build process than she does. So:
   at once. Every example sits in an `ExamplePanel`, which has its own
   light/dark switch; don't lay light and dark out side by side (the
   contrast table is the one exception: comparing is its job). The table puts
-  a hand on every "Hover" column and a tapping hand on "Pressed" ones. Anything
+  a hand on every "Hover" column and a clicking hand on "Pressed" ones; pointers and
+  finger presses are pixelated overlays, never like the site's icons. Anything
   whose layout changes with the screen has one example, not three:
   `LayoutPreview` opens in the layout of the visitor's own screen, with a
   "Select layout width" dropdown for the others.

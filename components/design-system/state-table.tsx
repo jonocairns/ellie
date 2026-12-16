@@ -12,8 +12,8 @@ import {
 } from "react";
 
 import { Button } from "@/components/button/button";
+import { StatePointer } from "@/components/design-system/state-pointer";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
-import { HandIcon } from "@/components/icons/hand-icon";
 import { HoldTip } from "@/components/tip/hold-tip";
 import { motion, spacing } from "@/tokens/tokens";
 
@@ -421,11 +421,10 @@ function Step({
   );
 }
 
-/** Shows how you'd get this state: a hand hovering, or clicking. */
-function Hand({ state }: { state: string }) {
-  const tap = state === "Pressed";
-  if (!tap && !/hover$/i.test(state)) return null;
-  return <HandIcon className="state-hand" tap={tap} />;
+/** The pointer for a state, going by its name. */
+function Pointer({ state }: { state: string }) {
+  if (state === "Pressed") return <StatePointer kind="click" />;
+  return /hover$/i.test(state) ? <StatePointer kind="hover" /> : null;
 }
 
 const titleStyle = "type-x-small font-semibold uppercase text-muted-foreground";
@@ -449,7 +448,7 @@ export function StateTable({
   rows,
   scale = 0.75,
   heights = true,
-  hands = true,
+  pointers = true,
 }: {
   /** What it shows, for screen readers, e.g. "Button states". */
   label: string;
@@ -459,8 +458,8 @@ export function StateTable({
   scale?: number;
   /** Each type's real height; not for things that grow with their content. */
   heights?: boolean;
-  /** A hand on whatever is hovered or pressed; off if the cells have their own. */
-  hands?: boolean;
+  /** A cursor on whatever is hovered or pressed; off if the cells have their own. */
+  pointers?: boolean;
 }) {
   const { table, fit } = useFit(states.length, scale);
   const { atStart, atEnd, heads, next, back, toStart, scrollerProps, seen } =
@@ -538,7 +537,7 @@ export function StateTable({
                       {cell ? (
                         <div className="state-table-picture" inert>
                           {cell}
-                          {hands ? <Hand state={states[index]} /> : null}
+                          {pointers ? <Pointer state={states[index]} /> : null}
                         </div>
                       ) : (
                         <span className="type-small text-muted-foreground">

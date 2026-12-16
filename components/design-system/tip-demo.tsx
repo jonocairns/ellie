@@ -7,9 +7,9 @@ import type { ContactDetails } from "@/components/contact/contact-buttons";
 import { ExamplePanel } from "@/components/design-system/example-panel";
 import { LayoutPreview } from "@/components/design-system/layout-preview";
 import { FactList } from "@/components/design-system/section";
+import { StatePointer } from "@/components/design-system/state-pointer";
 import { StateTable, type StateTableRow } from "@/components/design-system/state-table";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
-import { HandIcon } from "@/components/icons/hand-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { ModeSwitch } from "@/components/theme/mode-switch";
 import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
@@ -23,18 +23,18 @@ type State = {
   /** How its tip looks; none at rest. */
   tip?: HoldTipDemo;
   via?: "touch";
-  /** What the hand is on. */
-  hand?: "control" | "tip";
+  /** What the cursor or finger is on. */
+  pointer?: "control" | "tip";
 };
 
 const states: State[] = [
   { name: "Rest" },
-  { name: "Hover", control: "hover", tip: "open", hand: "control" },
+  { name: "Hover", control: "hover", tip: "open", pointer: "control" },
   { name: "Focus", control: "focus", tip: "open" },
-  { name: "Tap and hold", tip: "open", via: "touch" },
-  { name: "Tip hover", tip: "hover", hand: "tip" },
+  { name: "Tap and hold", tip: "open", via: "touch", pointer: "control" },
+  { name: "Tip hover", tip: "hover", pointer: "tip" },
   // Only tips with a job of their own have this one.
-  { name: "Copied", tip: "done", hand: "tip" },
+  { name: "Copied", tip: "done", pointer: "tip" },
 ];
 
 /**
@@ -56,16 +56,28 @@ function Picture({
   above?: boolean;
   children: ReactNode;
 }) {
-  const hand = <HandIcon className="state-hand" tap={state.tip === "done"} />;
+  const pointer = (
+    <StatePointer
+      beside={state.control === "hover"}
+      kind={state.via === "touch" ? "hold" : state.tip === "done" ? "click" : "hover"}
+    />
+  );
+  // A tip sits further away after a hold, so there's room for that too.
+  const gap = state.via === "touch" ? "h-4" : "h-1";
+  const rest = state.via === "touch" ? "h-0" : "h-3";
   const space = (
-    <span className={cn("relative", above ? "pb-4" : "pt-4")}>
-      <span
-        aria-hidden="true"
-        className="type-x-small invisible flex items-center gap-2 whitespace-nowrap px-2 py-1 font-semibold"
-      >
-        {tip}
+    <span className={cn("flex", above ? "flex-col-reverse" : "flex-col")}>
+      <span className={gap} />
+      <span className="relative">
+        <span
+          aria-hidden="true"
+          className="type-x-small invisible flex items-center gap-2 whitespace-nowrap px-2 py-1 font-semibold"
+        >
+          {tip}
+        </span>
+        {state.pointer === "tip" ? pointer : null}
       </span>
-      {state.hand === "tip" ? hand : null}
+      <span className={rest} />
     </span>
   );
   return (
@@ -78,7 +90,7 @@ function Picture({
       {above ? space : null}
       <span className="relative inline-flex">
         {children}
-        {state.hand === "control" ? hand : null}
+        {state.pointer === "control" ? pointer : null}
       </span>
       {above ? null : space}
     </div>
@@ -247,7 +259,7 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
 
       <ExamplePanel label="Tips" wide>
         <StateTable
-          hands={false}
+          pointers={false}
           heights={false}
           label="Tip states"
           rows={rows}

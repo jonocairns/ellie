@@ -906,8 +906,10 @@ review.**
   above the box (it reads Radix's answer, it doesn't predict it).
 - **A hand in the states tables** (Ellie, 16 Dec): every "... hover" column
   shows a hand on the thing, "Pressed" a hand with tap lines
-  (`components/icons/hand-icon.tsx`; `StateTable` adds it by the column's
-  name). Tap and hold: icon options shown to Ellie, waiting for her pick.
+  (`state-pointer.tsx`; `StateTable` adds it by the column's name). Drawn
+  like a pixelated computer cursor, the same in both modes, so it can't be taken
+  for one of the site's own icons. Tap and hold: a
+  pixelated, see-through finger press on the middle of the control.
 - **Behaviour / Tips** is a states table too, above its layout example.
 - **Fact lists** (motion, breakpoints, tips) share `FactList`: 16px, names
   in bold, descriptions light and muted like the body text around them.
