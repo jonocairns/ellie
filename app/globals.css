@@ -741,10 +741,10 @@
     overflow: visible;
   }
 
-  /* The hand leans the other way, so it starts further out. */
+  /* The fingertip isn't at the hand's edge, so it starts further out. */
   .state-pointer[data-kind="click"] {
-    top: 44%;
-    left: 96%;
+    top: 50%;
+    left: 92%;
   }
 
   /* Beside the thing, clear of a tip underneath it. */
@@ -760,6 +760,13 @@
     left: calc(100% + var(--space-4));
     width: calc(var(--space-12) + var(--space-2));
     translate: -50% -50%;
+    color: var(--color-foreground);
+  }
+
+  /* The band is dark in both modes. White like the cursors, which aren't
+     in the site's palette either. */
+  :is([data-band], .bg-contact-band) .state-pointer[data-kind="finger"] {
+    color: white;
   }
 
   .state-pointer[data-kind="finger"][data-align="end"] {
