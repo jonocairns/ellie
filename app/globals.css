@@ -748,20 +748,19 @@
     left: 92%;
   }
 
-  /* A finger covers the middle, and is as big as it would really be. */
-  .state-pointer[data-kind="tap"],
-  .state-pointer[data-kind="hold"] {
+  /* A finger, as big as it would really be. It only touches the
+     edge, so you can see what it's on (Ellie, 16 Dec 2026). */
+  .state-pointer[data-kind="finger"] {
     top: 50%;
-    left: 50%;
-    width: var(--space-20);
+    left: calc(100% + var(--space-4));
+    width: calc(var(--space-12) + var(--space-2));
     aspect-ratio: 1;
     translate: -50% -50%;
     shape-rendering: auto;
   }
 
-  /* At the end of a tip, so you can read it. */
-  .state-pointer[data-kind="tap"] {
-    left: 92%;
+  .state-pointer[data-kind="finger"][data-align="end"] {
+    left: calc(-1 * var(--space-4));
   }
 
   /* The chevrons, in line with the state names: next at the right edge,

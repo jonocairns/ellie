@@ -905,12 +905,12 @@ review.**
   opens; the chevron points down, and flips up while the list is open
   above the box (it reads Radix's answer, it doesn't predict it).
 - **Pointers in the states tables** (Ellie, 16 Dec): an arrow cursor on
-  hover, a tilted hand on pressed or clicked, a fingerprint for a finger
-  (dotted ring = held, plain = tapped). `state-pointer.tsx`, shapes in
+  hover, a tilted hand on pressed or clicked, a fingerprint for a finger,
+  just off to one side so the thing still shows. `state-pointer.tsx`, shapes in
   `public/assets/pointers.svg`; `StateTable` adds them by the column's
   name. The cursors have big, sharp pixels and the same colours in both
-  modes, so they can't be taken for the site's own icons. Fingerprint
-  style: four options shown to Ellie, smooth one in place, her pick to come.
+  modes, so they can't be taken for the site's own icons. The
+  fingerprint is the smooth, full oval one Ellie picked.
 - **Behaviour / Tips** is one example: the layout dropdown sets the states
   table too (`states` on `LayoutPreview`). Desktop has hover, focus and tip
   hover; tablet and phone have tap and hold instead.

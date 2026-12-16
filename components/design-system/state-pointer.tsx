@@ -1,9 +1,9 @@
-const shapes = { hover: "arrow", click: "hand", tap: "tap", hold: "hold" } as const;
+const shapes = { hover: "arrow", click: "hand", finger: "finger" } as const;
 
 /**
  * On a picture in the states table: how you'd get that state (Ellie, 16
  * Dec 2026). An arrow cursor for hover, a hand for a click, and a
- * fingerprint for a tap, with a dotted ring when it's held. Not how a real cursor works, but
+ * fingerprint for a finger, just off to the side so the thing shows. Not how a real cursor works, but
  * clearer in a still picture. They look unlike the site's own icons, so
  * they're clearly not part of the component.
  *
@@ -13,15 +13,20 @@ const shapes = { hover: "arrow", click: "hand", tap: "tap", hold: "hold" } as co
 export function StatePointer({
   kind,
   beside = false,
+  align = "start",
 }: {
   kind: keyof typeof shapes;
   /** Higher up, when there's a tip underneath. */
   beside?: boolean;
+  /** The side of the page the thing is on: a finger goes on the other
+   *  side of it, so it never runs off the page. */
+  align?: "start" | "end";
 }) {
   return (
     <svg
       aria-hidden="true"
       className="state-pointer"
+      data-align={align}
       data-beside={beside || undefined}
       data-kind={kind}
     >

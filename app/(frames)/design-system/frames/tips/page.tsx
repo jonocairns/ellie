@@ -15,8 +15,7 @@ import { pageMetadata } from "@/lib/metadata";
  * The tip rule at a real screen width, shown in the layout example in the
  * style guide: tips frozen open, each kept fully on screen. As after a
  * finger hold (a little further below the button), or a mouse hover with
- * `?via=mouse`. Hidden
- * from search engines.
+ * `?via=mouse`. Hidden from search engines.
  */
 export const metadata = pageMetadata({
   title: "Tips preview | Ellie Earle",
@@ -31,7 +30,7 @@ export default async function TipsFramePage({
   searchParams: Promise<{ via?: string }>;
 }) {
   const via = (await searchParams).via === "mouse" ? "mouse" : "touch";
-  const pointer = via === "mouse" ? "hover" : "hold";
+  const pointer = via === "mouse" ? "hover" : "finger";
   const details = await getContactDetails();
   return (
     <main className="relative grid min-h-screen content-start bg-background text-foreground">
@@ -44,15 +43,13 @@ export default async function TipsFramePage({
           </HoldTip>
           <StatePointer beside kind={pointer} />
         </span>
-        <div className="flex items-center gap-6">
-          <span aria-hidden="true">
-            <Logo className="h-4 desktop:h-6" />
-          </span>
-          <span className="relative inline-flex">
-            <ModeSwitch tipDemo="open" tipVia={via} />
-            <StatePointer beside kind={pointer} />
-          </span>
-        </div>
+        <span aria-hidden="true">
+          <Logo className="h-4 desktop:h-6" />
+        </span>
+        <span className="relative inline-flex">
+          <ModeSwitch tipDemo="open" tipVia={via} />
+          <StatePointer align="end" beside kind={pointer} />
+        </span>
       </div>
       <div className="mt-24 bg-contact-band py-12 pb-20">
         <div className="container">
@@ -73,7 +70,7 @@ export default async function TipsFramePage({
       <div className="float-corner">
         <span className="relative inline-flex">
           <BackToTopButton tipDemo="open" tipVia={via} />
-          <StatePointer beside kind={pointer} />
+          <StatePointer align="end" beside kind={pointer} />
         </span>
       </div>
     </main>

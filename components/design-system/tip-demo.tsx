@@ -28,7 +28,7 @@ type State = {
   /** How its tip looks; none at rest. */
   tip?: HoldTipDemo;
   /** The cursor or finger, and what it's on. */
-  pointer?: { kind: "hover" | "click" | "tap" | "hold"; on: "control" | "tip" };
+  pointer?: { kind: "hover" | "click" | "finger"; on: "control" | "tip" };
 };
 
 const mouseStates: State[] = [
@@ -48,8 +48,8 @@ const mouseStates: State[] = [
 /** Tablets and phones: nothing hovers. */
 const fingerStates: State[] = [
   { name: "Rest" },
-  { name: "Tap and hold", tip: "open", pointer: { kind: "hold", on: "control" } },
-  { name: "Copied", tip: "done", pointer: { kind: "tap", on: "tip" } },
+  { name: "Tap and hold", tip: "open", pointer: { kind: "finger", on: "control" } },
+  { name: "Copied", tip: "done", pointer: { kind: "finger", on: "tip" } },
 ];
 
 const statesFor = { mouse: mouseStates, touch: fingerStates };
@@ -76,7 +76,12 @@ function Picture({
   children: ReactNode;
 }) {
   const pointer = state.pointer ? (
-    <StatePointer beside={state.control === "hover"} kind={state.pointer.kind} />
+    <StatePointer
+      // The end of a tip is always clear.
+      align={state.pointer.on === "tip" ? "start" : align}
+      beside={state.control === "hover"}
+      kind={state.pointer.kind}
+    />
   ) : null;
   // A tip sits further away after a hold, clear of the finger.
   const gap = via === "touch" ? "h-4" : "h-1";
@@ -144,7 +149,12 @@ function row(
           align={align}
           key={state.name}
           state={state}
-          tip={doneLabel ?? label}
+          tip={
+            <>
+              {icon ? <span className="size-icon-small" /> : null}
+              {doneLabel ?? label}
+            </>
+          }
           via={via}
         >
           <HoldTip
