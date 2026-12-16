@@ -131,6 +131,7 @@ export function LayoutPreview({
   label,
   src,
   heights,
+  states,
 }: {
   /** What it shows, for screen readers, e.g. "Testimonials". */
   label: string;
@@ -138,6 +139,9 @@ export function LayoutPreview({
   src: string | Record<Layout, string>;
   /** Device height in px for each layout, before scaling. */
   heights: Record<Layout, number>;
+  /** A states table above it, when the states depend on the layout (a
+   *  mouse on desktop, a finger on the others). */
+  states?: (layout: Layout) => ReactNode;
 }) {
   const screen = useScreenLayout();
   const [chosen, setChosen] = useState<Layout>();
@@ -160,6 +164,9 @@ export function LayoutPreview({
           value={layout ?? "desktop"}
         />
       </div>
+      {states ? (
+        <div className="border-border border-b">{states(layout ?? "desktop")}</div>
+      ) : null}
       {layout ? (
         <Frame
           height={heights[layout]}

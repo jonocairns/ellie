@@ -904,13 +904,18 @@ review.**
   sides. Radix picks up or down from the room on screen when it
   opens; the chevron points down, and flips up while the list is open
   above the box (it reads Radix's answer, it doesn't predict it).
-- **A hand in the states tables** (Ellie, 16 Dec): every "... hover" column
-  shows a hand on the thing, "Pressed" a hand with tap lines
-  (`state-pointer.tsx`; `StateTable` adds it by the column's name). Drawn
-  like a pixelated computer cursor, the same in both modes, so it can't be taken
-  for one of the site's own icons. Tap and hold: a
-  pixelated, see-through finger press on the middle of the control.
-- **Behaviour / Tips** is a states table too, above its layout example.
+- **Pointers in the states tables** (Ellie, 16 Dec): an arrow cursor on
+  hover, a tilted hand on pressed or clicked, a fingerprint for a finger
+  (dotted ring = held, plain = tapped). `state-pointer.tsx`, shapes in
+  `public/assets/pointers.svg`; `StateTable` adds them by the column's
+  name. The cursors have big, sharp pixels and the same colours in both
+  modes, so they can't be taken for the site's own icons. Fingerprint
+  style: four options shown to Ellie, smooth one in place, her pick to come.
+- **Behaviour / Tips** is one example: the layout dropdown sets the states
+  table too (`states` on `LayoutPreview`). Desktop has hover, focus and tip
+  hover; tablet and phone have tap and hold instead.
+- **Copy tips** start with the copy icon, and keep it, bold, for "Copied to
+  clipboard" (`iconFirst` on `HoldTip`).
 - **Fact lists** (motion, breakpoints, tips) share `FactList`: 16px, names
   in bold, descriptions light and muted like the body text around them.
 - Ellie OK'd: only the orange topic on phones, and white section names in

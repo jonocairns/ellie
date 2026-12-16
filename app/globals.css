@@ -542,6 +542,11 @@
     height: var(--icon-size-small);
   }
 
+  /* "Copied to clipboard": the copy icon is as bold as the words. */
+  .hold-tip[data-done] svg {
+    stroke-width: 3;
+  }
+
   /* Bigger words on a line sized for smaller ones (PageTitle). */
   .on-smaller-line {
     line-height: 0;
@@ -658,7 +663,7 @@
   .state-table tbody td {
     display: grid;
     place-items: center;
-    padding-block: var(--space-5);
+    padding-block: var(--space-6);
     /* Set while a swipe pulls past either end. */
     transform: translateX(var(--nudge, 0));
   }
@@ -722,43 +727,41 @@
     flex-shrink: 0;
   }
 
-  /* How you'd get this state (state-pointer.tsx): a pixelated cursor
-     hand or finger press, the same in light and dark, so it doesn't pass
-     for part of the thing it's on. The same size whatever the pictures'
-     scale. The hand's fingertip is on the lower right. */
+  /* How you'd get this state (state-pointer.tsx): an arrow hovering, a
+     hand clicking or a finger on the screen, the same in light and dark, so it
+     doesn't pass for part of the thing it's on. The same size whatever
+     the pictures' scale, in whole pixels, so the cursors stay sharp. */
   .state-pointer {
-    --size: calc(var(--space-8) / var(--scale, 1));
     position: absolute;
     z-index: 1;
-    top: 70%;
-    left: 88%;
-    width: var(--size);
-    aspect-ratio: 15 / 21;
-    background: url("/assets/cursor-hand.svg") center / contain no-repeat;
-    translate: -43% -31%;
+    top: 56%;
+    left: 84%;
+    width: calc(3 * var(--space-3) / var(--scale, 1));
+    aspect-ratio: 12 / 13;
+    overflow: visible;
+    shape-rendering: crispEdges;
   }
 
   /* Beside the thing, clear of a tip underneath it. */
   .state-pointer[data-beside] {
-    top: 20%;
-    left: 96%;
+    top: 12%;
+    left: 92%;
   }
 
-  /* On the corner, so its lines stay off the words. */
-  .state-pointer[data-kind="click"] {
-    top: calc(100% - var(--space-3) / var(--scale, 1));
-    left: 100%;
-    background-image: url("/assets/cursor-hand-click.svg");
-  }
-
-  /* A finger covers the middle. */
+  /* A finger covers the middle, and is as big as it would really be. */
+  .state-pointer[data-kind="tap"],
   .state-pointer[data-kind="hold"] {
-    --size: calc((var(--space-12) + var(--space-2)) / var(--scale, 1));
     top: 50%;
     left: 50%;
+    width: var(--space-20);
     aspect-ratio: 1;
-    background-image: url("/assets/finger-press.svg");
     translate: -50% -50%;
+    shape-rendering: auto;
+  }
+
+  /* At the end of a tip, so you can read it. */
+  .state-pointer[data-kind="tap"] {
+    left: 92%;
   }
 
   /* The chevrons, in line with the state names: next at the right edge,

@@ -38,7 +38,7 @@ async function copyText(text: string) {
 
 /**
  * One contact button with its copy tip (the tip rule, `HoldTip`): the
- * button follows its link; its tip shows the detail with a copy icon,
+ * button follows its link; its tip shows a copy icon and the detail,
  * and clicking or tapping the tip copies it ("Copied to clipboard" for
  * the linger time). Keyboard: Tab to the button shows the tip, Tab again
  * reaches it, Enter copies.
@@ -72,6 +72,7 @@ export function ContactButton({
       demo={tipDemo}
       doneLabel="Copied to clipboard"
       icon={<Copy aria-hidden="true" />}
+      iconFirst
       label={detail}
       onActivate={() => copyText(copyValue)}
       via={tipVia}

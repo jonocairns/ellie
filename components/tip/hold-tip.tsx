@@ -31,6 +31,7 @@ export function HoldTip({
   children,
   label,
   icon,
+  iconFirst = false,
   side = "bottom",
   align = "end",
   onActivate,
@@ -45,8 +46,11 @@ export function HoldTip({
   children: ReactElement;
   /** What the tip says, e.g. "Open menu". */
   label: ReactNode;
-  /** After the words, e.g. the copy icon or the moon. */
+  /** After the words, e.g. the moon. */
   icon?: ReactNode;
+  /** The icon goes before the words, and stays for `doneLabel` (the copy
+   *  icon; Ellie, 16 Dec 2026). */
+  iconFirst?: boolean;
   side?: "bottom" | "top";
   /** Which edge of the control the tip lines up with. */
   align?: "start" | "end";
@@ -107,6 +111,7 @@ export function HoldTip({
           {...tip.tipProps}
           data-active={(demo ? demo !== "open" : tip.done) || undefined}
           data-align={align}
+          data-done={done || undefined}
           data-open={(demo ? true : tip.open) || undefined}
           data-side={side}
           data-via={via ?? tip.tipProps["data-via"]}
@@ -114,14 +119,9 @@ export function HoldTip({
           tabIndex={ownJob && !demo ? undefined : -1}
           type="button"
         >
-          {done && doneLabel ? (
-            doneLabel
-          ) : (
-            <>
-              {label}
-              {icon}
-            </>
-          )}
+          {iconFirst ? icon : null}
+          {done && doneLabel ? doneLabel : label}
+          {iconFirst || done ? null : icon}
         </button>
       )}
       {ownJob && live ? (

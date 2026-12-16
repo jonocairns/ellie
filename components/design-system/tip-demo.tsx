@@ -1,10 +1,11 @@
+"use client";
+
 import { Copy, Menu } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/button/button";
 import type { ContactDetails } from "@/components/contact/contact-buttons";
-import { ExamplePanel } from "@/components/design-system/example-panel";
 import { LayoutPreview } from "@/components/design-system/layout-preview";
 import { FactList } from "@/components/design-system/section";
 import { StatePointer } from "@/components/design-system/state-pointer";
@@ -16,26 +17,42 @@ import { HoldTip, type HoldTipDemo } from "@/components/tip/hold-tip";
 import { cn } from "@/lib/utils";
 import { motion } from "@/tokens/tokens";
 
+type Via = "mouse" | "touch";
+
+const frame = "/design-system/frames/tips";
+
 type State = {
   name: string;
   /** How the control itself looks. */
   control?: "hover" | "focus";
   /** How its tip looks; none at rest. */
   tip?: HoldTipDemo;
-  via?: "touch";
-  /** What the cursor or finger is on. */
-  pointer?: "control" | "tip";
+  /** The cursor or finger, and what it's on. */
+  pointer?: { kind: "hover" | "click" | "tap" | "hold"; on: "control" | "tip" };
 };
 
-const states: State[] = [
+const mouseStates: State[] = [
   { name: "Rest" },
-  { name: "Hover", control: "hover", tip: "open", pointer: "control" },
+  {
+    name: "Hover",
+    control: "hover",
+    tip: "open",
+    pointer: { kind: "hover", on: "control" },
+  },
   { name: "Focus", control: "focus", tip: "open" },
-  { name: "Tap and hold", tip: "open", via: "touch", pointer: "control" },
-  { name: "Tip hover", tip: "hover", pointer: "tip" },
+  { name: "Tip hover", tip: "hover", pointer: { kind: "hover", on: "tip" } },
   // Only tips with a job of their own have this one.
-  { name: "Copied", tip: "done", pointer: "tip" },
+  { name: "Copied", tip: "done", pointer: { kind: "click", on: "tip" } },
 ];
+
+/** Tablets and phones: nothing hovers. */
+const fingerStates: State[] = [
+  { name: "Rest" },
+  { name: "Tap and hold", tip: "open", pointer: { kind: "hold", on: "control" } },
+  { name: "Copied", tip: "done", pointer: { kind: "tap", on: "tip" } },
+];
+
+const statesFor = { mouse: mouseStates, touch: fingerStates };
 
 /**
  * One control with its tip. Tips float, so an invisible copy of the words
@@ -43,12 +60,14 @@ const states: State[] = [
  */
 function Picture({
   state,
+  via,
   tip,
   align,
   above = false,
   children,
 }: {
   state: State;
+  via: Via;
   /** The longest thing the tip says here. */
   tip: ReactNode;
   /** The side of the page it's on. */
@@ -56,15 +75,11 @@ function Picture({
   above?: boolean;
   children: ReactNode;
 }) {
-  const pointer = (
-    <StatePointer
-      beside={state.control === "hover"}
-      kind={state.via === "touch" ? "hold" : state.tip === "done" ? "click" : "hover"}
-    />
-  );
-  // A tip sits further away after a hold, so there's room for that too.
-  const gap = state.via === "touch" ? "h-4" : "h-1";
-  const rest = state.via === "touch" ? "h-0" : "h-3";
+  const pointer = state.pointer ? (
+    <StatePointer beside={state.control === "hover"} kind={state.pointer.kind} />
+  ) : null;
+  // A tip sits further away after a hold, clear of the finger.
+  const gap = via === "touch" ? "h-4" : "h-1";
   const space = (
     <span className={cn("flex", above ? "flex-col-reverse" : "flex-col")}>
       <span className={gap} />
@@ -75,9 +90,8 @@ function Picture({
         >
           {tip}
         </span>
-        {state.pointer === "tip" ? pointer : null}
+        {state.pointer?.on === "tip" ? pointer : null}
       </span>
-      <span className={rest} />
     </span>
   );
   return (
@@ -90,7 +104,7 @@ function Picture({
       {above ? space : null}
       <span className="relative inline-flex">
         {children}
-        {state.pointer === "control" ? pointer : null}
+        {state.pointer?.on === "control" ? pointer : null}
       </span>
       {above ? null : space}
     </div>
@@ -98,29 +112,32 @@ function Picture({
 }
 
 /** A control in every state, with the same tip throughout. */
-function row({
-  name,
-  label,
-  align = "start",
-  above,
-  onBand,
-  icon,
-  doneLabel,
-  control,
-}: {
-  name: string;
-  label: string;
-  align?: "start" | "end";
-  above?: boolean;
-  onBand?: boolean;
-  icon?: ReactNode;
-  doneLabel?: string;
-  control: (demo: State["control"]) => ReactElement;
-}): StateTableRow {
+function row(
+  via: Via,
+  {
+    name,
+    label,
+    align = "start",
+    above,
+    onBand,
+    icon,
+    doneLabel,
+    control,
+  }: {
+    name: string;
+    label: string;
+    align?: "start" | "end";
+    above?: boolean;
+    onBand?: boolean;
+    icon?: ReactNode;
+    doneLabel?: string;
+    control: (demo: State["control"]) => ReactElement;
+  },
+): StateTableRow {
   return {
     name,
     onBand,
-    cells: states.map((state) =>
+    cells: statesFor[via].map((state) =>
       state.tip === "done" && !doneLabel ? null : (
         <Picture
           above={above}
@@ -128,6 +145,7 @@ function row({
           key={state.name}
           state={state}
           tip={doneLabel ?? label}
+          via={via}
         >
           <HoldTip
             align={align}
@@ -135,9 +153,10 @@ function row({
             disabled={!state.tip}
             doneLabel={doneLabel}
             icon={icon}
+            iconFirst={doneLabel !== undefined}
             label={label}
             side={above ? "top" : "bottom"}
-            via={state.via}
+            via={via}
           >
             {control(state.control)}
           </HoldTip>
@@ -147,15 +166,10 @@ function row({
   };
 }
 
-/**
- * The tip rule in the style guide (Ellie, 15 and 16 Dec 2026): the rule in
- * short, every kind of control with its tip in the states table, then the
- * tips on a real page at each screen width.
- */
-export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) {
-  const seconds = (ms: number) => `${ms / 1000}s`;
+/** Every kind of control with its tip, for a mouse or a finger. */
+function TipStates({ via, handle }: { via: Via; handle: string }) {
   const rows: StateTableRow[] = [
-    row({
+    row(via, {
       name: "Quiet menu",
       label: "Open menu",
       control: (demo) => (
@@ -164,7 +178,7 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
         </Button>
       ),
     }),
-    row({
+    row(via, {
       name: "Logo",
       label: "Return to home",
       align: "end",
@@ -176,12 +190,13 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
     }),
     {
       name: "Light/dark switch",
-      cells: states.map((state) =>
+      cells: statesFor[via].map((state) =>
         state.tip === "done" ? null : (
           <Picture
             align="end"
             key={state.name}
             state={state}
+            via={via}
             tip={
               <>
                 Switch to light mode
@@ -193,15 +208,15 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
               demo={state.control}
               frozen={!state.tip}
               tipDemo={state.tip}
-              tipVia={state.via}
+              tipVia={via}
             />
           </Picture>
         ),
       ),
     },
-    row({
+    row(via, {
       name: "Contact",
-      label: linkedIn.handle,
+      label: handle,
       icon: <Copy aria-hidden="true" />,
       doneLabel: "Copied to clipboard",
       onBand: true,
@@ -211,7 +226,7 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
         </Button>
       ),
     }),
-    row({
+    row(via, {
       name: "Floating icon",
       label: "Jump to top",
       align: "end",
@@ -230,6 +245,27 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
     }),
   ];
 
+  return (
+    <StateTable
+      heights={false}
+      // A fresh table, back at the start, when the states change.
+      key={via}
+      label="Tip states"
+      pointers={false}
+      rows={rows}
+      states={statesFor[via].map(({ name }) => name)}
+    />
+  );
+}
+
+/**
+ * The tip rule in the style guide (Ellie, 15 and 16 Dec 2026): the rule in
+ * short, then one example: every kind of control with its tip in the states
+ * table, and the tips on a real page. The layout dropdown sets both: mouse
+ * states on desktop, finger states on tablet and phone.
+ */
+export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) {
+  const seconds = (ms: number) => `${ms / 1000}s`;
   return (
     <div className="grid grid-cols-1 gap-6">
       <FactList
@@ -257,20 +293,16 @@ export function TipDemo({ linkedIn }: { linkedIn: ContactDetails["linkedIn"] }) 
         ]}
       />
 
-      <ExamplePanel label="Tips" wide>
-        <StateTable
-          pointers={false}
-          heights={false}
-          label="Tip states"
-          rows={rows}
-          states={states.map(({ name }) => name)}
-        />
-      </ExamplePanel>
-
       <LayoutPreview
         heights={{ desktop: 480, tablet: 480, phone: 480 }}
         label="Tips"
-        src="/design-system/frames/tips"
+        src={{ desktop: `${frame}?via=mouse`, tablet: frame, phone: frame }}
+        states={(layout) => (
+          <TipStates
+            handle={linkedIn.handle}
+            via={layout === "desktop" ? "mouse" : "touch"}
+          />
+        )}
       />
     </div>
   );

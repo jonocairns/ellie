@@ -1,24 +1,31 @@
+const shapes = { hover: "arrow", click: "hand", tap: "tap", hold: "hold" } as const;
+
 /**
  * On a picture in the states table: how you'd get that state (Ellie, 16
- * Dec 2026). A cursor hand hovering or clicking, or a finger holding.
- * Pixelated, with a shadow, unlike anything else on the site, so it's
- * clearly not part of the component. The look is `.state-pointer` in
- * app/globals.css.
+ * Dec 2026). An arrow cursor for hover, a hand for a click, and a
+ * fingerprint for a tap, with a dotted ring when it's held. Not how a real cursor works, but
+ * clearer in a still picture. They look unlike the site's own icons, so
+ * they're clearly not part of the component.
+ *
+ * Drawn from one file rather than as images, so the pixels stay sharp at
+ * any size. The look is `.state-pointer` in app/globals.css.
  */
 export function StatePointer({
   kind,
   beside = false,
 }: {
-  kind: "hover" | "click" | "hold";
-  /** To the right rather than lower right, when there's a tip underneath. */
+  kind: keyof typeof shapes;
+  /** Higher up, when there's a tip underneath. */
   beside?: boolean;
 }) {
   return (
-    <span
+    <svg
       aria-hidden="true"
       className="state-pointer"
       data-beside={beside || undefined}
       data-kind={kind}
-    />
+    >
+      <use href={`/assets/pointers.svg#${shapes[kind]}`} />
+    </svg>
   );
 }
