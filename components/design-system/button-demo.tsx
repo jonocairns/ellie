@@ -109,8 +109,8 @@ const sized = (big: boolean) =>
     ? "size-action-xlarge [&_svg]:size-icon-large desktop:size-action-xlarge desktop:[&_svg]:size-icon-large"
     : "size-action-large [&_svg]:size-icon-medium desktop:size-action-large desktop:[&_svg]:size-icon-medium";
 
-/** One per button type, as used on the site: words first, then icons. */
-const examples = (handle: string): Example[] => [
+/** Buttons that say what they do in words, as used on the site. */
+const labelled: Example[] = [
   { name: "Primary", button: button({ variant: "primary", children: "Button text" }) },
   {
     name: "Secondary",
@@ -140,6 +140,10 @@ const examples = (handle: string): Example[] => [
       ),
     }),
   },
+];
+
+/** Buttons with a symbol instead of words, so each has a tooltip. */
+const icons = (handle: string): Example[] => [
   {
     name: "Quiet menu",
     tooltip: { label: "Open menu" },
@@ -254,95 +258,99 @@ function Picture({
   );
 }
 
-/** Every button in every state that layout has. */
+/** These buttons in every state that layout has. */
 function ButtonStates({
+  label,
   layout,
   isScreen,
-  handle,
+  examples,
 }: {
+  label: string;
   layout: Layout;
   isScreen: boolean;
-  handle: string;
+  examples: Example[];
 }) {
   const touch = layout !== "desktop";
   const via = touch ? "touch" : "mouse";
-  const states = touch ? fingerStates : mouseStates;
-
-  const rows = examples(handle).map(
-    ({ name, button: draw, tooltip, alwaysOn, onBand }) => ({
-      name,
-      onBand,
-      cells: states.map((state) => {
-        if (state.needsTooltip && !tooltip) return null;
-        if (state.tooltip === "done" && !tooltip?.message) return null;
-        if (state.button === "disabled" && alwaysOn) return null;
-        const control = draw(state.button, layout);
-        return (
-          <Picture
-            above={tooltip?.above}
-            align={tooltip?.align}
-            key={state.name}
-            state={state}
-            touch={touch}
-            words={
-              tooltip ? (
-                <>
-                  {tooltip.icon ? <span className="size-icon-small" /> : null}
-                  {tooltip.message ?? tooltip.label}
-                </>
-              ) : undefined
-            }
-          >
-            {tooltip && state.tooltip ? (
-              <Tooltip
-                align={tooltip.align ?? "start"}
-                demo={state.tooltip}
-                doneLabel={tooltip.message}
-                icon={tooltip.icon}
-                iconFirst={tooltip.message !== undefined}
-                label={tooltip.label}
-                side={tooltip.above ? "top" : "bottom"}
-                via={via}
-              >
-                {control}
-              </Tooltip>
-            ) : (
-              control
-            )}
-          </Picture>
-        );
-      }),
-    }),
+  const hasTooltips = examples.some(({ tooltip }) => tooltip);
+  const states = (touch ? fingerStates : mouseStates).filter(
+    ({ needsTooltip }) => hasTooltips || !needsTooltip,
   );
 
-  // The switch brings its own tooltip, which follows the mode.
-  rows.push({
-    name: "Light/dark switch",
-    onBand: undefined,
-    cells: states.map((state) =>
-      state.button === "disabled" || state.tooltip === "done" ? null : (
+  const rows = examples.map(({ name, button: draw, tooltip, alwaysOn, onBand }) => ({
+    name,
+    onBand,
+    cells: states.map((state) => {
+      if (state.needsTooltip && !tooltip) return null;
+      if (state.tooltip === "done" && !tooltip?.message) return null;
+      if (state.button === "disabled" && alwaysOn) return null;
+      const control = draw(state.button, layout);
+      return (
         <Picture
-          align="end"
+          above={tooltip?.above}
+          align={tooltip?.align}
           key={state.name}
           state={state}
           touch={touch}
           words={
-            <>
-              Switch to light mode
-              <span className="size-icon-small" />
-            </>
+            tooltip ? (
+              <>
+                {tooltip.icon ? <span className="size-icon-small" /> : null}
+                {tooltip.message ?? tooltip.label}
+              </>
+            ) : undefined
           }
         >
-          <ModeSwitch
-            demo={state.button}
-            frozen={!state.tooltip}
-            tooltipDemo={state.tooltip}
-            tooltipVia={via}
-          />
+          {tooltip && state.tooltip ? (
+            <Tooltip
+              align={tooltip.align ?? "start"}
+              demo={state.tooltip}
+              doneLabel={tooltip.message}
+              icon={tooltip.icon}
+              iconFirst={tooltip.message !== undefined}
+              label={tooltip.label}
+              side={tooltip.above ? "top" : "bottom"}
+              via={via}
+            >
+              {control}
+            </Tooltip>
+          ) : (
+            control
+          )}
         </Picture>
+      );
+    }),
+  }));
+
+  // The switch brings its own tooltip, which follows the mode.
+  if (hasTooltips)
+    rows.push({
+      name: "Light/dark switch",
+      onBand: undefined,
+      cells: states.map((state) =>
+        state.button === "disabled" || state.tooltip === "done" ? null : (
+          <Picture
+            align="end"
+            key={state.name}
+            state={state}
+            touch={touch}
+            words={
+              <>
+                Switch to light mode
+                <span className="size-icon-small" />
+              </>
+            }
+          >
+            <ModeSwitch
+              demo={state.button}
+              frozen={!state.tooltip}
+              tooltipDemo={state.tooltip}
+              tooltipVia={via}
+            />
+          </Picture>
+        ),
       ),
-    ),
-  });
+    });
 
   return (
     <StateTable
@@ -350,7 +358,7 @@ function ButtonStates({
       heights={isScreen}
       // A fresh table, back at the start, when the states change.
       key={layout}
-      label="Button states"
+      label={`${label}, states`}
       pointers={false}
       rows={rows}
       states={states.map(({ name }) => name)}
@@ -358,23 +366,33 @@ function ButtonStates({
   );
 }
 
-/**
- * Every button in every state at a glance, tooltips included (Ellie, 15 and
- * 16 Dec 2026): types down, states across. The layout dropdown sets the
- * states: a mouse on desktop, a finger on tablet and phone. They're all
- * pictures. On smaller screens the table moves along one state at a time
- * (see `StateTable`).
- */
-export function ButtonDemo({ handle }: { handle: string }) {
+function ButtonPanel({ label, examples }: { label: string; examples: Example[] }) {
   return (
-    <LayoutPanel label="Buttons">
+    <LayoutPanel label={label}>
       {(layout, isScreen) => (
         <ButtonStates
-          handle={handle}
+          examples={examples}
           isScreen={isScreen}
+          label={label}
           layout={layout ?? "desktop"}
         />
       )}
     </LayoutPanel>
   );
+}
+
+/**
+ * Every button in every state at a glance (Ellie, 15 and 16 Dec 2026):
+ * types down, states across, in two tables, so neither has columns that
+ * only suit the other. The layout dropdown sets the states: a mouse on
+ * desktop, a finger on tablet and phone. They're all pictures. On smaller
+ * screens a table moves along one state at a time (see `StateTable`).
+ */
+export function LabelledButtonDemo() {
+  return <ButtonPanel examples={labelled} label="Labelled buttons" />;
+}
+
+/** The same for icon buttons, tooltips included. */
+export function IconButtonDemo({ handle }: { handle: string }) {
+  return <ButtonPanel examples={icons(handle)} label="Icon buttons" />;
 }

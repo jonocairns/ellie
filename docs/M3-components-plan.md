@@ -924,6 +924,9 @@ review.**
   feedback message, disabled. The live buttons under the table are gone
   too. "Tip" is now "tooltip" everywhere, code included (older entries in
   this log were renamed with it).
+- **Two button tables** (Ellie, 16 Dec): labelled buttons (words) and icon
+  buttons (symbols, plus the logo and the light/dark switch), so the first
+  has no tooltip columns. The tooltip rules sit under the icon table.
 - **Copy tooltips** start with the copy icon, and keep it, bold, for "Copied to
   clipboard" (`iconFirst` on `Tooltip`).
 - **Fact lists** (motion, breakpoints, tooltips) share `FactList`: 16px, names

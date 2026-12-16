@@ -4,35 +4,34 @@ import { motion } from "@/tokens/tokens";
 const seconds = (ms: number) => `${ms / 1000}s`;
 
 /**
- * The tooltip rule in short, for the style guide (Ellie, 15 and 16 Dec
- * 2026). What it looks like in every state is in the buttons table, in the
- * component library (button-demo.tsx).
+ * The tooltip rule in short, under the icon buttons table (Ellie, 15 and
+ * 16 Dec 2026), which shows every state (button-demo.tsx).
  */
 export function TooltipRules() {
   return (
-    <FactList
-      facts={[
-        [
-          "Which buttons",
-          "Ones whose look doesn't say what they do: icons, and the logo. Not buttons with words, or menus that already open on hover.",
-        ],
-        [
-          "Opens",
-          `Mouse resting ${seconds(motion.tooltip.hover)}, finger holding ${seconds(motion.tooltip.hold)}, or the Tab key`,
-        ],
-        [
-          "Acts",
-          "Click or tap the tooltip; the button itself always works straight away",
-        ],
-        [
-          "Stays",
-          `${seconds(motion.tooltip.stay)} after you move away; one at a time, always fully on screen`,
-        ],
-        [
-          "Lines up",
-          "With the button's left edge on the left of the page, its right edge on the right",
-        ],
-      ]}
-    />
+    <div className="grid grid-cols-1 gap-4">
+      <h4 className="type-body-large font-semibold">Tooltip rules</h4>
+      <FactList
+        facts={[
+          [
+            "Opens",
+            `Mouse resting ${seconds(motion.tooltip.hover)}, finger holding ${seconds(motion.tooltip.hold)}, or the Tab key`,
+          ],
+          [
+            "Acts",
+            "Click or tap the tooltip to do the same as the button; a contact button's copies the detail instead",
+          ],
+          [
+            "Stays",
+            `${seconds(motion.tooltip.stay)} after you move away; one at a time, always fully on screen`,
+          ],
+          [
+            "Lines up",
+            "With the button's left edge on the left of the page, its right edge on the right",
+          ],
+          ["Exception", "Menus that already open on hover don't need one"],
+        ]}
+      />
+    </div>
   );
 }

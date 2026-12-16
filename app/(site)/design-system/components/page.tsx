@@ -1,4 +1,7 @@
-import { ButtonDemo } from "@/components/design-system/button-demo";
+import {
+  IconButtonDemo,
+  LabelledButtonDemo,
+} from "@/components/design-system/button-demo";
 import { ContactDemo } from "@/components/design-system/contact-demo";
 import { FooterDemo } from "@/components/design-system/footer-demo";
 import { NavDemo } from "@/components/design-system/nav-demo";
@@ -33,19 +36,20 @@ export default async function ComponentLibraryPage() {
 
       <Section id="buttons" title="Buttons">
         <SubSection
-          id="button-types"
+          id="labelled-buttons"
           section="Buttons"
-          intro="Primary and secondary have words; secondary is the quieter of a pair. Icon buttons say what they do in a tooltip. Quiet ones sit in a card or a bar. Desktop shows the states for a mouse, tablet and phone the ones for a finger."
-          title="Types and states"
+          intro="Buttons that say what they do in words. Primary is for the main action, secondary is the quieter of a pair, and quiet ones sit in a card or a bar."
+          title="Labelled buttons"
         >
-          <ButtonDemo handle={contact.linkedIn.handle} />
+          <LabelledButtonDemo />
         </SubSection>
         <SubSection
-          id="tooltips"
+          id="icon-buttons"
           section="Buttons"
-          intro="Every button whose look doesn't say what it does gets a tooltip that does. Rest on one, hold it, or Tab to it; then click or tap the tooltip, or the button."
-          title="Tooltips"
+          intro="Buttons with a symbol instead of words. A tooltip says what each one does, or gives more detail: hover on desktop, tap and hold on tablet and mobile. It stays open long enough to reach, and you can click or tap it too. Tooltips are here for accessibility, so nobody has to guess what a symbol means."
+          title="Icon buttons"
         >
+          <IconButtonDemo handle={contact.linkedIn.handle} />
           <TooltipRules />
         </SubSection>
         <SubSection

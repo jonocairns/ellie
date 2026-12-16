@@ -82,8 +82,7 @@ build process than she does. So:
   does, e.g. "Open menu": wrap it in `Tooltip` (`components/tooltip/`).
   Hover, finger hold or Tab shows it; clicking the tooltip does the same as
   the control. Buttons with words, and menus that open on hover, don't
-  get one. Every state is in the buttons table, with the rules under it
-  (Buttons / Tooltips). Say "tooltip", never "tip" (16 Dec 2026). Tooltips line up with the button's left edge on the
+  get one. Every state is in the icon buttons table, with the rules under it. Say "tooltip", never "tip" (16 Dec 2026). Tooltips line up with the button's left edge on the
   left of the page (`align="start"`), its right edge on the right.
 - **Patterns sit with their component (Ellie, 16 Dec 2026).** Rules for
   how something behaves go beside the component they're about, not in a
@@ -91,9 +90,10 @@ build process than she does. So:
   table that already shows every state.
 - **Component library groups (Ellie, 15 Dec 2026).** By what things are:
   Buttons, Form fields and dropdowns, Cards, Navigation, Page templates.
-  Not atoms/molecules/organisms. A new button type or state goes in the
-  one states table (`button-demo.tsx`, laid out by `state-table.tsx`),
-  not a panel of its own.
+  Not atoms/molecules/organisms. Buttons have two states
+  tables (Ellie, 16 Dec 2026): labelled buttons (words) and icon buttons
+  (with tooltips). A new button type or state goes in one of them
+  (`button-demo.tsx`, laid out by `state-table.tsx`), not a panel of its own.
 - **Every example works the same way (Ellie, 16 Dec 2026).** Anything
   with states shows them side by side in the states table
   (`state-table.tsx`), never behind a dropdown, and never fewer than two
