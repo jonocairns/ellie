@@ -12,18 +12,18 @@ const shapes = { hover: "arrow", click: "hand", hold: "hold", tap: "tap" } as co
  */
 export function StatePointer({
   kind,
-  beside = false,
+  onItem = false,
 }: {
   kind: keyof typeof shapes;
-  /** Higher up, when there's a tip underneath. */
-  beside?: boolean;
+  /** On the second item of an open list, not the middle of the picture. */
+  onItem?: boolean;
 }) {
   return (
     <svg
       aria-hidden="true"
       className="state-pointer"
-      data-beside={beside || undefined}
       data-kind={kind}
+      data-on-item={onItem || undefined}
     >
       <use href={`/assets/pointers.svg#${shapes[kind]}`} />
     </svg>

@@ -66,7 +66,7 @@ export const primitives = {
   "red-400": "#E65A5A",
   "red-600": "#CA2121",
   /** Only for marks laid over examples, never the site itself (Ellie, 16 Dec 2026). */
-  "pink-400": "#FF3DA5",
+  "pink-400": "#FF2DB0",
   "pink-600": "#E6007E",
 } as const;
 

@@ -41,7 +41,7 @@ export default async function TipsFramePage({
               <Menu aria-hidden="true" className="size-icon-medium" />
             </Button>
           </HoldTip>
-          <StatePointer beside kind={pointer} />
+          <StatePointer kind={pointer} />
         </span>
         <div className="flex items-center gap-6">
           <span aria-hidden="true">
@@ -49,7 +49,7 @@ export default async function TipsFramePage({
           </span>
           <span className="relative inline-flex">
             <ModeSwitch tipDemo="open" tipVia={via} />
-            <StatePointer beside kind={pointer} />
+            <StatePointer kind={pointer} />
           </span>
         </div>
       </div>
@@ -65,14 +65,14 @@ export default async function TipsFramePage({
               tipDemo="open"
               tipVia={via}
             />
-            <StatePointer beside kind={pointer} />
+            <StatePointer kind={pointer} />
           </span>
         </div>
       </div>
       <div className="float-corner">
         <span className="relative inline-flex">
           <BackToTopButton tipDemo="open" tipVia={via} />
-          <StatePointer beside kind={pointer} />
+          <StatePointer kind={pointer} />
         </span>
       </div>
     </main>

@@ -424,6 +424,7 @@ function Step({
 /** The pointer for a state, going by its name. */
 function Pointer({ state }: { state: string }) {
   if (state === "Pressed") return <StatePointer kind="click" />;
+  if (state === "Item hover") return <StatePointer kind="hover" onItem />;
   return /hover$/i.test(state) ? <StatePointer kind="hover" /> : null;
 }
 

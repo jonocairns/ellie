@@ -728,46 +728,41 @@
   }
 
   /* How you'd get this state (state-pointer.tsx): an arrow hovering, a
-     hand clicking or a finger on the screen, the same in light and dark, so it
-     doesn't pass for part of the thing it's on. The same size whatever
-     the pictures' scale. The top left corner is the cursor's tip. */
+     hand clicking or a finger on the screen, right on the thing as in real
+     life (the rest state beside it shows what's underneath). The cursors
+     are the size of a real one, whatever the pictures' scale, and the same
+     in light and dark. The top left corner is the cursor's tip. */
   .state-pointer {
     position: absolute;
     z-index: 1;
-    top: 56%;
-    left: 84%;
-    width: calc(var(--space-10) / var(--scale, 1));
+    top: 50%;
+    left: 60%;
+    width: calc(var(--space-6) / var(--scale, 1));
     aspect-ratio: 1;
     overflow: visible;
   }
 
-  /* The fingertip isn't at the hand's edge, so it starts further out. */
-  .state-pointer[data-kind="click"] {
-    top: 50%;
-    left: 92%;
+  .state-pointer[data-on-item] {
+    top: 63%;
   }
 
-  /* Beside the thing, clear of a tip underneath it. */
-  .state-pointer[data-beside] {
-    top: 12%;
-    left: 92%;
-  }
-
-  /* A finger, as big as it would really be: on the thing, but a little
-     off-centre, so you can tell what it is and where the finger is
-     (Ellie, 16 Dec 2026). Holding: white lines on a see-through pink
-     circle, so it shows on light, dark and orange alike. A quick tap:
-     just a pink outline and lines. */
+  /* A finger, as big as it would really be. A quick tap: a bright pink
+     outline and lines (Ellie, 16 Dec 2026). */
   .state-pointer:is([data-kind="hold"], [data-kind="tap"]) {
-    top: 64%;
-    left: 78%;
-    width: calc(var(--space-12) + var(--space-2));
+    top: 56%;
+    left: 56%;
+    width: var(--space-12);
     translate: -50% -50%;
-    color: var(--color-press-marker);
+    color: var(--color-press-marker-outline);
   }
 
-  .state-pointer[data-kind="tap"] {
-    color: var(--color-press-marker-outline);
+  /* Holding: white lines on faint pink, lightly frosted so the lines stand
+     out from what's underneath but you can still make it out. */
+  .state-pointer[data-kind="hold"] {
+    border-radius: var(--radius-round);
+    background-color: color-mix(in srgb, var(--color-press-marker) 45%, transparent);
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) / 20));
+    backdrop-filter: blur(calc(var(--glass-blur) / 20));
   }
 
   /* The chevrons, in line with the state names: next at the right edge,
