@@ -1,156 +1,419 @@
 "use client";
 
-import { Menu } from "lucide-react";
-import type { ReactNode } from "react";
+import { Copy, Menu } from "lucide-react";
+import type { ReactElement, ReactNode } from "react";
 
+import { Logo } from "@/components/brand/logo";
 import { Button, type ButtonProps } from "@/components/button/button";
-import { ModePair } from "@/components/design-system/mode-pair";
-import { SiteModeLabel } from "@/components/design-system/site-mode-label";
-import { StateTable, type StateTableRow } from "@/components/design-system/state-table";
+import { type Layout, LayoutPanel } from "@/components/design-system/layout-preview";
+import { StatePointer } from "@/components/design-system/state-pointer";
+import { StateTable } from "@/components/design-system/state-table";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
 import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { PlayIcon } from "@/components/icons/play-icon";
 import { ModeSwitch } from "@/components/theme/mode-switch";
-import { HoldTip } from "@/components/tip/hold-tip";
+import { Tooltip, type TooltipDemo } from "@/components/tooltip/tooltip";
+import { cn } from "@/lib/utils";
 
-const states = [
-  { name: "Rest", props: {} },
-  { name: "Hover", props: { demo: "hover" } },
-  { name: "Pressed", props: { demo: "pressed" } },
-  { name: "Focus", props: { demo: "focus" } },
-  { name: "Disabled", props: { disabled: true } },
-] as const satisfies { name: string; props: Partial<ButtonProps> }[];
+type State = {
+  name: string;
+  /** How the button itself looks. */
+  button?: ButtonProps["demo"] | "disabled";
+  /** How its tooltip looks, if it has one. */
+  tooltip?: TooltipDemo;
+  /** The cursor or finger, and what it's on. */
+  pointer?: { kind: "hand" | "hold" | "tap"; on: "button" | "tooltip" };
+};
+
+/** Desktop, a mouse or the keyboard: buttons with words. */
+const mouseStates: State[] = [
+  { name: "Rest" },
+  { name: "Hover", button: "hover", pointer: { kind: "hand", on: "button" } },
+  { name: "Pressed", button: "pressed", pointer: { kind: "hand", on: "button" } },
+  { name: "Focus", button: "focus" },
+  { name: "Disabled", button: "disabled" },
+];
+
+/** The same for icon buttons, in the order they happen (Ellie, 16 Dec 2026). */
+const mouseIconStates: State[] = [
+  { name: "Rest" },
+  {
+    name: "Hovered",
+    button: "hover",
+    tooltip: "open",
+    pointer: { kind: "hand", on: "button" },
+  },
+  {
+    name: "Tooltip hovered",
+    tooltip: "hover",
+    pointer: { kind: "hand", on: "tooltip" },
+  },
+  {
+    name: "Tooltip pressed",
+    tooltip: "pressed",
+    pointer: { kind: "hand", on: "tooltip" },
+  },
+  { name: "Feedback text", tooltip: "done" },
+  {
+    name: "Button pressed",
+    button: "pressed",
+    pointer: { kind: "hand", on: "button" },
+  },
+  { name: "Button focused", button: "focus", tooltip: "open" },
+  { name: "Disabled", button: "disabled" },
+];
+
+/** Tablet and phone: a finger, so nothing hovers. */
+const fingerStates: State[] = [
+  { name: "Rest" },
+  { name: "Tapped", button: "pressed", pointer: { kind: "tap", on: "button" } },
+  { name: "Disabled", button: "disabled" },
+];
+
+const fingerIconStates: State[] = [
+  { name: "Rest" },
+  { name: "Tapped", button: "pressed", pointer: { kind: "tap", on: "button" } },
+  {
+    name: "Tapped & held",
+    button: "pressed",
+    tooltip: "open",
+    pointer: { kind: "hold", on: "button" },
+  },
+  {
+    name: "Tooltip tapped",
+    tooltip: "pressed",
+    pointer: { kind: "tap", on: "tooltip" },
+  },
+  { name: "Feedback text", tooltip: "done" },
+  { name: "Disabled", button: "disabled" },
+];
+
+/** In the feedback column, for a tooltip with no message of its own. */
+const noFeedback = "No feedback text";
 
 type Example = {
   name: string;
-  props: Partial<ButtonProps>;
-  children: ReactNode;
-  /** What its tip says, when live (the tip rule: icon-only buttons). */
-  tip?: string;
+  /** The button in a state, as on that layout: some are bigger for fingers. */
+  button: (state: State["button"], layout: Layout) => ReactElement;
+  /** What its tooltip says (icon-only buttons and the logo). */
+  tooltip?: {
+    label: string;
+    icon?: ReactNode;
+    /** Shown after the tooltip's own job, e.g. copying. */
+    message?: string;
+    /** The side of the page it's on. */
+    align?: "start" | "end";
+    above?: boolean;
+  };
+  /** Never disabled. */
+  alwaysOn?: boolean;
   /** Sits on the contact band, not the page. */
   onBand?: boolean;
 };
 
-/** One per button type, as used on the site. */
-const examples: Example[] = [
-  { name: "Primary", props: { variant: "primary" }, children: "View CV" },
-  { name: "Secondary", props: { variant: "secondary" }, children: "View CV" },
+const button = (props: Partial<ButtonProps>) => (state: State["button"]) => (
+  <Button
+    {...props}
+    demo={state === "disabled" ? undefined : state}
+    disabled={state === "disabled"}
+  />
+);
+
+/** Bigger for fingers; the site goes by the window, this by the layout shown. */
+const sized = (big: boolean) =>
+  big
+    ? "size-action-xlarge [&_svg]:size-icon-large desktop:size-action-xlarge desktop:[&_svg]:size-icon-large"
+    : "size-action-large [&_svg]:size-icon-medium desktop:size-action-large desktop:[&_svg]:size-icon-medium";
+
+/** Buttons that say what they do in words, as used on the site. */
+const labelled: Example[] = [
+  { name: "Primary", button: button({ variant: "primary", children: "Button text" }) },
   {
-    name: "Icon",
-    props: { variant: "action", size: "small", "aria-label": "Play" },
-    children: <PlayIcon />,
-    tip: "Play",
-  },
-  {
-    name: "Floating icon",
-    props: {
-      variant: "action",
-      size: "large",
-      floating: true,
-      "aria-label": "Jump to top",
-    },
-    children: <ChevronUpIcon />,
-    tip: "Jump to top",
-  },
-  {
-    name: "Contact",
-    props: { variant: "outline", size: "large", "aria-label": "LinkedIn" },
-    children: <LinkedInIcon />,
-    onBand: true,
+    name: "Secondary",
+    button: button({ variant: "secondary", children: "Button text" }),
   },
   {
     name: "Quiet, icon after",
-    props: { variant: "quiet", size: "small" },
-    children: (
-      <>
-        View case study
-        <ChevronUpIcon className="rotate-90" />
-      </>
-    ),
+    button: button({
+      variant: "quiet",
+      children: (
+        <>
+          Button text
+          <ChevronUpIcon className="rotate-90" />
+        </>
+      ),
+    }),
   },
   {
     name: "Quiet, icon first",
-    props: { variant: "quiet", size: "small" },
-    children: (
-      <>
-        <ChevronUpIcon className="-rotate-90" />
-        Back to portfolio
-      </>
-    ),
-  },
-  {
-    name: "Quiet menu",
-    props: { variant: "quiet", size: "large", "aria-label": "Menu" },
-    children: <Menu aria-hidden="true" />,
-    tip: "Open menu",
+    button: button({
+      variant: "quiet",
+      children: (
+        <>
+          <ChevronUpIcon className="-rotate-90" />
+          Button text
+        </>
+      ),
+    }),
   },
 ];
 
-const rows: StateTableRow[] = [
-  ...examples.map(({ name, props, children, onBand }) => ({
-    name,
-    onBand,
-    cells: states.map((state) => (
-      <Button key={state.name} {...props} {...state.props}>
-        {children}
-      </Button>
-    )),
-  })),
+/** Buttons with a symbol instead of words, so each has a tooltip. */
+const icons = (handle: string): Example[] => [
   {
-    name: "Light/dark switch",
-    cells: states.map((state) =>
-      "disabled" in state.props ? null : (
-        <ModeSwitch frozen key={state.name} {...state.props} />
-      ),
+    name: "Quiet menu",
+    tooltip: { label: "Open menu" },
+    button: button({
+      variant: "quiet",
+      size: "large",
+      "aria-label": "Menu",
+      children: <Menu aria-hidden="true" />,
+    }),
+  },
+  {
+    name: "Icon",
+    tooltip: { label: "Play" },
+    button: button({
+      variant: "action",
+      "aria-label": "Play",
+      children: <PlayIcon />,
+    }),
+  },
+  {
+    name: "Floating icon",
+    tooltip: { label: "Jump to top", align: "end", above: true },
+    button: (state, layout) =>
+      button({
+        variant: "action",
+        size: "large",
+        floating: true,
+        className: sized(layout === "phone"),
+        "aria-label": "Jump to top",
+        children: <ChevronUpIcon />,
+      })(state),
+  },
+  {
+    name: "Contact",
+    onBand: true,
+    tooltip: {
+      label: handle,
+      icon: <Copy aria-hidden="true" />,
+      message: "Copied to clipboard",
+    },
+    button: (state, layout) =>
+      button({
+        variant: "outline",
+        size: "large",
+        className: sized(layout !== "desktop"),
+        "aria-label": "LinkedIn",
+        children: <LinkedInIcon />,
+      })(state),
+  },
+  {
+    name: "Logo",
+    alwaysOn: true,
+    tooltip: { label: "Return to home", align: "end" },
+    button: (state, layout) => (
+      <span className="press-shrink flex items-center rounded-small" data-demo={state}>
+        <Logo className={layout === "desktop" ? "h-6" : "h-4"} />
+      </span>
     ),
   },
 ];
 
 /**
- * Every button in every state at a glance (Ellie, 15 Dec 2026): types
- * down, states across, in one table that follows the site's mode. The
- * buttons in it are pictures; the live ones underneath are real size,
- * in light and dark. On smaller screens it moves along one state at a
- * time (see `StateTable`).
+ * A button with its tooltip. Tooltips float, so an invisible copy of the
+ * words holds their space: every picture in a row is the same size.
  */
-export function ButtonDemo() {
+function Picture({
+  state,
+  touch,
+  words,
+  align = "start",
+  above = false,
+  children,
+}: {
+  state: State;
+  touch: boolean;
+  /** The longest thing the tooltip says here; none without a tooltip. */
+  words?: ReactNode;
+  align?: "start" | "end";
+  above?: boolean;
+  children: ReactNode;
+}) {
+  const pointer = state.pointer ? <StatePointer kind={state.pointer.kind} /> : null;
+  const space = words ? (
+    <span className={cn("flex", above ? "flex-col-reverse" : "flex-col")}>
+      {/* A tooltip sits further away after a hold, clear of the finger. */}
+      <span className={touch ? "h-4" : "h-1"} />
+      <span className="relative">
+        <span
+          aria-hidden="true"
+          className="type-x-small invisible flex items-center gap-2 whitespace-nowrap px-2 py-1 font-semibold"
+        >
+          {words}
+        </span>
+        {state.pointer?.on === "tooltip" ? pointer : null}
+      </span>
+    </span>
+  ) : null;
   return (
-    // One column that can't grow, so the table scrolls inside its tile.
-    <div className="grid min-w-0 grid-cols-1 gap-6">
-      <div className="state-table-tile bg-background text-foreground">
-        <StateTable
-          label="Button states"
-          rows={rows}
-          states={states.map(({ name }) => name)}
-        />
-        <div className="flex justify-end px-6 py-2">
-          <SiteModeLabel />
-        </div>
-      </div>
-
-      {/* Live and real size: hover, click and tab to try them. */}
-      <ModePair>
-        {(mode) => (
-          <ul
-            aria-label={`Live buttons in ${mode} mode`}
-            className={`${mode} flex flex-wrap items-center gap-6 rounded-large border border-border bg-background px-8 pt-8 pb-16 text-foreground`}
-          >
-            {examples
-              .filter(({ onBand }) => !onBand)
-              .map(({ name, props, children, tip }) => (
-                <li key={name}>
-                  {tip ? (
-                    <HoldTip align="start" label={tip}>
-                      <Button {...props}>{children}</Button>
-                    </HoldTip>
-                  ) : (
-                    <Button {...props}>{children}</Button>
-                  )}
-                </li>
-              ))}
-          </ul>
-        )}
-      </ModePair>
+    <div
+      className={cn(
+        "grid",
+        align === "end" ? "justify-items-end" : "justify-items-start",
+      )}
+    >
+      {above ? space : null}
+      <span className="relative inline-flex" data-real-height>
+        {children}
+        {state.pointer?.on === "button" ? pointer : null}
+      </span>
+      {above ? null : space}
     </div>
   );
+}
+
+/** These buttons in every state that layout has. */
+function ButtonStates({
+  label,
+  layout,
+  isScreen,
+  examples,
+}: {
+  label: string;
+  layout: Layout;
+  isScreen: boolean;
+  examples: Example[];
+}) {
+  const touch = layout !== "desktop";
+  const via = touch ? "touch" : "mouse";
+  const hasTooltips = examples.some(({ tooltip }) => tooltip);
+  const states = hasTooltips
+    ? touch
+      ? fingerIconStates
+      : mouseIconStates
+    : touch
+      ? fingerStates
+      : mouseStates;
+
+  const rows = examples.map(({ name, button: draw, tooltip, alwaysOn, onBand }) => ({
+    name,
+    onBand,
+    cells: states.map((state) => {
+      if (state.tooltip === "done" && !tooltip?.message) return noFeedback;
+      if (state.button === "disabled" && alwaysOn) return null;
+      const control = draw(state.button, layout);
+      return (
+        <Picture
+          above={tooltip?.above}
+          align={tooltip?.align}
+          key={state.name}
+          state={state}
+          touch={touch}
+          words={
+            tooltip ? (
+              <>
+                {tooltip.icon ? <span className="size-icon-small" /> : null}
+                {tooltip.message ?? tooltip.label}
+              </>
+            ) : undefined
+          }
+        >
+          {tooltip && state.tooltip ? (
+            <Tooltip
+              align={tooltip.align ?? "start"}
+              demo={state.tooltip}
+              doneLabel={tooltip.message}
+              icon={tooltip.icon}
+              iconFirst={tooltip.message !== undefined}
+              label={tooltip.label}
+              side={tooltip.above ? "top" : "bottom"}
+              via={via}
+            >
+              {control}
+            </Tooltip>
+          ) : (
+            control
+          )}
+        </Picture>
+      );
+    }),
+  }));
+
+  // The switch brings its own tooltip, which follows the mode.
+  if (hasTooltips)
+    rows.push({
+      name: "Light/dark switch",
+      onBand: undefined,
+      cells: states.map((state) =>
+        state.button === "disabled" ? null : state.tooltip === "done" ? (
+          noFeedback
+        ) : (
+          <Picture
+            align="end"
+            key={state.name}
+            state={state}
+            touch={touch}
+            words={
+              <>
+                Switch to light mode
+                <span className="size-icon-small" />
+              </>
+            }
+          >
+            <ModeSwitch
+              demo={state.button}
+              frozen={!state.tooltip}
+              tooltipDemo={state.tooltip}
+              tooltipVia={via}
+            />
+          </Picture>
+        ),
+      ),
+    });
+
+  return (
+    <StateTable
+      // Measured on the page, so only true for the screen you're on.
+      heights={isScreen}
+      // A fresh table, back at the start, when the states change.
+      key={layout}
+      label={`${label}, states`}
+      pointers={false}
+      rows={rows}
+      states={states.map(({ name }) => name)}
+    />
+  );
+}
+
+function ButtonPanel({ label, examples }: { label: string; examples: Example[] }) {
+  return (
+    <LayoutPanel label={label}>
+      {(layout, isScreen) => (
+        <ButtonStates
+          examples={examples}
+          isScreen={isScreen}
+          label={label}
+          layout={layout ?? "desktop"}
+        />
+      )}
+    </LayoutPanel>
+  );
+}
+
+/**
+ * Every button in every state at a glance (Ellie, 15 and 16 Dec 2026):
+ * types down, states across, in two tables, so neither has columns that
+ * only suit the other. The layout dropdown sets the states: a mouse on
+ * desktop, a finger on tablet and phone. They're all pictures. On smaller
+ * screens a table moves along one state at a time (see `StateTable`).
+ */
+export function LabelledButtonDemo() {
+  return <ButtonPanel examples={labelled} label="Labelled buttons" />;
+}
+
+/** The same for icon buttons, tooltips included. */
+export function IconButtonDemo({ handle }: { handle: string }) {
+  return <ButtonPanel examples={icons(handle)} label="Icon buttons" />;
 }

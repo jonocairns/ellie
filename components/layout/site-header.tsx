@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { HeaderStart } from "@/components/layout/header-parts";
 import { ModeSwitch } from "@/components/theme/mode-switch";
-import { HoldTip } from "@/components/tip/hold-tip";
+import { Tooltip } from "@/components/tooltip/tooltip";
 
 /**
  * The bar at the top of every page: navigation on the left, the logo (a
@@ -25,12 +25,16 @@ export function SiteHeader({
       <div className="container flex h-20 items-center justify-between gap-6">
         <HeaderStart currentPath={currentPath} defaultOpen={defaultOpen} />
         <div className="flex items-center gap-6">
-          {/* The logo's words don't say what it does: it gets a tip. */}
-          <HoldTip label="Return to home">
-            <Link aria-label="Ellie Earle, home" className="rounded-small" href="/">
+          {/* The logo's words don't say what it does: it gets a tooltip. */}
+          <Tooltip label="Return to home">
+            <Link
+              aria-label="Ellie Earle, home"
+              className="press-shrink rounded-small"
+              href="/"
+            >
               <Logo className="h-4 desktop:h-6" />
             </Link>
-          </HoldTip>
+          </Tooltip>
           <ModeSwitch />
         </div>
       </div>

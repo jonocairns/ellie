@@ -65,6 +65,9 @@ export const primitives = {
   /** Lightened a hair from #E45353 (14 Dec 2026) to stay AA on the lighter dark-mode page. */
   "red-400": "#E65A5A",
   "red-600": "#CA2121",
+  /** Only for marks laid over examples, never the site itself (Ellie, 16 Dec 2026). */
+  "pink-400": "#FF2DB0",
+  "pink-600": "#E6007E",
 } as const;
 
 export type Primitive = keyof typeof primitives;
@@ -149,6 +152,14 @@ export const colorRoles = {
    */
   "band-action": { light: "orange-400", dark: "cream-50" },
   "band-action-foreground": { light: "green-600", dark: "green-600" },
+  /**
+   * The fingerprint over design system examples, showing a finger on the
+   * screen (Ellie, 16 Dec 2026). Deliberately unlike every other colour,
+   * so it can't pass for part of the design. Never use it on the site.
+   */
+  "press-marker": { light: "pink-600", dark: "pink-400" },
+  /** The outline of a quick tap: brighter, as it's mostly on tooltips. */
+  "press-marker-outline": { light: "pink-400", dark: "pink-400" },
   /** Keyboard focus outline. */
   ring: { light: "orange-500", dark: "gold-400" },
 } as const satisfies Record<string, { light: Primitive; dark: Primitive }>;
@@ -267,8 +278,10 @@ export const contrastPairs: ReadonlyArray<{
   { text: "accent", on: "surface", minimum: "large-text" },
   { text: "accent-foreground", on: "accent", minimum: "text" },
   { text: "ring", on: "background", minimum: "ui" },
-  { text: "brand", on: "background", minimum: "ui" },
+  { text: "brand", on: "background", minimum: "text" },
   { text: "action-foreground", on: "action", minimum: "ui" },
+  /** The secondary button, filled (hover, focus and pressed). */
+  { text: "action-foreground", on: "brand", minimum: "text" },
   /** The light/dark switch: its icon on the knob, and the knob on the page. */
   { text: "action", on: "background", minimum: "ui" },
   /** The About this site nav: current page, other items, current section, orange line and icons. */
@@ -481,6 +494,8 @@ export const spacing = {
 export const stateLayers = {
   /** Slightly darker on hover (Ellie, 3 Dec 2026: 6%). */
   hover: { color: [0, 0, 0], opacity: 0.06 },
+  /** Darker again, only while pressed (Ellie, 16 Dec 2026). */
+  pressed: { color: [0, 0, 0], opacity: 0.14 },
 } as const;
 
 /**
@@ -491,8 +506,15 @@ export const stateLayers = {
  * the pill. Used with the `state-layer-quiet` class.
  */
 export const quietStateLayer = {
-  light: { color: [0, 0, 0], opacity: 0.06 },
-  dark: { color: [255, 255, 255], opacity: 0.08 },
+  hover: {
+    light: { color: [0, 0, 0], opacity: 0.06 },
+    dark: { color: [255, 255, 255], opacity: 0.08 },
+  },
+  /** Only while pressed (Ellie, 16 Dec 2026). */
+  pressed: {
+    light: { color: [0, 0, 0], opacity: 0.12 },
+    dark: { color: [255, 255, 255], opacity: 0.14 },
+  },
 } as const;
 
 /** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
@@ -509,16 +531,10 @@ export const opacity = {
   /** The light/dark switch's track (Ellie's design, 11 Dec 2026). */
   track: 0.16,
   /**
-   * A copy tip waiting to be clicked; full strength while the mouse is
+   * A copy tooltip waiting to be clicked; full strength while the mouse is
    * on it, so it shows a click will do something (Ellie, 15 Dec 2026).
    */
-  "tip-rest": 0.8,
-  /**
-   * Watermark labels inside design system tiles (light/dark mode, device
-   * size; Ellie, 15 Dec 2026): the tile's text colour, faded. Tested to
-   * stay AA on every tile background.
-   */
-  watermark: 0.7,
+  "tooltip-rest": 0.8,
   /** How strong the `tint` colour is over the page (Ellie, 15 Dec 2026). */
   tint: 0.1,
 } as const;
@@ -541,7 +557,7 @@ export const modeOpacity = {
  * that size follows. Used as `size-icon-<name>` classes.
  */
 export const iconSize = {
-  /** In line with x-small text, e.g. the copy icon in a copy tip. */
+  /** In line with x-small text, e.g. the copy icon in a copy tooltip. */
   "x-small": 12,
   small: 14,
   /**
@@ -656,13 +672,13 @@ export const motion = {
    */
   linger: 1500,
   /**
-   * Copy tips (Ellie, 15 Dec 2026): the clickable label under a contact
+   * Copy tooltips (Ellie, 15 Dec 2026): the clickable label under a contact
    * button. `hover` is how long a mouse rests on the button before the
-   * tip shows; `hold` is how long a finger holds it (a little longer, so
-   * a tap never opens it by accident); `stay` is how long the tip waits
+   * tooltip shows; `hold` is how long a finger holds it (a little longer, so
+   * a tap never opens it by accident); `stay` is how long the tooltip waits
    * to be clicked after the mouse or finger leaves.
    */
-  tip: { hover: 600, hold: 800, stay: 3000 },
+  tooltip: { hover: 600, hold: 800, stay: 3000 },
   /** Speed curves, as CSS cubic-bezier values. */
   easing: {
     /** Starts quickly, settles gently. Entrances. */
@@ -734,9 +750,9 @@ export const motion = {
      */
     "mode-switch": { duration: 150, easing: "out", pause: 40, fade: 200 },
     /**
-     * Press (Ellie, 14 Dec 2026): things with an outline (the contact
-     * buttons and clickable cards) and the floating back to top button
-     * shrink to 95% while pressed, on top of the pressed shadow. They snap
+     * Press (Ellie, 14 Dec 2026; every button, tooltip and clickable card
+     * since 16 Dec): it shrinks to 95% while pressed, on top of the
+     * pressed shadow and the darker `pressed` state layer. They snap
      * down at once and ease back over `duration` when let go. Used with
      * the `press-shrink` class.
      */

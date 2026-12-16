@@ -1,83 +1,70 @@
-import { DevicePreview } from "@/components/design-system/device-preview";
-import { ModePair } from "@/components/design-system/mode-pair";
-import { NavTab } from "@/components/nav/nav-tab";
-import { WorkMenuPanel } from "@/components/nav/work-menu";
-import type { NavGroup } from "@/lib/navigation";
+import { ExamplePanel } from "@/components/design-system/example-panel";
+import { LayoutPreview } from "@/components/design-system/layout-preview";
+import { StateTable, type StateTableRow } from "@/components/design-system/state-table";
+import { type DemoState, NavTab } from "@/components/nav/nav-tab";
+import { WorkMenuLink } from "@/components/nav/work-menu";
 
 const frame = "/design-system/frames/nav?path=/work/southern-cross";
 
-/** Menu items that name the state they're frozen in. */
-const stateGroup: NavGroup = {
-  label: "Work",
-  href: "/design-system/components#nav",
-  children: [
-    { label: "Rest", href: "/design-system/components#nav-rest" },
-    { label: "Current page", href: "/design-system/components#nav-current" },
-    { label: "Hover", href: "/design-system/components#nav-hover" },
-    { label: "Keyboard focus", href: "/design-system/components#nav-focus" },
-  ],
-};
+const states = [
+  { name: "Rest" },
+  { name: "Hover", demo: "hover" },
+  { name: "Focus", demo: "focus" },
+  { name: "Current page", current: true },
+] as const satisfies { name: string; demo?: DemoState; current?: boolean }[];
+
+const rows: StateTableRow[] = [
+  {
+    name: "Tab",
+    cells: states.map((state) => (
+      <NavTab
+        current={"current" in state}
+        demo={"demo" in state ? state.demo : undefined}
+        href="/work"
+        key={state.name}
+      >
+        Tab text
+      </NavTab>
+    )),
+  },
+  {
+    name: "Menu item",
+    cells: states.map((state) => (
+      <WorkMenuLink
+        demo={"demo" in state ? state.demo : undefined}
+        href="/work/southern-cross"
+        key={state.name}
+        label="Item text"
+        page={"current" in state}
+      />
+    )),
+  },
+];
 
 /**
- * The nav on /design-system: every state frozen side by side in light and
- * dark mode, then the real header live at phone, tablet and desktop width.
+ * The nav in the component library: every state in the states table, then
+ * the real header, live.
  */
 export function NavDemo() {
   return (
-    <div className="grid gap-6">
-      <ModePair>
-        {(mode) => (
-          <div
-            className={`${mode} flex flex-wrap items-start justify-between gap-8 rounded-large border border-border bg-background p-8 text-foreground`}
-          >
-            <ul className="grid gap-2">
-              <li>
-                <NavTab href="/design-system/components#nav-rest">Rest</NavTab>
-              </li>
-              <li>
-                <NavTab demo="hover" href="/design-system/components#nav-hover">
-                  Hover
-                </NavTab>
-              </li>
-              <li>
-                <NavTab demo="focus" href="/design-system/components#nav-focus">
-                  Focus
-                </NavTab>
-              </li>
-              <li>
-                <NavTab current href="/design-system/components#nav-current">
-                  Current
-                </NavTab>
-              </li>
-            </ul>
-            <WorkMenuPanel
-              demo={{ 2: "hover", 3: "focus" }}
-              group={stateGroup}
-              path="/design-system/components#nav-current"
-            />
-          </div>
-        )}
-      </ModePair>
+    <div className="grid grid-cols-1 gap-6">
+      <ExamplePanel label="Header states" wide>
+        <StateTable
+          label="Header states"
+          rows={rows}
+          states={states.map(({ name }) => name)}
+        />
+      </ExamplePanel>
 
-      <DevicePreview
-        height={440}
-        src={`${frame}&open=work`}
-        device="desktop"
-        width={1440}
+      <LayoutPreview
+        heights={{ desktop: 640, tablet: 640, phone: 760 }}
+        label="Header"
+        src={{
+          desktop: `${frame}&open=work`,
+          tablet: frame,
+          phone: `${frame}&open=menu`,
+        }}
       />
-      <div className="layout-grid gap-y-6">
-        <div className="col-span-4 tablet:col-span-5 desktop:col-span-8">
-          <DevicePreview height={640} src={frame} device="tablet" width={1000} />
-        </div>
-        <div className="col-span-4 tablet:col-span-3 desktop:col-span-4">
-          <DevicePreview
-            height={760}
-            src={`${frame}&open=menu`}
-            device="phone"
-            width={390}
-          />
-        </div>
-      </div>
     </div>
   );
 }

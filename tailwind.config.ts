@@ -33,6 +33,8 @@ const fromKeys = (keys: readonly string[], toValue: (key: string) => string) =>
 
 const config = {
   darkMode: ["class"],
+  // `hover:` only where there's a mouse: phones leave it stuck on after a tap.
+  future: { hoverOnlyWhenSupported: true },
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   // Always generate every type style, including ones only named in code
   // (e.g. `type-${step}` on /design-system), which Tailwind can't spot.
@@ -121,34 +123,61 @@ const config = {
   plugins: [
     require("@tailwindcss/typography"),
     require("tailwindcss-animate"),
-    // State layer: `state-layer` adds a see-through overlay (the hover
-    // state layer token) that fades in on hover, over the component's own
-    // colour but under its content.
+    // `press:` is "while it's pressed": a mouse button or finger down
+    // (`data-pressed` is set by the tooltip code, as phones don't reliably
+    // say so in CSS), or frozen for /design-system.
+    plugin(({ addVariant }) => {
+      addVariant("press", ["&:active", "&[data-pressed]", '&[data-demo="pressed"]']);
+    }),
+    // State layer: `state-layer` adds a see-through overlay that fades in on
+    // hover and goes stronger while pressed, over the component's own colour
+    // but under its content. Something inside a pressed `group` (the work
+    // card's link, the light/dark switch's knob) reacts with it.
     plugin(({ addComponents }) => {
+      const pressed = ':is(:active, [data-pressed], [data-demo="pressed"])';
       addComponents({
-        ".state-layer": { position: "relative", isolation: "isolate" },
+        ".state-layer": {
+          "--layer-hover": "var(--state-layer-hover)",
+          "--layer-pressed": "var(--state-layer-pressed)",
+          position: "relative",
+          isolation: "isolate",
+        },
+        // Quiet things (no fill): the per-mode quiet overlays instead.
+        ".state-layer-quiet": {
+          "--layer-hover": "var(--state-layer-quiet-hover)",
+          "--layer-pressed": "var(--state-layer-quiet-pressed)",
+        },
         ".state-layer::after": {
           content: '""',
           position: "absolute",
           inset: "0",
           zIndex: "-1",
           borderRadius: "inherit",
-          background: "var(--state-layer-hover)",
+          backgroundColor: "var(--layer-hover)",
           opacity: "0",
           pointerEvents: "none",
-          transitionProperty: "opacity",
+          transitionProperty: "opacity, background-color",
           transitionDuration: "var(--motion-duration-fast)",
           transitionTimingFunction: "var(--motion-easing-in-out)",
         },
-        // data-demo="hover" (or "pressed": a press is also a hover) freezes
-        // the look for /design-system.
-        '.state-layer:hover::after, .state-layer[data-demo="hover"]::after, .state-layer[data-demo="pressed"]::after':
-          {
-            opacity: "1",
-          },
+        // data-demo="hover" freezes the look for /design-system. Real hover
+        // only where there's a mouse: phones leave it stuck on after a tap.
+        '.state-layer[data-demo="hover"]::after': { opacity: "1" },
+        "@media (hover: hover) and (pointer: fine)": {
+          ".state-layer:hover::after": { opacity: "1" },
+        },
+        // Hover shows some other way (a fill, bolder lines).
+        ".state-layer.state-layer-press-only::after": { opacity: "0" },
+        // On at once, so a quick tap shows it; off gently.
+        [`.state-layer${pressed}::after, .group${pressed} .state-layer::after`]: {
+          backgroundColor: "var(--layer-pressed)",
+          // A second layer on top, for buttons that need a bigger step.
+          backgroundImage:
+            "linear-gradient(var(--layer-pressed-more, transparent) 0 100%)",
+          opacity: "1",
+          transitionDuration: "0s",
+        },
         ".state-layer:disabled::after": { opacity: "0" },
-        // Quiet things (no fill): the per-mode quiet overlay instead.
-        ".state-layer-quiet::after": { background: "var(--state-layer-quiet)" },
       });
     }),
     // The layout grid: `layout-grid` splits its width into the token's

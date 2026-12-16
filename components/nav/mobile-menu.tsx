@@ -15,7 +15,7 @@ import { Button } from "@/components/button/button";
 import { NavTab } from "@/components/nav/nav-tab";
 import { useDismiss } from "@/components/nav/use-dismiss";
 import { useSelectThenNavigate } from "@/components/nav/use-select-then-navigate";
-import { HoldTip } from "@/components/tip/hold-tip";
+import { Tooltip } from "@/components/tooltip/tooltip";
 import { isCurrentPage, isGroup, isInSection, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +94,7 @@ export function MobileMenu({
 
   return (
     <div className="desktop:hidden" ref={container}>
-      <HoldTip align="start" label={open ? "Close menu" : "Open menu"}>
+      <Tooltip align="start" label={open ? "Close menu" : "Open menu"}>
         <Button
           aria-controls={panelId}
           aria-expanded={open}
@@ -111,7 +111,7 @@ export function MobileMenu({
             <Menu aria-hidden="true" className="size-icon-medium" />
           )}
         </Button>
-      </HoldTip>
+      </Tooltip>
 
       {/* Under the bar, down to the bottom of the screen; clips the top
           edge so the phone drawer slides out from behind the bar. */}

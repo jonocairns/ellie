@@ -11,10 +11,12 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (15 Dec 2026): M2 done; M3 parts 1 to 7 merged
-(part 7, review tidy-ups, is pull request #15). Now on
-`rebuild/m3-hold-tips`: the tip rule. Still to come in M3: case study
-section, image group, video.**
+**Current status (16 Dec 2026): M2 done; M3 parts 1 to 8 merged. Part 9
+(component library housekeeping: states tables, panel switches, page
+headings) is on `rebuild/m3-case-study-section`, waiting for Ellie's
+review. Next: the case study section (layouts compared, two suggested,
+waiting for Ellie's OK; see the plan's 16 Dec log). Still to come in M3:
+image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 
@@ -75,19 +77,57 @@ build process than she does. So:
   restate the obvious. This rule is for the site's designs only: in
   conversation, it's fine (and helpful) to repeat things or explain them
   more than one way.
-- **The tip rule (Ellie, 15 Dec 2026).** Every control whose look
-  doesn't say what it does (icon-only buttons, the logo) gets a tip that
-  does, e.g. "Open menu": wrap it in `HoldTip` (`components/tip/`).
-  Hover, finger hold or Tab shows it; clicking the tip does the same as
+- **The tooltip rule (Ellie, 15 Dec 2026).** Every control whose look
+  doesn't say what it does (icon-only buttons, the logo) gets a tooltip that
+  does, e.g. "Open menu": wrap it in `Tooltip` (`components/tooltip/`).
+  Hover, finger hold or Tab shows it; clicking the tooltip does the same as
   the control. Buttons with words, and menus that open on hover, don't
-  get one. Shown in the style guide under Behaviour, not in each
-  component's states. Tips line up with the button's left edge on the
+  get one. Every state is in the icon buttons table, with the rules under it. Say "tooltip", never "tip" (16 Dec 2026). Tooltips line up with the button's left edge on the
   left of the page (`align="start"`), its right edge on the right.
+- **Patterns sit with their component (Ellie, 16 Dec 2026).** Rules for
+  how something behaves go beside the component they're about, not in a
+  separate behaviour or pattern section. No live copies under a states
+  table that already shows every state.
+- **Every press reacts the same way (Ellie, 16 Dec 2026).** Any button,
+  tooltip or clickable card, with a mouse or a finger: it shrinks to 95%,
+  darkens a little and its shadow gets closer and sharper. Words go a
+  real font weight up (never a text outline: it blurs), with the letter
+  spacing tightened so nothing jumps; a bare icon's lines go bolder on hover, and its circle shows only
+  while pressed. Use `press-shrink`, `state-layer` and `press:` classes,
+  never `active:` (phones need `data-pressed`, see `touch-press.tsx`).
 - **Component library groups (Ellie, 15 Dec 2026).** By what things are:
   Buttons, Form fields and dropdowns, Cards, Navigation, Page templates.
-  Not atoms/molecules/organisms. A new button type or state goes in the
-  one states table (`button-demo.tsx`, laid out by `state-table.tsx`),
-  not a panel of its own.
+  Not atoms/molecules/organisms. Buttons have two states
+  tables (Ellie, 16 Dec 2026): labelled buttons (words) and icon buttons
+  (with tooltips). A new button type or state goes in one of them
+  (`button-demo.tsx`, laid out by `state-table.tsx`), not a panel of its own.
+- **Every example works the same way (Ellie, 16 Dec 2026).** Anything
+  with states shows them side by side in the states table
+  (`state-table.tsx`), never behind a dropdown, and never fewer than two
+  at once. Every example sits in an `ExamplePanel`, which has its own
+  light/dark switch; don't lay light and dark out side by side (the
+  contrast table is the one exception: comparing is its job). The table puts
+  a hand cursor on "Hover" and "Pressed" columns (no arrow);
+  a tap is a small see-through pink circle, a hold a bigger one with a
+  fingerprint. They're overlays, never like the site's
+  icons. With a layout dropdown, show only that device's states (no hover
+  on tablet or phone). Anything
+  whose layout or states change with the screen has one example, not three:
+  `LayoutPreview` (a page) or `LayoutPanel` (anything else) opens in the layout of the visitor's own screen, with a
+  "Select layout width" dropdown for the others.
+- **Examples use descriptors, not real content (Ellie, 16 Dec 2026).**
+  Text in component library examples says what it is: "Button text",
+  "Label", "Option 1", "Company name", "Quote text". Shared stand-ins are
+  in `components/design-system/samples.ts`. Exception: things whose
+  content is the component (the site's own header, footer and contact
+  buttons, and tooltips).
+- **Never a dead end (Ellie, 16 Dec 2026).** Anything that moves sideways
+  has visible controls both ways; one with nowhere to go greys out but
+  stays.
+- **Design system headings (Ellie, 16 Dec 2026).** The page's name
+  (`PageTitle`) lines up with "About this site"; every topic is headed
+  "SECTION / TOPIC" (`SubSection`). On phones the bar under the header
+  names the page and section, so only the topic shows.
 - **Always paste the pull request link.** Whenever there's a pull request
   for Ellie to review, put its link directly in your message, every time,
   even if you pasted the same link earlier in the conversation.
@@ -363,7 +403,7 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   end of this file. The M2 notes above had ended up inside that block and
   were silently deleted; never write anything inside it.
 - (4 Dec 2026, M3) Component previews on `/design-system/components` load real pages in
-  scaled-down frames (`components/design-system/device-preview.tsx`) so they
+  scaled-down frames (`components/design-system/layout-preview.tsx`) so they
   switch layout exactly as on a phone, tablet or desktop. The nav's frame
   page is `app/(frames)/design-system/frames/nav`, outside the `(site)` group
   so it has no site header of its own; `?path=` and `?open=` set its state.
@@ -427,14 +467,22 @@ three-line **Done / Next / Blockers** summary for Ellie, naming the milestone.
   the page's mode. In a fixed-mode demo pass the panel as `container`
   (see `select-demo.tsx`).
 
-<!-- BEGIN:nextjs-agent-rules -->
+- (16 Dec 2026, M3) Radix Select hides the page's scrollbar while its
+  list is open, so things pinned to the window's edge jumped 15px. One
+  rule in `app/globals.css` (`body[data-scroll-locked]`) keeps the
+  scrollbar; Radix itself is untouched. Playwright hides scrollbars by
+  default, so bugs like this only show with
+  `ignoreDefaultArgs: ["--hide-scrollbars"]`.
 
 - (14 Dec 2026, M3) `cn()` (tailwind-merge) drops the earlier of two
   classes it thinks clash, and it doesn't know our token names: it read
   `border-strong` (a width) as a colour and silently dropped it beside
   `border-contact-button`. `lib/utils.ts` now tells it the border widths;
+  it knows the opacities too since 16 Dec 2026;
   add any new token-named class group there if a class mysteriously
   vanishes.
+
+<!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 

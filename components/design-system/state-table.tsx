@@ -11,19 +11,23 @@ import {
   useState,
 } from "react";
 
+import { Button } from "@/components/button/button";
+import { StatePointer } from "@/components/design-system/state-pointer";
 import { ChevronUpIcon } from "@/components/icons/chevron-up-icon";
+import { Tooltip } from "@/components/tooltip/tooltip";
 import { motion, spacing } from "@/tokens/tokens";
 
 export type StateTableRow = {
   name: string;
   /** Sits on the contact band, not the page. */
   onBand?: boolean;
-  /** One picture per state, or null if this type never has it. */
+  /** Lines the pictures up at the top, for ones of different heights. */
+  top?: boolean;
+  /** One picture per state, a few words if there's
+   *  nothing to show, or null if this type never has it. */
   cells: ReactNode[];
 };
 
-/** The biggest the pictures get, next to the real thing. */
-const pictureScale = 0.75;
 /**
  * Two states never sit closer than spacing 4 (Ellie, 15 Dec 2026). The
  * extra step is slack: small text doesn't shrink perfectly evenly.
@@ -32,10 +36,10 @@ const gap = spacing["4"] + spacing["1"];
 
 /**
  * How many states fit beside the type column, worked out from the
- * longest button rather than set screen widths, so it stays right when
- * buttons are added. If even two don't fit, the pictures shrink.
+ * widest picture rather than set screen widths, so it stays right when
+ * types are added. If even two don't fit, the pictures shrink.
  */
-function useFit(count: number) {
+function useFit(count: number, pictureScale: number) {
   const table = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<{ shown: number; scale: number }>();
 
@@ -45,8 +49,8 @@ function useFit(count: number) {
     const measure = () => {
       // Computed widths are the real ones, before the pictures' scale.
       const longest = Math.max(
-        ...Array.from(el.querySelectorAll("td button"), (button) =>
-          Number.parseFloat(getComputedStyle(button).width),
+        ...Array.from(el.querySelectorAll(".state-table-picture > *"), (picture) =>
+          Number.parseFloat(getComputedStyle(picture).width),
         ),
       );
       const roomy = longest * pictureScale + gap;
@@ -80,7 +84,7 @@ function useFit(count: number) {
       gone = true;
       observer.disconnect();
     };
-  }, [count]);
+  }, [count, pictureScale]);
 
   return { table, fit };
 }
@@ -107,6 +111,7 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
   const scroller = useRef<HTMLElement>(null);
   const heads = useRef<HTMLDivElement>(null);
   const seen = useRef<HTMLSpanElement>(null);
+  const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
   /** Where a move in progress is heading, so quick swipes add up. */
   const goal = useRef<number | null>(null);
@@ -135,12 +140,14 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
     const el = scroller.current;
     if (!el) return;
     // A little slack: widths are rarely whole pixels.
+    setAtStart(el.scrollLeft < 0.1 * column());
     setAtEnd(el.scrollLeft > (last() - 0.1) * column());
     if (heads.current)
       heads.current.style.transform = `translateX(${nudge.current - el.scrollLeft}px)`;
-    const full = el.querySelector("table")?.offsetWidth || 1;
-    if (seen.current)
-      seen.current.style.transform = `translateX(${(el.scrollLeft / full) * el.clientWidth}px)`;
+    // The bar is at its own right end exactly when the table is.
+    const furthest = el.scrollWidth - el.clientWidth;
+    if (seen.current && furthest > 0)
+      seen.current.style.transform = `translateX(${(el.scrollLeft / furthest) * (el.clientWidth - seen.current.offsetWidth)}px)`;
   }, [column, last]);
 
   /** Puts the table at `left`; beyond either end, the states give a little. */
@@ -324,10 +331,17 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
   }, [column, current, go, last, place, stop, table]);
 
   return {
+    atStart,
     atEnd,
     heads,
     seen,
     next: () => go(current() + 1),
+    back: () => go(current() - 1),
+    toStart: () => {
+      go(0);
+      // Its button is about to go: keep the keyboard's place in the table.
+      scroller.current?.focus({ preventScroll: true });
+    },
     scrollerProps: {
       ref: scroller,
       onScroll: update,
@@ -342,17 +356,21 @@ function useSteps(table: RefObject<HTMLDivElement | null>) {
   };
 }
 
-/** The real height of the row's button, true for the screen you're on. */
+/** The real height of the row's component, true for the screen you're on. */
 function RealHeight() {
   const label = useRef<HTMLSpanElement>(null);
   const [height, setHeight] = useState<number>();
 
   useEffect(() => {
     const measure = () => {
-      const button = label.current?.closest("tr")?.querySelector("td button");
+      const row = label.current?.closest("tr");
+      // A button with a tooltip marks the part to measure.
+      const picture =
+        row?.querySelector("[data-real-height]") ??
+        row?.querySelector(".state-table-picture > *");
       // The computed height is the real one, before the picture's scale.
-      if (button)
-        setHeight(Math.round(Number.parseFloat(getComputedStyle(button).height)));
+      if (picture)
+        setHeight(Math.round(Number.parseFloat(getComputedStyle(picture).height)));
     };
     measure();
     window.addEventListener("resize", measure);
@@ -366,6 +384,52 @@ function RealHeight() {
   );
 }
 
+/**
+ * A chevron in the row of state names (Ellie, 16 Dec 2026). With nowhere
+ * to go it greys out but stays, so there's always a visible way along.
+ */
+function Step({
+  to,
+  label,
+  disabled = false,
+  onClick,
+  children,
+}: {
+  to: "next" | "back" | "start";
+  label: string;
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="state-table-step" data-to={to}>
+      <Tooltip
+        align={to === "next" ? "end" : "start"}
+        disabled={disabled}
+        label={label}
+      >
+        <Button
+          aria-disabled={disabled || undefined}
+          aria-label={label}
+          // Grey rather than the usual 16%: this thin, that would vanish.
+          className="size-8 gap-0 text-muted-foreground aria-disabled:text-border aria-disabled:opacity-100 [&_svg]:size-icon-small"
+          onClick={onClick}
+          size="large"
+          variant="quiet"
+        >
+          {children}
+        </Button>
+      </Tooltip>
+    </div>
+  );
+}
+
+/** The pointer for a state, going by its name. */
+function Pointer({ state }: { state: string }) {
+  if (state === "Item hover") return <StatePointer kind="hand" onItem />;
+  return /(hover|pressed)$/i.test(state) ? <StatePointer kind="hand" /> : null;
+}
+
 const titleStyle = "type-x-small font-semibold uppercase text-muted-foreground";
 
 /**
@@ -375,8 +439,9 @@ const titleStyle = "type-x-small font-semibold uppercase text-muted-foreground";
  *
  * The types sit in a tinted column that stays at the left. With room for
  * every state it's an ordinary table. With less, as many states show as
- * fit, never fewer than two: the right edge fades, a chevron hints at
- * more, and a bar along the bottom shows how far along you are. Type
+ * fit, never fewer than two: the right edge fades and a bar along the
+ * bottom shows how far along you are. Chevrons beside the state names
+ * step along and back; at the far end a double one goes back to the start. Type
  * names wrap before the states get squeezed. The state names stay at the
  * top of the screen until the whole table has gone by.
  */
@@ -384,102 +449,121 @@ export function StateTable({
   label,
   states,
   rows,
+  scale = 0.75,
+  heights = true,
+  pointers = true,
 }: {
   /** What it shows, for screen readers, e.g. "Button states". */
   label: string;
   states: readonly string[];
   rows: StateTableRow[];
+  /** The biggest the pictures get, next to the real thing. */
+  scale?: number;
+  /** Each type's real height; not for things that grow with their content. */
+  heights?: boolean;
+  /** A cursor on whatever is hovered or pressed; off if the cells have their own. */
+  pointers?: boolean;
 }) {
-  const { table, fit } = useFit(states.length);
-  const { atEnd, heads, next, scrollerProps, seen } = useSteps(table);
+  const { table, fit } = useFit(states.length, scale);
+  const { atStart, atEnd, heads, next, back, toStart, scrollerProps, seen } =
+    useSteps(table);
 
   return (
-    <div
-      className="state-table relative"
-      data-compact={(fit && fit.shown < states.length) || undefined}
-      data-end={atEnd || undefined}
-      ref={table}
-      style={
-        {
-          "--count": states.length,
-          "--shown": fit?.shown,
-          "--scale": fit?.scale,
-        } as CSSProperties
-      }
-    >
-      {/* The state names you see stay at the top of the screen, so they sit
+    <div className="state-table-clip">
+      <div
+        className="state-table relative"
+        data-all={(fit && fit.shown === states.length) || undefined}
+        data-compact={(fit && fit.shown < states.length) || undefined}
+        data-end={atEnd || undefined}
+        ref={table}
+        style={
+          {
+            "--count": states.length,
+            "--shown": fit?.shown,
+            "--scale": fit?.scale ?? scale,
+          } as CSSProperties
+        }
+      >
+        {/* The state names you see stay at the top of the screen, so they sit
           outside the part that moves sideways. Screen readers use the
           table's own headings, below. */}
-      <div aria-hidden="true" className="state-table-heads">
-        <div>
-          <div ref={heads}>
-            {states.map((state) => (
-              <span className={titleStyle} key={state}>
-                {state}
-              </span>
-            ))}
-          </div>
-        </div>
-        {/* A hint more than a button, so no tip, and hidden from the keyboard
-            and screen readers: arrow keys move the table, and every state is
-            read out. Tapping it still helps anyone who can't swipe. */}
-        <button
-          className="state-table-hint text-muted-foreground"
-          onClick={next}
-          tabIndex={-1}
-          type="button"
-        >
-          <ChevronUpIcon className="size-icon-x-small rotate-90" />
-        </button>
-      </div>
-      <section
-        aria-label={label}
-        className="state-table-scroller"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: lets the keyboard move it along.
-        tabIndex={0}
-        {...scrollerProps}
-      >
-        <table>
-          <thead className="sr-only">
-            <tr>
-              <td />
+        <div className="state-table-heads">
+          <div aria-hidden="true">
+            <div ref={heads}>
               {states.map((state) => (
-                <th key={state} scope="col">
+                <span className={titleStyle} key={state}>
                   {state}
-                </th>
+                </span>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ name, onBand, cells }) => (
-              <tr data-band={onBand} key={name}>
-                <th scope="row">
-                  <span className={titleStyle}>{name}</span>
-                  <RealHeight />
-                </th>
-                {cells.map((cell, index) => (
-                  <td key={states[index]}>
-                    {cell ? (
-                      <div className="state-table-picture" inert>
-                        {cell}
-                      </div>
-                    ) : (
-                      <span className="type-small text-muted-foreground">
-                        <span aria-hidden="true">–</span>
-                        <span className="sr-only">
-                          Never {states[index].toLowerCase()}
-                        </span>
-                      </span>
-                    )}
-                  </td>
+            </div>
+          </div>
+          {atEnd && !atStart ? (
+            <Step label="Back to start" onClick={toStart} to="start">
+              <ChevronUpIcon className="-rotate-90" />
+              <ChevronUpIcon className="-ml-1 -rotate-90" />
+            </Step>
+          ) : null}
+          <Step disabled={atStart} label="Previous state" onClick={back} to="back">
+            <ChevronUpIcon className="-rotate-90" />
+          </Step>
+          <Step disabled={atEnd} label="Next state" onClick={next} to="next">
+            <ChevronUpIcon className="rotate-90" />
+          </Step>
+        </div>
+        <section
+          aria-label={label}
+          className="state-table-scroller"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: lets the keyboard move it along.
+          tabIndex={0}
+          {...scrollerProps}
+        >
+          <table>
+            <thead className="sr-only">
+              <tr>
+                <td />
+                {states.map((state) => (
+                  <th key={state} scope="col">
+                    {state}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-      <div aria-hidden="true" className="state-table-track">
-        <span ref={seen} />
+            </thead>
+            <tbody>
+              {rows.map(({ name, onBand, top, cells }) => (
+                <tr data-band={onBand} data-top={top} key={name}>
+                  <th scope="row">
+                    <span className={titleStyle}>{name}</span>
+                    {heights ? <RealHeight /> : null}
+                  </th>
+                  {cells.map((cell, index) => (
+                    <td key={states[index]}>
+                      {typeof cell === "string" ? (
+                        <span className="type-x-small text-muted-foreground">
+                          {cell}
+                        </span>
+                      ) : cell ? (
+                        <div className="state-table-picture" inert>
+                          {cell}
+                          {pointers ? <Pointer state={states[index]} /> : null}
+                        </div>
+                      ) : (
+                        <span className="type-small text-muted-foreground">
+                          <span aria-hidden="true">–</span>
+                          <span className="sr-only">
+                            Never {states[index].toLowerCase()}
+                          </span>
+                        </span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+        <div aria-hidden="true" className="state-table-track">
+          <span ref={seen} />
+        </div>
       </div>
     </div>
   );

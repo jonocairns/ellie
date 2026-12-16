@@ -175,19 +175,25 @@
    * action-rest opacity: solid in light mode, 80% in dark mode. Solid on
    * hover, keyboard focus and click.
    */
-  .action-rest:not(:hover, :focus-visible, :active, [data-demo]) {
+  .action-rest:not(:focus-visible, :active, [data-pressed], [data-demo]) {
     opacity: var(--opacity-action-rest);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .action-rest.action-rest:hover {
+      opacity: 1;
+    }
+  }
+
   /*
-   * Press (motion pattern `press`, Ellie 14 Dec 2026): things with an
-   * outline (contact buttons, clickable cards) and the floating back to
-   * top button shrink a little while pressed, and their shadow sinks.
+   * Press (motion pattern `press`, Ellie 14 and 16 Dec 2026): every
+   * button, the logo and clickable cards shrink a little while pressed,
+   * as their shadow sinks and their colour darkens (`state-layer`).
    * Pressing snaps down at once, so even a quick click shows it; letting
    * go eases back over the press duration. Colours, shadows and opacity
    * fade at --press-fade (fast by default; `press-shrink-slow` for the
-   * outlined contact buttons, which fade to filled over the base
-   * duration).
+   * outlined buttons, which fade to filled over the base duration;
+   * `press-shrink-quick` for quiet ones, which change colour at once).
    */
   .press-shrink {
     --press-fade: var(--motion-duration-fast);
@@ -206,10 +212,134 @@
     --press-fade: var(--motion-duration-base);
   }
 
-  .press-shrink:active,
-  .press-shrink[data-demo="pressed"] {
+  .press-shrink-quick {
+    --press-fade: 0s;
+  }
+
+  .press-shrink:is(:active, [data-pressed], [data-demo="pressed"]) {
     transform: scale(var(--motion-press-scale));
     transition-duration: 0s;
+  }
+
+  /*
+   * The clickable area doesn't shrink: otherwise a click right on the edge
+   * would miss, as the button moves out from under the cursor.
+   */
+  .press-shrink:active::before,
+  .tooltip:active::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc((1 - 1 / var(--motion-press-scale)) * 50% - var(--border-strong));
+    border-color: transparent;
+    pointer-events: auto;
+  }
+
+  /*
+   * Buttons with words, primary and secondary (Ellie, 16 Dec 2026). Light
+   * text on a dark fill looks heavier than dark on light, so light mode
+   * rests a weight lighter; both go a weight up while pressed (the letter
+   * spacing tightens to match, so the width stays put). Keyboard focus and
+   * disabled are semibold in both modes.
+   * Hover: darker in light mode, lighter in dark mode. Pressed: darker in
+   * both, two steps in light mode, where hover has already taken one.
+   */
+  :root,
+  .light {
+    --button-weight: var(--font-weight-medium);
+    --button-weight-pressed: var(--font-weight-semibold);
+    --button-fit-focus: calc(var(--tracking-tight) * 0.4);
+    --button-fit-pressed: calc(var(--tracking-tight) * 0.4);
+    --button-hover: var(--state-layer-pressed);
+    --button-pressed-more: var(--state-layer-pressed);
+    --button-secondary-pressed: var(--state-layer-pressed);
+  }
+
+  .dark {
+    --button-weight: var(--font-weight-semibold);
+    --button-weight-pressed: var(--font-weight-bold);
+    --button-fit-focus: 0;
+    --button-fit-pressed: calc(var(--tracking-tight) * 0.2);
+    --button-hover: var(--state-layer-quiet-pressed);
+    --button-pressed-more: transparent;
+    /* A white button goes light green rather than grey. */
+    --button-secondary-pressed: color-mix(
+      in srgb,
+      var(--color-tint) calc(var(--opacity-tint) * 300%),
+      transparent
+    );
+  }
+
+  .button-words.button-words {
+    --layer-hover: var(--button-hover);
+    --layer-pressed-more: var(--button-pressed-more);
+    font-weight: var(--button-weight);
+  }
+
+  .button-words.button-words:is(:focus-visible, [data-demo="focus"]) {
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--button-fit-focus);
+  }
+
+  .button-words.button-words:is(:disabled, [aria-disabled="true"]) {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .button-words.button-words:is(:active, [data-pressed], [data-demo="pressed"]) {
+    font-weight: var(--button-weight-pressed);
+    letter-spacing: var(--button-fit-pressed);
+  }
+
+  .button-secondary.button-secondary {
+    --layer-pressed: var(--button-secondary-pressed);
+  }
+
+  /* As thick as the words' own strokes, and drawn inside, so the button is
+     exactly the primary's size. A shadow, not a border: browsers round a
+     border down to whole dots, which made it too thin in the states table. */
+  .button-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 calc(var(--border-strong) * 1.25) var(--color-brand);
+    pointer-events: none;
+  }
+
+  .button-secondary:is(:active, [data-pressed], [data-demo="pressed"])::before {
+    box-shadow: none;
+  }
+
+  /*
+   * Bolder (Ellie, 16 Dec 2026). `press-bold`: a quiet button's words and
+   * chevron, while pressed (or while the card it's in is). `hover-bold`: an
+   * icon with no fill, on hover and while pressed. Bolder letters are a
+   * hair wider, so the letter spacing tightens by as much: the words keep
+   * their width and nothing jumps.
+   */
+  .press-bold svg,
+  .hover-bold svg {
+    transition-property: stroke-width;
+    transition-duration: var(--motion-duration-fast);
+  }
+
+  .press-bold:is(:active, [data-pressed], [data-demo="pressed"]),
+  .group:is(:active, [data-pressed], [data-demo="pressed"]) .press-bold {
+    font-weight: var(--font-weight-bold);
+    letter-spacing: calc(var(--tracking-tight) * 0.35);
+  }
+
+  .press-bold:is(:active, [data-pressed], [data-demo="pressed"]) svg,
+  .group:is(:active, [data-pressed], [data-demo="pressed"]) .press-bold svg,
+  .hover-bold:is(:active, [data-pressed], [data-demo="pressed"], [data-demo="hover"])
+    svg {
+    stroke-width: 3;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hover-bold:hover svg {
+      stroke-width: 3;
+    }
   }
 
   [data-reveal] {
@@ -392,9 +522,10 @@
    */
   .mode-switch-thumb {
     transform: translateX(calc(var(--size-mode-switch) - var(--space-6)));
-    transition-property: transform, box-shadow;
+    transition-property: transform, box-shadow, scale;
     transition-duration:
-      var(--motion-mode-switch-duration), var(--motion-duration-fast);
+      var(--motion-mode-switch-duration), var(--motion-duration-fast),
+      var(--motion-press-duration);
     transition-timing-function: var(--motion-mode-switch-easing);
   }
 
@@ -416,24 +547,30 @@
   }
 
   /* Hover anywhere on the switch: the knob's state layer and button shadow. */
-  .mode-switch:hover .mode-switch-thumb::after,
   .mode-switch[data-demo="hover"] .mode-switch-thumb::after {
     opacity: 1;
   }
 
-  .mode-switch:hover .mode-switch-thumb,
   .mode-switch[data-demo="hover"] .mode-switch-thumb {
     box-shadow: var(--shadow-button-hover);
   }
 
-  /* Pressed (click or tap): the shadow pulls in closer and darker. */
-  .mode-switch:active .mode-switch-thumb,
-  .mode-switch[data-demo="pressed"] .mode-switch-thumb {
-    box-shadow: var(--shadow-pressed);
+  @media (hover: hover) and (pointer: fine) {
+    .mode-switch:hover .mode-switch-thumb::after {
+      opacity: 1;
+    }
+
+    .mode-switch:hover .mode-switch-thumb {
+      box-shadow: var(--shadow-button-hover);
+    }
   }
 
-  .mode-switch[data-demo="pressed"] .mode-switch-thumb::after {
-    opacity: 1;
+  /* Pressed: the knob does what every button does (shrinks, shadow closer;
+     the state layer darkens it). `scale`, as `transform` is its slide. */
+  .mode-switch:is(:active, [data-pressed], [data-demo="pressed"]) .mode-switch-thumb {
+    box-shadow: var(--shadow-pressed);
+    scale: var(--motion-press-scale);
+    transition-duration: var(--motion-mode-switch-duration), 0s, 0s;
   }
 
   /*
@@ -442,8 +579,8 @@
    * it never runs off the right edge of the screen.
    */
   /* No link preview menu or text selection on a long press (they would
-     cover the tip). */
-  .hold-for-tip {
+     cover the tooltip). */
+  .tooltip-control {
     -webkit-touch-callout: none;
     user-select: none;
   }
@@ -454,20 +591,32 @@
   }
 
   /*
-   * Tips (the tip rule, Ellie 15 Dec 2026; hold-tip.tsx): a small
+   * While the form dropdown's list is open, Radix hides the page's
+   * scrollbar, so anything pinned to the window's right edge (back to top)
+   * jumped into its space (Ellie, 16 Dec 2026). Keep the scrollbar, and
+   * drop the margin Radix adds to make up for it. `html` is there so this
+   * beats Radix's own rule.
+   */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    overflow: visible !important;
+  }
+
+  /*
+   * Tooltips (the tooltip rule, Ellie 15 Dec 2026; tooltip.tsx): a small
    * clickable label that says what an icon-only control does. Open when
    * its code says so (`data-open`: after a hover or hold, or frozen in a
-   * demo), or while the keyboard is on the control or the tip.
+   * demo), or while the keyboard is on the control or the tooltip.
    * - Just below the control after a mouse hover, a little further after
    *   a finger hold (clear of the finger). `data-side="top"` puts it
    *   above instead, for controls near the bottom of the screen.
    * - Lined up with the control's right edge, or its left
    *   (`data-align="start"`); the code slides it to stay on screen.
-   * - Open, it's slightly see-through; with the mouse or keyboard on it
+   * - Open, it's slightly see-through; with the mouse, keyboard or a finger on it
    *   (or after its action) it goes solid, its text goes semibold and
    *   its icon grows a size, to show a click will do something.
    */
-  .hold-tip {
+  .tooltip {
     position: absolute;
     top: calc(100% + var(--space-1));
     right: 0;
@@ -479,30 +628,30 @@
     cursor: pointer;
     pointer-events: none;
     opacity: 0;
-    transition-property: opacity, font-weight;
+    transition-property: opacity, font-weight, box-shadow, scale;
     transition-duration: var(--motion-duration-fast);
     transition-timing-function: var(--motion-easing-in-out);
   }
 
-  .hold-tip[data-via="touch"] {
+  .tooltip[data-via="touch"] {
     top: calc(100% + var(--space-4));
   }
 
-  .hold-tip[data-side="top"] {
+  .tooltip[data-side="top"] {
     top: auto;
     bottom: calc(100% + var(--space-1));
   }
 
-  .hold-tip[data-side="top"][data-via="touch"] {
+  .tooltip[data-side="top"][data-via="touch"] {
     bottom: calc(100% + var(--space-4));
   }
 
-  .hold-tip[data-align="start"] {
+  .tooltip[data-align="start"] {
     right: auto;
     left: 0;
   }
 
-  .hold-tip svg {
+  .tooltip svg {
     width: var(--icon-size-x-small);
     height: var(--icon-size-x-small);
     transition-property: width, height;
@@ -510,24 +659,62 @@
     transition-timing-function: var(--motion-easing-in-out);
   }
 
-  .hold-tip[data-open],
-  .hold-tip-area:has(:focus-visible) .hold-tip {
-    opacity: var(--opacity-tip-rest);
+  .tooltip[data-open],
+  .tooltip-area:has(:focus-visible) .tooltip {
+    opacity: var(--opacity-tooltip-rest);
     pointer-events: auto;
   }
 
-  .hold-tip[data-open]:hover,
-  .hold-tip:focus-visible,
-  .hold-tip[data-open][data-active] {
+  .tooltip[data-open]:hover,
+  .tooltip:focus-visible,
+  .tooltip[data-open][data-active] {
     opacity: 1;
     font-weight: var(--font-weight-semibold);
   }
 
-  .hold-tip[data-open]:hover svg,
-  .hold-tip:focus-visible svg,
-  .hold-tip[data-open][data-active] svg {
+  /* Pressed, like any button: it shrinks, with the close, sharp shadow.
+     (`scale`, as the code uses `translate` to keep it on screen.) */
+  .tooltip[data-open]:is(:active, [data-pressed]) {
+    box-shadow: var(--shadow-pressed);
+    scale: var(--motion-press-scale);
+    transition-duration: 0s;
+  }
+
+  .tooltip[data-open]:hover svg,
+  .tooltip:focus-visible svg,
+  .tooltip[data-open][data-active] svg {
     width: var(--icon-size-small);
     height: var(--icon-size-small);
+  }
+
+  /* "Copied to clipboard": the copy icon is as bold as the words. */
+  .tooltip[data-done] svg {
+    stroke-width: 3;
+  }
+
+  /* Bigger words on a line sized for smaller ones (PageTitle). */
+  .on-smaller-line {
+    line-height: 0;
+  }
+
+  /* An example in the design system (example-panel.tsx). With the states
+     table in it, it runs edge to edge on phones, so two states have room. */
+  .example-panel {
+    border-radius: var(--radius-large);
+  }
+
+  .example-panel[data-wide] {
+    margin-inline: calc(-1 * var(--layout-gutter));
+    border-inline-width: 0;
+    border-radius: 0;
+  }
+
+  @screen tablet {
+    .example-panel[data-wide] {
+      margin-inline: 0;
+      border-inline-width: var(--border-thin);
+      border-radius: var(--radius-large);
+    }
   }
 
   /*
@@ -537,9 +724,8 @@
    * these are the usual answers per screen size, so it looks right
    * straight away.
    */
-  .state-table-tile {
-    /* Edge to edge on phones, so two states have room. */
-    margin-inline: calc(-1 * var(--layout-gutter));
+  .state-table-clip {
+    overflow: clip;
   }
 
   .state-table {
@@ -586,6 +772,11 @@
     background-color: var(--on);
   }
 
+  /* What comes after the table draws its own line. */
+  .state-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
   .state-table tr[data-band] {
     --on: var(--color-contact-band);
   }
@@ -602,24 +793,34 @@
     background-color: var(--color-background);
   }
 
-  .state-table-heads > div {
+  .state-table-heads > div[aria-hidden] {
     grid-column: 2;
     overflow: hidden;
   }
 
-  .state-table-heads > div > div {
+  .state-table-heads > div[aria-hidden] > div {
     display: grid;
     grid-template-columns: repeat(var(--count), var(--column));
     place-items: center;
     height: var(--space-12);
   }
 
+  /* Long names wrap, clear of the chevrons. */
+  .state-table-heads > div[aria-hidden] span {
+    padding-inline: var(--space-8);
+    text-align: center;
+  }
+
   .state-table tbody td {
     display: grid;
     place-items: center;
-    padding-block: var(--space-5);
+    padding-block: var(--space-6);
     /* Set while a swipe pulls past either end. */
     transform: translateX(var(--nudge, 0));
+  }
+
+  .state-table tr[data-top] td {
+    align-items: start;
   }
 
   /* The type column: the states slide behind it. */
@@ -665,6 +866,7 @@
 
   /* Smaller than the real thing, so they don't pass for real buttons. */
   .state-table-picture {
+    position: relative;
     display: flex;
     justify-content: center;
     pointer-events: none;
@@ -672,26 +874,96 @@
     zoom: var(--scale);
   }
 
-  /* A hint that there's more, in line with the state names. */
-  .state-table-hint {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    width: var(--space-10);
-    height: var(--space-12);
-    padding-right: var(--space-2);
-    background: linear-gradient(to right, transparent, var(--color-background) 50%);
-    transition-property: opacity, visibility;
-    transition-duration: var(--motion-duration-base);
+  .state-table-picture > * {
+    flex-shrink: 0;
   }
 
-  .state-table[data-end] .state-table-hint {
-    opacity: 0;
-    visibility: hidden;
+  /* How you'd get this state (state-pointer.tsx): a hand for a
+     mouse or a finger on the screen, right on the thing as in real
+     life (the rest state beside it shows what's underneath). The cursors
+     are the size of a real one, whatever the pictures' scale, and the same
+     in light and dark. The top left corner is the cursor's point. */
+  .state-pointer {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 60%;
+    width: calc(var(--space-6) / var(--scale, 1));
+    aspect-ratio: 1;
+  }
+
+  .state-pointer svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .state-pointer[data-on-item] {
+    top: 63%;
+  }
+
+  /* A finger (Ellie, 16 Dec 2026). A quick tap only just touches: a small
+     circle, see-through so the thing underneath stays clear. Its outline is
+     a shadow, as scaled-down borders get rounded away. */
+  .state-pointer[data-kind="tap"] {
+    top: 50%;
+    left: 50%;
+    width: var(--space-8);
+    translate: -50% -50%;
+    border-radius: var(--radius-round);
+    background-color: color-mix(in srgb, var(--color-press-marker) 20%, transparent);
+    box-shadow: inset 0 0 0 var(--border-strong) var(--color-press-marker-outline);
+  }
+
+  /* A hold presses flatter: bigger, as big as a thumb would really be. */
+  .state-pointer[data-kind="hold"] {
+    top: 56%;
+    left: 56%;
+    width: var(--space-12);
+    translate: -50% -50%;
+  }
+
+  /* Holding: a pink circle with the fingerprint cut out of it, so the thing
+     underneath shows through the lines (Ellie, 16 Dec 2026). The pink is lightly frosted, the cutout isn't. */
+  .state-pointer[data-kind="hold"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--color-press-marker) 60%, transparent);
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) / 20));
+    backdrop-filter: blur(calc(var(--glass-blur) / 20));
+    -webkit-mask: url("/assets/pointer-cutout.svg") center / 100% 100%;
+    mask: url("/assets/pointer-cutout.svg") center / 100% 100%;
+  }
+
+  /* The chevrons, in line with the state names: next at the right edge,
+     back over the line beside the type column, and back to start (only
+     at the far end) lined up with the type names. */
+  .state-table-step {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: var(--space-12);
+  }
+
+  .state-table-step[data-to="next"] {
+    right: var(--space-1);
+  }
+
+  .state-table-step[data-to="back"] {
+    left: calc(var(--names) - var(--space-4));
+  }
+
+  .state-table-step[data-to="start"] {
+    left: var(--space-2);
+  }
+
+  /* State names slide behind the chevrons. */
+  .state-table-step .tooltip-control {
+    background-color: var(--color-background);
   }
 
   /* How far along: a bar along the bottom of the screen while the table
@@ -713,17 +985,21 @@
     background-color: var(--color-muted-foreground);
   }
 
-  /* Only with every state in view: each type's real height. */
+  /* Every state is in view already: nowhere to go. */
+  .state-table[data-all] .state-table-step,
+  .state-table[data-all] .state-table-track,
+  .state-table[data-all] tr::after {
+    display: none;
+  }
+
+  /* Each type's real height: no room on phones. */
   .state-table-height {
     display: none;
   }
 
   @screen tablet {
-    .state-table-tile {
-      margin-inline: 0;
-      border: var(--border-thin) solid var(--color-border);
-      border-radius: var(--radius-large);
-      overflow: clip;
+    .state-table-clip {
+      border-radius: var(--radius-large) var(--radius-large) 0 0;
     }
 
     .state-table {
@@ -738,7 +1014,7 @@
   /* Every state fits, unless the code found otherwise. */
   @screen desktop {
     .state-table:not([data-compact]) {
-      --shown: 5;
+      --shown: var(--count);
       --names: calc(var(--space-24) + var(--space-16));
     }
 
@@ -746,11 +1022,11 @@
       padding-left: var(--space-8);
     }
 
-    .state-table:not([data-compact]) .state-table-height {
+    .state-table-height {
       display: block;
     }
 
-    .state-table:not([data-compact]) .state-table-hint,
+    .state-table:not([data-compact]) .state-table-step,
     .state-table:not([data-compact]) .state-table-track,
     .state-table:not([data-compact]) tr::after {
       display: none;

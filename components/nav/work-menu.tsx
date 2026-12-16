@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "@/tokens/tokens";
 
 /** One link in the WORK menu. Hover and current page: the vertical line. */
-function WorkMenuLink({
+export function WorkMenuLink({
   href,
   label,
   page,
@@ -54,15 +54,14 @@ function WorkMenuLink({
   );
 }
 
-/** The drawer itself, also used on /design-system to show states. */
-export function WorkMenuPanel({
+/** The drawer itself. */
+function WorkMenuPanel({
   group,
   path,
   id,
   open = true,
   selecting,
   onSelect,
-  demo,
 }: {
   group: NavGroup;
   path: string;
@@ -71,8 +70,6 @@ export function WorkMenuPanel({
   /** The item just clicked, whose line is growing before the page changes. */
   selecting?: string | null;
   onSelect?: (href: string, event: MouseEvent) => void;
-  /** Freezes one link's look, by index, for /design-system. */
-  demo?: Partial<Record<number, DemoState>>;
 }) {
   return (
     <ul
@@ -89,10 +86,9 @@ export function WorkMenuPanel({
       // Closed: hidden from keyboard and screen readers, not just invisible.
       inert={!open}
     >
-      {group.children.map((child, index) => (
+      {group.children.map((child) => (
         <li key={child.href}>
           <WorkMenuLink
-            demo={demo?.[index]}
             href={child.href}
             label={child.label}
             onSelect={onSelect}

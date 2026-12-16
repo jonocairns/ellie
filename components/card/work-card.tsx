@@ -26,7 +26,7 @@ export type WorkCardProps = {
  * takes the `pressed` shadow, shrinks a little (`press` motion pattern)
  * and shows a faint edge (`card-pressed-outline`) to set it apart from
  * the page. "View case study" shows the quiet button's hover pill while
- * the card is hovered.
+ * the card is hovered, and its pressed look while the card is pressed.
  */
 export function WorkCard({
   href,
@@ -43,8 +43,7 @@ export function WorkCard({
       className={cn(
         "group glass press-shrink flex h-full flex-col gap-6 rounded-medium border border-transparent p-6 text-card-foreground shadow-low",
         "hover:shadow-high data-[demo=hover]:shadow-high",
-        "active:border-card-pressed-outline active:shadow-pressed",
-        "data-[demo=pressed]:border-card-pressed-outline data-[demo=pressed]:shadow-pressed",
+        "press:border-card-pressed-outline press:shadow-pressed",
       )}
       data-demo={demo}
       href={href}
@@ -79,5 +78,18 @@ export function WorkCard({
         </span>
       </Button>
     </Link>
+  );
+}
+
+/** Work cards together: two across on desktop, one on tablet and phone. */
+export function WorkCardGrid({ cards }: { cards: WorkCardProps[] }) {
+  return (
+    <ul className="grid gap-6 desktop:grid-cols-2">
+      {cards.map((card) => (
+        <li key={card.href}>
+          <WorkCard {...card} />
+        </li>
+      ))}
+    </ul>
   );
 }

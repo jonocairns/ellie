@@ -27,13 +27,16 @@ review notes), before building anything.*
   contact buttons (outline variant), work card, border and press tokens,
   the nav's icon button folded into the shared button. See the 14 Dec log.
 - **M3 part 6 is done and merged** (pull request #14, 15 Dec 2026):
-  testimonial, copy tip on the contact buttons, form dropdown,
+  testimonial, copy tooltip on the contact buttons, form dropdown,
   light/dark captions, highlighted eyebrow. See the 15 Dec log.
 - **M3 part 7 is done and merged** (pull request #15, 15 Dec 2026):
   review tidy-ups. See the 15 Dec log.
-- **M3 part 8, in progress** (branch `rebuild/m3-hold-tips`, 15 Dec
-  2026): the tip rule. Still to come after it: case study section,
-  image group, video.
+- **M3 part 8 is done and merged** (pull request #16, 16 Dec 2026): the
+  tooltip rule, button states table, secondary button, library groups. See
+  the 15 Dec log.
+- **M3 part 9, in progress** (branch `rebuild/m3-case-study-section`,
+  16 Dec 2026): case study section. Still to come after it: image group,
+  video.
 
 ## What M3 delivers (PRD section 9)
 
@@ -666,19 +669,19 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   covers something, use it rather than making a custom one, unless it's
   broken or clearly worse.
 - **Second round (Ellie's review, 15 Dec 2026):**
-  - *Copy tip* replaces hold to copy. The button always follows its
-    link. Resting the mouse (`motion.tip.hover`, 600ms) or holding a
-    finger (`motion.tip.hold`, 800ms) opens a tip under it with the
-    detail and a smaller copy icon (`iconSize.x-small`, 12px). The tip
+  - *Copy tooltip* replaces hold to copy. The button always follows its
+    link. Resting the mouse (`motion.tooltip.hover`, 600ms) or holding a
+    finger (`motion.tooltip.hold`, 800ms) opens a tooltip under it with the
+    detail and a smaller copy icon (`iconSize.x-small`, 12px). The tooltip
     is its own button: clicking or tapping it copies, then it says
     "Copied to clipboard" for `motion.linger`. After the mouse or finger
-    leaves, it stays `motion.tip.stay` (3000ms) to be clicked. Keyboard:
+    leaves, it stays `motion.tooltip.stay` (3000ms) to be clicked. Keyboard:
     Tab to the button shows it, Tab again reaches it, Enter copies,
-    Escape closes. Open, the tip is 80% solid (`opacity.tip-rest`); with
+    Escape closes. Open, the tooltip is 80% solid (`opacity.tooltip-rest`); with
     the mouse or keyboard on it, it goes solid, semibold, and the copy
-    icon grows from x-small to small. Only one tip is open at a time
+    icon grows from x-small to small. Only one tooltip is open at a time
     (opening one fades out the other), with mouse or touch. Contact demo
-    has a "Tip hover" state. Ellie may make this a pattern for other buttons;
+    has a "Tooltip hover" state. Ellie may make this a pattern for other buttons;
     tokens to revisit with her once she's tried it.
   - *Form dropdown* (`components/select/select.tsx`, Radix Select) from
     her Figma: visible label, small outlined box, choice in orange. In
@@ -732,7 +735,7 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
   - *Light/dark switch tiles:* the four states in a centred 2 × 2 grid,
     so each label has room on its left. Dropdown value text left-aligned
     with the options (buttons centre text by default).
-  - *Hold tips* (`components/tip/use-hold-tip.ts`) shared by the contact
+  - *Hold tooltips* (`components/tooltip/use-tooltip.ts`) shared by the contact
     buttons and the light/dark switch: one open at a time, slid sideways
     to stay 16px (spacing 4) inside the screen, spacing 1 below the
     control after a hover and spacing 4 after a hold (clear of the
@@ -740,35 +743,35 @@ sections in `lib/navigation.ts` (`aboutSiteNavigation`).
     mode" (with the moon) to switch; a plain tap still switches.
   - *Fixed a regression from part 6:* the switch's label hadn't been
     showing on keyboard focus or in its frozen demo states (a CSS rule
-    went missing in the copy tip rewrite). Restored.
+    went missing in the copy tooltip rewrite). Restored.
 
-### 15 Dec 2026: M3 part 8, the tip rule
+### 15 Dec 2026: M3 part 8, the tooltip rule
 
 - **Rule:** controls whose look doesn't say what they do (icons, the
-  logo) get a tip; buttons with words, and menus that open on hover,
+  logo) get a tooltip; buttons with words, and menus that open on hover,
   don't. Ellie agreed the limit.
-- **`HoldTip`** (`components/tip/hold-tip.tsx`, timing in
-  `use-hold-tip.ts`) wraps one control. Clicking the tip clicks the
+- **`Tooltip`** (`components/tooltip/tooltip.tsx`, timing in
+  `use-tooltip.ts`) wraps one control. Clicking the tooltip clicks the
   control, unless it has its own job (`onActivate`, the contact buttons'
   copy). `side="top"` near the bottom of the screen; `align="start"` on
-  the left. Same-job tips are skipped by Tab and hidden from screen
+  the left. Same-job tooltips are skipped by Tab and hidden from screen
   readers (the control's aria-label says it already).
 - **Applied to:** logo ("Return to home"), both menu buttons ("Open
   menu" / "Close menu"), back to top ("Jump to top"), light/dark switch
   ("Switch to dark mode" + icon), contact buttons, motion replay
   buttons ("Replay").
 - **Fixes the switch:** its desktop label was a plain hover label that
-  vanished when the mouse moved onto it; it's now a normal tip.
-- **Design system:** frozen component demos no longer show tips; the
-  style guide has a new Behaviour section, "Tips": the rule, examples
+  vanished when the mouse moved onto it; it's now a normal tooltip.
+- **Design system:** frozen component demos no longer show tooltips; the
+  style guide has a new Behaviour section, "Tooltips": the rule, examples
   in light and dark, and phone and tablet previews
-  (`/design-system/frames/tips`).
+  (`/design-system/frames/tooltips`).
 
 **Ellie's review, same day (same pull request):**
 
-- **Tip examples** sit on the side of the page they have on the site:
+- **Tooltip examples** sit on the side of the page they have on the site:
   across the page on desktop, two stacked sides on tablet, one list on
-  phones. Contact and replay tips now line up left on the site too. No
+  phones. Contact and replay tooltips now line up left on the site too. No
   band behind the "Copied to clipboard" example.
 - **Library regrouped** from atoms/molecules/organisms to Buttons, Form
   fields and dropdowns, Cards, Navigation, Page templates.
@@ -811,8 +814,152 @@ several rounds, same pull request):** `components/design-system/state-table.tsx`
   too wide ("Back to portfolio" + logo + switch). For M6's device checks,
   unless Ellie wants it sooner.
 
+### 16 Dec 2026: case study section, layouts compared (nothing built yet)
+
+The three live case studies have 11 sections in five layouts:
+
+1. Results, then picture: House of Travel 1 and 2.
+2. Picture, then results: House of Travel 3, Southern Cross 2 to 4, Be
+   Intent 2 and 3.
+3. No picture: Southern Cross 1.
+4. Picture left, everything else right: Be Intent 1.
+5. Text across the top, picture beside results: Be Intent 4.
+
+The order also differs between desktop and phone in some sections.
+
+**Suggested to Ellie, NOT yet approved** (ask before building): one
+section component with two layouts.
+
+- *Stacked* (covers 1, 2, 3): title beside text on desktop, then picture,
+  caption, "What was achieved". Picture and caption optional.
+- *Side by side* (covers 4, 5): picture on the left, the rest on the
+  right, for tall pictures such as phone screens.
+- On phones both use one order: title, text, picture, caption, results.
+- Picture before results, because most sections already do it and people
+  see the work before what it achieved.
+
+**Once approved:** a prototype with Ellie's real content (phone, tablet,
+desktop; light and dark) for approval, then the real component, shown in
+the component library. Map to existing tokens; flag anything missing.
+
+Pictures, on Ellie's PC only (not in git):
+`_build/source-assets/case-study-section/`. `cs-live.png` compares the
+layouts, `cs-plan.png` is the suggestion, the rest are full pages of the
+live case studies at 390, 810 and 1440px (`hot`, `sx`, `bi`), with
+positions and text sizes in `data.json`.
+
+Jono's `components/case-study/shell.tsx` and `artifact-frame.tsx` are
+placeholder designs: replace them, don't build on them.
+
+### 16 Dec 2026: component library housekeeping (M3 part 9)
+
+Asked for by Ellie before the case study section. **Waiting for her
+review.**
+
+- **One states table everywhere:** the dropdown, work card and nav now use
+  the buttons' states table; the state dropdowns are gone. At least two
+  states always show. The live, real-size example sits under the table in
+  the same panel. Back to top's states were already in the buttons table
+  (Floating icon), so the footer no longer repeats them.
+- **Light/dark switch in every example panel** (`example-panel.tsx`), where
+  the "Light mode" watermark was, instead of two copies of everything. It
+  flips that panel only; the header's switch sets the page and brings
+  every panel along. Device previews follow their own panel
+  (`frame-mode.tsx`). Style guide too. The contrast table still shows both
+  modes, because comparing them is its job.
+- **Page headings:** "Component library" / "Style guide" on the same line
+  as "About this site"; each topic headed "BUTTONS / TYPES AND STATES"
+  (green, then the orange block); the big section titles are gone. Green
+  can't be read on the dark green page, so it's the logo's white in dark
+  mode (`brand`). Phones: only the orange topic, as the bar names the rest.
+- **One layout example, not three (Ellie's second idea, same day):** the
+  contact buttons, work cards, testimonials, header, footer and tooltips each
+  show one layout, opening in the one for your screen, with a "Select
+  layout width" dropdown (device icon plus the breakpoint range) for the
+  others (`layout-preview.tsx`). States still sit side by side, because
+  comparing them is the point; layouts don't need comparing.
+- **New work card layout example**: two across on desktop, one below.
+- **Dropdown:** options can have icons. It no longer opens by itself when
+  the page scrolls it under a still mouse.
+- The `watermark` opacity token is gone (nothing used it any more). The
+  style guide's layout grid drawings still show all three sizes together:
+  they explain the columns by comparing them.
+- **Descriptors instead of real content in the examples** (Ellie's third
+  round): "Button text", "Label" / "Option 1", "Company name", "Quote
+  text", a picture placeholder. `components/design-system/samples.ts`.
+- **States table controls:** the old chevron vanished at the far right,
+  leaving mouse users stuck. Now there's a chevron each way that greys out
+  instead of vanishing, and at the far end a double one, lined up with the
+  type names, that goes back to the start. Same on every screen size, with
+  tooltips, and reachable by keyboard.
+- **Fixed:** back to top jumped 15px while the form dropdown was open
+  (Radix hides the scrollbar), and the states table's progress bar stopped
+  short of the right edge at the far end.
+- **Form dropdown** (Ellie, 16 Dec): text in the box and list is 14px
+  (was 18px on desktop, 16px on phones); unselected options are light, the
+  chosen one stays semibold. The states table also shows the list:
+  selected, item hover, item focus, opens up. Those are still pictures
+  drawn with the real list's styles (`demo` in `select.tsx`), so they
+  can't open off screen. Fixed: the focus ring was cut off at the list's
+  sides. Radix picks up or down from the room on screen when it
+  opens; the chevron points down, and flips up while the list is open
+  above the box (it reads Radix's answer, it doesn't predict it).
+- **Pointers in the states tables** (Ellie, 16 Dec): a hand (Ellie's
+  classic pixel shape) on hover and pressed (the arrow went the same day), pink for a finger,
+  right on the thing, the cursors at real cursor size. `state-pointer.tsx`, shapes in
+  `public/assets/pointers.svg`; `StateTable` adds them by the column's
+  name. The cursors have big, sharp pixels and the same colours in both
+  modes, so they can't be taken for the site's own icons. The
+  fingerprint is drawn from Ellie's second example, in hot pink
+  (`press-marker`, lighter in dark mode), mirrored and leaning left like a
+  right thumb. It's only for a hold: cut out of a lightly frosted circle
+  (`pointer-cutout.svg`), so the thing underneath shows through the lines.
+  A quick tap is a smaller, see-through pink circle with an outline, so
+  small icons stay visible. They're unlike anything on the site on
+  purpose: never use them there.
+- **Tooltips folded into Buttons** (Ellie, 16 Dec): a pattern belongs with
+  its component, so the style guide's Behaviour section and its example
+  page are gone. The buttons table has every state, tooltips included, and
+  the rules are under it. Its layout dropdown sets the states: desktop has
+  rest, hover, pressed, focus, tooltip hover, feedback message, disabled;
+  tablet and phone have rest, tapped, tapped & held, tooltip tapped,
+  feedback message, disabled. The live buttons under the table are gone
+  too. "Tip" is now "tooltip" everywhere, code included (older entries in
+  this log were renamed with it).
+- **Two button tables** (Ellie, 16 Dec): labelled buttons (words) and icon
+  buttons (symbols, plus the logo and the light/dark switch), so the first
+  has no tooltip columns. The tooltip rules sit under the icon table.
+- **One press reaction** (Ellie, 16 Dec): every button, tooltip and card;
+  the rule is in AGENTS.md. New tokens: the `pressed` state layers. Hover
+  looks only apply where there's a mouse, so they don't stick after a tap.
+- **Primary and secondary restyled** (Ellie, 16 Dec). Light mode: medium
+  text, semibold pressed; hover a step darker, pressed two. Dark mode:
+  semibold, bold pressed; hover lighter, pressed darker. Secondary is the
+  logo green (white in dark mode, pressed pale green), with a 2.5px outline
+  to match its words. Focus and disabled stay semibold. All from existing
+  tokens (`button-words`, `button-secondary` in `app/globals.css`).
+- **Icon table order** (Ellie, 16 Dec): rest, hovered, tooltip hovered,
+  tooltip pressed, feedback text, button pressed, button focused,
+  disabled; for fingers rest, tapped, tapped & held, tooltip tapped,
+  feedback text, disabled. Feedback text has no hand or finger on it, and
+  says "No feedback text" for tooltips without a message.
+- **Next session** (Ellie, 16 Dec): she has ideas about the page hierarchy
+  and is going off the dropdown under WORK. Hear those before showing the
+  case study section pictures.
+- **Copy tooltips** start with the copy icon, and keep it, bold, for "Copied to
+  clipboard" (`iconFirst` on `Tooltip`).
+- **Fact lists** (motion, breakpoints, tooltips) share `FactList`: 16px, names
+  in bold, descriptions light and muted like the body text around them.
+- Ellie OK'd: only the orange topic on phones, and white section names in
+  dark mode. Titles are in sentence case.
+- No new tokens. `brand` is now tested at the stricter contrast for text.
+
 ## Content reminders (for the content pass, M5)
 
+- **Case study wording differs by screen size on the live site** (found
+  16 Dec 2026): Southern Cross "Procedure Checker" and House of Travel
+  "Tripbuilder Checkout API" say different things on phones and desktop.
+  Ask Ellie which version is right.
 - **Testimonial wording:** one version used for now; remind Ellie to
   check them all in the content pass (15 Dec 2026).
 - **Testimonials:** the repo has 4 (Alex, Charlotte, Manish, Ning) in
