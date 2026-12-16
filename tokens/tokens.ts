@@ -280,6 +280,8 @@ export const contrastPairs: ReadonlyArray<{
   { text: "ring", on: "background", minimum: "ui" },
   { text: "brand", on: "background", minimum: "text" },
   { text: "action-foreground", on: "action", minimum: "ui" },
+  /** The secondary button, filled (hover, focus and pressed). */
+  { text: "action-foreground", on: "brand", minimum: "text" },
   /** The light/dark switch: its icon on the knob, and the knob on the page. */
   { text: "action", on: "background", minimum: "ui" },
   /** The About this site nav: current page, other items, current section, orange line and icons. */

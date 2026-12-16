@@ -930,7 +930,17 @@ review.**
 - **One press reaction** (Ellie, 16 Dec): every button, tooltip and card;
   the rule is in AGENTS.md. New tokens: the `pressed` state layers. Hover
   looks only apply where there's a mouse, so they don't stick after a tap.
-  The icon table gained "Tooltip pressed".
+- **Primary and secondary restyled** (Ellie, 16 Dec). Light mode: medium
+  text, semibold pressed; hover a step darker, pressed two. Dark mode:
+  semibold, bold pressed; hover lighter, pressed darker. Secondary is the
+  logo green (white in dark mode, pressed pale green), with a 2.5px outline
+  to match its words. Focus and disabled stay semibold. All from existing
+  tokens (`button-words`, `button-secondary` in `app/globals.css`).
+- **Icon table order** (Ellie, 16 Dec): rest, hovered, tooltip hovered,
+  tooltip pressed, button pressed, button focused, disabled; for fingers
+  rest, tapped, tapped & held, tooltip tapped, disabled. "Feedback
+  message" went: a tooltip with a message shows it under tooltip pressed
+  or tapped, with no hand or fingerprint.
 - **Next session** (Ellie, 16 Dec): she has ideas about the page hierarchy
   and is going off the dropdown under WORK. Hear those before showing the
   case study section pictures.

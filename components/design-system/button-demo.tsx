@@ -21,41 +21,44 @@ type State = {
   button?: ButtonProps["demo"] | "disabled";
   /** How its tooltip looks, if it has one. */
   tooltip?: TooltipDemo;
-  /** Only buttons with a tooltip have this state. */
-  needsTooltip?: boolean;
   /** The cursor or finger, and what it's on. */
   pointer?: { kind: "hand" | "hold" | "tap"; on: "button" | "tooltip" };
 };
 
-/** Desktop: a mouse or the keyboard. */
+/** Desktop, a mouse or the keyboard: buttons with words. */
 const mouseStates: State[] = [
   { name: "Rest" },
+  { name: "Hover", button: "hover", pointer: { kind: "hand", on: "button" } },
+  { name: "Pressed", button: "pressed", pointer: { kind: "hand", on: "button" } },
+  { name: "Focus", button: "focus" },
+  { name: "Disabled", button: "disabled" },
+];
+
+/** The same for icon buttons, in the order they happen (Ellie, 16 Dec 2026). */
+const mouseIconStates: State[] = [
+  { name: "Rest" },
   {
-    name: "Hover",
+    name: "Hovered",
     button: "hover",
     tooltip: "open",
     pointer: { kind: "hand", on: "button" },
   },
-  { name: "Pressed", button: "pressed", pointer: { kind: "hand", on: "button" } },
-  { name: "Focus", button: "focus", tooltip: "open" },
   {
-    name: "Tooltip hover",
+    name: "Tooltip hovered",
     tooltip: "hover",
-    needsTooltip: true,
     pointer: { kind: "hand", on: "tooltip" },
   },
   {
     name: "Tooltip pressed",
     tooltip: "pressed",
-    needsTooltip: true,
     pointer: { kind: "hand", on: "tooltip" },
   },
   {
-    name: "Feedback message",
-    tooltip: "done",
-    needsTooltip: true,
-    pointer: { kind: "hand", on: "tooltip" },
+    name: "Button pressed",
+    button: "pressed",
+    pointer: { kind: "hand", on: "button" },
   },
+  { name: "Button focused", button: "focus", tooltip: "open" },
   { name: "Disabled", button: "disabled" },
 ];
 
@@ -63,23 +66,31 @@ const mouseStates: State[] = [
 const fingerStates: State[] = [
   { name: "Rest" },
   { name: "Tapped", button: "pressed", pointer: { kind: "tap", on: "button" } },
+  { name: "Disabled", button: "disabled" },
+];
+
+const fingerIconStates: State[] = [
+  { name: "Rest" },
+  { name: "Tapped", button: "pressed", pointer: { kind: "tap", on: "button" } },
   {
     name: "Tapped & held",
     button: "pressed",
     tooltip: "open",
-    needsTooltip: true,
     pointer: { kind: "hold", on: "button" },
   },
   {
     name: "Tooltip tapped",
     tooltip: "pressed",
-    needsTooltip: true,
     pointer: { kind: "tap", on: "tooltip" },
   },
-  // The message only shows once the finger lifts.
-  { name: "Feedback message", tooltip: "done", needsTooltip: true },
   { name: "Disabled", button: "disabled" },
 ];
+
+/** A pressed tooltip with a message shows that instead, with nothing on top. */
+const withMessage = (state: State): State =>
+  state.tooltip === "pressed"
+    ? { ...state, tooltip: "done", pointer: undefined }
+    : state;
 
 type Example = {
   name: string;
@@ -279,16 +290,19 @@ function ButtonStates({
   const touch = layout !== "desktop";
   const via = touch ? "touch" : "mouse";
   const hasTooltips = examples.some(({ tooltip }) => tooltip);
-  const states = (touch ? fingerStates : mouseStates).filter(
-    ({ needsTooltip }) => hasTooltips || !needsTooltip,
-  );
+  const states = hasTooltips
+    ? touch
+      ? fingerIconStates
+      : mouseIconStates
+    : touch
+      ? fingerStates
+      : mouseStates;
 
   const rows = examples.map(({ name, button: draw, tooltip, alwaysOn, onBand }) => ({
     name,
     onBand,
-    cells: states.map((state) => {
-      if (state.needsTooltip && !tooltip) return null;
-      if (state.tooltip === "done" && !tooltip?.message) return null;
+    cells: states.map((plain) => {
+      const state = tooltip?.message ? withMessage(plain) : plain;
       if (state.button === "disabled" && alwaysOn) return null;
       const control = draw(state.button, layout);
       return (
@@ -334,7 +348,7 @@ function ButtonStates({
       name: "Light/dark switch",
       onBand: undefined,
       cells: states.map((state) =>
-        state.button === "disabled" || state.tooltip === "done" ? null : (
+        state.button === "disabled" ? null : (
           <Picture
             align="end"
             key={state.name}

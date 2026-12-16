@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
  *   `accent-strong` (the darker orange), because light text on the
  *   lighter `action` orange fails contrast (M2 rule).
  * - `secondary`: a button with words that matters less than the primary
- *   beside it (Ellie, 15 Dec 2026). The same size and colours as
- *   `primary`, but outlined: no fill at rest, it fills on hover, focus
- *   and press.
+ *   beside it (Ellie, 15 and 16 Dec 2026). The same size, but the logo
+ *   green (white in dark mode) instead of orange, and outlined: no fill at
+ *   rest, it fills on hover, focus and press.
  * - `action`: an icon-only button filled with `action` (orange in light
  *   mode; white in dark, 80% at rest), e.g. play and back to top. Needs an
  *   aria-label.
@@ -31,7 +31,8 @@ import { cn } from "@/lib/utils";
  *   hover, and its circle only shows while pressed (Ellie, 16 Dec 2026).
  *
  * Shared behaviour: hover fades in the state layer (6% black over the
- * button's own colour); filled buttons also lift with the `button-hover`
+ * button's own colour; the primary has its own steps and font weights per
+ * mode, `button-words` in app/globals.css); filled buttons also lift with the `button-hover`
  * shadow, none at rest. Keyboard focus shows the standard focus ring.
  * Disabled buttons fade to `opacity-disabled` (16%) and ignore hover.
  *
@@ -53,15 +54,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
+          "button-words rounded-medium bg-accent-strong type-body-large text-accent-strong-foreground",
         secondary: [
-          "state-layer-press-only press-shrink-slow rounded-medium bg-transparent type-body-large font-semibold text-accent-strong",
-          // The outline is drawn inside, so it's exactly the primary's size.
-          "before:pointer-events-none before:absolute before:inset-0 before:rounded-medium before:border-strong before:border-accent-strong",
-          "hover:bg-accent-strong hover:text-accent-strong-foreground hover:shadow-button-hover",
-          "focus-visible:bg-accent-strong focus-visible:text-accent-strong-foreground",
-          "press:bg-accent-strong press:text-accent-strong-foreground press:shadow-pressed",
-          "data-[demo]:bg-accent-strong data-[demo]:text-accent-strong-foreground",
+          "button-words button-secondary state-layer-press-only press-shrink-slow rounded-medium bg-transparent type-body-large text-brand",
+          "hover:bg-brand hover:text-action-foreground hover:shadow-button-hover",
+          "focus-visible:bg-brand focus-visible:text-action-foreground",
+          "press:bg-brand press:text-action-foreground press:shadow-pressed",
+          "data-[demo]:bg-brand data-[demo]:text-action-foreground",
           "data-[demo=hover]:shadow-button-hover",
         ],
         action: "action-rest rounded-round bg-action text-action-foreground",

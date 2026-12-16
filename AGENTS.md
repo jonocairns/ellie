@@ -90,8 +90,9 @@ build process than she does. So:
   table that already shows every state.
 - **Every press reacts the same way (Ellie, 16 Dec 2026).** Any button,
   tooltip or clickable card, with a mouse or a finger: it shrinks to 95%,
-  darkens a little and its shadow gets closer and sharper. Quiet words go
-  bolder; a bare icon's lines go bolder on hover, and its circle shows only
+  darkens a little and its shadow gets closer and sharper. Words go a
+  real font weight up (never a text outline: it blurs), with the letter
+  spacing tightened so nothing jumps; a bare icon's lines go bolder on hover, and its circle shows only
   while pressed. Use `press-shrink`, `state-layer` and `press:` classes,
   never `active:` (phones need `data-pressed`, see `touch-press.tsx`).
 - **Component library groups (Ellie, 15 Dec 2026).** By what things are:

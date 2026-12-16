@@ -236,10 +236,86 @@
   }
 
   /*
+   * Buttons with words, primary and secondary (Ellie, 16 Dec 2026). Light
+   * text on a dark fill looks heavier than dark on light, so light mode
+   * rests a weight lighter; both go a weight up while pressed (the letter
+   * spacing tightens to match, so the width stays put). Keyboard focus and
+   * disabled are semibold in both modes.
+   * Hover: darker in light mode, lighter in dark mode. Pressed: darker in
+   * both, two steps in light mode, where hover has already taken one.
+   */
+  :root,
+  .light {
+    --button-weight: var(--font-weight-medium);
+    --button-weight-pressed: var(--font-weight-semibold);
+    --button-fit-focus: calc(var(--tracking-tight) * 0.4);
+    --button-fit-pressed: calc(var(--tracking-tight) * 0.4);
+    --button-hover: var(--state-layer-pressed);
+    --button-pressed-more: var(--state-layer-pressed);
+    --button-secondary-pressed: var(--state-layer-pressed);
+  }
+
+  .dark {
+    --button-weight: var(--font-weight-semibold);
+    --button-weight-pressed: var(--font-weight-bold);
+    --button-fit-focus: 0;
+    --button-fit-pressed: calc(var(--tracking-tight) * 0.2);
+    --button-hover: var(--state-layer-quiet-pressed);
+    --button-pressed-more: transparent;
+    /* A white button goes light green rather than grey. */
+    --button-secondary-pressed: color-mix(
+      in srgb,
+      var(--color-tint) calc(var(--opacity-tint) * 300%),
+      transparent
+    );
+  }
+
+  .button-words.button-words {
+    --layer-hover: var(--button-hover);
+    --layer-pressed-more: var(--button-pressed-more);
+    font-weight: var(--button-weight);
+  }
+
+  .button-words.button-words:is(:focus-visible, [data-demo="focus"]) {
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--button-fit-focus);
+  }
+
+  .button-words.button-words:is(:disabled, [aria-disabled="true"]) {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .button-words.button-words:is(:active, [data-pressed], [data-demo="pressed"]) {
+    font-weight: var(--button-weight-pressed);
+    letter-spacing: var(--button-fit-pressed);
+  }
+
+  .button-secondary.button-secondary {
+    --layer-pressed: var(--button-secondary-pressed);
+  }
+
+  /* As thick as the words' own strokes, and drawn inside, so the button is
+     exactly the primary's size. A shadow, not a border: browsers round a
+     border down to whole dots, which made it too thin in the states table. */
+  .button-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 calc(var(--border-strong) * 1.25) var(--color-brand);
+    pointer-events: none;
+  }
+
+  .button-secondary:is(:active, [data-pressed], [data-demo="pressed"])::before {
+    box-shadow: none;
+  }
+
+  /*
    * Bolder (Ellie, 16 Dec 2026). `press-bold`: a quiet button's words and
    * chevron, while pressed (or while the card it's in is). `hover-bold`: an
-   * icon with no fill, on hover and while pressed. The words get a thin
-   * outline rather than a heavier weight, so nothing around them moves.
+   * icon with no fill, on hover and while pressed. Bolder letters are a
+   * hair wider, so the letter spacing tightens by as much: the words keep
+   * their width and nothing jumps.
    */
   .press-bold svg,
   .hover-bold svg {
@@ -249,7 +325,8 @@
 
   .press-bold:is(:active, [data-pressed], [data-demo="pressed"]),
   .group:is(:active, [data-pressed], [data-demo="pressed"]) .press-bold {
-    -webkit-text-stroke: calc(var(--border-thin) * 0.6) currentColor;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: calc(var(--tracking-tight) * 0.35);
   }
 
   .press-bold:is(:active, [data-pressed], [data-demo="pressed"]) svg,

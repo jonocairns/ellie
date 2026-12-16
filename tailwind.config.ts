@@ -171,6 +171,9 @@ const config = {
         // On at once, so a quick tap shows it; off gently.
         [`.state-layer${pressed}::after, .group${pressed} .state-layer::after`]: {
           backgroundColor: "var(--layer-pressed)",
+          // A second layer on top, for buttons that need a bigger step.
+          backgroundImage:
+            "linear-gradient(var(--layer-pressed-more, transparent) 0 100%)",
           opacity: "1",
           transitionDuration: "0s",
         },
