@@ -11,12 +11,12 @@ Framer). Before touching anything, read:
    and M2 in detail.
 2. `docs/PRD.md`: the plan, the decisions and the milestones.
 
-**Current status (16 Dec 2026): M2 done; M3 parts 1 to 8 merged. Part 9
-(component library housekeeping: states tables, panel switches, page
-headings) is on `rebuild/m3-case-study-section`, waiting for Ellie's
-review. Next: the case study section (layouts compared, two suggested,
-waiting for Ellie's OK; see the plan's 16 Dec log). Still to come in M3:
-image group, video.**
+**Current status (16 Dec 2026, end of day): M2 done; M3 parts 1 to 9
+merged (part 9, pull request #17: component library housekeeping, button
+restyle, one press reaction). Next, on `rebuild/m3-page-hierarchy`: hear
+Ellie's ideas about the page hierarchy and the dropdown under WORK, then
+the case study section (layouts compared, two suggested, waiting for
+her OK). Still to come in M3: image group, video.**
 Also read `docs/M3-components-plan.md` (where M3 stands, how Ellie
 reviews, what carries over from M2, and the progress log).
 

@@ -34,9 +34,42 @@ review notes), before building anything.*
 - **M3 part 8 is done and merged** (pull request #16, 16 Dec 2026): the
   tooltip rule, button states table, secondary button, library groups. See
   the 15 Dec log.
-- **M3 part 9, in progress** (branch `rebuild/m3-case-study-section`,
-  16 Dec 2026): case study section. Still to come after it: image group,
-  video.
+- **M3 part 9 is done and merged** (pull request #17, 16 Dec 2026):
+  component library housekeeping, states tables everywhere, primary and
+  secondary buttons restyled, one press reaction. See the 16 Dec log.
+- **Next** (branch `rebuild/m3-page-hierarchy`): "Next session" below.
+  Still to come in M3: case study section, image group, video.
+
+## Next session (written 16 Dec 2026)
+
+1. **Page hierarchy and the WORK dropdown first.** Ellie has ideas about
+   the hierarchy and said "I am beginning to hate the dropdown under
+   'work' now". Hear her ideas before suggesting any. Worth knowing:
+   - Today WORK opens a drawer with the three case studies and Other
+     Design Work (desktop: on hover; phone and tablet: in the menu).
+   - The PRD keeps the live site's structure and its dropdown, but also
+     adds a work index page, which the live site doesn't have. With that
+     page, WORK could be an ordinary link. That's an option, not a
+     decision.
+   - A change here changes the PRD (sections 1, 5, 7 and 9 mention
+     the structure or the dropdown). Ask Ellie to OK the wording; the master
+     copy is in her Google Drive.
+   - Prototype or screenshot first: it affects every page.
+2. **Then the case study section.** Show `cs-live.png` and `cs-plan.png`
+   again with a short reminder of what would change (log, "case study
+   section, layouts compared"), as the hierarchy may change the answer.
+   Prototype with her real content once she OKs a layout; nothing goes
+   into the site until she approves the prototype.
+
+Small things still open:
+
+- Not tried on a real phone by Claude: the press looks and the tap circle.
+- Should the style guide's layout grid drawings go in a layout dropdown
+  like everything else? Ellie hasn't said.
+- Should the work card example's "View case study" link say "Button
+  text", like the other examples? Ellie hasn't said.
+- The contact buttons example says "Hold a button, then tap the tooltip
+  to copy." on desktop too, where you hover.
 
 ## What M3 delivers (PRD section 9)
 
@@ -853,8 +886,8 @@ placeholder designs: replace them, don't build on them.
 
 ### 16 Dec 2026: component library housekeeping (M3 part 9)
 
-Asked for by Ellie before the case study section. **Waiting for her
-review.**
+Asked for by Ellie before the case study section. Reviewed and
+merged the same day (pull request #17).
 
 - **One states table everywhere:** the dropdown, work card and nav now use
   the buttons' states table; the state dropdowns are gone. At least two
@@ -920,10 +953,8 @@ review.**
 - **Tooltips folded into Buttons** (Ellie, 16 Dec): a pattern belongs with
   its component, so the style guide's Behaviour section and its example
   page are gone. The buttons table has every state, tooltips included, and
-  the rules are under it. Its layout dropdown sets the states: desktop has
-  rest, hover, pressed, focus, tooltip hover, feedback message, disabled;
-  tablet and phone have rest, tapped, tapped & held, tooltip tapped,
-  feedback message, disabled. The live buttons under the table are gone
+  the rules are under it. Its layout dropdown sets the states (order
+  below). The live buttons under the table are gone
   too. "Tip" is now "tooltip" everywhere, code included (older entries in
   this log were renamed with it).
 - **Two button tables** (Ellie, 16 Dec): labelled buttons (words) and icon
@@ -943,16 +974,14 @@ review.**
   disabled; for fingers rest, tapped, tapped & held, tooltip tapped,
   feedback text, disabled. Feedback text has no hand or finger on it, and
   says "No feedback text" for tooltips without a message.
-- **Next session** (Ellie, 16 Dec): she has ideas about the page hierarchy
-  and is going off the dropdown under WORK. Hear those before showing the
-  case study section pictures.
 - **Copy tooltips** start with the copy icon, and keep it, bold, for "Copied to
   clipboard" (`iconFirst` on `Tooltip`).
 - **Fact lists** (motion, breakpoints, tooltips) share `FactList`: 16px, names
   in bold, descriptions light and muted like the body text around them.
 - Ellie OK'd: only the orange topic on phones, and white section names in
   dark mode. Titles are in sentence case.
-- No new tokens. `brand` is now tested at the stricter contrast for text.
+- New tokens: the fingerprint pinks (`press-marker`) and the `pressed`
+  state layers. `brand` is now tested at the stricter contrast for text.
 
 ## Content reminders (for the content pass, M5)
 
@@ -983,13 +1012,3 @@ review.**
 - **Accessibility statement:** write it (PRD: standard met, how it's
   tested, known issues), as a page in About this site, and add it to
   `aboutSiteNavigation`.
-
-### Next session (start of M3 part 2)
-
-Remaining M3 components, in this order unless Ellie says otherwise:
-footer and back-to-top, buttons (with the carried-over items above),
-cards and tiles (glass), testimonial, case study section, image group,
-video. Same method as the nav: look at the live site at 1440, 1000 and
-390px, build one set at a time, show it on `/design-system`, and record a
-clip or screenshot for Ellie to approve before any change that affects
-the whole site.
