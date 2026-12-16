@@ -60,7 +60,8 @@
   --shadow-pressed: 0 1px 1px rgb(18 33 33 / 0.24);
   --shadow-high: 0 2px 4px rgb(18 33 33 / 0.06), 0 8px 16px -4px rgb(18 33 33 / 0.1), 0 24px 48px -12px rgb(18 33 33 / 0.18);
   --opacity-action-rest: 1;
-  --state-layer-quiet: rgb(0 0 0 / 0.06);
+  --state-layer-quiet-hover: rgb(0 0 0 / 0.06);
+  --state-layer-quiet-pressed: rgb(0 0 0 / 0.12);
 }
 
 .dark {
@@ -122,7 +123,8 @@
   --shadow-pressed: 0 1px 1px rgb(0 0 0 / 0.75);
   --shadow-high: 0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -4px rgb(0 0 0 / 0.45), 0 24px 48px -12px rgb(0 0 0 / 0.55);
   --opacity-action-rest: 0.8;
-  --state-layer-quiet: rgb(255 255 255 / 0.08);
+  --state-layer-quiet-hover: rgb(255 255 255 / 0.08);
+  --state-layer-quiet-pressed: rgb(255 255 255 / 0.14);
 }
 
 :root {
@@ -212,6 +214,7 @@
   --opacity-tooltip-rest: 0.8;
   --opacity-tint: 0.1;
   --state-layer-hover: rgb(0 0 0 / 0.06);
+  --state-layer-pressed: rgb(0 0 0 / 0.14);
   --glass-mix: 80%;
   --glass-mix-dense: 94%;
   --glass-blur: 1rem;

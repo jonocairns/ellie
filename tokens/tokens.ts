@@ -492,6 +492,8 @@ export const spacing = {
 export const stateLayers = {
   /** Slightly darker on hover (Ellie, 3 Dec 2026: 6%). */
   hover: { color: [0, 0, 0], opacity: 0.06 },
+  /** Darker again, only while pressed (Ellie, 16 Dec 2026). */
+  pressed: { color: [0, 0, 0], opacity: 0.14 },
 } as const;
 
 /**
@@ -502,8 +504,15 @@ export const stateLayers = {
  * the pill. Used with the `state-layer-quiet` class.
  */
 export const quietStateLayer = {
-  light: { color: [0, 0, 0], opacity: 0.06 },
-  dark: { color: [255, 255, 255], opacity: 0.08 },
+  hover: {
+    light: { color: [0, 0, 0], opacity: 0.06 },
+    dark: { color: [255, 255, 255], opacity: 0.08 },
+  },
+  /** Only while pressed (Ellie, 16 Dec 2026). */
+  pressed: {
+    light: { color: [0, 0, 0], opacity: 0.12 },
+    dark: { color: [255, 255, 255], opacity: 0.14 },
+  },
 } as const;
 
 /** Opacity for set states, 0 to 1. Used as `opacity-<name>` classes. */
@@ -739,9 +748,9 @@ export const motion = {
      */
     "mode-switch": { duration: 150, easing: "out", pause: 40, fade: 200 },
     /**
-     * Press (Ellie, 14 Dec 2026): things with an outline (the contact
-     * buttons and clickable cards) and the floating back to top button
-     * shrink to 95% while pressed, on top of the pressed shadow. They snap
+     * Press (Ellie, 14 Dec 2026; every button, tooltip and clickable card
+     * since 16 Dec): it shrinks to 95% while pressed, on top of the
+     * pressed shadow and the darker `pressed` state layer. They snap
      * down at once and ease back over `duration` when let go. Used with
      * the `press-shrink` class.
      */

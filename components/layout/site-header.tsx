@@ -27,7 +27,11 @@ export function SiteHeader({
         <div className="flex items-center gap-6">
           {/* The logo's words don't say what it does: it gets a tooltip. */}
           <Tooltip label="Return to home">
-            <Link aria-label="Ellie Earle, home" className="rounded-small" href="/">
+            <Link
+              aria-label="Ellie Earle, home"
+              className="press-shrink rounded-small"
+              href="/"
+            >
               <Logo className="h-4 desktop:h-6" />
             </Link>
           </Tooltip>

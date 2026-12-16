@@ -88,6 +88,12 @@ build process than she does. So:
   how something behaves go beside the component they're about, not in a
   separate behaviour or pattern section. No live copies under a states
   table that already shows every state.
+- **Every press reacts the same way (Ellie, 16 Dec 2026).** Any button,
+  tooltip or clickable card, with a mouse or a finger: it shrinks to 95%,
+  darkens a little and its shadow gets closer and sharper. Quiet words go
+  bolder; a bare icon's lines go bolder on hover, and its circle shows only
+  while pressed. Use `press-shrink`, `state-layer` and `press:` classes,
+  never `active:` (phones need `data-pressed`, see `touch-press.tsx`).
 - **Component library groups (Ellie, 15 Dec 2026).** By what things are:
   Buttons, Form fields and dropdowns, Cards, Navigation, Page templates.
   Not atoms/molecules/organisms. Buttons have two states
@@ -100,7 +106,7 @@ build process than she does. So:
   at once. Every example sits in an `ExamplePanel`, which has its own
   light/dark switch; don't lay light and dark out side by side (the
   contrast table is the one exception: comparing is its job). The table puts
-  an arrow cursor on every "Hover" column and a hand on "Pressed" ones;
+  a hand cursor on "Hover" and "Pressed" columns (no arrow);
   fingers are a fingerprint. They're overlays, never like the site's
   icons. With a layout dropdown, show only that device's states (no hover
   on tablet or phone). Anything

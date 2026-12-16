@@ -24,7 +24,7 @@ type State = {
   /** Only buttons with a tooltip have this state. */
   needsTooltip?: boolean;
   /** The cursor or finger, and what it's on. */
-  pointer?: { kind: "hover" | "click" | "hold" | "tap"; on: "button" | "tooltip" };
+  pointer?: { kind: "hand" | "hold" | "tap"; on: "button" | "tooltip" };
 };
 
 /** Desktop: a mouse or the keyboard. */
@@ -34,21 +34,27 @@ const mouseStates: State[] = [
     name: "Hover",
     button: "hover",
     tooltip: "open",
-    pointer: { kind: "hover", on: "button" },
+    pointer: { kind: "hand", on: "button" },
   },
-  { name: "Pressed", button: "pressed", pointer: { kind: "click", on: "button" } },
+  { name: "Pressed", button: "pressed", pointer: { kind: "hand", on: "button" } },
   { name: "Focus", button: "focus", tooltip: "open" },
   {
     name: "Tooltip hover",
     tooltip: "hover",
     needsTooltip: true,
-    pointer: { kind: "hover", on: "tooltip" },
+    pointer: { kind: "hand", on: "tooltip" },
+  },
+  {
+    name: "Tooltip pressed",
+    tooltip: "pressed",
+    needsTooltip: true,
+    pointer: { kind: "hand", on: "tooltip" },
   },
   {
     name: "Feedback message",
     tooltip: "done",
     needsTooltip: true,
-    pointer: { kind: "click", on: "tooltip" },
+    pointer: { kind: "hand", on: "tooltip" },
   },
   { name: "Disabled", button: "disabled" },
 ];
@@ -66,7 +72,7 @@ const fingerStates: State[] = [
   },
   {
     name: "Tooltip tapped",
-    tooltip: "hover",
+    tooltip: "pressed",
     needsTooltip: true,
     pointer: { kind: "tap", on: "tooltip" },
   },
@@ -198,7 +204,7 @@ const icons = (handle: string): Example[] => [
     alwaysOn: true,
     tooltip: { label: "Return to home", align: "end" },
     button: (state, layout) => (
-      <span className="flex items-center rounded-small" data-demo={state}>
+      <span className="press-shrink flex items-center rounded-small" data-demo={state}>
         <Logo className={layout === "desktop" ? "h-6" : "h-4"} />
       </span>
     ),

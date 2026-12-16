@@ -7,8 +7,8 @@ import { useTooltip } from "@/components/tooltip/use-tooltip";
 import { cn } from "@/lib/utils";
 
 /** A tooltip frozen open for /design-system: at rest, with the mouse on it,
- *  or showing its message after its action. */
-export type TooltipDemo = "open" | "hover" | "done";
+ *  pressed, or showing its message after its action. */
+export type TooltipDemo = "open" | "hover" | "pressed" | "done";
 
 /**
  * The tooltip rule (Ellie, 15 Dec 2026): every icon-only control says what
@@ -115,6 +115,7 @@ export function Tooltip({
           data-align={align}
           data-done={done || undefined}
           data-open={(demo ? true : tooltip.open) || undefined}
+          data-pressed={(demo ? demo === "pressed" : tooltip.pressed) || undefined}
           data-side={side}
           data-via={via ?? tooltip.tooltipProps["data-via"]}
           onClick={() => void activate()}

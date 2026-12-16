@@ -14,34 +14,38 @@ import { cn } from "@/lib/utils";
  * - `secondary`: a button with words that matters less than the primary
  *   beside it (Ellie, 15 Dec 2026). The same size and colours as
  *   `primary`, but outlined: no fill at rest, it fills on hover, focus
- *   and press, and shrinks a little while pressed, like `outline`.
+ *   and press.
  * - `action`: an icon-only button filled with `action` (orange in light
  *   mode; white in dark, 80% at rest), e.g. play and back to top. Needs an
  *   aria-label.
  * - `outline`: the contact buttons on the contact band (Ellie, 14 Dec
  *   2026): a `strong`-width ring in `contact-button` (lighter orange in light mode,
  *   white in dark) that fades to filled over the base duration on hover,
- *   focus and press, lifts with the `high` shadow and shrinks a little
- *   while pressed (`press` motion pattern). Only for the contact band;
- *   no state layer (the fill is the hover). Needs an aria-label.
+ *   focus and press, and lifts with the `high` shadow. Only for the
+ *   contact band; the fill is its hover. Needs an aria-label.
  * - `quiet`: no fill. Small has words and a chevron: small capitals in
  *   the text colour, orange chevron, whichever side it's on ("View case
  *   study" after, "Back to portfolio" before; one style for both since
  *   15 Dec 2026). Large is the nav's round menu button (spacing 10
- *   square), in the colour of the text around it.
+ *   square), in the colour of the text around it: its lines go bolder on
+ *   hover, and its circle only shows while pressed (Ellie, 16 Dec 2026).
  *
  * Shared behaviour: hover fades in the state layer (6% black over the
  * button's own colour); filled buttons also lift with the `button-hover`
- * shadow, none at rest, and press down on click or tap (the closer,
- * darker `pressed` shadow). Keyboard focus shows the standard focus ring.
+ * shadow, none at rest. Keyboard focus shows the standard focus ring.
  * Disabled buttons fade to `opacity-disabled` (16%) and ignore hover.
+ *
+ * Pressed, with a mouse or a finger, every button reacts the same way
+ * (Ellie, 16 Dec 2026): it shrinks to 95%, its colour darkens a little and
+ * its shadow pulls in closer and sharper (`pressed`). Quiet buttons have no
+ * edge for a shadow; their words or lines go bolder instead.
  *
  * Use `asChild` to make a link look like a button:
  * `<Button asChild><a href="...">View CV</a></Button>`.
  */
 const buttonVariants = cva(
   [
-    "state-layer inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
+    "state-layer press-shrink inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
     "disabled:pointer-events-none disabled:opacity-disabled",
     "aria-disabled:pointer-events-none aria-disabled:opacity-disabled",
   ],
@@ -51,25 +55,25 @@ const buttonVariants = cva(
         primary:
           "rounded-medium bg-accent-strong type-body-large font-semibold text-accent-strong-foreground",
         secondary: [
-          "press-shrink press-shrink-slow rounded-medium bg-transparent type-body-large font-semibold text-accent-strong after:hidden",
+          "state-layer-press-only press-shrink-slow rounded-medium bg-transparent type-body-large font-semibold text-accent-strong",
           // The outline is drawn inside, so it's exactly the primary's size.
           "before:pointer-events-none before:absolute before:inset-0 before:rounded-medium before:border-strong before:border-accent-strong",
           "hover:bg-accent-strong hover:text-accent-strong-foreground hover:shadow-button-hover",
           "focus-visible:bg-accent-strong focus-visible:text-accent-strong-foreground",
-          "active:bg-accent-strong active:text-accent-strong-foreground active:shadow-pressed",
+          "press:bg-accent-strong press:text-accent-strong-foreground press:shadow-pressed",
           "data-[demo]:bg-accent-strong data-[demo]:text-accent-strong-foreground",
-          "data-[demo=hover]:shadow-button-hover data-[demo=pressed]:shadow-pressed",
+          "data-[demo=hover]:shadow-button-hover",
         ],
         action: "action-rest rounded-round bg-action text-action-foreground",
         outline: [
-          "press-shrink press-shrink-slow rounded-round border-strong border-contact-button bg-transparent text-contact-button after:hidden",
+          "state-layer-press-only press-shrink-slow rounded-round border-strong border-contact-button bg-transparent text-contact-button",
           "hover:bg-contact-button hover:text-contact-button-foreground hover:shadow-high",
           "focus-visible:bg-contact-button focus-visible:text-contact-button-foreground focus-visible:ring-offset-contact-band",
-          "active:bg-contact-button active:text-contact-button-foreground active:shadow-pressed",
+          "press:bg-contact-button press:text-contact-button-foreground press:shadow-pressed",
           "data-[demo]:bg-contact-button data-[demo]:text-contact-button-foreground",
-          "data-[demo=hover]:shadow-high data-[demo=pressed]:shadow-pressed data-[demo=focus]:ring-offset-contact-band",
+          "data-[demo=hover]:shadow-high data-[demo=focus]:ring-offset-contact-band",
         ],
-        quiet: "state-layer-quiet rounded-round",
+        quiet: "state-layer-quiet press-shrink-quick rounded-round",
       },
       size: {
         /** Hugs the icon or words. */
@@ -104,19 +108,16 @@ const buttonVariants = cva(
         variant: "quiet",
         size: "small",
         class:
-          "px-3 py-2 type-x-small font-semibold uppercase text-foreground [&_svg]:size-icon-small [&_svg]:text-accent",
+          "press-bold px-3 py-2 type-x-small font-semibold uppercase text-foreground [&_svg]:size-icon-small [&_svg]:text-accent",
       },
       // The nav's menu buttons (phone and tablet, About this site): spacing 10
       // round, icon centred. Was its own NavIconButton until 14 Dec 2026.
-      { variant: "quiet", size: "large", class: "size-10 [&_svg]:size-icon-medium" },
-      // Filled buttons lift on hover and press down on click or tap;
-      // quiet ones have no edge to lift, and change colour at once (the
-      // nav's menu icon turns orange the moment it becomes a cross).
       {
-        variant: ["primary", "action"],
-        floating: false,
-        class: "transition duration-fast",
+        variant: "quiet",
+        size: "large",
+        class: "state-layer-press-only hover-bold size-10 [&_svg]:size-icon-medium",
       },
+      // Filled buttons lift on hover and press down on click or tap.
       {
         variant: ["primary", "action"],
         floating: false,
@@ -126,13 +127,11 @@ const buttonVariants = cva(
       {
         variant: ["primary", "action"],
         floating: true,
-        // Floating buttons also shrink a little while pressed (Ellie, 14 Dec 2026).
-        class:
-          "press-shrink shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
+        class: "shadow-medium hover:shadow-high data-[demo=hover]:shadow-high",
       },
       {
         variant: ["primary", "action"],
-        class: "active:shadow-pressed data-[demo=pressed]:shadow-pressed",
+        class: "press:shadow-pressed",
       },
     ],
     defaultVariants: { variant: "primary", size: "small", floating: false },

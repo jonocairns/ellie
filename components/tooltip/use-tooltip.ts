@@ -54,6 +54,8 @@ export function useTooltip({
   const [done, setDone] = useState(false);
   /** A finger is on the tooltip. Phones don't reliably say so in CSS. */
   const [pressed, setPressed] = useState(false);
+  /** A finger is on the control, likewise. */
+  const [controlPressed, setControlPressed] = useState(false);
   const [via, setVia] = useState<"mouse" | "touch">("mouse");
   const [shift, setShift] = useState(0);
   const shiftNow = useRef(0);
@@ -175,6 +177,11 @@ export function useTooltip({
     },
     /** On the control itself. */
     control: {
+      "data-pressed": controlPressed || undefined,
+      // A click does the control's job, so its tooltip has done its part.
+      onPointerDown: (event: PointerEvent) => {
+        if (event.pointerType === "mouse") close();
+      },
       onPointerEnter: (event: PointerEvent) => {
         if (event.pointerType !== "mouse" || open) return;
         clearTimeout(openTimer.current);
@@ -184,6 +191,7 @@ export function useTooltip({
         const touch = event.touches[0];
         start.current = { x: touch.clientX, y: touch.clientY };
         openedByHold.current = false;
+        setControlPressed(true);
         clearTimeout(openTimer.current);
         openTimer.current = setTimeout(() => {
           openedByHold.current = true;
@@ -198,15 +206,23 @@ export function useTooltip({
           touch.clientX - start.current.x,
           touch.clientY - start.current.y,
         );
-        if (moved > touchSlop) clearTimeout(openTimer.current);
+        if (moved <= touchSlop) return;
+        clearTimeout(openTimer.current);
+        setControlPressed(false);
       },
       onTouchEnd: (event: TouchEvent) => {
         clearTimeout(openTimer.current);
+        setControlPressed(false);
         if (!openedByHold.current) return;
         // After a hold, letting go leaves the tooltip open to tap, and
         // doesn't trigger the control.
         if (event.cancelable) event.preventDefault();
         closeAfter(motion.tooltip.stay);
+      },
+      onTouchCancel: () => {
+        clearTimeout(openTimer.current);
+        setControlPressed(false);
+        if (openedByHold.current) closeAfter(motion.tooltip.stay);
       },
       // No long-press menu: the tooltip does that job.
       onContextMenu: (event: MouseEvent) => event.preventDefault(),

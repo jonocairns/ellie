@@ -144,11 +144,10 @@ function modeBlock(mode: Mode): string {
   for (const [name, value] of Object.entries(modeOpacity)) {
     entries.push([`opacity-${name}`, String(value[mode])]);
   }
-  const quiet = quietStateLayer[mode];
-  entries.push([
-    "state-layer-quiet",
-    `rgb(${quiet.color.join(" ")} / ${quiet.opacity})`,
-  ]);
+  for (const [name, value] of Object.entries(quietStateLayer)) {
+    const { color, opacity: alpha } = value[mode];
+    entries.push([`state-layer-quiet-${name}`, `rgb(${color.join(" ")} / ${alpha})`]);
+  }
   return declarations(entries);
 }
 

@@ -149,7 +149,7 @@ export function LinkTile({
 }) {
   return (
     <Link
-      className="state-layer grid content-start gap-2 rounded-medium border border-border bg-surface-raised p-6 shadow-low transition duration-fast hover:shadow-medium active:shadow-pressed"
+      className="state-layer grid content-start gap-2 rounded-medium border border-border bg-surface-raised p-6 shadow-low press-shrink hover:shadow-medium press:shadow-pressed"
       href={href}
     >
       <span className="type-heading-3">{title}</span>

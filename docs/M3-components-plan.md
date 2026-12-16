@@ -904,8 +904,8 @@ review.**
   sides. Radix picks up or down from the room on screen when it
   opens; the chevron points down, and flips up while the list is open
   above the box (it reads Radix's answer, it doesn't predict it).
-- **Pointers in the states tables** (Ellie, 16 Dec): an arrow cursor on
-  hover, a hand (Ellie's classic pixel shapes) on pressed or clicked, a fingerprint for a finger,
+- **Pointers in the states tables** (Ellie, 16 Dec): a hand (Ellie's
+  classic pixel shape) on hover and pressed (the arrow went the same day), a fingerprint for a finger,
   right on the thing, the cursors at real cursor size. `state-pointer.tsx`, shapes in
   `public/assets/pointers.svg`; `StateTable` adds them by the column's
   name. The cursors have big, sharp pixels and the same colours in both
@@ -927,6 +927,13 @@ review.**
 - **Two button tables** (Ellie, 16 Dec): labelled buttons (words) and icon
   buttons (symbols, plus the logo and the light/dark switch), so the first
   has no tooltip columns. The tooltip rules sit under the icon table.
+- **One press reaction** (Ellie, 16 Dec): every button, tooltip and card;
+  the rule is in AGENTS.md. New tokens: the `pressed` state layers. Hover
+  looks only apply where there's a mouse, so they don't stick after a tap.
+  The icon table gained "Tooltip pressed".
+- **Next session** (Ellie, 16 Dec): she has ideas about the page hierarchy
+  and is going off the dropdown under WORK. Hear those before showing the
+  case study section pictures.
 - **Copy tooltips** start with the copy icon, and keep it, bold, for "Copied to
   clipboard" (`iconFirst` on `Tooltip`).
 - **Fact lists** (motion, breakpoints, tooltips) share `FactList`: 16px, names

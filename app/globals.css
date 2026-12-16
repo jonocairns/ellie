@@ -175,19 +175,25 @@
    * action-rest opacity: solid in light mode, 80% in dark mode. Solid on
    * hover, keyboard focus and click.
    */
-  .action-rest:not(:hover, :focus-visible, :active, [data-demo]) {
+  .action-rest:not(:focus-visible, :active, [data-pressed], [data-demo]) {
     opacity: var(--opacity-action-rest);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .action-rest.action-rest:hover {
+      opacity: 1;
+    }
+  }
+
   /*
-   * Press (motion pattern `press`, Ellie 14 Dec 2026): things with an
-   * outline (contact buttons, clickable cards) and the floating back to
-   * top button shrink a little while pressed, and their shadow sinks.
+   * Press (motion pattern `press`, Ellie 14 and 16 Dec 2026): every
+   * button, the logo and clickable cards shrink a little while pressed,
+   * as their shadow sinks and their colour darkens (`state-layer`).
    * Pressing snaps down at once, so even a quick click shows it; letting
    * go eases back over the press duration. Colours, shadows and opacity
    * fade at --press-fade (fast by default; `press-shrink-slow` for the
-   * outlined contact buttons, which fade to filled over the base
-   * duration).
+   * outlined buttons, which fade to filled over the base duration;
+   * `press-shrink-quick` for quiet ones, which change colour at once).
    */
   .press-shrink {
     --press-fade: var(--motion-duration-fast);
@@ -206,10 +212,57 @@
     --press-fade: var(--motion-duration-base);
   }
 
-  .press-shrink:active,
-  .press-shrink[data-demo="pressed"] {
+  .press-shrink-quick {
+    --press-fade: 0s;
+  }
+
+  .press-shrink:is(:active, [data-pressed], [data-demo="pressed"]) {
     transform: scale(var(--motion-press-scale));
     transition-duration: 0s;
+  }
+
+  /*
+   * The clickable area doesn't shrink: otherwise a click right on the edge
+   * would miss, as the button moves out from under the cursor.
+   */
+  .press-shrink:active::before,
+  .tooltip:active::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc((1 - 1 / var(--motion-press-scale)) * 50% - var(--border-strong));
+    border-color: transparent;
+    pointer-events: auto;
+  }
+
+  /*
+   * Bolder (Ellie, 16 Dec 2026). `press-bold`: a quiet button's words and
+   * chevron, while pressed (or while the card it's in is). `hover-bold`: an
+   * icon with no fill, on hover and while pressed. The words get a thin
+   * outline rather than a heavier weight, so nothing around them moves.
+   */
+  .press-bold svg,
+  .hover-bold svg {
+    transition-property: stroke-width;
+    transition-duration: var(--motion-duration-fast);
+  }
+
+  .press-bold:is(:active, [data-pressed], [data-demo="pressed"]),
+  .group:is(:active, [data-pressed], [data-demo="pressed"]) .press-bold {
+    -webkit-text-stroke: calc(var(--border-thin) * 0.6) currentColor;
+  }
+
+  .press-bold:is(:active, [data-pressed], [data-demo="pressed"]) svg,
+  .group:is(:active, [data-pressed], [data-demo="pressed"]) .press-bold svg,
+  .hover-bold:is(:active, [data-pressed], [data-demo="pressed"], [data-demo="hover"])
+    svg {
+    stroke-width: 3;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hover-bold:hover svg {
+      stroke-width: 3;
+    }
   }
 
   [data-reveal] {
@@ -392,9 +445,10 @@
    */
   .mode-switch-thumb {
     transform: translateX(calc(var(--size-mode-switch) - var(--space-6)));
-    transition-property: transform, box-shadow;
+    transition-property: transform, box-shadow, scale;
     transition-duration:
-      var(--motion-mode-switch-duration), var(--motion-duration-fast);
+      var(--motion-mode-switch-duration), var(--motion-duration-fast),
+      var(--motion-press-duration);
     transition-timing-function: var(--motion-mode-switch-easing);
   }
 
@@ -416,24 +470,30 @@
   }
 
   /* Hover anywhere on the switch: the knob's state layer and button shadow. */
-  .mode-switch:hover .mode-switch-thumb::after,
   .mode-switch[data-demo="hover"] .mode-switch-thumb::after {
     opacity: 1;
   }
 
-  .mode-switch:hover .mode-switch-thumb,
   .mode-switch[data-demo="hover"] .mode-switch-thumb {
     box-shadow: var(--shadow-button-hover);
   }
 
-  /* Pressed (click or tap): the shadow pulls in closer and darker. */
-  .mode-switch:active .mode-switch-thumb,
-  .mode-switch[data-demo="pressed"] .mode-switch-thumb {
-    box-shadow: var(--shadow-pressed);
+  @media (hover: hover) and (pointer: fine) {
+    .mode-switch:hover .mode-switch-thumb::after {
+      opacity: 1;
+    }
+
+    .mode-switch:hover .mode-switch-thumb {
+      box-shadow: var(--shadow-button-hover);
+    }
   }
 
-  .mode-switch[data-demo="pressed"] .mode-switch-thumb::after {
-    opacity: 1;
+  /* Pressed: the knob does what every button does (shrinks, shadow closer;
+     the state layer darkens it). `scale`, as `transform` is its slide. */
+  .mode-switch:is(:active, [data-pressed], [data-demo="pressed"]) .mode-switch-thumb {
+    box-shadow: var(--shadow-pressed);
+    scale: var(--motion-press-scale);
+    transition-duration: var(--motion-mode-switch-duration), 0s, 0s;
   }
 
   /*
@@ -491,7 +551,7 @@
     cursor: pointer;
     pointer-events: none;
     opacity: 0;
-    transition-property: opacity, font-weight;
+    transition-property: opacity, font-weight, box-shadow, scale;
     transition-duration: var(--motion-duration-fast);
     transition-timing-function: var(--motion-easing-in-out);
   }
@@ -533,6 +593,14 @@
   .tooltip[data-open][data-active] {
     opacity: 1;
     font-weight: var(--font-weight-semibold);
+  }
+
+  /* Pressed, like any button: it shrinks, with the close, sharp shadow.
+     (`scale`, as the code uses `translate` to keep it on screen.) */
+  .tooltip[data-open]:is(:active, [data-pressed]) {
+    box-shadow: var(--shadow-pressed);
+    scale: var(--motion-press-scale);
+    transition-duration: 0s;
   }
 
   .tooltip[data-open]:hover svg,
@@ -733,8 +801,8 @@
     flex-shrink: 0;
   }
 
-  /* How you'd get this state (state-pointer.tsx): an arrow hovering, a
-     hand clicking or a finger on the screen, right on the thing as in real
+  /* How you'd get this state (state-pointer.tsx): a hand for a
+     mouse or a finger on the screen, right on the thing as in real
      life (the rest state beside it shows what's underneath). The cursors
      are the size of a real one, whatever the pictures' scale, and the same
      in light and dark. The top left corner is the cursor's point. */

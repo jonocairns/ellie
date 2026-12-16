@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Viewport } from "next";
 import type { ReactNode } from "react";
+import { TouchPress } from "@/components/button/touch-press";
 
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { defaultMetadata } from "@/lib/metadata";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
+          <TouchPress />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
